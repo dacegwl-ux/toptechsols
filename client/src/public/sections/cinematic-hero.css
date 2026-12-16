@@ -20,3 +20,14 @@
   .tts-cine-hero .tth-hero__film { align-self: start; justify-self: end; width: 100%; margin-top: 8px; }
   .tts-cine-hero .tth-hero__lead { max-width: 36em; }
 }
+
+/* v72: no stage chip, the characters move freely (no clipping), bigger film, mute button off the scene */
+.tts-cine-hero .tth-chip-stage { display: none !important; }
+.tts-cine-hero.tth-hero { overflow-x: clip; }
+.tts-cine-hero .tth-viewport, .tts-cine-hero .tth-stage { overflow: visible; }
+
+@media (min-width: 1101px) {
+  .tts-cine-hero .tth-hero__copy { position: relative; z-index: 2; }
+  .tts-cine-hero .tth-mute { top: auto; bottom: -54px; right: 0; }
+  .tts-cine-hero .tth-hero__film { width: 124%; margin-left: -24%; margin-top: 0; }
+}
