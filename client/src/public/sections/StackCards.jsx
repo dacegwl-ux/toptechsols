@@ -17,9 +17,9 @@ function CodeMock() {
             <div className="tsk-line" key={i} style={{ '--l': i }}>
               <em>{i + 1}</em>
               {line.map((t, j) => <b key={j} className={`t-${t}`} />)}
+              {i === 4 && <span className="tsk-caret" />}
             </div>
           ))}
-          <span className="tsk-caret" />
         </div>
       </div>
     </div>

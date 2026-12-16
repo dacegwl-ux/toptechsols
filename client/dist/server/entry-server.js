@@ -4209,13 +4209,11 @@ function CodeMock() {
       /* @__PURE__ */ jsx("span", { children: "index.html" }),
       /* @__PURE__ */ jsx("span", { children: "styles.css" })
     ] }),
-    /* @__PURE__ */ jsxs("div", { className: "tsk-code", children: [
-      [["k", "v", "f"], ["k", "f"], ["p", "v", "s"], ["p", "f", "s"], ["k", "v"]].map((line, i) => /* @__PURE__ */ jsxs("div", { className: "tsk-line", style: { "--l": i }, children: [
-        /* @__PURE__ */ jsx("em", { children: i + 1 }),
-        line.map((t2, j) => /* @__PURE__ */ jsx("b", { className: `t-${t2}` }, j))
-      ] }, i)),
-      /* @__PURE__ */ jsx("span", { className: "tsk-caret" })
-    ] })
+    /* @__PURE__ */ jsx("div", { className: "tsk-code", children: [["k", "v", "f"], ["k", "f"], ["p", "v", "s"], ["p", "f", "s"], ["k", "v"]].map((line, i) => /* @__PURE__ */ jsxs("div", { className: "tsk-line", style: { "--l": i }, children: [
+      /* @__PURE__ */ jsx("em", { children: i + 1 }),
+      line.map((t2, j) => /* @__PURE__ */ jsx("b", { className: `t-${t2}` }, j)),
+      i === 4 && /* @__PURE__ */ jsx("span", { className: "tsk-caret" })
+    ] }, i)) })
   ] }) });
 }
 function UiMock() {
