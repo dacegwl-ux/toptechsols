@@ -774,6 +774,18 @@ const UPGRADES = [
       );
     },
   },
+  {
+    // Technology page: drop the closing "Ready to get started?" bar (the footer and header already
+    // carry the enquiry actions) and keep the database chips in line with the published tools.
+    name: '2026-12-technology-page-tidy-v1',
+    async run(conn) {
+      await updatePage(conn, 'technology', (sections) => sections
+        .filter((s) => !(s.type === 'cta_banner' && /ready to get started/i.test(s.data?.heading || '')))
+        .map((s) => (s.type !== 'architecture_diagram' ? s : { ...s, data: { ...s.data, items: (s.data.items || []).map((it) => (
+          /data/i.test(it.title || '') ? { ...it, technology: String(it.technology || '').replace(/\s*·\s*PostgreSQL/i, '').replace(/PostgreSQL\s*·\s*/i, '') + (/mysql/i.test(it.technology || '') ? '' : ' · MySQL') } : it)) } })),
+      'Technology page tidy');
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

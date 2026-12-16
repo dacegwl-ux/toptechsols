@@ -1532,6 +1532,7 @@ function CompanyCards({ points }) {
     ] }, i);
   }) });
 }
+const ORDERS = [["#1042", "Website redesign", "Paid", "ok"], ["#1041", "Mobile app MVP", "In review", "wait"], ["#1040", "SEO audit", "Paid", "ok"]];
 function StackHeroVisual() {
   return /* @__PURE__ */ jsxs("div", { className: "sth", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsx("div", { className: "sth-grid" }),
@@ -1540,74 +1541,160 @@ function StackHeroVisual() {
         /* @__PURE__ */ jsx("i", {}),
         /* @__PURE__ */ jsx("i", {}),
         /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("span", { children: "app.yourbusiness.com" })
+        /* @__PURE__ */ jsxs("span", { children: [
+          /* @__PURE__ */ jsx(Icon, { name: "lock", size: 10 }),
+          "admin.yourbusiness.com/orders"
+        ] })
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "sth-ui-body", children: [
-        /* @__PURE__ */ jsxs("span", { className: "sth-ui-side", children: [
-          /* @__PURE__ */ jsx("b", {}),
-          /* @__PURE__ */ jsx("b", { className: "on" }),
-          /* @__PURE__ */ jsx("b", {}),
-          /* @__PURE__ */ jsx("b", {})
-        ] }),
+        /* @__PURE__ */ jsx("span", { className: "sth-ui-side", children: ["Dashboard", "Orders", "Customers", "Settings"].map((t2) => /* @__PURE__ */ jsx("b", { className: t2 === "Orders" ? "on" : "", children: t2 }, t2)) }),
         /* @__PURE__ */ jsxs("span", { className: "sth-ui-main", children: [
-          /* @__PURE__ */ jsx("em", { className: "w60" }),
-          /* @__PURE__ */ jsxs("span", { className: "sth-ui-tiles", children: [
-            /* @__PURE__ */ jsx("u", {}),
-            /* @__PURE__ */ jsx("u", {}),
-            /* @__PURE__ */ jsx("u", {})
+          /* @__PURE__ */ jsxs("span", { className: "sth-ui-head", children: [
+            /* @__PURE__ */ jsx("b", { children: "Orders" }),
+            /* @__PURE__ */ jsx("em", { children: "+ New order" })
           ] }),
-          /* @__PURE__ */ jsx("em", { className: "w80" }),
-          /* @__PURE__ */ jsx("em", { className: "w40" })
+          /* @__PURE__ */ jsxs("span", { className: "sth-ui-stats", children: [
+            /* @__PURE__ */ jsxs("u", { children: [
+              /* @__PURE__ */ jsx("small", { children: "Today" }),
+              "24"
+            ] }),
+            /* @__PURE__ */ jsxs("u", { children: [
+              /* @__PURE__ */ jsx("small", { children: "In review" }),
+              "6"
+            ] }),
+            /* @__PURE__ */ jsxs("u", { children: [
+              /* @__PURE__ */ jsx("small", { children: "Revenue" }),
+              "$3,480"
+            ] })
+          ] }),
+          /* @__PURE__ */ jsx("span", { className: "sth-ui-table", children: ORDERS.map(([id, name, status, tone2], i) => /* @__PURE__ */ jsxs("span", { className: "sth-row", style: { "--i": i }, children: [
+            /* @__PURE__ */ jsx("code", { children: id }),
+            /* @__PURE__ */ jsx("span", { children: name }),
+            /* @__PURE__ */ jsx("mark", { className: tone2, children: status })
+          ] }, id)) })
         ] })
       ] }),
       /* @__PURE__ */ jsx("span", { className: "sth-tag", children: "Interface" })
     ] }),
     /* @__PURE__ */ jsx("div", { className: "sth-wire sth-wire-a", children: /* @__PURE__ */ jsx("i", {}) }),
     /* @__PURE__ */ jsxs("div", { className: "sth-layer sth-api", children: [
-      /* @__PURE__ */ jsx("span", { className: "sth-api-icon", children: /* @__PURE__ */ jsx(Icon, { name: "layers", size: 18 }) }),
-      /* @__PURE__ */ jsxs("span", { className: "sth-api-text", children: [
-        /* @__PURE__ */ jsx("b", { children: "API & business logic" }),
-        /* @__PURE__ */ jsxs("small", { children: [
-          /* @__PURE__ */ jsx("code", { children: "GET" }),
-          " /api/projects ",
-          /* @__PURE__ */ jsx("em", { children: "200" })
-        ] })
+      /* @__PURE__ */ jsxs("span", { className: "sth-api-line", children: [
+        /* @__PURE__ */ jsx("code", { children: "GET" }),
+        " /api/orders?status=review ",
+        /* @__PURE__ */ jsx("em", { children: "200 OK · 42 ms" })
       ] }),
-      /* @__PURE__ */ jsx("span", { className: "sth-tag", children: "Application" })
+      /* @__PURE__ */ jsx("pre", { className: "sth-json", children: '{ "id": 1041, "status": "review", "total": 1200 }' }),
+      /* @__PURE__ */ jsx("span", { className: "sth-tag", children: "API & business logic" })
     ] }),
     /* @__PURE__ */ jsx("div", { className: "sth-wire sth-wire-b", children: /* @__PURE__ */ jsx("i", {}) }),
     /* @__PURE__ */ jsxs("div", { className: "sth-data", children: [
-      ["Database", "Storage", "Cloud"].map((label, i) => /* @__PURE__ */ jsxs("span", { className: "sth-node", style: { "--i": i }, children: [
-        /* @__PURE__ */ jsx(Icon, { name: ["lock", "layers", "cloud"][i], size: 17 }),
-        /* @__PURE__ */ jsx("b", { children: label })
+      [["lock", "Database", "orders · customers"], ["file-text", "File storage", "invoices · uploads"], ["cloud", "Hosting", "SSL · daily backups"]].map(([icon2, label, note], i) => /* @__PURE__ */ jsxs("span", { className: "sth-node", style: { "--i": i }, children: [
+        /* @__PURE__ */ jsx(Icon, { name: icon2, size: 16 }),
+        /* @__PURE__ */ jsx("b", { children: label }),
+        /* @__PURE__ */ jsx("small", { children: note })
       ] }, label)),
       /* @__PURE__ */ jsx("span", { className: "sth-tag", children: "Data & hosting" })
     ] })
   ] });
 }
 const splitTech = (value = "") => String(value).split(/\s*[·•|,]\s*/).filter(Boolean);
+const ROLE_RULES = [["user", /user|client|customer/i], ["fe", /front|interface|ui/i], ["api", /\bapi\b|integration/i], ["be", /back|server|logic/i], ["db", /data/i], ["cloud", /cloud|host|deploy/i]];
+const roleOf = (title = "") => (ROLE_RULES.find(([, re]) => re.test(title)) || [])[0];
 function ArchitectureFlow({ items }) {
   const ref = useRef(null);
   const anim = useInView(ref);
-  return /* @__PURE__ */ jsxs("div", { ref, className: `saf saf-${anim}`, children: [
-    /* @__PURE__ */ jsxs("div", { className: "saf-head", "aria-hidden": "true", children: [
-      /* @__PURE__ */ jsxs("span", { children: [
-        /* @__PURE__ */ jsx("i", {}),
-        "Request flow"
+  const byRole = {};
+  items.forEach((item, i) => {
+    const r = roleOf(item.title);
+    if (r && !byRole[r]) byRole[r] = { ...item, n: i + 1 };
+  });
+  const complete = ["user", "fe", "api", "be", "db", "cloud"].every((r) => byRole[r]);
+  if (!complete) return /* @__PURE__ */ jsx(SimpleFlow, { items });
+  const Tier = ({ role, className = "" }) => {
+    const { title, text: text2, icon: icon2, technology } = byRole[role];
+    return /* @__PURE__ */ jsxs("div", { className: `saf2-tier saf2-${role} ${className}`, children: [
+      /* @__PURE__ */ jsx("span", { className: "saf2-icon", children: /* @__PURE__ */ jsx(Icon, { name: icon2, size: 20 }) }),
+      /* @__PURE__ */ jsxs("span", { className: "saf2-copy", children: [
+        /* @__PURE__ */ jsx("b", { children: title }),
+        text2 && /* @__PURE__ */ jsx("small", { children: text2 })
       ] }),
-      /* @__PURE__ */ jsxs("span", { className: "saf-live", children: [
-        /* @__PURE__ */ jsx("i", {}),
-        "Connected"
+      technology && /* @__PURE__ */ jsx("ul", { className: "saf2-tech", children: splitTech(technology).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
+    ] });
+  };
+  const cloud = byRole.cloud;
+  return /* @__PURE__ */ jsxs("div", { ref, className: `saf2 saf2-${anim}`, children: [
+    /* @__PURE__ */ jsxs("div", { className: "saf2-users", children: [
+      /* @__PURE__ */ jsx("span", { className: "saf2-label", children: byRole.user.title }),
+      splitTech(byRole.user.technology || "Web · Mobile · Desktop").map((d) => /* @__PURE__ */ jsxs("span", { className: "saf2-device", children: [
+        /* @__PURE__ */ jsx(Icon, { name: /mobile|phone/i.test(d) ? "smartphone" : /desk/i.test(d) ? "monitor-code" : "globe", size: 16 }),
+        d
+      ] }, d)),
+      byRole.user.text && /* @__PURE__ */ jsx("small", { children: byRole.user.text })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "saf2-cloud", children: [
+      /* @__PURE__ */ jsxs("div", { className: "saf2-cloud-head", children: [
+        /* @__PURE__ */ jsxs("span", { children: [
+          /* @__PURE__ */ jsx(Icon, { name: "cloud", size: 16 }),
+          /* @__PURE__ */ jsx("b", { children: cloud.title }),
+          cloud.text && /* @__PURE__ */ jsxs("small", { children: [
+            " · ",
+            cloud.text
+          ] })
+        ] }),
+        cloud.technology && /* @__PURE__ */ jsx("ul", { className: "saf2-tech", children: splitTech(cloud.technology).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "saf2-grid", children: [
+        /* @__PURE__ */ jsx(Tier, { role: "fe" }),
+        /* @__PURE__ */ jsx("span", { className: "saf2-link saf2-l1", children: /* @__PURE__ */ jsx("i", {}) }),
+        /* @__PURE__ */ jsx(Tier, { role: "api" }),
+        /* @__PURE__ */ jsx("span", { className: "saf2-link saf2-l2", children: /* @__PURE__ */ jsx("i", {}) }),
+        /* @__PURE__ */ jsx(Tier, { role: "be" }),
+        /* @__PURE__ */ jsx("span", { className: "saf2-link saf2-down", children: /* @__PURE__ */ jsx("i", {}) }),
+        /* @__PURE__ */ jsxs("div", { className: "saf2-trace", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsxs("span", { className: "saf2-trace-head", children: [
+            /* @__PURE__ */ jsx("i", {}),
+            "Example request"
+          ] }),
+          /* @__PURE__ */ jsxs("code", { children: [
+            /* @__PURE__ */ jsx("em", { children: "GET" }),
+            " /orders",
+            /* @__PURE__ */ jsx("span", { children: byRole.fe.title }),
+            /* @__PURE__ */ jsx("u", { children: "12 ms" })
+          ] }),
+          /* @__PURE__ */ jsxs("code", { children: [
+            /* @__PURE__ */ jsx("em", { children: "GET" }),
+            " /api/orders",
+            /* @__PURE__ */ jsx("span", { children: byRole.api.title }),
+            /* @__PURE__ */ jsx("u", { children: "18 ms" })
+          ] }),
+          /* @__PURE__ */ jsxs("code", { children: [
+            /* @__PURE__ */ jsx("em", { children: "SQL" }),
+            " SELECT … FROM orders",
+            /* @__PURE__ */ jsx("span", { children: byRole.db.title }),
+            /* @__PURE__ */ jsx("u", { children: "6 ms" })
+          ] }),
+          /* @__PURE__ */ jsxs("code", { className: "ok", children: [
+            /* @__PURE__ */ jsx("em", { children: "200" }),
+            " OK, page rendered",
+            /* @__PURE__ */ jsx("span", {}),
+            /* @__PURE__ */ jsx("u", { children: "36 ms" })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx(Tier, { role: "db", className: "saf2-dbtier" })
       ] })
     ] }),
-    /* @__PURE__ */ jsx("ol", { className: "saf-list", style: { "--n": items.length }, children: items.map(({ title, text: text2, icon: icon2, technology }, i) => /* @__PURE__ */ jsxs("li", { className: "saf-stage", style: { "--i": i }, children: [
-      /* @__PURE__ */ jsx("span", { className: "saf-node", children: /* @__PURE__ */ jsx(Icon, { name: icon2, size: 24 }) }),
-      /* @__PURE__ */ jsx("span", { className: "saf-step", children: String(i + 1).padStart(2, "0") }),
-      /* @__PURE__ */ jsx("h3", { children: title }),
-      text2 && /* @__PURE__ */ jsx("p", { children: text2 }),
-      technology && /* @__PURE__ */ jsx("ul", { className: "saf-tech", children: splitTech(technology).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
-    ] }, `${title}-${i}`)) })
+    /* @__PURE__ */ jsx("span", { className: "saf2-entry", "aria-hidden": "true", children: /* @__PURE__ */ jsx("i", {}) })
   ] });
+}
+function SimpleFlow({ items }) {
+  return /* @__PURE__ */ jsx("ol", { className: "saf2-simple", children: items.map(({ title, text: text2, icon: icon2, technology }, i) => /* @__PURE__ */ jsxs("li", { className: "saf2-tier", children: [
+    /* @__PURE__ */ jsx("span", { className: "saf2-icon", children: /* @__PURE__ */ jsx(Icon, { name: icon2, size: 20 }) }),
+    /* @__PURE__ */ jsxs("span", { className: "saf2-copy", children: [
+      /* @__PURE__ */ jsx("b", { children: title }),
+      text2 && /* @__PURE__ */ jsx("small", { children: text2 })
+    ] }),
+    technology && /* @__PURE__ */ jsx("ul", { className: "saf2-tech", children: splitTech(technology).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
+  ] }, `${title}-${i}`)) });
 }
 function ArchitectureDiagram({ id, data = {} }) {
   const items = data.items ?? ARCHITECTURE_STAGES;
