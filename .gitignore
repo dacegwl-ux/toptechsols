@@ -2,7 +2,8 @@ node_modules/
 .env
 .env.*
 !.env.example
-client/dist/
+# client/dist is committed so hosts that skip the build step (Hostinger) still have the built site.
+# Run "npm run build" before every commit that changes client/.
 storage/uploads/*
 !storage/uploads/.gitkeep
 storage/backups/
@@ -14,4 +15,3 @@ coverage/
 *.zip
 design-preview/
 __pycache__/
-*/dist/

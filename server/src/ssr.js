@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import express from 'express';
 import { config } from './config.js';
 import { cache } from './lib/cache.js';
+import { logger } from './lib/logger.js';
 import { getSite, resolveRouteData, getActiveRedirects } from './services/content.js';
 import { getSetting } from './services/settings.js';
 import { buildHead, renderHeadToString } from '../../shared/seo.js';
@@ -50,8 +51,16 @@ export async function mountSsr(app) {
   let prodRender = null;
 
   if (useDist) {
-    prodTemplate = await fs.readFile(path.join(config.paths.clientDist, 'index.html'), 'utf8');
-    ({ render: prodRender } = await import(pathToFileURL(path.join(config.paths.serverDist, 'entry-server.js')).href));
+    try {
+      prodTemplate = await fs.readFile(path.join(config.paths.clientDist, 'index.html'), 'utf8');
+      ({ render: prodRender } = await import(pathToFileURL(path.join(config.paths.serverDist, 'entry-server.js')).href));
+    } catch (err) {
+      // No production build (client/dist). Keep the server up — hosts such as Hostinger restart an app
+      // that never calls listen() — and show a maintenance page until a build is deployed.
+      logger.error('client_build_missing', { message: `${err.message}. Run "npm run build" (build command on Hostinger: npm ci --include=dev && npm run build).` });
+      app.use((req, res, next) => (req.path.startsWith('/api/') ? next() : res.status(503).set('Retry-After', '120').type('html').send(maintenancePage())));
+      return { close: async () => {} };
+    }
     // Fingerprinted build assets: cache for a year. Other static files (favicon etc.): one hour.
     app.use('/assets', express.static(path.join(config.paths.clientDist, 'assets'), { immutable: true, maxAge: '365d', index: false, fallthrough: false }));
     app.use(express.static(config.paths.clientDist, { index: false, maxAge: '1h' }));

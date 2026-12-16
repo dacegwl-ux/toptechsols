@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" width="120" height="84">
+<defs>
+  <linearGradient id="metal" x2=".65" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e0efff"/><stop offset="1" stop-color="#9dc6ef"/></linearGradient>
+  <linearGradient id="enamel" x2=".5" y2="1"><stop stop-color="#65adff"/><stop offset="1" stop-color="#2877d1"/></linearGradient>
+  <filter id="lift" x="-30%" y="-35%" width="170%" height="190%"><feDropShadow dx="0" dy="2.8" stdDeviation=".8" flood-color="#306498" flood-opacity=".22"/></filter>
+</defs>
+<ellipse cx="60" cy="73" rx="36" ry="3" fill="#18467a" opacity=".08"/>
+<g filter="url(#lift)"><path d="M38 27 H29 M38 38 H25 M38 49 H29 M78 27 H88 M78 38 H93 M78 49 H88 M47 19 V12 M59 19 V9 M70 19 V12 M47 58 V65 M59 58 V69 M70 58 V65" fill="none" stroke="#317ceb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="18" width="41" height="41" rx="8" fill="url(#metal)" stroke="#173e72" stroke-width="3"/><path d="M58 25 Q61 35 70 38 Q61 41 58 51 Q55 41 46 38 Q55 35 58 25 Z" fill="url(#enamel)" stroke="#173e72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 12 V22 M84 17 H94" fill="none" stroke="#e35949" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

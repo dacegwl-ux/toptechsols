@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" width="120" height="84">
+<defs>
+  <linearGradient id="metal" x2=".65" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e0efff"/><stop offset="1" stop-color="#9dc6ef"/></linearGradient>
+  <linearGradient id="enamel" x2=".5" y2="1"><stop stop-color="#65adff"/><stop offset="1" stop-color="#2877d1"/></linearGradient>
+  <filter id="lift" x="-30%" y="-35%" width="170%" height="190%"><feDropShadow dx="0" dy="2.8" stdDeviation=".8" flood-color="#306498" flood-opacity=".22"/></filter>
+</defs>
+<ellipse cx="60" cy="73" rx="36" ry="3" fill="#18467a" opacity=".08"/>
+<g filter="url(#lift)"><path d="M24 58 A34 34 0 1 1 91 58 L82 64 H33 Z" fill="url(#metal)" stroke="#173e72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 50 A25 25 0 0 1 80 37" fill="none" stroke="#317ceb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 38 Q85 44 84 51" fill="none" stroke="#e35949" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 53 L42 40" fill="none" stroke="#173e72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="53" r="5" fill="url(#enamel)" stroke="#173e72" stroke-width="3"/><path d="M19 65 H39 M12 58 H20" fill="none" stroke="#e35949" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
