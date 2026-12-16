@@ -2266,3 +2266,10 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 @media (prefers-reduced-motion:reduce) { .tts-public .tts-whatsapp::after { animation:none; } }
 /* v69: on wide screens the header lines up with the page content too */
 @media (min-width:64rem) { .tts-public .site-header > .page-container { width:min(92%,80rem); } }
+
+/* v73: on wide screens the full menu plus both buttons fit inside the page column */
+@media (min-width:90rem) {
+  .tts-public .site-header .tts-desktop-nav > ul { gap:2px !important; }
+  .tts-public .site-header .tts-nav-item { padding-inline:0; }
+  .tts-public .site-header .nav-link { padding-inline:8px !important; }
+}

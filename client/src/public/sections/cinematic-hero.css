@@ -31,3 +31,7 @@
   .tts-cine-hero .tth-mute { top: auto; bottom: -54px; right: 0; }
   .tts-cine-hero .tth-hero__film { width: 124%; margin-left: -24%; margin-top: 0; }
 }
+/* v73: the scene's artwork sits flush with the right edge of the page column */
+@media (min-width: 1101px) {
+  .tts-cine-hero .tth-stage, .tts-cine-hero .tth-poster { transform: translateX(14%); }
+}
