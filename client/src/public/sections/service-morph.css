@@ -73,7 +73,7 @@
 /* Closed card with an uploaded photo: the photo sits in the corner where the icon would be,
    tilted like the icon, and grows into the picture area when the card opens. */
 .tsm-card.has-image:not(.is-open) .tsm-icon{display:none}
-.tsm-card.has-image:not(.is-open) .tsm-photo{inset:auto;right:-16px;bottom:76px;width:180px;height:124px;border-radius:14px;overflow:hidden;opacity:1;border:3px solid rgb(255 255 255 / 85%);box-shadow:0 18px 30px -14px rgb(8 20 40 / 55%);transform:rotate(-12deg);transition:right var(--d) var(--e),bottom var(--d) var(--e),width var(--d) var(--e),height var(--d) var(--e),border-radius var(--d) var(--e),border-width var(--d) var(--e),transform var(--d) var(--e),box-shadow var(--d) var(--e)}
+.tsm-card.has-image:not(.is-open) .tsm-photo{inset:auto;right:24px;bottom:84px;width:176px;height:106px;border-radius:14px;overflow:hidden;opacity:1;border:3px solid rgb(255 255 255 / 85%);box-shadow:0 18px 30px -14px rgb(8 20 40 / 55%);transform:rotate(-8deg);transition:right var(--d) var(--e),bottom var(--d) var(--e),width var(--d) var(--e),height var(--d) var(--e),border-radius var(--d) var(--e),border-width var(--d) var(--e),transform var(--d) var(--e),box-shadow var(--d) var(--e)}
 .tsm-card.has-image:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-photo{right:0;bottom:0;width:100%;height:100%;border-radius:0;border-width:0;box-shadow:none;transform:none}
 
 /* Picture frame. No tilt, shine or light flash: they blurred and washed out the illustrations. */
@@ -88,6 +88,6 @@
 .tsm-lift{position:absolute;inset:0;display:block;transform-origin:var(--origin);transition:transform .75s cubic-bezier(.3,1.45,.5,1),filter .5s ease;pointer-events:none}
 .tsm-lift img{position:absolute;inset:0;width:100%;height:100%;display:block;clip-path:var(--clip)}
 .tsm-card:is(:hover,:focus-visible,.is-active) .tsm-lift{transform:var(--shift) scale(1.08);filter:drop-shadow(0 10px 14px rgb(13 41 70 / 26%));transition-delay:.12s}
-.tsm-card:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-lift{transition-delay:.45s}
+.tsm-card:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-lift{transition-delay:.15s}
 .tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-photo.is-layered img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.tsm-lift{transform:none!important;filter:none!important}}
