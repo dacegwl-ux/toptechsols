@@ -17,17 +17,22 @@
 .tsm-sum{margin:6px 0 0;font-size:.9rem;line-height:1.5;color:#536174;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tsm-btn{position:absolute;z-index:2;left:22px;bottom:20px;display:inline-flex;align-items:center;gap:.4rem;width:max-content;max-width:calc(100% - 44px);height:38px;padding:0 16px;border-radius:999px;border:1.5px solid rgb(255 255 255 / 55%);color:#fff;font-size:.86rem;font-weight:700;white-space:nowrap;transition:left var(--d) var(--e),transform var(--d) var(--e),background-color var(--d) var(--e),border-color var(--d) var(--e)}
 .tsm-btn svg{flex:none}
-.tsm-card:is(:hover,:focus-visible,.is-active){box-shadow:0 0 0 1px #c9dcf1,0 24px 44px -24px rgb(15 30 50 / 40%)}
-.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-frame{top:7px;left:7px;right:7px;height:48%;border-radius:16px;background:#eaf2fc}
-.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-icon{right:calc(50% - 46px);bottom:calc(50% - 46px);width:92px;height:92px;opacity:1;transform:rotate(0deg);color:#1565c0;--acc:#e5484d;--bg:#eaf2fc}
-.tsm-card.has-image:is(:hover,:focus-visible,.is-active) .tsm-icon{opacity:0}
-.tsm-card.has-image:is(:hover,:focus-visible,.is-active) .tsm-photo{opacity:1}
-.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-body{top:calc(48% + 4px)}
-.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-tag{opacity:0}
-.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-title{color:#252525;font-size:1.15rem}
-.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-sum{opacity:1;transform:none;transition-delay:.28s}
-.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-btn{left:calc(100% - 22px);transform:translateX(-100%);border-color:#1565c0;background:#1565c0}
+.tsm-card:is(:hover,:focus-visible,.is-active,.is-open){box-shadow:0 0 0 1px #c9dcf1,0 24px 44px -24px rgb(15 30 50 / 40%)}
+.tsm-card:is(:hover,:focus-visible,.is-active,.is-open) .tsm-frame{top:7px;left:7px;right:7px;height:48%;border-radius:16px;background:#eaf2fc}
+.tsm-card:is(:hover,:focus-visible,.is-active,.is-open) .tsm-icon{right:calc(50% - 46px);bottom:calc(50% - 46px);width:92px;height:92px;opacity:1;transform:rotate(0deg);color:#1565c0;--acc:#e5484d;--bg:#eaf2fc}
+.tsm-card.has-image:is(:hover,:focus-visible,.is-active,.is-open) .tsm-icon{opacity:0}
+.tsm-card.has-image:is(:hover,:focus-visible,.is-active,.is-open) .tsm-photo{opacity:1}
+.tsm-card:is(:hover,:focus-visible,.is-active,.is-open) .tsm-body{top:calc(48% + 4px)}
+.tsm-card:is(:hover,:focus-visible,.is-active,.is-open) .tsm-tag{opacity:0}
+.tsm-card:is(:hover,:focus-visible,.is-active,.is-open) .tsm-title{color:#252525;font-size:1.15rem}
+.tsm-card:is(:hover,:focus-visible,.is-active,.is-open) .tsm-sum{opacity:1;transform:none;transition-delay:.28s}
+.tsm-card:is(:hover,:focus-visible,.is-active,.is-open) .tsm-btn{left:calc(100% - 22px);transform:translateX(-100%);border-color:#1565c0;background:#1565c0}
 .tsm-card:is(:hover,:focus-visible,.is-active) .tsm-icon *{animation-delay:.35s}
+/* Navy cards start open; hovering them zooms into the picture. */
+.tsm-photo img{transition:transform .9s var(--e)}
+.tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-photo img{transform:scale(1.1)}
+.tsm-card.is-open .tsm-icon{transition:transform .9s var(--e),color var(--d) var(--e)}
+.tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-icon{transform:scale(1.22)}
 .tsm-icon-lucide{stroke-width:1.6}
 .tsm-icon *{transform-box:fill-box;transform-origin:center}
 .tsm-card:is(:hover,:focus-visible,.is-active) .i-l{animation:tsmL .6s ease}.tsm-card:is(:hover,:focus-visible,.is-active) .i-r{animation:tsmR .6s ease}.tsm-card:is(:hover,:focus-visible,.is-active) .i-s{animation:tsmSpin .6s ease}

@@ -36,12 +36,13 @@ function useTouchOpen(ref) {
   return active;
 }
 
+// Navy cards are shown open from the start; blue cards open on hover (or mid-screen on touch).
 function MorphShell({ to, tone, className = '', children }) {
   const ref = useRef(null);
   const active = useTouchOpen(ref);
   return (
     <li ref={ref} className="tsm-item">
-      <SmartLink to={to} className={`tsm-card tsm-${tone}${active ? ' is-active' : ''} ${className}`}>{children}</SmartLink>
+      <SmartLink to={to} className={`tsm-card tsm-${tone}${tone === 'navy' ? ' is-open' : ''}${active ? ' is-active' : ''} ${className}`}>{children}</SmartLink>
     </li>
   );
 }

@@ -1463,7 +1463,7 @@ function useTouchOpen(ref) {
 function MorphShell({ to, tone: tone2, className = "", children }) {
   const ref = useRef(null);
   const active = useTouchOpen(ref);
-  return /* @__PURE__ */ jsx("li", { ref, className: "tsm-item", children: /* @__PURE__ */ jsx(SmartLink, { to, className: `tsm-card tsm-${tone2}${active ? " is-active" : ""} ${className}`, children }) });
+  return /* @__PURE__ */ jsx("li", { ref, className: "tsm-item", children: /* @__PURE__ */ jsx(SmartLink, { to, className: `tsm-card tsm-${tone2}${tone2 === "navy" ? " is-open" : ""}${active ? " is-active" : ""} ${className}`, children }) });
 }
 function ServiceMorphCard({ service, index = 0 }) {
   const slotImage = useCardImage(service.image ? null : cardSlotKey("services", service.title));
