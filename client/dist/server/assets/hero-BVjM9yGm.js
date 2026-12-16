@@ -1,13 +1,3 @@
-/*!
- * TopTechSolutions — cinematic hero
- * One clock drives everything: camera, cast poses, motion graphics, subtitles, timeline and audio.
- * render(t) is a pure function of time, so seeking, pausing, looping and reduced motion all stay in sync.
- *
- * The footage: the characters are 38 illustrated poses from the TopTechSolutions motion kit, each a complete
- * picture of both people. The player cuts from pose to pose (no blends or warps): each speaker's mouth pose
- * follows the loudness of their own voice clip, the consultant types, clicks and points at the laptop, and the
- * story ends on a thumbs-up and a handshake. Camera work and parallax add the depth.
- */
 (() => {
   const CONFIG = {
     duration: 58.8,

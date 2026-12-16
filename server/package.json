@@ -33,6 +33,6 @@
   "devDependencies": {
     "supertest": "^7.0.0",
     "vitest": "^4.1.12",
-    "vite": "^6.4.6"
+    "vite": "^7.3.8"
   }
 }

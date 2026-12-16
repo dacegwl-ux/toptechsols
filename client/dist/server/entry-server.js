@@ -3944,7 +3944,7 @@ function CinematicHero({ id, data = {}, trust = [] }) {
     if (!root) return void 0;
     let destroy = null, cancelled = false;
     root._tthAssets = ASSETS;
-    import("./assets/hero-jS_TICKF.js").then(() => {
+    import("./assets/hero-BVjM9yGm.js").then(() => {
       if (!cancelled && window.TopTechCinematicHero) destroy = window.TopTechCinematicHero.mount(root);
     }).catch((err) => console.error("[cinematic-hero]", err));
     return () => {
