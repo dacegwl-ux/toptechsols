@@ -2,7 +2,7 @@ export const ARCHITECTURE_STAGES = [
   ['Frontend','User interface','monitor-code','React · Next.js · TypeScript · Tailwind CSS'],
   ['Backend','Business logic','code','Node.js · Express · Python'],
   ['API','Integration layer','layers','REST APIs · Authentication'],
-  ['Database','Data management','lock','MariaDB · MongoDB · PostgreSQL'],
+  ['Database','Data management','lock','MariaDB · MongoDB · MySQL'],
   ['Cloud','Deployment','cloud','GitHub · Cloud hosting'],
   ['End user','Connected experience','smartphone','Web · Mobile · Desktop'],
 ].map(([title,text,icon,technology])=>({title,text,icon,technology}));

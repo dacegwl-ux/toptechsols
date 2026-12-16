@@ -32,12 +32,9 @@ const additionalTools = [
   ['React Router', 'reactrouter'],
   ['Three.js', 'threejs'],
   ['Prisma', 'prisma'],
-  ['Mongoose', 'mongoose'],
   ['MySQL', 'mysql'],
   ['Vite', 'vite'],
   ['Git', 'git'],
-  ['Vitest', 'vitest'],
-  ['Playwright', 'playwright'],
   ['Hostinger', 'hostinger'],
   ['Google Search Console', 'searchconsole'],
 ];

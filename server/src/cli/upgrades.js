@@ -756,6 +756,13 @@ const UPGRADES = [
       }), 'Cinematic hero: new headline, intro, buttons and trust points');
     },
   },
+  {
+    // Owner request: stop showing these four tools. They are set to draft, so they can be re-published in the admin.
+    name: '2026-12-hide-four-tools-v1',
+    async run(conn) {
+      await query("UPDATE tools SET status='draft' WHERE logo_key IN ('vitest','playwright','postgresql','mongoose') OR LOWER(label) IN ('vitest','playwright','postgresql','mongoose')", [], conn);
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

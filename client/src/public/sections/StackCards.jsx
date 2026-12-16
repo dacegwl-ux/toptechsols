@@ -70,6 +70,8 @@ const MOCKS = { languages: CodeMock, frontend: UiMock, backend: ApiMock, deliver
 export function StackCards({ buckets }) {
   const ref = useRef(null);
   const anim = useInView(ref);
+  // Tools appear one by one, in reading order across the cards.
+  const starts = buckets.reduce((acc, b, i) => [...acc, i ? acc[i - 1] + buckets[i - 1].list.length : 0], []);
   return (
     <ul ref={ref} className={`tcc-grid tsk-grid tcc-${anim}`}>
       {buckets.map(({ name, caption, art, list }, i) => {
@@ -82,8 +84,8 @@ export function StackCards({ buckets }) {
             </div>
             <Mock />
             <ul className="tsk-tools" aria-label={`${name} tools`}>
-              {list.map((tool) => (
-                <li key={tool.id}>
+              {list.map((tool, t) => (
+                <li key={tool.id} style={{ '--t': starts[i] + t }}>
                   {tool.logo ? <img src={tool.logo.thumbUrl || tool.logo.url} alt="" width="18" height="18" loading="lazy" /> : <ToolLogo logoKey={tool.logoKey} size={18} />}
                   <span>{tool.label}</span>
                 </li>

@@ -2,7 +2,7 @@ import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { createContext, useContext, Children, isValidElement, useState, useRef, useEffect, Fragment as Fragment$1, useId, useMemo, useLayoutEffect, useCallback, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
-import { useReducedMotion, AnimatePresence, m, useScroll, useSpring, useTransform, useMotionValueEvent, motion, LazyMotion, domAnimation } from "motion/react";
+import { useReducedMotion, AnimatePresence, m, LazyMotion, domAnimation } from "motion/react";
 import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, CircleCheck, Wallet, TriangleAlert, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
@@ -203,7 +203,7 @@ const ARCHITECTURE_STAGES = [
   ["Frontend", "User interface", "monitor-code", "React · Next.js · TypeScript · Tailwind CSS"],
   ["Backend", "Business logic", "code", "Node.js · Express · Python"],
   ["API", "Integration layer", "layers", "REST APIs · Authentication"],
-  ["Database", "Data management", "lock", "MariaDB · MongoDB · PostgreSQL"],
+  ["Database", "Data management", "lock", "MariaDB · MongoDB · MySQL"],
   ["Cloud", "Deployment", "cloud", "GitHub · Cloud hosting"],
   ["End user", "Connected experience", "smartphone", "Web · Mobile · Desktop"]
 ].map(([title, text2, icon2, technology]) => ({ title, text: text2, icon: icon2, technology }));
@@ -1101,27 +1101,18 @@ function Wordmark({ name }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const doc = document.documentElement;
-      const left = Math.max(0, doc.scrollHeight - (window.scrollY + window.innerHeight));
-      const range = Math.min(520, window.innerHeight * 0.6);
-      const p = Math.min(1, Math.max(0, 1 - left / range));
-      el.style.setProperty("--rise", p.toFixed(3));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
+    if (!el || typeof IntersectionObserver === "undefined") return void 0;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      el.classList.add("is-up");
+      return void 0;
+    }
+    el.classList.add("is-armed");
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.6) el.classList.add("is-up");
+      else if (!entry.isIntersecting) el.classList.remove("is-up");
+    }, { threshold: [0, 0.6] });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
   return /* @__PURE__ */ jsx("div", { ref, className: "ft-wordmark", "aria-hidden": "true", children: /* @__PURE__ */ jsx("span", { children: name }) });
 }
@@ -1747,10 +1738,10 @@ function MorphShell({ to, tone: tone2, className = "", children }) {
   const active = useTouchOpen(ref);
   return /* @__PURE__ */ jsx("li", { ref, className: "tsm-item", children: /* @__PURE__ */ jsx(SmartLink, { to, className: `tsm-card tsm-${tone2}${tone2 === "navy" ? " is-open" : ""}${active ? " is-active" : ""} ${className}`, children }) });
 }
-function ServiceMorphCard({ service, index = 0 }) {
+function ServiceMorphCard({ service, index = 0, tone: tone2 }) {
   const slotImage = useCardImage(service.image ? null : cardSlotKey("services", service.title));
   const image2 = service.image || slotImage;
-  return /* @__PURE__ */ jsxs(MorphShell, { to: `/services/${service.slug}`, tone: index % 3 === 1 ? "blue" : "navy", className: image2 ? "has-image" : "", children: [
+  return /* @__PURE__ */ jsxs(MorphShell, { to: `/services/${service.slug}`, tone: tone2 || (index % 3 === 1 ? "blue" : "navy"), className: image2 ? "has-image" : "", children: [
     /* @__PURE__ */ jsxs("span", { className: "tsm-frame", children: [
       /* @__PURE__ */ jsx(ServiceIcon, { slug: service.slug, topic: `${service.slug} ${service.title} ${service.icon || ""}` }),
       image2 && /* @__PURE__ */ jsx(MorphPhoto, { media: image2, alt: service.imageAlt || image2.alt || "", layerKey: service.slug })
@@ -1768,9 +1759,9 @@ function ServiceMorphCard({ service, index = 0 }) {
   ] });
 }
 const HELP_CARD_SLOT = "services-find-the-right-service";
-function ServiceHelpCard({ index = 0 }) {
+function ServiceHelpCard({ index = 0, tone: tone2 }) {
   const image2 = useCardImage(HELP_CARD_SLOT);
-  return /* @__PURE__ */ jsxs(MorphShell, { to: "/contact", tone: index % 3 === 1 ? "blue" : "navy", className: `tsm-help${image2 ? " has-image" : ""}`, children: [
+  return /* @__PURE__ */ jsxs(MorphShell, { to: "/contact", tone: tone2 || (index % 3 === 1 ? "blue" : "navy"), className: `tsm-help${image2 ? " has-image" : ""}`, children: [
     /* @__PURE__ */ jsxs("span", { className: "tsm-frame", children: [
       /* @__PURE__ */ jsx(MessageCircle, { className: "tsm-icon tsm-icon-lucide", strokeWidth: 1.6, "aria-hidden": "true" }),
       image2 && /* @__PURE__ */ jsx(MorphPhoto, { media: image2, alt: "", layerKey: HELP_CARD_SLOT })
@@ -1795,8 +1786,9 @@ function ServiceMorphGrid({ services, withHelp = false }) {
 const HOME_FEATURED_SERVICES = ["web-application-development", "mobile-app-development", "custom-software-development", "digital-marketing"];
 function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEATURED_SERVICES, perPage = 4 }) {
   const ordered = [...featured.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean), ...services.filter((s) => !featured.includes(s.slug))];
-  const items = ordered.map((s, i) => ({ key: s.id ?? s.slug, node: /* @__PURE__ */ jsx(ServiceMorphCard, { service: s, index: i }) }));
-  if (withHelp) items.push({ key: "help", node: /* @__PURE__ */ jsx(ServiceHelpCard, { index: ordered.length }) });
+  const toneAt = (i) => i % perPage % 2 === 1 ? "navy" : "blue";
+  const items = ordered.map((s, i) => ({ key: s.id ?? s.slug, node: /* @__PURE__ */ jsx(ServiceMorphCard, { service: s, index: i, tone: toneAt(i) }) }));
+  if (withHelp) items.push({ key: "help", node: /* @__PURE__ */ jsx(ServiceHelpCard, { index: ordered.length, tone: toneAt(ordered.length) }) });
   const pages = [];
   for (let i = 0; i < items.length; i += perPage) pages.push(items.slice(i, i + perPage));
   const [page, setPage] = useState(0);
@@ -3031,10 +3023,21 @@ function ArticleList({ id, data }) {
   const categories = useMemo(() => ["All", ...new Set(articles.map((a2) => a2.category))], [articles]);
   const limit = data.limit === "all" || !data.limit ? Infinity : Number(data.limit);
   const searchable = data.showSearch !== false && limit === Infinity;
+  const perPage = searchable ? 9 : 4;
+  const [page, setPage] = useState(0);
+  const gridRef = useRef(null);
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return articles.filter((a2) => a2.slug !== design.slug).filter((a2) => cat === "All" || a2.category === cat).filter((a2) => !needle || `${a2.title} ${a2.excerpt} ${a2.category}`.toLowerCase().includes(needle)).slice(0, limit);
-  }, [articles, cat, q, limit, design.slug]);
+    return articles.filter((a2) => a2.slug !== design.slug).filter((a2) => cat === "All" || a2.category === cat).filter((a2) => !needle || `${a2.title} ${a2.excerpt} ${a2.category}`.toLowerCase().includes(needle));
+  }, [articles, cat, q, design.slug]);
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  const current = Math.min(page, pages - 1);
+  const shown = list.slice(current * perPage, current * perPage + perPage);
+  const goTo = (n) => {
+    setPage(n);
+    const top = gridRef.current?.getBoundingClientRect().top;
+    if (top !== void 0 && top < 80) gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   if (!articles.length && !searchable) return null;
   return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "py-12 lg:py-16", children: [
     /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, centered: true }),
@@ -3048,7 +3051,10 @@ function ArticleList({ id, data }) {
             id: `${uid}-q`,
             type: "search",
             value: q,
-            onChange: (e) => setQ(e.target.value),
+            onChange: (e) => {
+              setQ(e.target.value);
+              setPage(0);
+            },
             placeholder: "Search guides — e.g. Search Console, ChatGPT, ranking…",
             className: "min-h-12 w-full rounded-full border border-line bg-white pl-12 pr-4 text-base shadow-[var(--shadow-card)] outline-none focus:border-blue-strong focus:ring-2 focus:ring-blue/30"
           }
@@ -3059,7 +3065,10 @@ function ArticleList({ id, data }) {
         {
           type: "button",
           "aria-pressed": cat === c2,
-          onClick: () => setCat(c2),
+          onClick: () => {
+            setCat(c2);
+            setPage(0);
+          },
           className: `min-h-10 rounded-full border px-4 text-sm font-bold transition-colors duration-300 ${cat === c2 ? "border-blue-strong bg-blue-strong text-white" : "border-line bg-white text-navy hover:border-blue-strong"}`,
           children: c2
         },
@@ -3067,29 +3076,37 @@ function ArticleList({ id, data }) {
       )) })
     ] }) : null,
     /* @__PURE__ */ jsx("p", { className: "sr-only", "aria-live": "polite", children: searchable ? `${list.length} article${list.length === 1 ? "" : "s"} shown` : "" }),
-    list.length ? /* @__PURE__ */ jsx("ul", { className: `mt-9 grid gap-6 sm:grid-cols-2 ${searchable ? "lg:grid-cols-3 tts-editorial-grid" : "lg:grid-cols-4 tts-latest-grid"}`, children: list.map((a2) => /* @__PURE__ */ jsxs("li", { className: "img-card group", children: [
-      /* @__PURE__ */ jsx("div", { className: "img-card-media", children: a2.cover ? /* @__PURE__ */ jsx(Picture, { media: a2.cover, alt: a2.cover.alt || "", sizes: "(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw", imgClassName: "img-card-img" }) : /* @__PURE__ */ jsx("div", { className: "tts-article-placeholder", children: /* @__PURE__ */ jsx(CardThumbnail, { topic: `${a2.title} ${a2.category}` }) }) }),
-      /* @__PURE__ */ jsxs("div", { className: "flex flex-1 flex-col p-5 lg:p-6", children: [
-        /* @__PURE__ */ jsxs("p", { className: "flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wider text-blue-strong", children: [
-          /* @__PURE__ */ jsx("span", { children: a2.category }),
-          /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1 font-semibold normal-case tracking-normal text-slate", children: [
-            /* @__PURE__ */ jsx(Clock, { size: 13, "aria-hidden": "true" }),
-            a2.readingMinutes,
-            " min read"
-          ] })
+    list.length ? /* @__PURE__ */ jsx("ul", { ref: gridRef, className: `ar-grid ${searchable ? "ar-grid-3" : "ar-grid-4"}`, children: shown.map((a2, i) => /* @__PURE__ */ jsxs("li", { className: "ar-card", style: { "--i": i }, children: [
+      /* @__PURE__ */ jsxs("div", { className: "ar-media", children: [
+        a2.cover ? /* @__PURE__ */ jsx(Picture, { media: a2.cover, alt: a2.cover.alt || "", sizes: "(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw", imgClassName: "ar-img" }) : /* @__PURE__ */ jsx("div", { className: "tts-article-placeholder ar-img", children: /* @__PURE__ */ jsx(CardThumbnail, { topic: `${a2.title} ${a2.category}` }) }),
+        /* @__PURE__ */ jsxs("span", { className: "ar-cat", children: [
+          /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
+          a2.category
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "ar-body", children: [
+        /* @__PURE__ */ jsxs("p", { className: "ar-meta", children: [
+          /* @__PURE__ */ jsx(Clock, { size: 13, "aria-hidden": "true" }),
+          a2.readingMinutes,
+          " min read",
+          a2.publishedAt ? /* @__PURE__ */ jsxs(Fragment, { children: [
+            /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
+            /* @__PURE__ */ jsx("time", { dateTime: a2.publishedAt, children: dateLabel(a2.publishedAt) })
+          ] }) : null
         ] }),
-        /* @__PURE__ */ jsx("h3", { className: "mt-2 text-lg font-extrabold leading-snug", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${a2.slug}`, className: "img-card-link", children: a2.title }) }),
-        a2.excerpt ? /* @__PURE__ */ jsx("p", { className: "img-card-text mt-1.5 line-clamp-3 text-sm", children: a2.excerpt }) : null,
-        /* @__PURE__ */ jsxs("span", { className: "img-card-more mt-auto pt-4 text-sm", "aria-hidden": "true", children: [
-          "Read article",
-          /* @__PURE__ */ jsx(ArrowRight, { size: 16, className: "arrow-shift" })
-        ] }),
-        a2.publishedAt ? /* @__PURE__ */ jsxs("time", { className: "mt-2 text-xs text-slate", dateTime: a2.publishedAt, children: [
-          "Published ",
-          dateLabel(a2.publishedAt)
-        ] }) : null
+        /* @__PURE__ */ jsx("h3", { className: "ar-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${a2.slug}`, className: "ar-link", children: a2.title }) }),
+        a2.excerpt ? /* @__PURE__ */ jsx("p", { className: "ar-text", children: a2.excerpt }) : null,
+        /* @__PURE__ */ jsxs("span", { className: "ar-more", "aria-hidden": "true", children: [
+          "Read article ",
+          /* @__PURE__ */ jsx("span", { className: "ar-arrow", children: /* @__PURE__ */ jsx(ArrowRight, { size: 16 }) })
+        ] })
       ] })
-    ] }, a2.slug)) }) : /* @__PURE__ */ jsx("p", { className: "mt-9 text-center text-slate", children: "No articles match your search. Try another word or category." }),
+    ] }, a2.slug)) }, current) : /* @__PURE__ */ jsx("p", { className: "mt-9 text-center text-slate", children: "No articles match your search. Try another word or category." }),
+    pages > 1 ? /* @__PURE__ */ jsxs("nav", { className: "ar-pager", "aria-label": "Article pages", children: [
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.max(0, current - 1)), disabled: current === 0, "aria-label": "Previous page", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18 }) }),
+      Array.from({ length: pages }, (_, n) => /* @__PURE__ */ jsx("button", { type: "button", className: `ar-pg${n === current ? " is-current" : ""}`, "aria-current": n === current ? "page" : void 0, "aria-label": `Page ${n + 1}`, onClick: () => goTo(n), children: n + 1 }, n)),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.min(pages - 1, current + 1)), disabled: current === pages - 1, "aria-label": "Next page", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18 }) })
+    ] }) : null,
     data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsx("p", { className: "mt-9 text-center", children: /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "btn btn-outline", children: [
       data.cta.label,
       /* @__PURE__ */ jsx(ArrowRight, { size: 18, className: "arrow-shift", "aria-hidden": "true" })
@@ -3905,118 +3922,87 @@ function SolutionView({ solution }) {
     /* @__PURE__ */ jsx(CtaBanner, { id: "cta", data: QUOTE_CTA })
   ] });
 }
-const SOFT = [0.22, 1, 0.36, 1];
-const SEQUENCE = { exit: {}, shown: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } } };
-const PIECE = { exit: { opacity: 0, y: 18 }, shown: { opacity: 1, y: 0, transition: { duration: 0.9, ease: SOFT } } };
-const clamp = (v, a2 = 0, b = 1) => v < a2 ? a2 : v > b ? b : v;
-const gentle = (t2) => t2 * t2 * (3 - 2 * t2);
-const risen = (s, i) => i <= 0 ? 1 : gentle(clamp((s - (i - 1) - 0.22) / 0.6));
+const CYCLE_MS$1 = 6500;
 const pad = (n) => String(n).padStart(2, "0");
-function Sheet({ step, i, count, project }) {
-  const last = i === count - 1;
-  const y = useTransform(step, (s) => `${((1 - risen(s, i)) * 100 - (last ? 0 : risen(s, i + 1) * 14)).toFixed(3)}%`);
-  const inner = useTransform(step, (s) => `${(-(1 - risen(s, i)) * 68).toFixed(3)}%`);
-  const scale = useTransform(step, (s) => 1.1 - 0.1 * risen(s, i));
-  const shade = useTransform(step, (s) => last ? 0 : risen(s, i + 1) * 0.55);
-  return /* @__PURE__ */ jsxs(motion.div, { className: "rp-sheet", style: { y, zIndex: i }, children: [
-    /* @__PURE__ */ jsx(motion.div, { className: "rp-sheet-img", style: { y: inner, scale }, children: /* @__PURE__ */ jsx(Picture, { media: project.cover, alt: project.coverAlt || `Preview of the ${project.name} website`, sizes: "(min-width: 56.25rem) 60vw, 92vw", priority: false }) }),
-    /* @__PURE__ */ jsx(motion.span, { className: "rp-shade", style: { opacity: shade }, "aria-hidden": "true" })
-  ] });
-}
-function Index({ projects, active, data, setActive }) {
-  const current = projects[active];
-  return /* @__PURE__ */ jsxs(motion.div, { className: "rp-index", variants: SEQUENCE, initial: "exit", whileInView: "shown", viewport: { once: true, margin: "0px 0px -20% 0px" }, children: [
-    data.eyebrow ? /* @__PURE__ */ jsx(motion.span, { className: "rp-small", variants: PIECE, children: data.eyebrow }) : null,
-    /* @__PURE__ */ jsx(motion.h2, { className: "rp-heading", variants: PIECE, children: data.heading || "Our Recent Projects" }),
-    /* @__PURE__ */ jsx(motion.ol, { className: "rp-names", variants: SEQUENCE, children: projects.map((p, i) => /* @__PURE__ */ jsxs(motion.li, { className: "rp-name", "data-on": active === i, "aria-current": active === i ? "step" : void 0, variants: PIECE, children: [
-      /* @__PURE__ */ jsx("small", { children: pad(i + 1) }),
-      /* @__PURE__ */ jsx("button", { type: "button", onClick: () => setActive(i), children: p.name })
-    ] }, p.id)) }),
-    /* @__PURE__ */ jsx(motion.div, { className: "rp-description", variants: PIECE, "aria-live": "polite", children: projects.map((p, i) => /* @__PURE__ */ jsxs("div", { "data-on": active === i, "aria-hidden": active !== i, children: [
-      p.category ? /* @__PURE__ */ jsx("span", { className: "rp-category", children: p.category }) : null,
-      /* @__PURE__ */ jsx("p", { children: p.summary })
-    ] }, p.id)) }),
-    /* @__PURE__ */ jsxs(motion.div, { className: "rp-actions", variants: PIECE, children: [
-      /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${current.slug}`, className: "rp-request", children: [
-        /* @__PURE__ */ jsxs("span", { className: "rp-request-word", children: [
-          /* @__PURE__ */ jsx("span", { children: "View case study" }),
-          /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "View case study" })
-        ] }),
-        /* @__PURE__ */ jsx(ArrowRight, { size: 16, strokeWidth: 1.8, "aria-hidden": "true" })
-      ] }),
-      current.liveUrl ? /* @__PURE__ */ jsxs("a", { className: "rp-live", href: current.liveUrl, target: "_blank", rel: "noopener noreferrer", "aria-label": `Visit the live ${current.name} website (opens in a new tab)`, children: [
-        /* @__PURE__ */ jsx(ExternalLink, { size: 16, "aria-hidden": "true" }),
-        " Live site"
-      ] }) : null,
-      data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "rp-all", children: [
-        data.cta.label,
-        /* @__PURE__ */ jsx(ArrowRight, { size: 15, "aria-hidden": "true" })
-      ] }) : null
-    ] })
-  ] });
-}
-function Stage({ id, projects, data }) {
-  const segment = useRef(null);
-  const [top, setTop] = useState(0);
-  useEffect(() => {
-    const measure = () => setTop(Math.round(document.querySelector(".site-header")?.getBoundingClientRect().height || 0));
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-  const { scrollYProgress: run } = useScroll({ target: segment, offset: [`start ${top}px`, "end end"] });
-  const { scrollYProgress: arrival } = useScroll({ target: segment, offset: ["start end", `start ${top}px`] });
-  const soft = useSpring(run, { stiffness: 170, damping: 32, mass: 0.4, restDelta: 4e-4 });
-  const step = useTransform(soft, (v) => v * (projects.length - 1));
-  const size = useTransform(arrival, [0, 1], [0.9, 1]);
-  const [active, setActive] = useState(0);
-  useMotionValueEvent(step, "change", (s) => {
-    const n = Math.min(projects.length - 1, Math.max(0, Math.floor(s + 0.48)));
-    setActive((old) => old === n ? old : n);
-  });
-  const jump = (i) => {
-    const el = segment.current;
-    if (!el) return;
-    const start = el.getBoundingClientRect().top + window.scrollY - top;
-    const range = el.offsetHeight - (window.innerHeight - top);
-    window.scrollTo({ top: start + range * i / Math.max(1, projects.length - 1), behavior: "smooth" });
-  };
-  return /* @__PURE__ */ jsx("section", { id, className: "rp", "aria-label": data.heading || "Our Recent Projects", style: { "--rp-top": `${top}px`, "--rp-count": projects.length }, ref: segment, children: /* @__PURE__ */ jsxs("div", { className: "rp-stage", children: [
-    /* @__PURE__ */ jsxs(motion.div, { className: "rp-pane", style: { scale: size }, children: [
-      projects.map((p, i) => /* @__PURE__ */ jsx(Sheet, { step, i, count: projects.length, project: p }, p.id)),
-      /* @__PURE__ */ jsxs("span", { className: "rp-counter", "aria-hidden": "true", children: [
-        pad(active + 1),
-        " / ",
-        pad(projects.length)
-      ] })
-    ] }),
-    /* @__PURE__ */ jsx(Index, { projects, active, data, setActive: jump })
-  ] }) });
-}
-function Stills({ id, projects, data }) {
-  return /* @__PURE__ */ jsxs("section", { id, className: "rp rp-calm", "aria-label": data.heading || "Our Recent Projects", children: [
-    /* @__PURE__ */ jsxs("div", { className: "rp-calm-head", children: [
-      data.eyebrow ? /* @__PURE__ */ jsx("span", { className: "rp-small", children: data.eyebrow }) : null,
-      /* @__PURE__ */ jsx("h2", { className: "rp-heading", children: data.heading || "Our Recent Projects" })
-    ] }),
-    /* @__PURE__ */ jsx("div", { className: "rp-stills", children: projects.map((p) => /* @__PURE__ */ jsxs("figure", { children: [
-      /* @__PURE__ */ jsx(SmartLink, { to: `/portfolio/${p.slug}`, children: /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "(min-width: 56.25rem) 46vw, 92vw" }) }),
-      /* @__PURE__ */ jsxs("figcaption", { children: [
-        /* @__PURE__ */ jsx("b", { children: p.name }),
-        p.category ? /* @__PURE__ */ jsx("span", { className: "rp-category", children: p.category }) : null,
-        /* @__PURE__ */ jsx("p", { children: p.summary })
-      ] })
-    ] }, p.id)) }),
-    data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsx("p", { className: "rp-calm-cta", children: /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "rp-request", children: [
-      data.cta.label,
-      /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
-    ] }) }) : null
-  ] });
-}
+const hostOf = (url) => {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+};
 function RecentProjects({ id, data = {}, projects = [] }) {
-  const calm = useReducedMotion() ?? false;
+  const ref = useRef(null);
+  const view = useInView(ref);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [calm, setCalm] = useState(false);
+  useEffect(() => {
+    setCalm(Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
+  }, []);
+  const running = view === "play" && !paused && !calm && projects.length > 1;
+  useEffect(() => {
+    if (!running) return void 0;
+    const t2 = setTimeout(() => setActive((a2) => (a2 + 1) % projects.length), CYCLE_MS$1);
+    return () => clearTimeout(t2);
+  }, [running, active, projects.length]);
   if (!projects.length) return null;
-  return calm || projects.length < 2 ? /* @__PURE__ */ jsx(Stills, { id, projects, data }) : /* @__PURE__ */ jsx(Stage, { id, projects, data });
+  const current = projects[Math.min(active, projects.length - 1)];
+  const host = hostOf(current.liveUrl);
+  const heading = data.heading || "Our Recent Projects";
+  return /* @__PURE__ */ jsx("section", { id, ref, className: `rp2 is-${view}`, "aria-label": heading, children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
+    /* @__PURE__ */ jsxs("div", { className: "rp2-head", children: [
+      /* @__PURE__ */ jsxs("div", { children: [
+        data.eyebrow ? /* @__PURE__ */ jsx("p", { className: "rp2-eyebrow", children: data.eyebrow }) : null,
+        /* @__PURE__ */ jsx("h2", { className: "rp2-heading", children: heading })
+      ] }),
+      data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "rp2-all", children: [
+        data.cta.label,
+        /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+      ] }) : null
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "rp2-body", onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false), children: [
+      projects.length > 1 ? /* @__PURE__ */ jsx("div", { className: "rp2-tabs", role: "tablist", "aria-label": "Projects", children: projects.map((p, i) => /* @__PURE__ */ jsxs("button", { type: "button", role: "tab", "aria-selected": i === active, "aria-controls": `${id}-panel`, className: `rp2-tab${i === active ? " is-on" : ""}`, onClick: () => setActive(i), children: [
+        /* @__PURE__ */ jsx("small", { children: pad(i + 1) }),
+        /* @__PURE__ */ jsx("span", { children: p.name }),
+        /* @__PURE__ */ jsx("i", { className: "rp2-tab-line", "aria-hidden": "true", children: i === active && running ? /* @__PURE__ */ jsx("b", { style: { "--ms": `${CYCLE_MS$1}ms` } }, `p-${active}`) : null })
+      ] }, p.id)) }) : null,
+      /* @__PURE__ */ jsxs("div", { className: "rp2-show", id: `${id}-panel`, role: "tabpanel", children: [
+        /* @__PURE__ */ jsxs("div", { className: "rp2-story", children: [
+          current.category ? /* @__PURE__ */ jsxs("span", { className: "rp2-cat", children: [
+            /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
+            current.category
+          ] }) : null,
+          /* @__PURE__ */ jsx("h3", { children: current.name }),
+          current.summary ? /* @__PURE__ */ jsx("p", { children: current.summary }) : null,
+          /* @__PURE__ */ jsxs("div", { className: "rp2-actions", children: [
+            /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${current.slug}`, className: "rp2-btn", children: [
+              "View case study",
+              /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+            ] }),
+            current.liveUrl ? /* @__PURE__ */ jsxs("a", { className: "rp2-btn rp2-btn-ghost", href: current.liveUrl, target: "_blank", rel: "noopener noreferrer", "aria-label": `Visit the live ${current.name} website (opens in a new tab)`, children: [
+              /* @__PURE__ */ jsx(ExternalLink, { size: 15, "aria-hidden": "true" }),
+              "Live site"
+            ] }) : null
+          ] }),
+          /* @__PURE__ */ jsxs("span", { className: "rp2-count", "aria-hidden": "true", children: [
+            /* @__PURE__ */ jsx("b", { children: pad(active + 1) }),
+            " / ",
+            pad(projects.length)
+          ] })
+        ] }, `s-${active}`),
+        /* @__PURE__ */ jsxs("figure", { className: "rp2-frame", children: [
+          /* @__PURE__ */ jsxs("div", { className: "rp2-chrome", "aria-hidden": "true", children: [
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("span", { children: host || current.name })
+          ] }),
+          /* @__PURE__ */ jsx("div", { className: "rp2-shots", children: projects.map((p, i) => /* @__PURE__ */ jsx("div", { className: `rp2-shot${i === active ? " is-on" : ""}`, "aria-hidden": i !== active, children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: i === active ? p.coverAlt || `Preview of the ${p.name} website` : "", sizes: "(min-width: 64rem) 58vw, 92vw" }) : null }, p.id)) })
+        ] })
+      ] })
+    ] })
+  ] }) });
 }
 const __vite_glob_0_0 = "/assets/logo-CVbASbkQ.webp";
 const __vite_glob_0_1 = "/assets/A01-m-gNsPcOHp.webp";
@@ -4276,6 +4262,7 @@ const MOCKS = { languages: CodeMock, frontend: UiMock, backend: ApiMock, deliver
 function StackCards({ buckets }) {
   const ref = useRef(null);
   const anim = useInView(ref);
+  const starts = buckets.reduce((acc, b, i) => [...acc, i ? acc[i - 1] + buckets[i - 1].list.length : 0], []);
   return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tsk-grid tcc-${anim}`, children: buckets.map(({ name, caption, art, list }, i) => {
     const Mock = MOCKS[art] || CodeMock;
     return /* @__PURE__ */ jsxs("li", { className: "tcc-card tsk-card", style: { "--card": i }, children: [
@@ -4284,7 +4271,7 @@ function StackCards({ buckets }) {
         caption && /* @__PURE__ */ jsx("h3", { children: caption.replace(/\.$/, "") })
       ] }),
       /* @__PURE__ */ jsx(Mock, {}),
-      /* @__PURE__ */ jsx("ul", { className: "tsk-tools", "aria-label": `${name} tools`, children: list.map((tool) => /* @__PURE__ */ jsxs("li", { children: [
+      /* @__PURE__ */ jsx("ul", { className: "tsk-tools", "aria-label": `${name} tools`, children: list.map((tool, t2) => /* @__PURE__ */ jsxs("li", { style: { "--t": starts[i] + t2 }, children: [
         tool.logo ? /* @__PURE__ */ jsx("img", { src: tool.logo.thumbUrl || tool.logo.url, alt: "", width: "18", height: "18", loading: "lazy" }) : /* @__PURE__ */ jsx(ToolLogo, { logoKey: tool.logoKey, size: 18 }),
         /* @__PURE__ */ jsx("span", { children: tool.label })
       ] }, tool.id)) })
@@ -4364,8 +4351,8 @@ function CompanyHighlights({ id, data }) {
 const groups = [
   ["Languages", ["javascript", "typescript", "python", "html5", "css"], "languages", "The languages behind our applications.", Code2],
   ["Frontend", ["react", "nextjs", "reactrouter", "tailwindcss", "threejs"], "frontend", "Interfaces, interactions, and motion.", PanelsTopLeft],
-  ["Backend & databases", ["nodejs", "express", "mariadb", "mysql", "mongodb", "postgresql", "prisma", "mongoose"], "backend", "Server-side APIs, data storage, and access.", Database],
-  ["Build, test & deploy", ["figma", "vscode", "vite", "git", "github", "hostinger", "vitest", "playwright", "searchconsole"], "delivery", "Version control, automated tests, and releases.", Layers]
+  ["Backend & databases", ["nodejs", "express", "mariadb", "mysql", "mongodb", "prisma"], "backend", "Server-side APIs, data storage, and access.", Database],
+  ["Build, test & deploy", ["figma", "vscode", "vite", "git", "github", "hostinger", "searchconsole"], "delivery", "Version control, automated tests, and releases.", Layers]
 ];
 function TechnologyHighlights({ id, data }) {
   const { tools = [] } = useSite();
@@ -4654,13 +4641,13 @@ function DevelopmentPanel({ chapter }) {
     ] }) })
   ] });
 }
-function setupStory({ gsap, ScrollTrigger, element, content, motion: motion2, refs, setGeometryRevision }) {
+function setupStory({ gsap, ScrollTrigger, element, content, motion, refs, setGeometryRevision }) {
   const { timeline, position, restorePosition, stableProgress, stableActive, resizeProgress, rebuilding } = refs;
   const chapters = content.chapters;
   const count = chapters.length;
-  const viewportsPerChapter = motion2.viewportsPerChapter;
-  const maxChapterScroll = motion2.maxChapterScroll;
-  const scrub = motion2.scrub;
+  const viewportsPerChapter = motion.viewportsPerChapter;
+  const maxChapterScroll = motion.maxChapterScroll;
+  const scrub = motion.scrub;
   const finaleAt = INTRO + (count - 1) * CHAPTER + FINALE_OFFSET;
   const timeFor = (tl, at) => at < 0 ? 0 : at >= count ? finaleAt + 0.85 : tl.labels[`flow-${at}`];
   const viewport = element.querySelector(".viewport");
@@ -4997,7 +4984,7 @@ function ProcessStory({ id, content, motion: motionProp, className = "", hero = 
   const instanceId = `story-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const chapters = content.chapters;
   const count = chapters.length;
-  const motion2 = {
+  const motion = {
     viewportsPerChapter: Math.max(0.5, motionProp?.viewportsPerChapter ?? 3.2),
     maxChapterScroll: Math.max(400, motionProp?.maxChapterScroll ?? 2900),
     scrub: Math.max(0, motionProp?.scrub ?? 1.4)
@@ -5050,7 +5037,7 @@ function ProcessStory({ id, content, motion: motionProp, className = "", hero = 
       });
       const anchor = element.nextElementSibling;
       const before = anchor && anchor.getBoundingClientRect().top < 0 ? anchor.getBoundingClientRect().top : null;
-      ctx = gsap.context(() => setupStory({ gsap, ScrollTrigger, element, content, motion: motion2, refs, setGeometryRevision }), element);
+      ctx = gsap.context(() => setupStory({ gsap, ScrollTrigger, element, content, motion, refs, setGeometryRevision }), element);
       if (before !== null) {
         ScrollTrigger.refresh();
         const after = anchor.getBoundingClientRect().top;

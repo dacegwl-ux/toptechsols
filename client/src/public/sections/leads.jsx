@@ -1,9 +1,10 @@
 import { CardThumbnail } from '../ui/CardThumbnail.jsx';
 import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 
-import { ArrowRight, Clock, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, Search } from 'lucide-react';
+import './articles.css';
 import { useSite } from '../site.jsx';
 import { Icon } from '../ui/Icon.jsx';
 import { ProductArt, usePageDesign } from '../ui/PageDesign.jsx';
@@ -98,15 +99,26 @@ export function ArticleList({ id, data }) {
   const categories = useMemo(() => ['All', ...new Set(articles.map((a) => a.category))], [articles]);
   const limit = data.limit === 'all' || !data.limit ? Infinity : Number(data.limit);
   const searchable = data.showSearch !== false && limit === Infinity;
+  // The latest-articles band shows 4 per page; the blog listing 9. With more, page numbers appear.
+  const perPage = searchable ? 9 : 4;
+  const [page, setPage] = useState(0);
+  const gridRef = useRef(null);
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return articles
       .filter((a) => a.slug !== design.slug)
       .filter((a) => cat === 'All' || a.category === cat)
-      .filter((a) => !needle || `${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(needle))
-      .slice(0, limit);
-  }, [articles, cat, q, limit, design.slug]);
+      .filter((a) => !needle || `${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(needle));
+  }, [articles, cat, q, design.slug]);
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  const current = Math.min(page, pages - 1);
+  const shown = list.slice(current * perPage, current * perPage + perPage);
+  const goTo = (n) => {
+    setPage(n);
+    const top = gridRef.current?.getBoundingClientRect().top;
+    if (top !== undefined && top < 80) gridRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   if (!articles.length && !searchable) return null;
   return (
@@ -123,7 +135,7 @@ export function ArticleList({ id, data }) {
               id={`${uid}-q`}
               type="search"
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => { setQ(e.target.value); setPage(0); }}
               placeholder="Search guides — e.g. Search Console, ChatGPT, ranking…"
               className="min-h-12 w-full rounded-full border border-line bg-white pl-12 pr-4 text-base shadow-[var(--shadow-card)] outline-none focus:border-blue-strong focus:ring-2 focus:ring-blue/30"
             />
@@ -134,7 +146,7 @@ export function ArticleList({ id, data }) {
                 key={c}
                 type="button"
                 aria-pressed={cat === c}
-                onClick={() => setCat(c)}
+                onClick={() => { setCat(c); setPage(0); }}
                 className={`min-h-10 rounded-full border px-4 text-sm font-bold transition-colors duration-300 ${
                   cat === c ? 'border-blue-strong bg-blue-strong text-white' : 'border-line bg-white text-navy hover:border-blue-strong'
                 }`}
@@ -149,35 +161,24 @@ export function ArticleList({ id, data }) {
         {searchable ? `${list.length} article${list.length === 1 ? '' : 's'} shown` : ''}
       </p>
       {list.length ? (
-        <ul className={`mt-9 grid gap-6 sm:grid-cols-2 ${searchable ? 'lg:grid-cols-3 tts-editorial-grid' : 'lg:grid-cols-4 tts-latest-grid'}`}>
-          {list.map((a) => (
-            <li key={a.slug} className="img-card group">
-              <div className="img-card-media">
+        <ul ref={gridRef} key={current} className={`ar-grid ${searchable ? 'ar-grid-3' : 'ar-grid-4'}`}>
+          {shown.map((a, i) => (
+            <li key={a.slug} className="ar-card" style={{ '--i': i }}>
+              <div className="ar-media">
                 {a.cover ? (
-                  <Picture media={a.cover} alt={a.cover.alt || ""} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw" imgClassName="img-card-img" />
+                  <Picture media={a.cover} alt={a.cover.alt || ""} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw" imgClassName="ar-img" />
                 ) : (
-                  <div className="tts-article-placeholder"><CardThumbnail topic={`${a.title} ${a.category}`} /></div>
+                  <div className="tts-article-placeholder ar-img"><CardThumbnail topic={`${a.title} ${a.category}`} /></div>
                 )}
+                <span className="ar-cat"><i aria-hidden="true" />{a.category}</span>
               </div>
-              <div className="flex flex-1 flex-col p-5 lg:p-6">
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wider text-blue-strong">
-                  <span>{a.category}</span>
-                  <span className="flex items-center gap-1 font-semibold normal-case tracking-normal text-slate">
-                    <Clock size={13} aria-hidden="true" />
-                    {a.readingMinutes} min read
-                  </span>
-                </p>
-                <h3 className="mt-2 text-lg font-extrabold leading-snug">
-                  <SmartLink to={`/${a.slug}`} className="img-card-link">
-                    {a.title}
-                  </SmartLink>
+              <div className="ar-body">
+                <p className="ar-meta"><Clock size={13} aria-hidden="true" />{a.readingMinutes} min read{a.publishedAt ? <><span aria-hidden="true">·</span><time dateTime={a.publishedAt}>{dateLabel(a.publishedAt)}</time></> : null}</p>
+                <h3 className="ar-title">
+                  <SmartLink to={`/${a.slug}`} className="ar-link">{a.title}</SmartLink>
                 </h3>
-                {a.excerpt ? <p className="img-card-text mt-1.5 line-clamp-3 text-sm">{a.excerpt}</p> : null}
-                <span className="img-card-more mt-auto pt-4 text-sm" aria-hidden="true">
-                  Read article
-                  <ArrowRight size={16} className="arrow-shift" />
-                </span>
-                {a.publishedAt ? <time className="mt-2 text-xs text-slate" dateTime={a.publishedAt}>Published {dateLabel(a.publishedAt)}</time> : null}
+                {a.excerpt ? <p className="ar-text">{a.excerpt}</p> : null}
+                <span className="ar-more" aria-hidden="true">Read article <span className="ar-arrow"><ArrowRight size={16} /></span></span>
               </div>
             </li>
           ))}
@@ -185,6 +186,15 @@ export function ArticleList({ id, data }) {
       ) : (
         <p className="mt-9 text-center text-slate">No articles match your search. Try another word or category.</p>
       )}
+      {pages > 1 ? (
+        <nav className="ar-pager" aria-label="Article pages">
+          <button type="button" className="ar-pg ar-pg-arrow" onClick={() => goTo(Math.max(0, current - 1))} disabled={current === 0} aria-label="Previous page"><ArrowLeft size={18} /></button>
+          {Array.from({ length: pages }, (_, n) => (
+            <button key={n} type="button" className={`ar-pg${n === current ? ' is-current' : ''}`} aria-current={n === current ? 'page' : undefined} aria-label={`Page ${n + 1}`} onClick={() => goTo(n)}>{n + 1}</button>
+          ))}
+          <button type="button" className="ar-pg ar-pg-arrow" onClick={() => goTo(Math.min(pages - 1, current + 1))} disabled={current === pages - 1} aria-label="Next page"><ArrowRight size={18} /></button>
+        </nav>
+      ) : null}
       {data.cta?.label && data.cta?.url ? (
         <p className="mt-9 text-center">
           <SmartLink to={data.cta.url} className="btn btn-outline">

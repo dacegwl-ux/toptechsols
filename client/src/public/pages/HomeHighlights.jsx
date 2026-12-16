@@ -72,8 +72,8 @@ export function CompanyHighlights({ id, data }) {
 const groups = [
   ['Languages', ['javascript','typescript','python','html5','css'], 'languages', 'The languages behind our applications.', Code2],
   ['Frontend', ['react','nextjs','reactrouter','tailwindcss','threejs'], 'frontend', 'Interfaces, interactions, and motion.', PanelsTopLeft],
-  ['Backend & databases', ['nodejs','express','mariadb','mysql','mongodb','postgresql','prisma','mongoose'], 'backend', 'Server-side APIs, data storage, and access.', Database],
-  ['Build, test & deploy', ['figma','vscode','vite','git','github','hostinger','vitest','playwright','searchconsole'], 'delivery', 'Version control, automated tests, and releases.', Layers],
+  ['Backend & databases', ['nodejs','express','mariadb','mysql','mongodb','prisma'], 'backend', 'Server-side APIs, data storage, and access.', Database],
+  ['Build, test & deploy', ['figma','vscode','vite','git','github','hostinger','searchconsole'], 'delivery', 'Version control, automated tests, and releases.', Layers],
 ];
 export function TechnologyHighlights({ id, data }) {
   const {tools=[]}=useSite();

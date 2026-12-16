@@ -622,3 +622,7 @@
 .tcc-co .tcc-visual:not(.tcc-stack) { flex-direction: column; }
 .tcc-co .tcc-checks { gap: .5rem; }
 .tcc-co .tcc-checks li { font-size: .86rem; }
+/* v67: tools pop in one by one, in order */
+.tcc-wait .tsk-tools li { opacity: 0; transform: translateY(10px) scale(.92); }
+.tcc-play .tsk-tools li { animation: tskToolIn .5s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(.7s + var(--t, 0) * .11s); }
+@keyframes tskToolIn { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }

@@ -99,7 +99,8 @@
 .tsm-track{--gap:2.5rem;display:flex;gap:var(--gap);transform:translateX(calc(var(--page) * (-100% - var(--gap))));transition:transform .95s cubic-bezier(.65,.02,.2,1)}
 .tsm-page{flex:0 0 100%;margin:0}
 .tsm-page .tsm-item{transition:opacity .7s ease,transform .9s cubic-bezier(.22,.8,.24,1)}
-.tsm-page:not(.is-current) .tsm-item{opacity:.25;transform:translateX(40px)}
+.tsm-page:not(.is-current) .tsm-item{opacity:0;transform:translateX(40px);visibility:hidden;transition:opacity .5s ease,transform .9s cubic-bezier(.22,.8,.24,1),visibility 0s linear .5s}
+.tsm-page.is-current .tsm-item{visibility:visible}
 .tsm-page.is-current .tsm-item:nth-child(2){transition-delay:.06s}
 .tsm-page.is-current .tsm-item:nth-child(3){transition-delay:.12s}
 .tsm-page.is-current .tsm-item:nth-child(4){transition-delay:.18s}

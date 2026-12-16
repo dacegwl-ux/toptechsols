@@ -97,4 +97,5 @@ a.ft-contact-value:hover { color:#8cc4ff; }
 }
 @media (prefers-reduced-motion:reduce) { .ctb-photo, .ft-btn svg, .ft-link::after, .ft-social a, .ft-top span { transition:none; } .ctb-card:hover .ctb-photo { transform:rotate(1.5deg); } }
 /* v65: the wordmark rises with the scroll as the page ends */
-.ft-wordmark span { transform:translate(-50%, calc((1 - var(--rise, 1)) * 105%)); opacity:calc(.25 + var(--rise, 1) * .75); will-change:transform; }
+.ft-wordmark.is-armed span { transform:translate(-50%, 110%); opacity:0; transition:transform 4s cubic-bezier(.45,.05,.25,1), opacity 3.2s ease-in-out; }
+.ft-wordmark.is-armed.is-up span { transform:translate(-50%, 0); opacity:1; }

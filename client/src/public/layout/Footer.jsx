@@ -26,27 +26,21 @@ function LinkColumn({ title, items, twoCol = false }) {
 // 12 — Footer: (call to action when the page has none), brand, links, services, verified
 // contact/social details, legal, and a large faint wordmark. Social icons and contact details
 // appear only once they have been verified in the admin area.
-// The faint brand name rises from the bottom of the screen as the visitor reaches the end of the page.
+// The faint brand name rises slowly from the bottom of the screen once the visitor reaches the
+// end of the page, and sinks back when they scroll away, so it plays again next time.
 function Wordmark({ name }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const doc = document.documentElement;
-      const left = Math.max(0, doc.scrollHeight - (window.scrollY + window.innerHeight));
-      // Rises over the last stretch of scrolling and settles exactly at the end of the page.
-      const range = Math.min(520, window.innerHeight * 0.6);
-      const p = Math.min(1, Math.max(0, 1 - left / range));
-      el.style.setProperty('--rise', p.toFixed(3));
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { el.classList.add('is-up'); return undefined; }
+    el.classList.add('is-armed');
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.6) el.classList.add('is-up');
+      else if (!entry.isIntersecting) el.classList.remove('is-up');
+    }, { threshold: [0, 0.6] });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
   return <div ref={ref} className="ft-wordmark" aria-hidden="true"><span>{name}</span></div>;
 }

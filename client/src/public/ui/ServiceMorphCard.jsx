@@ -68,11 +68,11 @@ function MorphShell({ to, tone, className = '', children }) {
   );
 }
 
-export function ServiceMorphCard({ service, index = 0 }) {
+export function ServiceMorphCard({ service, index = 0, tone }) {
   const slotImage = useCardImage(service.image ? null : cardSlotKey('services', service.title));
   const image = service.image || slotImage;
   return (
-    <MorphShell to={`/services/${service.slug}`} tone={index % 3 === 1 ? 'blue' : 'navy'} className={image ? 'has-image' : ''}>
+    <MorphShell to={`/services/${service.slug}`} tone={tone || (index % 3 === 1 ? 'blue' : 'navy')} className={image ? 'has-image' : ''}>
       <span className="tsm-frame">
         <ServiceIcon slug={service.slug} topic={`${service.slug} ${service.title} ${service.icon || ''}`} />
         {image && <MorphPhoto media={image} alt={service.imageAlt || image.alt || ''} layerKey={service.slug} />}
@@ -91,10 +91,10 @@ export function ServiceMorphCard({ service, index = 0 }) {
 // Its image is uploaded as "services-find-the-right-service" (Admin → Bulk image upload).
 export const HELP_CARD_SLOT = 'services-find-the-right-service';
 
-export function ServiceHelpCard({ index = 0 }) {
+export function ServiceHelpCard({ index = 0, tone }) {
   const image = useCardImage(HELP_CARD_SLOT);
   return (
-    <MorphShell to="/contact" tone={index % 3 === 1 ? 'blue' : 'navy'} className={`tsm-help${image ? ' has-image' : ''}`}>
+    <MorphShell to="/contact" tone={tone || (index % 3 === 1 ? 'blue' : 'navy')} className={`tsm-help${image ? ' has-image' : ''}`}>
       <span className="tsm-frame">
         <MessageCircle className="tsm-icon tsm-icon-lucide" strokeWidth={1.6} aria-hidden="true" />
         {image && <MorphPhoto media={image} alt="" layerKey={HELP_CARD_SLOT} />}
@@ -125,8 +125,10 @@ export const HOME_FEATURED_SERVICES = ['web-application-development', 'mobile-ap
 
 export function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEATURED_SERVICES, perPage = 4 }) {
   const ordered = [...featured.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean), ...services.filter((s) => !featured.includes(s.slug))];
-  const items = ordered.map((s, i) => ({ key: s.id ?? s.slug, node: <ServiceMorphCard service={s} index={i} /> }));
-  if (withHelp) items.push({ key: 'help', node: <ServiceHelpCard index={ordered.length} /> });
+  // Within each page the cards alternate: 1st and 3rd closed, 2nd and 4th open.
+  const toneAt = (i) => ((i % perPage) % 2 === 1 ? 'navy' : 'blue');
+  const items = ordered.map((s, i) => ({ key: s.id ?? s.slug, node: <ServiceMorphCard service={s} index={i} tone={toneAt(i)} /> }));
+  if (withHelp) items.push({ key: 'help', node: <ServiceHelpCard index={ordered.length} tone={toneAt(ordered.length)} /> });
   const pages = [];
   for (let i = 0; i < items.length; i += perPage) pages.push(items.slice(i, i + perPage));
   const [page, setPage] = useState(0);
