@@ -425,3 +425,34 @@
   .tsk-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .tsk-caret { animation: none; } .tsk-ui-tiles { transition: none; } }
+
+/* v61 About lead – photo with a floating navy highlights panel (same layered look as the
+   service illustrations). The rotated blue slab behind the photo is gone. */
+.tts-about-refresh .tts-company-lead.tab2 { grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(2rem,5vw,5rem); }
+.tab2 .tts-company-copy { max-width:34rem; }
+.tab2 .tts-about-body { margin-bottom:2rem; }
+.tts-about-refresh .tab2-visual { position:relative; padding:0 0 3.5rem 3.5rem; }
+.tts-about-refresh .tab2-visual::before { content:none; }
+.tab2-photo { position:relative; border-radius:1.75rem; overflow:hidden; box-shadow:0 0 0 1px #dfe8f2,0 30px 60px -34px rgb(13 41 70 / 45%); }
+.tab2-photo picture { display:block; border-radius:inherit; }
+.tts-about-refresh .tab2-photo .tts-company-lead-photo { aspect-ratio:1.12; border:0; border-radius:inherit; box-shadow:none; transition:transform .9s cubic-bezier(.22,.8,.24,1); }
+.tab2-panel { position:absolute; left:0; bottom:0; width:min(25rem,66%); padding:1.5rem 1.6rem; border-radius:1.4rem; background:#10284a; color:#fff; box-shadow:0 26px 50px -24px rgb(8 20 40 / 60%); transition:transform .6s cubic-bezier(.3,1.35,.5,1),box-shadow .6s ease; }
+.tab2-panel .tab-list { margin:0; gap:1.1rem; }
+.tab2-panel .tab-list li { grid-template-columns:2.4rem minmax(0,1fr); gap:.9rem; }
+.tab2-panel .tab-list li + li { padding-top:1.1rem; border-top:1px solid rgb(255 255 255 / 10%); }
+.tab2-panel .tab-icon { width:2.4rem; height:2.4rem; padding:0; place-items:center; border-radius:.75rem; background:rgb(255 255 255 / 8%); color:#6fd3ff; }
+.tab2-panel .tab-list h3 { margin:0 0 .25rem; font-size:1rem; color:#fff; }
+.tab2-panel .tab-list p { font-size:.88rem; line-height:1.5; color:#b9c7da; }
+.tab2-visual:hover .tab2-panel { transform:translateY(-8px); box-shadow:0 34px 60px -26px rgb(8 20 40 / 65%); }
+.tab2-visual:hover .tab2-photo .tts-company-lead-photo { transform:scale(1.03); }
+.tab2.is-wait .tab2-panel { opacity:0; }
+.tab2.is-play .tab2-panel { animation:tab2PanelIn .8s cubic-bezier(.2,.75,.25,1) .35s backwards; }
+@keyframes tab2PanelIn { from { opacity:0; transform:translate(-1.25rem,1.25rem); } }
+@media (max-width:51rem) {
+  .tts-about-refresh .tts-company-lead.tab2 { grid-template-columns:1fr; }
+  .tab2 .tts-company-copy { max-width:none; }
+  .tts-about-refresh .tab2-visual { max-width:40rem; padding:0; }
+  .tab2-panel { position:relative; width:auto; margin:-3rem 1rem 0; }
+  .tts-about-refresh .tab2-photo .tts-company-lead-photo { aspect-ratio:1.35; }
+}
+@media (prefers-reduced-motion: reduce) { .tab2-panel,.tab2-photo .tts-company-lead-photo { transition:none; } .tab2-visual:hover .tab2-panel { transform:none; } }

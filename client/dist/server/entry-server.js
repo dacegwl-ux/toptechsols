@@ -4166,28 +4166,33 @@ function CompanyHighlights({ id, data }) {
   const leadRef = useRef(null);
   const view = useInView(leadRef);
   const highlights = (data.highlights || []).filter((item) => item?.title);
+  const hasPhoto = Boolean(data.image?.media);
+  const list = highlights.length > 0 ? /* @__PURE__ */ jsx("ul", { className: "tab-list", children: highlights.map((item, i) => {
+    const Icon2 = highlightIcons[i % highlightIcons.length];
+    return /* @__PURE__ */ jsxs("li", { style: { "--i": i }, children: [
+      /* @__PURE__ */ jsx("span", { className: "tab-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon2, { size: 20, strokeWidth: 2 }) }),
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsx("h3", { children: item.title }),
+        item.text && /* @__PURE__ */ jsx("p", { children: item.text })
+      ] })
+    ] }, i);
+  }) }) : null;
   return /* @__PURE__ */ jsx("section", { id, className: "tts-preview-band tts-about-refresh", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
-    /* @__PURE__ */ jsxs("div", { className: `tts-company-lead tab-lead is-${view}`, ref: leadRef, children: [
+    /* @__PURE__ */ jsxs("div", { className: `tts-company-lead tab-lead${hasPhoto ? " tab2" : ""} is-${view}`, ref: leadRef, children: [
       /* @__PURE__ */ jsxs("div", { className: "tts-company-copy", children: [
         data.eyebrow && /* @__PURE__ */ jsx("p", { className: "eyebrow tts-about-label", children: data.eyebrow }),
         /* @__PURE__ */ jsx("h2", { className: "section-title", children: /* @__PURE__ */ jsx(AccentHeading, { heading: data.heading || "Technology built around your business", phrase: "your business" }) }),
         data.body && /* @__PURE__ */ jsx("p", { className: "tts-about-body", children: data.body }),
-        highlights.length > 0 && /* @__PURE__ */ jsx("ul", { className: "tab-list", children: highlights.map((item, i) => {
-          const Icon2 = highlightIcons[i % highlightIcons.length];
-          return /* @__PURE__ */ jsxs("li", { style: { "--i": i }, children: [
-            /* @__PURE__ */ jsx("span", { className: "tab-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon2, { size: 20, strokeWidth: 2 }) }),
-            /* @__PURE__ */ jsxs("div", { children: [
-              /* @__PURE__ */ jsx("h3", { children: item.title }),
-              item.text && /* @__PURE__ */ jsx("p", { children: item.text })
-            ] })
-          ] }, i);
-        }) }),
+        !hasPhoto && list,
         data.cta?.label && data.cta?.url && /* @__PURE__ */ jsxs(SmartLink, { className: "btn btn-primary", to: data.cta.url, children: [
           data.cta.label,
           /* @__PURE__ */ jsx(ArrowRight, { size: 18 })
         ] })
       ] }),
-      data.image?.media && /* @__PURE__ */ jsx("div", { className: "tts-about-visual tab-visual", children: /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", sizes: "(min-width: 51rem) 42vw, 92vw", imgClassName: "tts-company-lead-photo" }) })
+      hasPhoto && /* @__PURE__ */ jsxs("div", { className: "tts-about-visual tab-visual tab2-visual", children: [
+        /* @__PURE__ */ jsx("div", { className: "tab2-photo", children: /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", sizes: "(min-width: 51rem) 50vw, 92vw", imgClassName: "tts-company-lead-photo" }) }),
+        list && /* @__PURE__ */ jsx("div", { className: "tab2-panel", children: list })
+      ] })
     ] }),
     data.points?.length > 0 && /* @__PURE__ */ jsx(CompanyCards, { points: data.points })
   ] }) });

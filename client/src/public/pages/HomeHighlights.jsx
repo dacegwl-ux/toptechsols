@@ -15,16 +15,22 @@ export function CompanyHighlights({ id, data }) {
   const leadRef = useRef(null);
   const view = useInView(leadRef);
   const highlights = (data.highlights || []).filter(item => item?.title);
+  const hasPhoto = Boolean(data.image?.media);
+  // With a photo, the highlights sit in a navy panel floating over the photo's corner.
+  const list = highlights.length > 0 ? <ul className="tab-list">{highlights.map((item, i) => { const Icon = highlightIcons[i % highlightIcons.length]; return <li key={i} style={{ '--i': i }}><span className="tab-icon" aria-hidden="true"><Icon size={20} strokeWidth={2}/></span><div><h3>{item.title}</h3>{item.text && <p>{item.text}</p>}</div></li>; })}</ul> : null;
   return <section id={id} className="tts-preview-band tts-about-refresh"><div className="page-container">
-    <div className={`tts-company-lead tab-lead is-${view}`} ref={leadRef}>
+    <div className={`tts-company-lead tab-lead${hasPhoto ? ' tab2' : ''} is-${view}`} ref={leadRef}>
       <div className="tts-company-copy">
         {data.eyebrow && <p className="eyebrow tts-about-label">{data.eyebrow}</p>}
         <h2 className="section-title"><AccentHeading heading={data.heading || 'Technology built around your business'} phrase="your business" /></h2>
         {data.body && <p className="tts-about-body">{data.body}</p>}
-        {highlights.length > 0 && <ul className="tab-list">{highlights.map((item, i) => { const Icon = highlightIcons[i % highlightIcons.length]; return <li key={i} style={{ '--i': i }}><span className="tab-icon" aria-hidden="true"><Icon size={20} strokeWidth={2}/></span><div><h3>{item.title}</h3>{item.text && <p>{item.text}</p>}</div></li>; })}</ul>}
+        {!hasPhoto && list}
         {data.cta?.label && data.cta?.url && <SmartLink className="btn btn-primary" to={data.cta.url}>{data.cta.label}<ArrowRight size={18}/></SmartLink>}
       </div>
-      {data.image?.media && <div className="tts-about-visual tab-visual"><Picture media={data.image.media} alt={data.image.alt || ''} sizes="(min-width: 51rem) 42vw, 92vw" imgClassName="tts-company-lead-photo" /></div>}
+      {hasPhoto && <div className="tts-about-visual tab-visual tab2-visual">
+        <div className="tab2-photo"><Picture media={data.image.media} alt={data.image.alt || ''} sizes="(min-width: 51rem) 50vw, 92vw" imgClassName="tts-company-lead-photo" /></div>
+        {list && <div className="tab2-panel">{list}</div>}
+      </div>}
     </div>
     {data.points?.length > 0 && <CompanyCards points={data.points}/>}
   </div></section>;
