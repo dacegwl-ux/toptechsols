@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, useScroll, useSpring, useTransform, useMotionValueEvent, motion, LazyMotion, domAnimation } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, CircleCheck, Wallet, TriangleAlert, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, Database, Users, Package, BarChart3, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, CircleCheck, Wallet, TriangleAlert, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
   const site = useContext(SiteContext);
@@ -840,7 +840,7 @@ function SmartLink({ to, newTab = false, children, ...rest }) {
   const external = isExternalUrl(url);
   return /* @__PURE__ */ jsx("a", { href: url, ...external || newTab ? { target: "_blank", rel: "noopener noreferrer" } : {}, ...rest, children });
 }
-function Wordmark({ name, light = false }) {
+function Wordmark$1({ name, light = false }) {
   const text2 = String(name || "");
   const words = text2.match(/[A-Z][a-z0-9]*|[a-z0-9]+/g) || [];
   const base = light ? "text-white" : "text-navy";
@@ -878,7 +878,7 @@ function BrandMark({ brand, light = false, footer = false }) {
   return /* @__PURE__ */ jsxs("span", { className: "brand-logo flex items-center gap-3", style: { "--logo-h": `${desktop}px`, "--logo-h-sm": `${mobile}px` }, children: [
     /* @__PURE__ */ jsx("img", { src: useNavbarArtwork ? "/tts-navbar-mark.png" : selectedLogo?.url || "/tts-brand.svg", alt: showName ? "" : brand.name, width: "100", height: "48", className: "brand-img tts-brand-img w-auto flex-none object-contain" }),
     showName ? /* @__PURE__ */ jsxs("span", { className: "leading-none", children: [
-      /* @__PURE__ */ jsx("span", { className: "block font-[family-name:var(--font-heading)] text-[1.3rem] font-extrabold tracking-[-0.03em]", children: /* @__PURE__ */ jsx(Wordmark, { name: brand.name, light }) }),
+      /* @__PURE__ */ jsx("span", { className: "block font-[family-name:var(--font-heading)] text-[1.3rem] font-extrabold tracking-[-0.03em]", children: /* @__PURE__ */ jsx(Wordmark$1, { name: brand.name, light }) }),
       showTagline ? /* @__PURE__ */ jsx(
         "span",
         {
@@ -1097,6 +1097,34 @@ function LinkColumn({ title, items, twoCol = false }) {
     /* @__PURE__ */ jsx("ul", { className: `ft-links${twoCol ? " is-two" : ""}`, children: items.map((item) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(SmartLink, { to: item.url, newTab: item.newTab, className: "ft-link", children: item.label }) }, item.id)) })
   ] });
 }
+function Wordmark({ name }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const left = Math.max(0, doc.scrollHeight - (window.scrollY + window.innerHeight));
+      const range = Math.min(520, window.innerHeight * 0.6);
+      const p = Math.min(1, Math.max(0, 1 - left / range));
+      el.style.setProperty("--rise", p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return /* @__PURE__ */ jsx("div", { ref, className: "ft-wordmark", "aria-hidden": "true", children: /* @__PURE__ */ jsx("span", { children: name }) });
+}
 function Footer() {
   const site = useSite();
   const { navigation, layout, social, contact, brand } = site;
@@ -1183,7 +1211,7 @@ function Footer() {
         )
       ] })
     ] }),
-    /* @__PURE__ */ jsx("div", { className: "ft-wordmark", "aria-hidden": "true", children: /* @__PURE__ */ jsx("span", { children: brand.name }) })
+    /* @__PURE__ */ jsx(Wordmark, { name: brand.name })
   ] });
 }
 function MonitorCode({ size = 24, strokeWidth = 2, ...rest }) {
@@ -1341,19 +1369,259 @@ function DetailNextSteps({ title = "Discuss your requirements" }) {
     ] })
   ] });
 }
+function useInView(ref, { replay = true } = {}) {
+  const [state, setState] = useState("static");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return void 0;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
+    const box = el.getBoundingClientRect();
+    const visibleNow = box.top < window.innerHeight * 0.8 && box.bottom > 0;
+    setState(visibleNow ? "play" : "wait");
+    const enter = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setState("play");
+          if (!replay) enter.disconnect();
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -22% 0px" }
+    );
+    const leave = new IntersectionObserver(
+      (entries) => {
+        if (entries.every((e) => !e.isIntersecting)) setState("wait");
+      },
+      { threshold: 0 }
+    );
+    enter.observe(el);
+    if (replay) leave.observe(el);
+    return () => {
+      enter.disconnect();
+      leave.disconnect();
+    };
+  }, [ref, replay]);
+  return state;
+}
+function useCounter(active, to = 100, delay = 900, duration = 1500) {
+  const [value, setValue] = useState(to);
+  useEffect(() => {
+    if (active === "wait") setValue(0);
+    if (active !== "play") return void 0;
+    let raf = 0;
+    const start = performance.now() + delay;
+    const tick = (now) => {
+      const p = Math.min(1, Math.max(0, now - start) / duration);
+      setValue(Math.round((1 - (1 - p) ** 3) * to));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    setValue(0);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, to, delay, duration]);
+  return value;
+}
+function WebsiteMock({ anim }) {
+  const percent = useCounter(anim);
+  return /* @__PURE__ */ jsxs("div", { className: "tcc-visual", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsxs("div", { className: "tcc-browser", children: [
+      /* @__PURE__ */ jsxs("div", { className: "tcc-browser-bar", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("span", {})
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "tcc-browser-hero", children: [
+        /* @__PURE__ */ jsx("b", {}),
+        /* @__PURE__ */ jsx("em", {}),
+        /* @__PURE__ */ jsx("em", { className: "short" })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "tcc-browser-boxes", children: [
+        /* @__PURE__ */ jsx("span", {}),
+        /* @__PURE__ */ jsx("span", {}),
+        /* @__PURE__ */ jsx("span", {})
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "tcc-progress", children: [
+      /* @__PURE__ */ jsxs("div", { className: "tcc-progress-info", children: [
+        /* @__PURE__ */ jsx("span", { children: percent < 100 ? "Building your website" : "Your website is live" }),
+        /* @__PURE__ */ jsxs("span", { className: "tcc-progress-value", children: [
+          percent,
+          "%"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx("div", { className: "tcc-progress-track", children: /* @__PURE__ */ jsx("div", { className: "tcc-progress-fill", style: { width: `${percent}%` }, children: /* @__PURE__ */ jsx("span", { className: "tcc-progress-thumb" }) }) })
+    ] })
+  ] });
+}
+function SystemsMock() {
+  const steps = [
+    [Package, "New order"],
+    [Database, "Stock updated"],
+    [FileText, "Invoice sent"]
+  ];
+  return /* @__PURE__ */ jsxs("div", { className: "tcc-visual tcc-stack", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsxs("div", { className: "tcc-pills", children: [
+      /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx(Globe, { size: 12 }),
+        "Website"
+      ] }),
+      /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx(Database, { size: 12 }),
+        "Database"
+      ] }),
+      /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx(Users, { size: 12 }),
+        "CRM"
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "tcc-flow", children: [
+      /* @__PURE__ */ jsxs("div", { className: "tcc-flow-head", children: [
+        /* @__PURE__ */ jsx("span", { children: "Workflow automation" }),
+        /* @__PURE__ */ jsxs("span", { className: "tcc-live", children: [
+          /* @__PURE__ */ jsx("i", {}),
+          "Running"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx("ol", { children: steps.map(([Icon2, label], i) => /* @__PURE__ */ jsxs("li", { style: { "--i": i }, children: [
+        /* @__PURE__ */ jsx("span", { className: "tcc-node", children: /* @__PURE__ */ jsx(Icon2, { size: 14 }) }),
+        /* @__PURE__ */ jsx("span", { className: "tcc-node-label", children: label }),
+        /* @__PURE__ */ jsx(Check, { className: "tcc-node-check", size: 14 })
+      ] }, label)) })
+    ] })
+  ] });
+}
+function ControlMock() {
+  return /* @__PURE__ */ jsxs("div", { className: "tcc-visual tcc-stack", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsxs("div", { className: "tcc-event tcc-left", children: [
+      /* @__PURE__ */ jsx("span", { className: "tcc-event-icon tcc-ice", children: /* @__PURE__ */ jsx(ShieldCheck, { size: 16 }) }),
+      /* @__PURE__ */ jsxs("span", { className: "tcc-event-text", children: [
+        /* @__PURE__ */ jsx("b", { children: "Access roles set" }),
+        /* @__PURE__ */ jsx("small", { children: "Admin panel" })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "tcc-event tcc-main", children: [
+      /* @__PURE__ */ jsx(BarChart3, { size: 16 }),
+      /* @__PURE__ */ jsx("b", { children: "Live dashboard" }),
+      /* @__PURE__ */ jsxs("span", { className: "tcc-mini-bars", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {})
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "tcc-event tcc-right", children: [
+      /* @__PURE__ */ jsx("span", { className: "tcc-event-icon tcc-mint", children: /* @__PURE__ */ jsx(Database, { size: 16 }) }),
+      /* @__PURE__ */ jsxs("span", { className: "tcc-event-text", children: [
+        /* @__PURE__ */ jsx("b", { children: "Backup completed" }),
+        /* @__PURE__ */ jsx("small", { children: "Secure storage" })
+      ] })
+    ] })
+  ] });
+}
+const MOCKS$2 = [WebsiteMock, SystemsMock, ControlMock];
+function CompanyCards({ points }) {
+  const ref = useRef(null);
+  const anim = useInView(ref);
+  return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tcc-${anim}`, children: points.map((point, i) => {
+    const Mock = MOCKS$2[i % MOCKS$2.length];
+    const checks = String(point.checks || "").split("\n").map((c2) => c2.trim()).filter(Boolean);
+    return /* @__PURE__ */ jsxs("li", { className: "tcc-card", style: { "--card": i }, children: [
+      /* @__PURE__ */ jsxs("div", { className: "tcc-card-head", children: [
+        point.label && /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: point.label }) }),
+        point.title && /* @__PURE__ */ jsx("h3", { children: point.title })
+      ] }),
+      /* @__PURE__ */ jsx(Mock, { anim }),
+      checks.length ? /* @__PURE__ */ jsx("ul", { className: "tcc-checks", children: checks.map((c2) => /* @__PURE__ */ jsxs("li", { children: [
+        /* @__PURE__ */ jsx(Check, { size: 15, "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx("span", { children: c2 })
+      ] }, c2)) }) : point.text && /* @__PURE__ */ jsx("p", { className: "tcc-text", children: point.text })
+    ] }, i);
+  }) });
+}
+function StackHeroVisual() {
+  return /* @__PURE__ */ jsxs("div", { className: "sth", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx("div", { className: "sth-grid" }),
+    /* @__PURE__ */ jsxs("div", { className: "sth-layer sth-ui", children: [
+      /* @__PURE__ */ jsxs("div", { className: "sth-bar", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("span", { children: "app.yourbusiness.com" })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "sth-ui-body", children: [
+        /* @__PURE__ */ jsxs("span", { className: "sth-ui-side", children: [
+          /* @__PURE__ */ jsx("b", {}),
+          /* @__PURE__ */ jsx("b", { className: "on" }),
+          /* @__PURE__ */ jsx("b", {}),
+          /* @__PURE__ */ jsx("b", {})
+        ] }),
+        /* @__PURE__ */ jsxs("span", { className: "sth-ui-main", children: [
+          /* @__PURE__ */ jsx("em", { className: "w60" }),
+          /* @__PURE__ */ jsxs("span", { className: "sth-ui-tiles", children: [
+            /* @__PURE__ */ jsx("u", {}),
+            /* @__PURE__ */ jsx("u", {}),
+            /* @__PURE__ */ jsx("u", {})
+          ] }),
+          /* @__PURE__ */ jsx("em", { className: "w80" }),
+          /* @__PURE__ */ jsx("em", { className: "w40" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx("span", { className: "sth-tag", children: "Interface" })
+    ] }),
+    /* @__PURE__ */ jsx("div", { className: "sth-wire sth-wire-a", children: /* @__PURE__ */ jsx("i", {}) }),
+    /* @__PURE__ */ jsxs("div", { className: "sth-layer sth-api", children: [
+      /* @__PURE__ */ jsx("span", { className: "sth-api-icon", children: /* @__PURE__ */ jsx(Icon, { name: "layers", size: 18 }) }),
+      /* @__PURE__ */ jsxs("span", { className: "sth-api-text", children: [
+        /* @__PURE__ */ jsx("b", { children: "API & business logic" }),
+        /* @__PURE__ */ jsxs("small", { children: [
+          /* @__PURE__ */ jsx("code", { children: "GET" }),
+          " /api/projects ",
+          /* @__PURE__ */ jsx("em", { children: "200" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx("span", { className: "sth-tag", children: "Application" })
+    ] }),
+    /* @__PURE__ */ jsx("div", { className: "sth-wire sth-wire-b", children: /* @__PURE__ */ jsx("i", {}) }),
+    /* @__PURE__ */ jsxs("div", { className: "sth-data", children: [
+      ["Database", "Storage", "Cloud"].map((label, i) => /* @__PURE__ */ jsxs("span", { className: "sth-node", style: { "--i": i }, children: [
+        /* @__PURE__ */ jsx(Icon, { name: ["lock", "layers", "cloud"][i], size: 17 }),
+        /* @__PURE__ */ jsx("b", { children: label })
+      ] }, label)),
+      /* @__PURE__ */ jsx("span", { className: "sth-tag", children: "Data & hosting" })
+    ] })
+  ] });
+}
+const splitTech = (value = "") => String(value).split(/\s*[·•|,]\s*/).filter(Boolean);
+function ArchitectureFlow({ items }) {
+  const ref = useRef(null);
+  const anim = useInView(ref);
+  return /* @__PURE__ */ jsxs("div", { ref, className: `saf saf-${anim}`, children: [
+    /* @__PURE__ */ jsxs("div", { className: "saf-head", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx("i", {}),
+        "Request flow"
+      ] }),
+      /* @__PURE__ */ jsxs("span", { className: "saf-live", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        "Connected"
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx("ol", { className: "saf-list", style: { "--n": items.length }, children: items.map(({ title, text: text2, icon: icon2, technology }, i) => /* @__PURE__ */ jsxs("li", { className: "saf-stage", style: { "--i": i }, children: [
+      /* @__PURE__ */ jsx("span", { className: "saf-node", children: /* @__PURE__ */ jsx(Icon, { name: icon2, size: 24 }) }),
+      /* @__PURE__ */ jsx("span", { className: "saf-step", children: String(i + 1).padStart(2, "0") }),
+      /* @__PURE__ */ jsx("h3", { children: title }),
+      text2 && /* @__PURE__ */ jsx("p", { children: text2 }),
+      technology && /* @__PURE__ */ jsx("ul", { className: "saf-tech", children: splitTech(technology).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
+    ] }, `${title}-${i}`)) })
+  ] });
+}
 function ArchitectureDiagram({ id, data = {} }) {
   const items = data.items ?? ARCHITECTURE_STAGES;
   if (!items.length) return null;
   return /* @__PURE__ */ jsxs("section", { id, className: "page-container tts-content-section", children: [
     data.heading && /* @__PURE__ */ jsx("h2", { className: "section-title", children: data.heading }),
     data.intro && /* @__PURE__ */ jsx("p", { className: "mt-3 text-slate", children: data.intro }),
-    /* @__PURE__ */ jsx("ol", { className: "tts-architecture mt-7", children: items.map(({ title, text: text2, icon: icon2, technology }, i) => /* @__PURE__ */ jsxs("li", { children: [
-      /* @__PURE__ */ jsx(Icon, { name: icon2, size: 34 }),
-      /* @__PURE__ */ jsx("h3", { children: title }),
-      /* @__PURE__ */ jsx("p", { children: text2 }),
-      /* @__PURE__ */ jsx("small", { children: technology }),
-      i < items.length - 1 ? /* @__PURE__ */ jsx(ArrowRight, { className: "tts-architecture-arrow", size: 18, "aria-hidden": "true" }) : null
-    ] }, i)) })
+    /* @__PURE__ */ jsx(ArchitectureFlow, { items })
   ] });
 }
 function ProcessRoadmap({ id, data = {} }) {
@@ -1439,7 +1707,7 @@ function imageLayer(key, media) {
     clip: `inset(${t2}% ${r}% ${b}% ${l}% round 1.75% / 2.9%)`,
     origin: `${ox}% ${oy}%`,
     shift: tall ? "translate(0, 0)" : `translate(${tx}%, ${ty}%)`,
-    scale: tall ? 1.05 : 1.14
+    scale: tall ? 1.07 : 1.16
   };
 }
 function MorphPhoto({ media, alt, layerKey }) {
@@ -2825,168 +3093,6 @@ function ArticleList({ id, data }) {
     ] }) }) : null
   ] });
 }
-function useInView(ref) {
-  const [state, setState] = useState("static");
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return void 0;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
-    const box = el.getBoundingClientRect();
-    if (box.top < window.innerHeight * 0.85 && box.bottom > 0) {
-      setState("play");
-      return void 0;
-    }
-    setState("wait");
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setState("play");
-          io.disconnect();
-        }
-      },
-      { threshold: 0, rootMargin: "0px 0px -15% 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref]);
-  return state;
-}
-function useCounter(active, to = 100, delay = 900, duration = 1500) {
-  const [value, setValue] = useState(to);
-  useEffect(() => {
-    if (active === "wait") setValue(0);
-    if (active !== "play") return void 0;
-    let raf = 0;
-    const start = performance.now() + delay;
-    const tick = (now) => {
-      const p = Math.min(1, Math.max(0, now - start) / duration);
-      setValue(Math.round((1 - (1 - p) ** 3) * to));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    setValue(0);
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [active, to, delay, duration]);
-  return value;
-}
-function WebsiteMock({ anim }) {
-  const percent = useCounter(anim);
-  return /* @__PURE__ */ jsxs("div", { className: "tcc-visual", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsxs("div", { className: "tcc-browser", children: [
-      /* @__PURE__ */ jsxs("div", { className: "tcc-browser-bar", children: [
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("span", {})
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "tcc-browser-hero", children: [
-        /* @__PURE__ */ jsx("b", {}),
-        /* @__PURE__ */ jsx("em", {}),
-        /* @__PURE__ */ jsx("em", { className: "short" })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "tcc-browser-boxes", children: [
-        /* @__PURE__ */ jsx("span", {}),
-        /* @__PURE__ */ jsx("span", {}),
-        /* @__PURE__ */ jsx("span", {})
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "tcc-progress", children: [
-      /* @__PURE__ */ jsxs("div", { className: "tcc-progress-info", children: [
-        /* @__PURE__ */ jsx("span", { children: percent < 100 ? "Building your website" : "Your website is live" }),
-        /* @__PURE__ */ jsxs("span", { className: "tcc-progress-value", children: [
-          percent,
-          "%"
-        ] })
-      ] }),
-      /* @__PURE__ */ jsx("div", { className: "tcc-progress-track", children: /* @__PURE__ */ jsx("div", { className: "tcc-progress-fill", style: { width: `${percent}%` }, children: /* @__PURE__ */ jsx("span", { className: "tcc-progress-thumb" }) }) })
-    ] })
-  ] });
-}
-function SystemsMock() {
-  const steps = [
-    [Package, "New order"],
-    [Database, "Stock updated"],
-    [FileText, "Invoice sent"]
-  ];
-  return /* @__PURE__ */ jsxs("div", { className: "tcc-visual tcc-stack", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsxs("div", { className: "tcc-pills", children: [
-      /* @__PURE__ */ jsxs("span", { children: [
-        /* @__PURE__ */ jsx(Globe, { size: 12 }),
-        "Website"
-      ] }),
-      /* @__PURE__ */ jsxs("span", { children: [
-        /* @__PURE__ */ jsx(Database, { size: 12 }),
-        "Database"
-      ] }),
-      /* @__PURE__ */ jsxs("span", { children: [
-        /* @__PURE__ */ jsx(Users, { size: 12 }),
-        "CRM"
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "tcc-flow", children: [
-      /* @__PURE__ */ jsxs("div", { className: "tcc-flow-head", children: [
-        /* @__PURE__ */ jsx("span", { children: "Workflow automation" }),
-        /* @__PURE__ */ jsxs("span", { className: "tcc-live", children: [
-          /* @__PURE__ */ jsx("i", {}),
-          "Running"
-        ] })
-      ] }),
-      /* @__PURE__ */ jsx("ol", { children: steps.map(([Icon2, label], i) => /* @__PURE__ */ jsxs("li", { style: { "--i": i }, children: [
-        /* @__PURE__ */ jsx("span", { className: "tcc-node", children: /* @__PURE__ */ jsx(Icon2, { size: 14 }) }),
-        /* @__PURE__ */ jsx("span", { className: "tcc-node-label", children: label }),
-        /* @__PURE__ */ jsx(Check, { className: "tcc-node-check", size: 14 })
-      ] }, label)) })
-    ] })
-  ] });
-}
-function ControlMock() {
-  return /* @__PURE__ */ jsxs("div", { className: "tcc-visual tcc-stack", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsxs("div", { className: "tcc-event tcc-left", children: [
-      /* @__PURE__ */ jsx("span", { className: "tcc-event-icon tcc-ice", children: /* @__PURE__ */ jsx(ShieldCheck, { size: 16 }) }),
-      /* @__PURE__ */ jsxs("span", { className: "tcc-event-text", children: [
-        /* @__PURE__ */ jsx("b", { children: "Access roles set" }),
-        /* @__PURE__ */ jsx("small", { children: "Admin panel" })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "tcc-event tcc-main", children: [
-      /* @__PURE__ */ jsx(BarChart3, { size: 16 }),
-      /* @__PURE__ */ jsx("b", { children: "Live dashboard" }),
-      /* @__PURE__ */ jsxs("span", { className: "tcc-mini-bars", children: [
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("i", {})
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "tcc-event tcc-right", children: [
-      /* @__PURE__ */ jsx("span", { className: "tcc-event-icon tcc-mint", children: /* @__PURE__ */ jsx(Database, { size: 16 }) }),
-      /* @__PURE__ */ jsxs("span", { className: "tcc-event-text", children: [
-        /* @__PURE__ */ jsx("b", { children: "Backup completed" }),
-        /* @__PURE__ */ jsx("small", { children: "Secure storage" })
-      ] })
-    ] })
-  ] });
-}
-const MOCKS$2 = [WebsiteMock, SystemsMock, ControlMock];
-function CompanyCards({ points }) {
-  const ref = useRef(null);
-  const anim = useInView(ref);
-  return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tcc-${anim}`, children: points.map((point, i) => {
-    const Mock = MOCKS$2[i % MOCKS$2.length];
-    const checks = String(point.checks || "").split("\n").map((c2) => c2.trim()).filter(Boolean);
-    return /* @__PURE__ */ jsxs("li", { className: "tcc-card", style: { "--card": i }, children: [
-      /* @__PURE__ */ jsxs("div", { className: "tcc-card-head", children: [
-        point.label && /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: point.label }) }),
-        point.title && /* @__PURE__ */ jsx("h3", { children: point.title })
-      ] }),
-      /* @__PURE__ */ jsx(Mock, { anim }),
-      checks.length ? /* @__PURE__ */ jsx("ul", { className: "tcc-checks", children: checks.map((c2) => /* @__PURE__ */ jsxs("li", { children: [
-        /* @__PURE__ */ jsx(Check, { size: 15, "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx("span", { children: c2 })
-      ] }, c2)) }) : point.text && /* @__PURE__ */ jsx("p", { className: "tcc-text", children: point.text })
-    ] }, i);
-  }) });
-}
 const challenges = [
   [/generating customers|conversion|customer journey/i, "conversion"],
   [/ranking|visibility|Google/i, "visibility"],
@@ -3393,7 +3499,7 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
         ] }),
         /* @__PURE__ */ jsx(HeroActions, { kind: design.kind })
       ] }),
-      !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
+      !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : design.slug === "technology" ? /* @__PURE__ */ jsx(StackHeroVisual, {}) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
     ] })
   ] }) });
 }

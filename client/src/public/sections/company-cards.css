@@ -476,3 +476,38 @@
 .tsk-verb { background:#e5484d; }
 .tsk-req .tsk-ok { background:rgb(34 197 94 / 18%); color:#4ade80; }
 .tsk-pipe::before { background:linear-gradient(#e5484d,#1565c0); opacity:.35; }
+
+/* v65 challenge cards: more compact, darker inner pieces, red accent */
+.tch-grid { gap: 1.25rem; max-width: 72rem; margin-inline: auto; }
+.tch-card { min-height: 0; border-radius: 22px; }
+.tch-link { padding: 1.2rem 1.25rem 1.3rem; }
+.tch-card .tcc-card-head { margin-bottom: .75rem; }
+.tch-card .tcc-label { flex-wrap: wrap; margin-bottom: .55rem; font-size: .7rem; }
+.tch-card .tcc-label::after { content: ''; flex-basis: 100%; width: 26px; max-width: 26px; height: 3px; border-radius: 3px; background: #e5484d; }
+.tch-card h3 { font-size: 1.05rem; }
+.tch-card .tcc-visual { min-height: 0; margin: .4rem auto 1rem; width: 100%; max-width: 290px; }
+.tch-foot { gap: .5rem; }
+.tch-foot .tcc-text { font-size: .88rem; }
+.tch-more { font-size: .84rem; }
+.tch-funnel span { height: 26px; font-size: .7rem; }
+.tch-funnel span:nth-child(2) { background: #c9dcf3; }
+.tch-funnel span:nth-child(3) { background: #0d2946; }
+.tch-toast .tcc-event-icon { background: #fdecec; color: #e5484d; }
+.tch-search { padding: .5rem .8rem; font-size: .74rem; }
+.tch-results li { padding: .45rem .7rem; }
+.tch-you { outline-color: #0d2946; }
+.tch-you i { background: #e5484d; }
+.tch-results li:not(.tch-you) em { background: #d5e1ef; }
+.tch-results li:not(.tch-you) i { background: #dbe5f1; }
+.tch-gauge { width: 74%; padding: .8rem .8rem .7rem; background: #0d2946; box-shadow: 0 14px 30px #0d294633; }
+.tch-gauge-track { stroke: #1f416b; }
+.tch-needle line, .tch-needle circle { stroke: #fff; fill: #fff; }
+.tch-needle circle { stroke: #e5484d; stroke-width: 2.5; }
+.tch-gauge-label b { color: #fff; font-size: .76rem; }
+.tch-fast { color: #4ade80; }
+.tch-app { box-shadow: 0 12px 28px #1b416826; }
+.tch-app .tch-btn { background: #e5484d; }
+.tch-row em { background: #d5e1ef; }
+.tch-chat .tch-user { background: #0d2946; color: #fff; }
+.tch-card .tcc-flow-head .tcc-live i { background: #e5484d; }
+@media (max-width: 64rem) { .tch-card .tcc-visual { max-width: 320px; } }

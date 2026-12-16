@@ -36,6 +36,6 @@ export function imageLayer(key, media) {
     clip: `inset(${t}% ${r}% ${b}% ${l}% round 1.75% / 2.9%)`,
     origin: `${ox}% ${oy}%`,
     shift: tall ? 'translate(0, 0)' : `translate(${tx}%, ${ty}%)`,
-    scale: tall ? 1.05 : 1.14,
+    scale: tall ? 1.07 : 1.16,
   };
 }

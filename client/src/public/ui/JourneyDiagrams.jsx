@@ -1,10 +1,10 @@
-import { ArrowRight } from 'lucide-react';
 import { Icon } from './Icon.jsx';
+import { ArchitectureFlow } from './StackVisuals.jsx';
 import { ARCHITECTURE_STAGES,PROCESS_STEPS } from '../../../../shared/journeyContent.js';
 export function ArchitectureDiagram({id,data={}}) {
  const items=data.items ?? ARCHITECTURE_STAGES;
  if(!items.length) return null;
- return <section id={id} className="page-container tts-content-section">{data.heading && <h2 className="section-title">{data.heading}</h2>}{data.intro && <p className="mt-3 text-slate">{data.intro}</p>}<ol className="tts-architecture mt-7">{items.map(({title,text,icon,technology},i)=><li key={i}><Icon name={icon} size={34}/><h3>{title}</h3><p>{text}</p><small>{technology}</small>{i<items.length-1?<ArrowRight className="tts-architecture-arrow" size={18} aria-hidden="true"/>:null}</li>)}</ol></section>;
+ return <section id={id} className="page-container tts-content-section">{data.heading && <h2 className="section-title">{data.heading}</h2>}{data.intro && <p className="mt-3 text-slate">{data.intro}</p>}<ArchitectureFlow items={items}/></section>;
 }
 export function ProcessRoadmap({id,data={}}) {
  const items=data.steps ?? PROCESS_STEPS;

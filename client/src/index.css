@@ -2251,3 +2251,16 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 .tts-public :not(.btn) > .tts-fluent-arrow { flex:none; width:auto; height:auto; border:0; border-radius:0; background:none; color:var(--tts-blue); overflow:visible; }
 .tts-public :not(.btn) > .tts-fluent-arrow > svg { width:20px; height:20px; color:var(--tts-blue); stroke:var(--tts-blue); }
 .tts-about-refresh .tts-about-icon::after,.tts-about-refresh .tts-about-visual picture::after { content:none; }
+/* v65: one pill button shape across the site */
+.tts-public .btn, .tts-public button.rounded-full, .tts-public a.rounded-full { border-radius:999px; }
+/* v65 WhatsApp: a round logo button in the bottom-right corner that expands on hover */
+.tts-public .tts-whatsapp { right:max(20px,env(safe-area-inset-right)); bottom:max(20px,env(safe-area-inset-bottom)); width:auto; height:58px; min-width:58px; padding:0 16px; gap:0; justify-content:flex-start; border:0; border-radius:999px; background:#25d366; color:#fff; box-shadow:0 10px 24px rgb(18 140 70 / 35%); transition:background .25s ease, box-shadow .25s ease, padding .35s ease; }
+.tts-public .tts-whatsapp > svg, .tts-public .tts-whatsapp > img { flex:none; width:26px; height:26px; }
+.tts-public .tts-whatsapp > span { display:block; max-width:0; overflow:hidden; white-space:nowrap; opacity:0; transition:max-width .4s cubic-bezier(.2,.8,.3,1), opacity .25s ease, margin .4s ease; }
+.tts-public .tts-whatsapp:is(:hover,:focus-visible) { background:#1ebe5b; box-shadow:0 14px 30px rgb(18 140 70 / 40%); padding-right:22px; }
+.tts-public .tts-whatsapp:is(:hover,:focus-visible) > span { max-width:16rem; opacity:1; margin-left:10px; }
+.tts-public .tts-whatsapp::after { content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:0 0 0 0 rgb(37 211 102 / 45%); animation:ttsWaPulse 2.6s ease-out 2s infinite; pointer-events:none; }
+.tts-public .tts-whatsapp:is(:hover,:focus-visible)::after { animation:none; }
+@keyframes ttsWaPulse { 0% { box-shadow:0 0 0 0 rgb(37 211 102 / 45%); } 70%,100% { box-shadow:0 0 0 14px rgb(37 211 102 / 0%); } }
+@media (max-width:48rem) { .tts-public .tts-whatsapp { right:max(14px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom)); width:56px; height:56px; min-width:0; padding:0; justify-content:center; } .tts-public .tts-whatsapp > span { display:none; } }
+@media (prefers-reduced-motion:reduce) { .tts-public .tts-whatsapp::after { animation:none; } }

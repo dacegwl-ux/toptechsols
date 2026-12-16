@@ -118,3 +118,8 @@
 .tsm-card:is(:hover,:focus-visible,.is-active) .tsm-lift img{animation:tsmFloat 2.8s ease-in-out 1s infinite}
 @keyframes tsmFloat{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-2.2%) rotate(-1.1deg)}70%{transform:translateY(-.8%) rotate(.6deg)}}
 @media (prefers-reduced-motion:reduce){.tsm-lift img{animation:none!important}}
+/* v65: the small screens zoom in place (no shift, no float, no shadow), quickly */
+.tsm-lift{transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-lift{transform:scale(var(--ls,1.12));filter:none;transition-delay:0s}
+.tsm-card:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-lift{transition-delay:.12s}
+.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-lift img{animation:none}

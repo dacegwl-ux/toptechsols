@@ -6,30 +6,34 @@ import './company-cards.css';
 // and a checklist. Layout adapted from the MotionFlow feature grid (21st.dev).
 // The mock-ups are decoration only (aria-hidden) and show no figures or claims.
 
-export function useInView(ref) {
-  const [state, setState] = useState('static'); // static (SSR / no JS / reduced motion) → wait → play
+export function useInView(ref, { replay = true } = {}) {
+  // static (SSR / no JS / reduced motion) → wait → play. With replay, the animation
+  // resets once the block has fully left the screen, so it plays again on every visit.
+  const [state, setState] = useState('static');
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
     const box = el.getBoundingClientRect();
-    if (box.top < window.innerHeight * 0.85 && box.bottom > 0) {
-      setState('play');
-      return undefined;
-    }
-    setState('wait');
-    const io = new IntersectionObserver(
+    const visibleNow = box.top < window.innerHeight * 0.8 && box.bottom > 0;
+    setState(visibleNow ? 'play' : 'wait');
+    const enter = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           setState('play');
-          io.disconnect();
+          if (!replay) enter.disconnect();
         }
       },
-      { threshold: 0, rootMargin: '0px 0px -15% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -22% 0px' },
     );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref]);
+    const leave = new IntersectionObserver(
+      (entries) => { if (entries.every((e) => !e.isIntersecting)) setState('wait'); },
+      { threshold: 0 },
+    );
+    enter.observe(el);
+    if (replay) leave.observe(el);
+    return () => { enter.disconnect(); leave.disconnect(); };
+  }, [ref, replay]);
   return state;
 }
 

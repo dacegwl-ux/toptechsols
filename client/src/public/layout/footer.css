@@ -29,7 +29,7 @@
 
 /* ---------- Footer ---------- */
 .tts-public footer.ft, footer.ft { position:relative; overflow:hidden; margin-top:4rem; padding-top:3.5rem; background:#0b1d36; color:#fff; }
-body:has(main [data-cta-banner]) footer.ft { margin-top:0; padding-top:clamp(8.5rem,13vw,11rem); }
+body:has(main section.ctb) footer.ft { margin-top:0; padding-top:clamp(8.5rem,13vw,11rem); }
 .ft::before { content:''; position:absolute; inset:0 0 auto; height:420px; pointer-events:none; background:radial-gradient(60% 100% at 50% 0%,rgb(21 101 192 / 22%),transparent 70%); }
 body:has(main [data-cta-banner]) .ft .footer-cta { display:none; }
 
@@ -96,3 +96,5 @@ a.ft-contact-value:hover { color:#8cc4ff; }
   .ctb-actions .ft-btn, .ft-cta-actions .ft-btn { width:100%; }
 }
 @media (prefers-reduced-motion:reduce) { .ctb-photo, .ft-btn svg, .ft-link::after, .ft-social a, .ft-top span { transition:none; } .ctb-card:hover .ctb-photo { transform:rotate(1.5deg); } }
+/* v65: the wordmark rises with the scroll as the page ends */
+.ft-wordmark span { transform:translate(-50%, calc((1 - var(--rise, 1)) * 105%)); opacity:calc(.25 + var(--rise, 1) * .75); will-change:transform; }
