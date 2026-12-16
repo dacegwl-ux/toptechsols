@@ -30,9 +30,12 @@ export function imageLayer(key, media) {
   if (!box || !media?.width || !media?.height) return null;
   if (Math.abs(media.width / media.height - LAYER_ASPECT) > 0.02) return null;
   const [t, r, b, l, ox, oy, tx, ty] = box;
+  // A panel that fills most of the picture's height has no room to grow: lift it less.
+  const tall = 100 - t - b > 60;
   return {
     clip: `inset(${t}% ${r}% ${b}% ${l}% round 1.75% / 2.9%)`,
     origin: `${ox}% ${oy}%`,
-    shift: `translate(${tx}%, ${ty}%)`,
+    shift: tall ? 'translate(0, 0)' : `translate(${tx}%, ${ty}%)`,
+    scale: tall ? 1.05 : 1.14,
   };
 }

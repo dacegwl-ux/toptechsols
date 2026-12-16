@@ -1462,17 +1462,19 @@ function imageLayer(key, media) {
   if (!box || !media?.width || !media?.height) return null;
   if (Math.abs(media.width / media.height - LAYER_ASPECT) > 0.02) return null;
   const [t2, r, b, l, ox, oy, tx, ty] = box;
+  const tall = 100 - t2 - b > 60;
   return {
     clip: `inset(${t2}% ${r}% ${b}% ${l}% round 1.75% / 2.9%)`,
     origin: `${ox}% ${oy}%`,
-    shift: `translate(${tx}%, ${ty}%)`
+    shift: tall ? "translate(0, 0)" : `translate(${tx}%, ${ty}%)`,
+    scale: tall ? 1.05 : 1.14
   };
 }
 function MorphPhoto({ media, alt, layerKey }) {
   const layer = imageLayer(layerKey, media);
   return /* @__PURE__ */ jsx("span", { className: `tsm-photo${layer ? " is-layered" : ""}`, children: /* @__PURE__ */ jsx("span", { className: "tsm-media", children: /* @__PURE__ */ jsxs("span", { className: "tsm-fit", style: layer ? { "--ar": `${media.width} / ${media.height}` } : void 0, children: [
     /* @__PURE__ */ jsx(Picture, { media, alt, sizes: "(min-width: 64rem) 48vw, (min-width: 40rem) 92vw, 184vw" }),
-    layer && /* @__PURE__ */ jsx("span", { className: "tsm-lift", "aria-hidden": "true", style: { "--clip": layer.clip, "--origin": layer.origin, "--shift": layer.shift }, children: /* @__PURE__ */ jsx("img", { src: media.url, alt: "", width: media.width, height: media.height, loading: "lazy", decoding: "async" }) })
+    layer && /* @__PURE__ */ jsx("span", { className: "tsm-lift", "aria-hidden": "true", style: { "--clip": layer.clip, "--origin": layer.origin, "--shift": layer.shift, "--ls": layer.scale }, children: /* @__PURE__ */ jsx("img", { src: media.url, alt: "", width: media.width, height: media.height, loading: "lazy", decoding: "async" }) })
   ] }) }) });
 }
 const ICON_FOR_ART = { software: "custom-software-development", web: "web-application-development", mobile: "mobile-app-development", cloud: "cloud-devops", ai: "ai-automation", consult: "it-consulting-support", store: "ecommerce-development", seo: "seo-services", audit: "seo-services", marketing: "digital-marketing" };

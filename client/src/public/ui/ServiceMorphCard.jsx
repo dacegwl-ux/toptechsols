@@ -19,7 +19,7 @@ function MorphPhoto({ media, alt, layerKey }) {
         <span className="tsm-fit" style={layer ? { '--ar': `${media.width} / ${media.height}` } : undefined}>
           <Picture media={media} alt={alt} sizes="(min-width: 64rem) 48vw, (min-width: 40rem) 92vw, 184vw" />
           {layer && (
-            <span className="tsm-lift" aria-hidden="true" style={{ '--clip': layer.clip, '--origin': layer.origin, '--shift': layer.shift }}>
+            <span className="tsm-lift" aria-hidden="true" style={{ '--clip': layer.clip, '--origin': layer.origin, '--shift': layer.shift, '--ls': layer.scale }}>
               <img src={media.url} alt="" width={media.width} height={media.height} loading="lazy" decoding="async" />
             </span>
           )}

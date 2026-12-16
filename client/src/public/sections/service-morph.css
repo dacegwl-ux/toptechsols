@@ -74,7 +74,7 @@
    tilted like the icon, and grows into the picture area when the card opens. */
 .tsm-card.has-image:not(.is-open) .tsm-icon{display:none}
 .tsm-card.has-image:not(.is-open) .tsm-photo{inset:auto;right:-142px;bottom:-50px;width:260px;height:156px;border-radius:16px;overflow:hidden;opacity:1;border:0;box-shadow:none;transform:none;transition:right var(--d) var(--e),bottom var(--d) var(--e),width var(--d) var(--e),height var(--d) var(--e),border-radius var(--d) var(--e),border-width var(--d) var(--e),transform var(--d) var(--e),box-shadow var(--d) var(--e)}
-.tsm-card.has-image:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-photo{right:0;bottom:0;width:100%;height:100%;border-radius:22px;border-width:0;box-shadow:none;transform:none}
+.tsm-card.has-image:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-photo{right:0;bottom:0;width:100%;height:100%;border-radius:16px;border-width:0;box-shadow:none;transform:none}
 
 /* Picture frame. No tilt, shine or light flash: they blurred and washed out the illustrations. */
 .tsm-media{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit}
@@ -87,7 +87,7 @@
 .tsm-photo.is-layered img{object-fit:fill}
 .tsm-lift{position:absolute;inset:0;display:block;transform-origin:var(--origin);transition:transform .75s cubic-bezier(.3,1.45,.5,1),filter .5s ease;pointer-events:none}
 .tsm-lift img{position:absolute;inset:0;width:100%;height:100%;display:block;clip-path:var(--clip)}
-.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-lift{transform:var(--shift) scale(1.08);filter:drop-shadow(0 10px 14px rgb(13 41 70 / 26%));transition-delay:.12s}
+.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-lift{transform:var(--shift) scale(var(--ls,1.14));filter:drop-shadow(0 14px 18px rgb(13 41 70 / 32%));transition-delay:.12s}
 .tsm-card:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-lift{transition-delay:.15s}
 .tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-photo.is-layered img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.tsm-lift{transform:none!important;filter:none!important}}
@@ -105,8 +105,16 @@
 .tsm-page.is-current .tsm-item:nth-child(4){transition-delay:.18s}
 .tsm-pager{display:flex;justify-content:center;align-items:center;gap:.55rem;margin-top:2rem}
 .tsm-pager button{display:grid;place-items:center;height:2.75rem;min-width:2.75rem;padding:0 .9rem;border-radius:999px;border:1px solid #d3e0ee;background:#fff;color:#13284a;font:700 .95rem/1 inherit;cursor:pointer;transition:background-color .35s ease,color .35s ease,border-color .35s ease,min-width .45s cubic-bezier(.22,.8,.24,1),box-shadow .35s ease}
-.tsm-pager button:hover:not(:disabled){border-color:#1565c0;color:#1565c0}
+.tsm-pager button:hover:not(:disabled):not(.is-current){border-color:#1565c0;color:#1565c0;background:#eef5fd}
+.tsm-pager .tsm-pager-num.is-current:hover{background:#1d3d6b;border-color:#1d3d6b;color:#fff}
 .tsm-pager button:focus-visible{outline:3px solid #6fb2ff;outline-offset:2px}
 .tsm-pager .tsm-pager-num.is-current{min-width:4rem;background:#13284a;border-color:#13284a;color:#fff;box-shadow:0 10px 22px -12px rgb(19 40 74 / 70%)}
 .tsm-pager .tsm-pager-arrow:disabled{opacity:.35;cursor:default}
 @media (prefers-reduced-motion:reduce){.tsm-track,.tsm-page .tsm-item,.tsm-pager button{transition:none}.tsm-page:not(.is-current) .tsm-item{transform:none}}
+
+/* The lifted screen keeps moving while the card is hovered: a slow float and slight tilt
+   around the screen's own centre. */
+.tsm-lift img{transform-origin:var(--origin)}
+.tsm-card:is(:hover,:focus-visible,.is-active) .tsm-lift img{animation:tsmFloat 2.8s ease-in-out 1s infinite}
+@keyframes tsmFloat{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-2.2%) rotate(-1.1deg)}70%{transform:translateY(-.8%) rotate(.6deg)}}
+@media (prefers-reduced-motion:reduce){.tsm-lift img{animation:none!important}}
