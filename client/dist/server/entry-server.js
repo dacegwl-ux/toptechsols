@@ -1468,16 +1468,12 @@ function imageLayer(key, media) {
     shift: `translate(${tx}%, ${ty}%)`
   };
 }
-const TILES = Array.from({ length: 12 }, (_, i) => i);
 function MorphPhoto({ media, alt, layerKey }) {
   const layer = imageLayer(layerKey, media);
-  return /* @__PURE__ */ jsx("span", { className: `tsm-photo${layer ? " is-layered" : ""}`, children: /* @__PURE__ */ jsxs("span", { className: "tsm-media", children: [
-    /* @__PURE__ */ jsxs("span", { className: "tsm-fit", style: layer ? { "--ar": `${media.width} / ${media.height}` } : void 0, children: [
-      /* @__PURE__ */ jsx(Picture, { media, alt, sizes: "(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" }),
-      layer && /* @__PURE__ */ jsx("span", { className: "tsm-lift", "aria-hidden": "true", style: { "--clip": layer.clip, "--origin": layer.origin, "--shift": layer.shift }, children: /* @__PURE__ */ jsx("img", { src: media.url, alt: "", width: media.width, height: media.height, loading: "lazy", decoding: "async" }) })
-    ] }),
-    /* @__PURE__ */ jsx("span", { className: "tsm-tiles", "aria-hidden": "true", children: TILES.map((i) => /* @__PURE__ */ jsx("span", { style: { "--w": i % 4 + Math.floor(i / 4) } }, i)) })
-  ] }) });
+  return /* @__PURE__ */ jsx("span", { className: `tsm-photo${layer ? " is-layered" : ""}`, children: /* @__PURE__ */ jsx("span", { className: "tsm-media", children: /* @__PURE__ */ jsxs("span", { className: "tsm-fit", style: layer ? { "--ar": `${media.width} / ${media.height}` } : void 0, children: [
+    /* @__PURE__ */ jsx(Picture, { media, alt, sizes: "(min-width: 64rem) 48vw, (min-width: 40rem) 92vw, 184vw" }),
+    layer && /* @__PURE__ */ jsx("span", { className: "tsm-lift", "aria-hidden": "true", style: { "--clip": layer.clip, "--origin": layer.origin, "--shift": layer.shift }, children: /* @__PURE__ */ jsx("img", { src: media.url, alt: "", width: media.width, height: media.height, loading: "lazy", decoding: "async" }) })
+  ] }) }) });
 }
 const ICON_FOR_ART = { software: "custom-software-development", web: "web-application-development", mobile: "mobile-app-development", cloud: "cloud-devops", ai: "ai-automation", consult: "it-consulting-support", store: "ecommerce-development", seo: "seo-services", audit: "seo-services", marketing: "digital-marketing" };
 const GROUP_FOR_ART = { software: "Development", web: "Development", mobile: "Development", cloud: "Cloud & AI", ai: "Cloud & AI", consult: "Support", store: "E-commerce", seo: "Marketing", audit: "Marketing", marketing: "Marketing" };

@@ -30,7 +30,7 @@
 .tsm-card:is(:hover,:focus-visible,.is-active) .tsm-icon *{animation-delay:.35s}
 /* Navy cards start open; hovering them zooms into the picture. */
 .tsm-photo img{transition:transform .9s var(--e)}
-.tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-photo img{transform:scale(1.1)}
+.tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-photo img{transform:scale(1.05)}
 .tsm-card.is-open .tsm-icon{transition:transform .9s var(--e),color var(--d) var(--e)}
 .tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-icon{transform:scale(1.22)}
 .tsm-icon-lucide{stroke-width:1.6}
@@ -76,22 +76,9 @@
 .tsm-card.has-image:not(.is-open) .tsm-photo{inset:auto;right:-16px;bottom:76px;width:180px;height:124px;border-radius:14px;overflow:hidden;opacity:1;border:3px solid rgb(255 255 255 / 85%);box-shadow:0 18px 30px -14px rgb(8 20 40 / 55%);transform:rotate(-12deg);transition:right var(--d) var(--e),bottom var(--d) var(--e),width var(--d) var(--e),height var(--d) var(--e),border-radius var(--d) var(--e),border-width var(--d) var(--e),transform var(--d) var(--e),box-shadow var(--d) var(--e)}
 .tsm-card.has-image:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-photo{right:0;bottom:0;width:100%;height:100%;border-radius:0;border-width:0;box-shadow:none;transform:none}
 
-/* Whole-picture hover effects on open cards: slight 3D tilt, a staggered wave of light across a
-   4 × 3 grid of tiles, and a shine sweep (solid translucent bar, no gradient). */
-.tsm-photo{perspective:900px}
-.tsm-media{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;transform-origin:50% 60%;transition:transform .9s var(--e)}
+/* Picture frame. No tilt, shine or light flash: they blurred and washed out the illustrations. */
+.tsm-media{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit}
 .tsm-media picture{display:block;width:100%;height:100%}
-.tsm-media::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:rgb(255 255 255 / 38%);transform:translateX(-160%) skewX(-18deg);pointer-events:none}
-.tsm-tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);pointer-events:none}
-.tsm-tiles span{background:#fff;opacity:0}
-.tsm-card.has-image:is(:hover,:focus-visible,.is-active) .tsm-media{transform:rotateX(5deg) rotateY(-7deg) scale(1.03)}
-.tsm-card.has-image:is(:hover,:focus-visible,.is-active) .tsm-media::after{animation:tsmShine 1.1s var(--e) .25s both}
-.tsm-card.has-image:is(:hover,:focus-visible,.is-active) .tsm-tiles span{animation:tsmTile .75s ease both;animation-delay:calc(var(--w) * 70ms + 80ms)}
-.tsm-card.has-image:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-tiles span{animation-delay:calc(var(--w) * 70ms + 380ms)}
-@keyframes tsmShine{to{transform:translateX(560%) skewX(-18deg)}}
-@keyframes tsmTile{0%{opacity:0}35%{opacity:.34}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.tsm-media::after,.tsm-tiles span{animation:none!important}.tsm-media{transform:none!important}}
-
 /* Layered illustrations (the owner's 1600 × 960 images): the whole picture is shown (contain, on
    white) and the floating card is a clipped copy that lifts off the picture on hover. */
 .tsm-fit{position:absolute;inset:0;display:block}
@@ -102,5 +89,5 @@
 .tsm-lift img{position:absolute;inset:0;width:100%;height:100%;display:block;clip-path:var(--clip)}
 .tsm-card:is(:hover,:focus-visible,.is-active) .tsm-lift{transform:var(--shift) scale(1.08);filter:drop-shadow(0 10px 14px rgb(13 41 70 / 26%));transition-delay:.12s}
 .tsm-card:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-lift{transition-delay:.45s}
-.tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-photo.is-layered img{transform:scale(1.04)}
+.tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-photo.is-layered img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.tsm-lift{transform:none!important;filter:none!important}}

@@ -9,24 +9,20 @@ import { SERVICE_ICONS } from './serviceIcons.js';
 import { imageLayer } from './serviceImageLayers.js';
 import '../sections/service-morph.css';
 
-// Photo with a 4 × 3 grid of light tiles over it; on hover the tiles ripple across the picture.
+// Service photo. Sizes ask for about twice the shown width so the small UI text stays sharp.
 // For the owner's 1600 × 960 illustrations, the floating card is also lifted off the picture.
-const TILES = Array.from({ length: 12 }, (_, i) => i);
 function MorphPhoto({ media, alt, layerKey }) {
   const layer = imageLayer(layerKey, media);
   return (
     <span className={`tsm-photo${layer ? ' is-layered' : ''}`}>
       <span className="tsm-media">
         <span className="tsm-fit" style={layer ? { '--ar': `${media.width} / ${media.height}` } : undefined}>
-          <Picture media={media} alt={alt} sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" />
+          <Picture media={media} alt={alt} sizes="(min-width: 64rem) 48vw, (min-width: 40rem) 92vw, 184vw" />
           {layer && (
             <span className="tsm-lift" aria-hidden="true" style={{ '--clip': layer.clip, '--origin': layer.origin, '--shift': layer.shift }}>
               <img src={media.url} alt="" width={media.width} height={media.height} loading="lazy" decoding="async" />
             </span>
           )}
-        </span>
-        <span className="tsm-tiles" aria-hidden="true">
-          {TILES.map((i) => <span key={i} style={{ '--w': (i % 4) + Math.floor(i / 4) }} />)}
         </span>
       </span>
     </span>
