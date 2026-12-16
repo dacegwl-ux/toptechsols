@@ -763,6 +763,17 @@ const UPGRADES = [
       await query("UPDATE tools SET status='draft' WHERE logo_key IN ('vitest','playwright','postgresql','mongoose') OR LOWER(label) IN ('vitest','playwright','postgresql','mongoose')", [], conn);
     },
   },
+  {
+    // Fill the Vekzors project description where the admin left it empty (wording follows the live site).
+    name: '2026-12-vekzors-summary-v1',
+    async run(conn) {
+      await query(
+        "UPDATE projects SET summary = ? WHERE (slug LIKE 'vekzor%' OR name LIKE 'Vekzor%') AND (summary IS NULL OR TRIM(summary) = '')",
+        ['A factory-direct website for a custom sportswear manufacturer in Sialkot, Pakistan. Buyers browse the catalogue of T-shirts, tanks, polos, tracksuits and teamwear, and send custom-order and quote requests straight to the factory, including over WhatsApp.'],
+        conn,
+      );
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

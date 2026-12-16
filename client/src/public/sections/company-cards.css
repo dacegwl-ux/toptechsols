@@ -559,11 +559,23 @@
 .tcc-co .tcc-flow li:nth-child(2) .tcc-node { background: #1565c0; }
 .tcc-co .tcc-node-label { padding: .3rem .5rem; margin-left: -.2rem; border-radius: 8px; }
 .tcc-co .tcc-card:hover .tcc-node-label { animation: tccStep 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .8s); }
-@keyframes tccStep { 0%, 30% { background: #eaf2fc; box-shadow: inset 3px 0 0 #e5484d; } 40%, 100% { background: transparent; box-shadow: none; } }
+@keyframes tccStep { 0%, 30% { background: #eaf2fc; } 40%, 100% { background: transparent; } }
+/* v68 red accent: the step being processed gets a red ring around its icon, plus a red "processing" dot */
+.tcc-co .tcc-node { transition: box-shadow .3s ease; }
+.tcc-co .tcc-card:hover .tcc-node { animation: tccRing 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .8s); }
+@keyframes tccRing { 0%, 30% { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #e5484d; } 40%, 100% { box-shadow: none; } }
+.tcc-co .tcc-node-label { display: flex; align-items: center; gap: .45rem; }
+.tcc-co .tcc-node-label::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #e5484d; opacity: 0; }
+.tcc-co .tcc-card:hover .tcc-node-label::after { animation: tccDot 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .8s); }
+@keyframes tccDot { 0%, 30% { opacity: 1; transform: scale(1); } 15% { transform: scale(1.5); } 40%, 100% { opacity: 0; } }
 
 /* Card 3: dark dashboard; the cards fan out and the bars move on hover */
 .tcc-co .tcc-event { padding: .55rem .8rem; transition: transform .45s cubic-bezier(.2,.8,.3,1); }
-.tcc-co .tcc-main { background: #0d2946; box-shadow: inset 3px 0 0 #e5484d, 0 10px 22px rgb(13 41 70 / 28%); }
+.tcc-co .tcc-main { position: relative; background: #0d2946; box-shadow: 0 10px 22px rgb(13 41 70 / 28%); }
+/* v68 red accent: a pulsing red "live" light on the dashboard bar, and the tallest bar in red */
+.tcc-co .tcc-main::before { content: ''; position: absolute; left: .9rem; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 0 rgb(229 72 77 / 60%); animation: tccLive 1.8s ease-out infinite; }
+@keyframes tccLive { 0% { box-shadow: 0 0 0 0 rgb(229 72 77 / 60%); } 80%, 100% { box-shadow: 0 0 0 7px rgb(229 72 77 / 0%); } }
+.tcc-co .tcc-mini-bars i:nth-child(2) { background: #ff6b70; }
 .tcc-co .tcc-ice { background: #fdecec; color: #e5484d; }
 .tcc-co .tcc-card:hover .tcc-left { transform: translateX(-10%) rotate(-1.5deg); }
 .tcc-co .tcc-card:hover .tcc-right { transform: translateX(10%) rotate(1.5deg); }

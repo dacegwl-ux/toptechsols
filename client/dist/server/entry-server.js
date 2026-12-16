@@ -3568,8 +3568,14 @@ function CtaBanner({ id, data }) {
   const media = data.image?.media;
   if (media) {
     const showWork = isPublicLink(site, "/portfolio") && data.cta?.url !== "/portfolio";
+    const quick = [["/free-consultation", "Free consultation"], ["/free-website-audit", "Free website audit"]].filter(([to]) => isPublicLink(site, to) && data.cta?.url !== to);
     return /* @__PURE__ */ jsx("section", { id, "data-cta-banner": "", className: "ctb", children: /* @__PURE__ */ jsx("div", { className: "page-container", children: /* @__PURE__ */ jsxs("div", { className: "ctb-card", children: [
-      /* @__PURE__ */ jsxs("div", { children: [
+      /* @__PURE__ */ jsx("span", { className: "ctb-glow", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs("div", { className: "ctb-copy", children: [
+        /* @__PURE__ */ jsxs("p", { className: "ctb-kicker", children: [
+          /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
+          "Start a project"
+        ] }),
         data.heading ? /* @__PURE__ */ jsx("h2", { className: "ctb-title", children: data.heading }) : null,
         data.text ? /* @__PURE__ */ jsx("p", { className: "ctb-text", children: data.text }) : null,
         /* @__PURE__ */ jsxs("div", { className: "ctb-actions", children: [
@@ -3578,9 +3584,22 @@ function CtaBanner({ id, data }) {
             /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" })
           ] }) : null,
           showWork ? /* @__PURE__ */ jsx(SmartLink, { to: "/portfolio", className: "ft-btn ft-btn-ghost", children: "View our work" }) : null
-        ] })
+        ] }),
+        quick.length ? /* @__PURE__ */ jsx("ul", { className: "ctb-quick", children: quick.map(([to, label]) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(SmartLink, { to, children: [
+          label,
+          /* @__PURE__ */ jsx(ArrowUpRight, { size: 15, "aria-hidden": "true" })
+        ] }) }, to)) }) : null
       ] }),
-      /* @__PURE__ */ jsx("figure", { className: "ctb-photo", children: /* @__PURE__ */ jsx(Picture, { media, alt: data.image.alt || media.alt, sizes: "(min-width: 48rem) 44vw, 92vw" }) })
+      /* @__PURE__ */ jsxs("figure", { className: "ctb-photo", children: [
+        /* @__PURE__ */ jsx("div", { className: "ctb-photo-frame", children: /* @__PURE__ */ jsx(Picture, { media, alt: data.image.alt || media.alt, sizes: "(min-width: 48rem) 44vw, 92vw" }) }),
+        /* @__PURE__ */ jsxs("figcaption", { className: "ctb-chip", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx("span", { className: "ctb-chip-icon", children: /* @__PURE__ */ jsx(MessageCircle, { size: 16 }) }),
+          /* @__PURE__ */ jsxs("span", { children: [
+            /* @__PURE__ */ jsx("b", { children: "Design · Development · Automation" }),
+            /* @__PURE__ */ jsx("small", { children: "One team, from first idea to launch" })
+          ] })
+        ] })
+      ] })
     ] }) }) });
   }
   return /* @__PURE__ */ jsx("section", { id, "data-cta-banner": "", className: "page-container py-8", children: /* @__PURE__ */ jsxs(

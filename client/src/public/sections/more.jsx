@@ -4,7 +4,7 @@ import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
 import { useId, useRef, useState } from 'react';
 
-import { ArrowRight, ChevronRight, Mail, MapPin, Minus, Phone, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight, Mail, MapPin, MessageCircle, Minus, Phone, Plus } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from '../ui/Icon.jsx';
 import { SocialLogo } from '../ui/BrandLogo.jsx';
@@ -411,11 +411,16 @@ export function CtaBanner({ id, data }) {
   if (media) {
     // Closing card: the last section on the page, overlapping the top of the footer.
     const showWork = isPublicLink(site, '/portfolio') && data.cta?.url !== '/portfolio';
+    // Quick routes to the two free offers, when those pages are public and not already the main button.
+    const quick = [['/free-consultation', 'Free consultation'], ['/free-website-audit', 'Free website audit']]
+      .filter(([to]) => isPublicLink(site, to) && data.cta?.url !== to);
     return (
       <section id={id} data-cta-banner="" className="ctb">
         <div className="page-container">
           <div className="ctb-card">
-            <div>
+            <span className="ctb-glow" aria-hidden="true" />
+            <div className="ctb-copy">
+              <p className="ctb-kicker"><i aria-hidden="true" />Start a project</p>
               {data.heading ? <h2 className="ctb-title">{data.heading}</h2> : null}
               {data.text ? <p className="ctb-text">{data.text}</p> : null}
               <div className="ctb-actions">
@@ -424,9 +429,20 @@ export function CtaBanner({ id, data }) {
                 ) : null}
                 {showWork ? <SmartLink to="/portfolio" className="ft-btn ft-btn-ghost">View our work</SmartLink> : null}
               </div>
+              {quick.length ? (
+                <ul className="ctb-quick">
+                  {quick.map(([to, label]) => <li key={to}><SmartLink to={to}>{label}<ArrowUpRight size={15} aria-hidden="true" /></SmartLink></li>)}
+                </ul>
+              ) : null}
             </div>
             <figure className="ctb-photo">
-              <Picture media={media} alt={data.image.alt || media.alt} sizes="(min-width: 48rem) 44vw, 92vw" />
+              <div className="ctb-photo-frame">
+                <Picture media={media} alt={data.image.alt || media.alt} sizes="(min-width: 48rem) 44vw, 92vw" />
+              </div>
+              <figcaption className="ctb-chip" aria-hidden="true">
+                <span className="ctb-chip-icon"><MessageCircle size={16} /></span>
+                <span><b>Design · Development · Automation</b><small>One team, from first idea to launch</small></span>
+              </figcaption>
             </figure>
           </div>
         </div>

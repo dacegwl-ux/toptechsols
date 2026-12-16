@@ -26,7 +26,7 @@
 .ar-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 2rem; }
 .ar-pg { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; padding: 0 .9rem; border: 1px solid #d3e0ee; border-radius: 999px; background: #fff; color: #13284a; font-weight: 750; cursor: pointer; transition: background .25s ease, border-color .25s ease, color .25s ease; }
 .ar-pg:hover:not(:disabled):not(.is-current) { border-color: #1565c0; background: #eef5fd; }
-.ar-pg.is-current { min-width: 4rem; border-color: #0d2946; background: #0d2946; color: #fff; box-shadow: inset 0 -3px 0 #e5484d; }
+.ar-pg.is-current { min-width: 4rem; border-color: #0d2946; background: #0d2946; color: #fff; }
 .ar-pg:disabled { opacity: .4; cursor: default; }
 .ar-pg:focus-visible { outline: 3px solid #1565c0; outline-offset: 2px; }
 @media (max-width: 64rem) { .ar-grid-4, .ar-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
