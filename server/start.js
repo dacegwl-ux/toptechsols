@@ -9,28 +9,39 @@
 process.env.NODE_ENV ||= 'production';
 process.env.HOST ||= '0.0.0.0';
 
-const { logger } = await import('./src/lib/logger.js');
+// No top-level await: Hostinger's LiteSpeed runner (lsnode.js) loads this file with require(),
+// which Node refuses for modules that use top-level await (ERR_REQUIRE_ASYNC_MODULE).
+let logger = console;
 
-// Start listening first: some hosts (Hostinger) require listen() within a few seconds of start-up.
-await import('./src/index.js');
+async function main() {
+  logger = (await import('./src/lib/logger.js')).logger;
 
-// Then bring the database up to date. Until this finishes (about 15 s on the very first start,
-// under 1 s afterwards) pages may briefly show an error; the cache is cleared when it completes.
-try {
-  const { migrate } = await import('./src/cli/migrate.js');
-  const { seed } = await import('./src/cli/seed.js');
-  await migrate({ log: (message) => logger.info('migrate', { message }) });
-  const { queryOne } = await import('./src/db.js');
-  const existingManaged = await queryOne("SELECT name FROM content_upgrades WHERE name='2026-12-managed-redesign-and-blog-schedule-v1'");
-  if (!existingManaged && !(await queryOne("SELECT id FROM pages WHERE slug='home'"))) await seed({ log: (message) => logger.info('seed', { message }) });
-  const { runUpgrades } = await import('./src/cli/upgrades.js');
-  await runUpgrades({ log: (message) => logger.info('upgrade', { message }) });
-  await ensureInitialAdmin();
-  (await import('./src/lib/cache.js')).cache.invalidate();
-  logger.info('startup_complete');
-} catch (err) {
-  logger.error('startup_failed', { message: err.message, code: err.code });
+  // Start listening first: some hosts (Hostinger) require listen() within a few seconds of start-up.
+  await import('./src/index.js');
+
+  // Then bring the database up to date. Until this finishes (about 15 s on the very first start,
+  // under 1 s afterwards) pages may briefly show an error; the cache is cleared when it completes.
+  try {
+    const { migrate } = await import('./src/cli/migrate.js');
+    const { seed } = await import('./src/cli/seed.js');
+    await migrate({ log: (message) => logger.info('migrate', { message }) });
+    const { queryOne } = await import('./src/db.js');
+    const existingManaged = await queryOne("SELECT name FROM content_upgrades WHERE name='2026-12-managed-redesign-and-blog-schedule-v1'");
+    if (!existingManaged && !(await queryOne("SELECT id FROM pages WHERE slug='home'"))) await seed({ log: (message) => logger.info('seed', { message }) });
+    const { runUpgrades } = await import('./src/cli/upgrades.js');
+    await runUpgrades({ log: (message) => logger.info('upgrade', { message }) });
+    await ensureInitialAdmin();
+    (await import('./src/lib/cache.js')).cache.invalidate();
+    logger.info('startup_complete');
+  } catch (err) {
+    logger.error('startup_failed', { message: err.message, code: err.code });
+  }
 }
+
+main().catch((err) => {
+  console.error('startup_crashed', err);
+  process.exitCode = 1;
+});
 
 async function ensureInitialAdmin() {
   const { query, queryOne } = await import('./src/db.js');
