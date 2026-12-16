@@ -1438,10 +1438,44 @@ const SERVICE_ICONS = {
   "saas-development": '<path class="ly ly1 f2" d="M32 8 56 20 32 32 8 20z"/><path class="ly ly1" d="M32 8 56 20 32 32 8 20z"/><path class="ly ly2" d="m8 32 24 12 24-12"/><path class="ly ly3 a" d="m8 44 24 12 24-12"/>',
   "mvp-development": '<g class="rk"><path d="M32 5c8 6 12 15 12 26v13H20V31c0-11 4-20 12-26z"/><circle class="f" cx="32" cy="25" r="5"/><path d="m20 35-8 8v7l8-4M44 35l8 8v7l-8-4"/><path class="rk-fl fa" d="M26 46h12l-3 11h-6z"/></g>'
 };
+const LAYER_ASPECT = 1600 / 960;
+const SERVICE_IMAGE_LAYERS = {
+  "ai-automation": [58.85, 8.88, 7.29, 55.31, 73.22, 75.78, -1.07, -1.02],
+  "cloud-devops": [59.69, 10.12, 11.46, 55.31, 72.59, 74.11, -1.04, -0.87],
+  "social-media-management": [43.96, 7.94, 18.96, 70.19, 81.12, 62.5, -0.66, -1.11],
+  "custom-software-development": [51.77, 10.62, 13.54, 56.38, 72.88, 69.11, -0.99, -1.04],
+  "digital-marketing": [26.25, 8.38, 34.58, 71.88, 81.75, 45.83, -0.59, -1.18],
+  "ecommerce-development": [34.38, 9, 11.46, 68.75, 79.88, 61.46, -0.67, -1.62],
+  "facebook-ads": [54.17, 11.25, 15.42, 56.56, 72.66, 69.38, -0.97, -0.91],
+  "services-find-the-right-service": [29.69, 14.37, 13.54, 53.62, 69.62, 58.07, -0.96, -1.7],
+  "instagram-ads": [36.15, 4.5, 27.08, 71.75, 83.62, 54.53, -0.71, -1.1],
+  "it-consulting-support": [57.29, 5.62, 10.21, 65.31, 79.84, 73.54, -0.87, -0.97],
+  "mobile-app-development": [5.21, 34.06, 5.42, 33.88, 49.91, 49.9, -0.96, -2.68],
+  "mvp-development": [34.9, 11.06, 28.44, 67.94, 78.44, 53.23, -0.63, -1.1],
+  "reels-production": [26.04, 6.12, 31.04, 73.44, 83.66, 47.5, -0.61, -1.29],
+  "saas-development": [47.6, 40.94, 14.79, 42.69, 50.88, 66.41, -0.49, -1.13],
+  "seo-services": [57.29, 8.25, 10.21, 59.88, 75.81, 73.54, -0.96, -0.97],
+  "web-application-development": [26.56, 8.12, 14.79, 72.19, 82.03, 55.89, -0.59, -1.76]
+};
+function imageLayer(key, media) {
+  const box = SERVICE_IMAGE_LAYERS[key];
+  if (!box || !media?.width || !media?.height) return null;
+  if (Math.abs(media.width / media.height - LAYER_ASPECT) > 0.02) return null;
+  const [t2, r, b, l, ox, oy, tx, ty] = box;
+  return {
+    clip: `inset(${t2}% ${r}% ${b}% ${l}% round 1.75% / 2.9%)`,
+    origin: `${ox}% ${oy}%`,
+    shift: `translate(${tx}%, ${ty}%)`
+  };
+}
 const TILES = Array.from({ length: 12 }, (_, i) => i);
-function MorphPhoto({ media, alt }) {
-  return /* @__PURE__ */ jsx("span", { className: "tsm-photo", children: /* @__PURE__ */ jsxs("span", { className: "tsm-media", children: [
-    /* @__PURE__ */ jsx(Picture, { media, alt, sizes: "(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" }),
+function MorphPhoto({ media, alt, layerKey }) {
+  const layer = imageLayer(layerKey, media);
+  return /* @__PURE__ */ jsx("span", { className: `tsm-photo${layer ? " is-layered" : ""}`, children: /* @__PURE__ */ jsxs("span", { className: "tsm-media", children: [
+    /* @__PURE__ */ jsxs("span", { className: "tsm-fit", style: layer ? { "--ar": `${media.width} / ${media.height}` } : void 0, children: [
+      /* @__PURE__ */ jsx(Picture, { media, alt, sizes: "(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" }),
+      layer && /* @__PURE__ */ jsx("span", { className: "tsm-lift", "aria-hidden": "true", style: { "--clip": layer.clip, "--origin": layer.origin, "--shift": layer.shift }, children: /* @__PURE__ */ jsx("img", { src: media.url, alt: "", width: media.width, height: media.height, loading: "lazy", decoding: "async" }) })
+    ] }),
     /* @__PURE__ */ jsx("span", { className: "tsm-tiles", "aria-hidden": "true", children: TILES.map((i) => /* @__PURE__ */ jsx("span", { style: { "--w": i % 4 + Math.floor(i / 4) } }, i)) })
   ] }) });
 }
@@ -1478,7 +1512,7 @@ function ServiceMorphCard({ service, index = 0 }) {
   return /* @__PURE__ */ jsxs(MorphShell, { to: `/services/${service.slug}`, tone: index % 3 === 1 ? "blue" : "navy", className: image2 ? "has-image" : "", children: [
     /* @__PURE__ */ jsxs("span", { className: "tsm-frame", children: [
       /* @__PURE__ */ jsx(ServiceIcon, { slug: service.slug, topic: `${service.slug} ${service.title} ${service.icon || ""}` }),
-      image2 && /* @__PURE__ */ jsx(MorphPhoto, { media: image2, alt: service.imageAlt || image2.alt || "" })
+      image2 && /* @__PURE__ */ jsx(MorphPhoto, { media: image2, alt: service.imageAlt || image2.alt || "", layerKey: service.slug })
     ] }),
     /* @__PURE__ */ jsxs("span", { className: "tsm-body", children: [
       /* @__PURE__ */ jsx("span", { className: "tsm-tag", children: serviceGroup(service) }),
@@ -1498,7 +1532,7 @@ function ServiceHelpCard({ index = 0 }) {
   return /* @__PURE__ */ jsxs(MorphShell, { to: "/contact", tone: index % 3 === 1 ? "blue" : "navy", className: `tsm-help${image2 ? " has-image" : ""}`, children: [
     /* @__PURE__ */ jsxs("span", { className: "tsm-frame", children: [
       /* @__PURE__ */ jsx(MessageCircle, { className: "tsm-icon tsm-icon-lucide", strokeWidth: 1.6, "aria-hidden": "true" }),
-      image2 && /* @__PURE__ */ jsx(MorphPhoto, { media: image2, alt: "" })
+      image2 && /* @__PURE__ */ jsx(MorphPhoto, { media: image2, alt: "", layerKey: HELP_CARD_SLOT })
     ] }),
     /* @__PURE__ */ jsxs("span", { className: "tsm-body", children: [
       /* @__PURE__ */ jsx("span", { className: "tsm-tag", children: "Not sure?" }),

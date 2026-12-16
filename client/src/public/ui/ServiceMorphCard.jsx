@@ -6,14 +6,25 @@ import { useCardImage } from '../site.jsx';
 import { SmartLink } from './SmartLink.jsx';
 import { Picture } from './Picture.jsx';
 import { SERVICE_ICONS } from './serviceIcons.js';
+import { imageLayer } from './serviceImageLayers.js';
+import '../sections/service-morph.css';
 
 // Photo with a 4 × 3 grid of light tiles over it; on hover the tiles ripple across the picture.
+// For the owner's 1600 × 960 illustrations, the floating card is also lifted off the picture.
 const TILES = Array.from({ length: 12 }, (_, i) => i);
-function MorphPhoto({ media, alt }) {
+function MorphPhoto({ media, alt, layerKey }) {
+  const layer = imageLayer(layerKey, media);
   return (
-    <span className="tsm-photo">
+    <span className={`tsm-photo${layer ? ' is-layered' : ''}`}>
       <span className="tsm-media">
-        <Picture media={media} alt={alt} sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" />
+        <span className="tsm-fit" style={layer ? { '--ar': `${media.width} / ${media.height}` } : undefined}>
+          <Picture media={media} alt={alt} sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" />
+          {layer && (
+            <span className="tsm-lift" aria-hidden="true" style={{ '--clip': layer.clip, '--origin': layer.origin, '--shift': layer.shift }}>
+              <img src={media.url} alt="" width={media.width} height={media.height} loading="lazy" decoding="async" />
+            </span>
+          )}
+        </span>
         <span className="tsm-tiles" aria-hidden="true">
           {TILES.map((i) => <span key={i} style={{ '--w': (i % 4) + Math.floor(i / 4) }} />)}
         </span>
@@ -21,7 +32,6 @@ function MorphPhoto({ media, alt }) {
     </span>
   );
 }
-import '../sections/service-morph.css';
 
 // Icon for services added later in the admin: pick by topic.
 const ICON_FOR_ART = { software: 'custom-software-development', web: 'web-application-development', mobile: 'mobile-app-development', cloud: 'cloud-devops', ai: 'ai-automation', consult: 'it-consulting-support', store: 'ecommerce-development', seo: 'seo-services', audit: 'seo-services', marketing: 'digital-marketing' };
@@ -69,7 +79,7 @@ export function ServiceMorphCard({ service, index = 0 }) {
     <MorphShell to={`/services/${service.slug}`} tone={index % 3 === 1 ? 'blue' : 'navy'} className={image ? 'has-image' : ''}>
       <span className="tsm-frame">
         <ServiceIcon slug={service.slug} topic={`${service.slug} ${service.title} ${service.icon || ''}`} />
-        {image && <MorphPhoto media={image} alt={service.imageAlt || image.alt || ''} />}
+        {image && <MorphPhoto media={image} alt={service.imageAlt || image.alt || ''} layerKey={service.slug} />}
       </span>
       <span className="tsm-body">
         <span className="tsm-tag">{serviceGroup(service)}</span>
@@ -91,7 +101,7 @@ export function ServiceHelpCard({ index = 0 }) {
     <MorphShell to="/contact" tone={index % 3 === 1 ? 'blue' : 'navy'} className={`tsm-help${image ? ' has-image' : ''}`}>
       <span className="tsm-frame">
         <MessageCircle className="tsm-icon tsm-icon-lucide" strokeWidth={1.6} aria-hidden="true" />
-        {image && <MorphPhoto media={image} alt="" />}
+        {image && <MorphPhoto media={image} alt="" layerKey={HELP_CARD_SLOT} />}
       </span>
       <span className="tsm-body">
         <span className="tsm-tag">Not sure?</span>
