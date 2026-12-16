@@ -1,5 +1,4 @@
 import { ChallengeCards } from './ChallengeCards.jsx';
-import { CardSymbol, challengeSymbol } from '../ui/CardSymbol.jsx';
 import { CardThumbnail } from '../ui/CardThumbnail.jsx';
 import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
@@ -405,24 +404,29 @@ export function ImageText({ id, data }) {
 }
 
 export function CtaBanner({ id, data }) {
+  const site = useSite();
   if (!data.heading && !data.text) return null;
   const media = data.image?.media;
   if (media) {
+    // Closing card: the last section on the page, overlapping the top of the footer.
+    const showWork = isPublicLink(site, '/portfolio') && data.cta?.url !== '/portfolio';
     return (
-      <section id={id} data-cta-banner="" className="band band-dark mt-8 py-12 lg:py-16">
-        <div className="page-container grid items-center gap-8 md:grid-cols-2 lg:gap-12">
-          <div>
-            {data.heading ? <h2 className="section-title">{data.heading}</h2> : null}
-            {data.text ? <p className="mt-3 max-w-xl text-[1.0625rem] text-white/90">{data.text}</p> : null}
-            {data.cta?.label && data.cta?.url ? (
-              <SmartLink to={data.cta.url} className="btn btn-primary mt-6">
-                {data.cta.label}
-                <ArrowRight size={18} className="arrow-shift" aria-hidden="true" />
-              </SmartLink>
-            ) : null}
-          </div>
-          <div className="overflow-hidden rounded-2xl shadow-[0_12px_28px_rgb(0_0_0/25%)]">
-            <Picture media={media} alt={data.image.alt || media.alt} sizes="(min-width: 48rem) 46vw, 92vw" imgClassName="aspect-[1.65] w-full object-cover" />
+      <section id={id} data-cta-banner="" className="ctb">
+        <div className="page-container">
+          <div className="ctb-card">
+            <div>
+              {data.heading ? <h2 className="ctb-title">{data.heading}</h2> : null}
+              {data.text ? <p className="ctb-text">{data.text}</p> : null}
+              <div className="ctb-actions">
+                {data.cta?.label && data.cta?.url ? (
+                  <SmartLink to={data.cta.url} className="ft-btn ft-btn-light">{data.cta.label}<ArrowRight size={18} aria-hidden="true" /></SmartLink>
+                ) : null}
+                {showWork ? <SmartLink to="/portfolio" className="ft-btn ft-btn-ghost">View our work</SmartLink> : null}
+              </div>
+            </div>
+            <figure className="ctb-photo">
+              <Picture media={media} alt={data.image.alt || media.alt} sizes="(min-width: 48rem) 44vw, 92vw" />
+            </figure>
           </div>
         </div>
       </section>
