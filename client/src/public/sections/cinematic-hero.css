@@ -10,3 +10,6 @@
 
 /* v44: no on-screen subtitles in the site hero (voices still play when sound is on) */
 .tth-hero .tth-subtitle { display: none !important; }
+
+/* v69: the hero lines up with every other section (same width as .page-container) */
+.tts-cine-hero .tth-hero__inner { width: min(92%, 80rem); padding-inline: 0; }

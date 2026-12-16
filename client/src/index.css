@@ -2264,3 +2264,5 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 @keyframes ttsWaPulse { 0% { box-shadow:0 0 0 0 rgb(37 211 102 / 45%); } 70%,100% { box-shadow:0 0 0 14px rgb(37 211 102 / 0%); } }
 @media (max-width:48rem) { .tts-public .tts-whatsapp { right:max(14px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom)); width:56px; height:56px; min-width:0; padding:0; justify-content:center; } .tts-public .tts-whatsapp > span { display:none; } }
 @media (prefers-reduced-motion:reduce) { .tts-public .tts-whatsapp::after { animation:none; } }
+/* v69: on wide screens the header lines up with the page content too */
+@media (min-width:64rem) { .tts-public .site-header > .page-container { width:min(92%,80rem); } }
