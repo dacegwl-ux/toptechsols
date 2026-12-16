@@ -1,0 +1,9 @@
+node_modules
+client/dist
+storage
+test-results
+playwright-report
+package-lock.json
+coverage
+*.md
+database/migrations

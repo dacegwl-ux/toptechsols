@@ -1,0 +1,15 @@
+import { SOLUTION_SERVICE_SLUGS, servicePath } from './serviceArchitecture.js';
+// Brand-led navigation categories. Existing published service records take precedence
+// over these illustrative overviews; no CMS records are overwritten or fabricated.
+export const SOLUTIONS = [
+  { slug: 'custom-software', title: 'Custom Software Development', summary: 'ERP, CRM and management systems built around your operations.', icon: 'layers', art: 'software', tone: 0, matches: ['custom-software-development'], items: ['ERP and CRM workflows', 'Inventory and stock control', 'Business administration portals', 'API integration and reporting'] },
+  { slug: 'web-applications', title: 'Website & Web Applications', summary: 'Responsive websites and web apps that connect customers with your business.', icon: 'monitor-code', art: 'web', tone: 1, matches: ['web-application-development'], items: ['Corporate websites', 'Customer portals', 'Responsive web applications', 'Content management'] },
+  { slug: 'mobile-apps', title: 'Mobile Application Development', summary: 'Connected mobile experiences for Android and iOS.', icon: 'smartphone', art: 'mobile', tone: 2, matches: ['mobile-app-development'], items: ['Mobile interfaces', 'User authentication', 'API integration', 'Device testing'] },
+  { slug: 'ai-automation', title: 'AI & Business Automation', summary: 'Connect workflows and reduce repetitive work with useful AI integrations.', icon: 'sparkles', art: 'ai', tone: 3, matches: ['ai-automation'], items: ['Workflow automation', 'AI assistant planning', 'Data processing', 'Human review and controls'] },
+  { slug: 'ecommerce', title: 'E-commerce Solutions', summary: 'Create an online store with an intuitive purchasing journey.', icon: 'shopping-cart', art: 'store', tone: 4, matches: ['ecommerce-development'], items: ['Product catalog', 'Cart and checkout', 'Order management', 'Payment integration planning'] },
+  { slug: 'seo-performance', title: 'SEO & Website Performance', summary: 'Improve discoverability and identify technical performance opportunities.', icon: 'search', art: 'seo', tone: 5, matches: ['seo-services'], items: ['Technical SEO', 'Page speed and mobile usability', 'Search Console guidance', 'Prioritized website audit'] },
+  { slug: 'cloud-devops', title: 'Cloud & DevOps', summary: 'Plan reliable application deployment, hosting and maintenance.', icon: 'globe', art: 'cloud', tone: 6, matches: ['cloud-devops'], items: ['Deployment pipelines', 'Cloud infrastructure', 'Monitoring', 'Backups and recovery'] },
+  { slug: 'digital-marketing', title: 'Digital Marketing', summary: 'Plan campaigns and measure how visitors engage with your business.', icon: 'target', art: 'marketing', tone: 7, matches: ['digital-marketing'], items: ['Campaign planning', 'Landing pages', 'Social media advertising', 'Analytics and conversion measurement'] },
+];
+export const solutionPath = solution => servicePath(SOLUTION_SERVICE_SLUGS[solution.slug]);
+export const findSolution = slug => SOLUTIONS.find(s => s.slug === slug);

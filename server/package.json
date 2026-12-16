@@ -1,0 +1,37 @@
+{
+  "name": "@sikandar/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=../shared src/index.js",
+    "start": "NODE_ENV=production node src/index.js",
+    "migrate": "node src/cli/migrate.js up",
+    "migrate:status": "node src/cli/migrate.js status",
+    "seed": "node src/cli/seed.js",
+    "create-admin": "node src/cli/create-admin.js",
+    "backup": "node src/cli/backup.js",
+    "restore": "node src/cli/restore.js",
+    "retention": "node src/cli/retention.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.4",
+    "file-type": "^22.3.0",
+    "hash-wasm": "^4.13.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.5.0",
+    "sanitize-html": "^2.18.2",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0",
+    "vitest": "^2.1.0"
+  }
+}

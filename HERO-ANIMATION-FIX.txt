@@ -1,0 +1,9 @@
+Hero icon animation fix
+
+Deploy this updated project using your usual build and deployment process. For a manual patch replace client/src/public/pages/HeroTechIcons.jsx and client/src/index.css.
+
+The icon placement and animated movement now use separate SVG groups. Icons rise from behind a monitor-edge mask, then the three connecting lines draw in sequence. The overlay follows the hero image crop on desktop and mobile. Animation starts after the image loads and plays once on page mount; reload to replay. Reduced-motion users see the completed static arrangement.
+
+Keep your current clean hero image selected in admin. No new image upload is needed for the screenshot shown. Images containing baked-in icons will produce duplicates. This overlay is positioned for the current monitor photograph, not arbitrary replacement artwork.
+
+Validation: JSX syntax and icon transform regression checks passed; ZIP integrity checked. Browser visual verification was not available in this workspace.

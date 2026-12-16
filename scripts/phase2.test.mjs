@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {priceLabel,validPriceRange,serviceCardFields,artFor,artDescriptions,readFaqItems} from '../shared/serviceCards.js';
+test('unapproved prices never exposed',()=>{const row={price_min:'25',price_max:'49',show_price:0};const pub=serviceCardFields(row);assert.equal(pub.priceMin,null);assert.equal(pub.priceMax,null);assert.equal(priceLabel(pub),'Custom quote');assert.equal(serviceCardFields(row,{admin:true}).priceMin,25)});
+test('approved valid price formatted with currency and unit',()=>assert.equal(priceLabel(serviceCardFields({price_min:'25.50',price_max:'49',show_price:1,currency:'USD',price_unit:'hour'})),'USD 25.5–49 / hour'));
+test('invalid ranges fail closed',()=>{for(const [min,max] of [[0,25],[50,25],[null,50],[NaN,50],[1,Infinity]])assert.equal(validPriceRange(min,max),false);assert.equal(priceLabel({showPrice:true,priceMin:50,priceMax:25,currency:'USD',priceUnit:'hour'}),'Custom quote')});
+test('FAQ drafts and internal keyword data stay private',()=>{const r={focus_keyword:'secret',secondary_keywords:'secret',faq_items:JSON.stringify([{question:'Q?',answer:'A',status:'draft'},{question:'Q2?',answer:'B',status:'published'}])};assert.equal(serviceCardFields(r).faqItems.length,1);assert.equal(serviceCardFields(r).focusKeyword,undefined);assert.equal(serviceCardFields(r,{admin:true}).faqItems.length,2)});
+test('malformed FAQ data is safe',()=>{assert.deepEqual(readFaqItems('bad'),[]);assert.deepEqual(readFaqItems('[null,{},3]'),[])});
+test('thumbnail assets exist and have descriptions',()=>{for(const key of Object.keys(artDescriptions))assert.ok(existsSync(new URL(`../client/public/tts/${key}.svg`,import.meta.url)));assert.equal(artFor('My website is slow and outdated'),'audit');assert.equal(artFor('My processes are inefficient'),'ai');assert.equal(artFor('Facebook ads'),'marketing')});

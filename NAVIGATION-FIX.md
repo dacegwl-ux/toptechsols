@@ -1,0 +1,9 @@
+# Navigation correction
+
+This update builds on TopTechSolutions-CMS-Scheduling-Updated.zip. The `/services` and `/solutions` routes are different pages. If both header entries are labelled Solutions, the one-time content upgrade `2026-12-distinct-header-solutions-services-v1` renames `/services` to Services, without altering any URLs, visibility flags or ordering. The frontend has a narrow fallback for the legacy duplicate labels. Custom labels other than that collision are preserved.
+
+Desktop: hovering over any configured dropdown parent (including the label and arrow) opens it; moving into the dropdown retains it. The arrow is an accessible disclosure button and the main label is a link. Escape dismisses the menu, and focus is returned to its button when appropriate. Touch/mobile: tap to expand. Only public destinations appear; the Services submenu also lists published service detail pages. The existing CMS-controlled Packages visibility and blog scheduling are unchanged.
+
+Deploy the updated project over your existing source, retaining your `.env`, database and uploads. Run `npm ci`, `npm run build`, then restart the application (`npm start`). Normal production startup runs the one-time upgrade. You can also run `npm run cms:upgrade` against the existing database after backing it up. No reseed or reset is needed. The label can be checked in Admin > Navigation & footer.
+
+Verification: `node --test scripts/header-navigation.test.mjs scripts/cms-checks.test.mjs` (9 passing tests); `node scripts/check-redesign.mjs` (passed); Header.jsx syntax validation and JS syntax checks (passed). Browser test: `npx playwright test e2e/header-navigation.spec.js` using the project's configured isolated test database. Browser and production build were not executed here because dependencies and MariaDB are unavailable.

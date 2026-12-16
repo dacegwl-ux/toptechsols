@@ -1,0 +1,38 @@
+PHASE 1 — Complete changed-file manifest
+
+Baseline: TopTechSolutions-CMS-Navigation-Fixed.zip
+
+NEW     PHASE-1-README.md
+UPDATED client/src/admin/components/CollectionManager.jsx
+UPDATED client/src/admin/pages/Collections.jsx
+UPDATED client/src/admin/pages/Pages.jsx
+UPDATED client/src/public/PublicApp.jsx
+UPDATED client/src/public/layout/Header.jsx
+UPDATED client/src/public/pages/views.jsx
+NEW     client/src/public/ui/RelatedContent.jsx
+UPDATED client/src/public/ui/SmartLink.jsx
+UPDATED client/src/public/ui/SolutionGrid.jsx
+NEW     database/migrations/011_service_architecture.sql
+UPDATED scripts/check-redesign.mjs
+UPDATED scripts/cms-checks.test.mjs
+NEW     scripts/phase1.test.mjs
+NEW     scripts/verify-phase1.mjs
+NEW     server/src/cli/phase1-check.js
+NEW     server/src/cli/service-architecture.js
+UPDATED server/src/cli/upgrades.js
+UPDATED server/src/lib/sanitize.js
+UPDATED server/src/routes/admin/collections.js
+UPDATED server/src/routes/public.js
+UPDATED server/src/services/content.js
+UPDATED server/src/services/seo.js
+UPDATED server/src/ssr.js
+UPDATED server/tests/public.test.js
+UPDATED shared/publicVisibility.js
+UPDATED shared/routes.js
+UPDATED shared/sections.js
+UPDATED shared/seo.js
+NEW     shared/serviceArchitecture.js
+UPDATED shared/solutionCatalog.js
+NEW     PHASE-1-MANIFEST.txt
+
+No original files deleted.

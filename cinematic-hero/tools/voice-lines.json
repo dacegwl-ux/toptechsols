@@ -1,0 +1,13 @@
+[
+ ["l01","agent",0.6,"Hi, welcome to TopTechSolutions! How can we help you today?"],
+ ["l02","client",5.1,"Well, customers keep asking for our website, and we don’t have one. We’re losing sales to competitors online."],
+ ["l03","agent",11.8,"Let’s get you online. Tell us your goals, and who your customers are."],
+ ["l04","client",16.2,"I want people to see what we offer, trust us, and contact us easily."],
+ ["l05","client",20.8,"So, what will the website include?"],
+ ["l06","agent",22.95,"A fast front end, a secure back end and database, and an admin panel you control."],
+ ["l07","agent",31.2,"Your pages are built. Now we’re connecting your back end."],
+ ["l08","agent",35.1,"Every page is tested for speed, mobile, forms, and security."],
+ ["l09","agent",40.4,"Your website is live! Customers can find you, and contact you, day or night."],
+ ["l10","client",46.0,"Wow. This is exactly what my business needed. Thank you!"],
+ ["l11","agent",50.7,"Your success is our success."]
+]

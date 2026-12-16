@@ -1,0 +1,13 @@
+PHASE-5-MANIFEST.txt
+PHASE-5-README.md
+PHASE-5-TESTS.txt
+client/src/admin/components/KeywordManager.jsx
+scripts/phase5.test.mjs
+server/src/cli/keyword-map.js
+server/src/cli/phase5-check.js
+server/src/cli/upgrades.js
+server/src/routes/admin/drafts.js
+server/src/services/keywordInventory.js
+server/tests/keyword-map.test.js
+shared/keywordMap.js
+shared/serviceEditorial.js

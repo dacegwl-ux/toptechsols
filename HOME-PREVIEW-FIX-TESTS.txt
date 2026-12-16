@@ -1,0 +1,340 @@
+TAP version 13
+# Subtest: one live article and a two-day publishing cadence
+ok 1 - one live article and a two-day publishing cadence
+  ---
+  duration_ms: 2.921572
+  type: 'test'
+  ...
+# Subtest: disabled Packages links are excluded including legacy home anchor
+ok 2 - disabled Packages links are excluded including legacy home anchor
+  ---
+  duration_ms: 0.704068
+  type: 'test'
+  ...
+# Subtest: managed solution routes map to canonical paths
+ok 3 - managed solution routes map to canonical paths
+  ---
+  duration_ms: 0.854855
+  type: 'test'
+  ...
+# Subtest: approved theme is accessible and valid edits change the theme variables
+ok 4 - approved theme is accessible and valid edits change the theme variables
+  ---
+  duration_ms: 0.679832
+  type: 'test'
+  ...
+# Subtest: publishing privileges exclude leads-only accounts
+ok 5 - publishing privileges exclude leads-only accounts
+  ---
+  duration_ms: 0.163025
+  type: 'test'
+  ...
+# Subtest: legacy duplicate Solutions is corrected without changing URLs or order
+ok 6 - legacy duplicate Solutions is corrected without changing URLs or order
+  ---
+  duration_ms: 1.682941
+  type: 'test'
+  ...
+# Subtest: custom labels and standalone Solutions labels remain unchanged
+ok 7 - custom labels and standalone Solutions labels remain unchanged
+  ---
+  duration_ms: 0.130597
+  type: 'test'
+  ...
+# Subtest: the case-insensitive legacy collision is repaired
+ok 8 - the case-insensitive legacy collision is repaired
+  ---
+  duration_ms: 0.096816
+  type: 'test'
+  ...
+# Subtest: disabled destinations remain absent
+ok 9 - disabled destinations remain absent
+  ---
+  duration_ms: 0.619381
+  type: 'test'
+  ...
+# Subtest: hide redundant exact starter without mutating original or other sections
+ok 10 - hide redundant exact starter without mutating original or other sections
+  ---
+  duration_ms: 2.168871
+  type: 'test'
+  ...
+# Subtest: preserve customized starter and custom images and additional cards
+ok 11 - preserve customized starter and custom images and additional cards
+  ---
+  duration_ms: 0.599862
+  type: 'test'
+  ...
+# Subtest: keep preview when the main grid is absent or hidden
+ok 12 - keep preview when the main grid is absent or hidden
+  ---
+  duration_ms: 0.182484
+  type: 'test'
+  ...
+# Subtest: all nine aliases map to one final service route, preserving query/fragment
+ok 13 - all nine aliases map to one final service route, preserving query/fragment
+  ---
+  duration_ms: 2.106567
+  type: 'test'
+  ...
+# Subtest: every solution card points straight to its canonical service
+ok 14 - every solution card points straight to its canonical service
+  ---
+  duration_ms: 1.445403
+  type: 'test'
+  ...
+# Subtest: upgrade inserts only missing aliases, corrects the known old ecommerce redirect and is idempotent
+ok 15 - upgrade inserts only missing aliases, corrects the known old ecommerce redirect and is idempotent
+  ---
+  duration_ms: 1.507907
+  type: 'test'
+  ...
+# Subtest: administrator redirect conflicts or disabled redirects are not silently overwritten
+ok 16 - administrator redirect conflicts or disabled redirects are not silently overwritten
+  ---
+  duration_ms: 0.840994
+  type: 'test'
+  ...
+# Subtest: redirect preflight rejects conflicting destinations and existing cycles
+ok 17 - redirect preflight rejects conflicting destinations and existing cycles
+  ---
+  duration_ms: 0.286982
+  type: 'test'
+  ...
+# Subtest: existing chains flatten directly, preserve temporary semantics and refuse loops
+ok 18 - existing chains flatten directly, preserve temporary semantics and refuse loops
+  ---
+  duration_ms: 0.548415
+  type: 'test'
+  ...
+# Subtest: same-origin absolute links are canonicalized, external destinations stay unchanged
+ok 19 - same-origin absolute links are canonicalized, external destinations stay unchanged
+  ---
+  duration_ms: 0.278148
+  type: 'test'
+  ...
+# Subtest: only published services remain visible through aliases, navbar keeps first configured destination
+ok 20 - only published services remain visible through aliases, navbar keeps first configured destination
+  ---
+  duration_ms: 0.399711
+  type: 'test'
+  ...
+# Subtest: marketing parent appears in the visible breadcrumb model and structured data
+ok 21 - marketing parent appears in the visible breadcrumb model and structured data
+  ---
+  duration_ms: 1.300805
+  type: 'test'
+  ...
+# Subtest: related links are reciprocal, include only published targets and preserve admin-selected order
+ok 22 - related links are reciprocal, include only published targets and preserve admin-selected order
+  ---
+  duration_ms: 0.860163
+  type: 'test'
+  ...
+# Subtest: related path validation permits page and project paths only
+ok 23 - related path validation permits page and project paths only
+  ---
+  duration_ms: 0.363827
+  type: 'test'
+  ...
+# Subtest: unapproved prices never exposed
+ok 24 - unapproved prices never exposed
+  ---
+  duration_ms: 1.003759
+  type: 'test'
+  ...
+# Subtest: approved valid price formatted with currency and unit
+ok 25 - approved valid price formatted with currency and unit
+  ---
+  duration_ms: 27.278188
+  type: 'test'
+  ...
+# Subtest: invalid ranges fail closed
+ok 26 - invalid ranges fail closed
+  ---
+  duration_ms: 0.195143
+  type: 'test'
+  ...
+# Subtest: FAQ drafts and internal keyword data stay private
+ok 27 - FAQ drafts and internal keyword data stay private
+  ---
+  duration_ms: 0.422565
+  type: 'test'
+  ...
+# Subtest: malformed FAQ data is safe
+ok 28 - malformed FAQ data is safe
+  ---
+  duration_ms: 0.708555
+  type: 'test'
+  ...
+# Subtest: thumbnail assets exist and have descriptions
+ok 29 - thumbnail assets exist and have descriptions
+  ---
+  duration_ms: 0.883659
+  type: 'test'
+  ...
+# Subtest: template produces bounded fields and four draft FAQs
+ok 30 - template produces bounded fields and four draft FAQs
+  ---
+  duration_ms: 1.655408
+  type: 'test'
+  ...
+# Subtest: unknown uploaded image is not guessed
+ok 31 - unknown uploaded image is not guessed
+  ---
+  duration_ms: 0.577538
+  type: 'test'
+  ...
+# Subtest: existing data including FAQ and price are protected
+ok 32 - existing data including FAQ and price are protected
+  ---
+  duration_ms: 0.82471
+  type: 'test'
+  ...
+# Subtest: AI cannot supply slug, alt, price or published FAQs
+ok 33 - AI cannot supply slug, alt, price or published FAQs
+  ---
+  duration_ms: 0.447953
+  type: 'test'
+  ...
+# Subtest: malformed AI output falls back to template fields
+ok 34 - malformed AI output falls back to template fields
+  ---
+  duration_ms: 0.749847
+  type: 'test'
+  ...
+# Subtest: normalized duplicates across page types, blank ignored
+ok 35 - normalized duplicates across page types, blank ignored
+  ---
+  duration_ms: 0.92445
+  type: 'test'
+  ...
+# Subtest: legacy solution visibility preserved with explicit overrides
+ok 36 - legacy solution visibility preserved with explicit overrides
+  ---
+  duration_ms: 0.185809
+  type: 'test'
+  ...
+# Subtest: 15 topic-specific starter profiles have 40–60 word answers and complete sections
+ok 37 - 15 topic-specific starter profiles have 40–60 word answers and complete sections
+  ---
+  duration_ms: 2.440399
+  type: 'test'
+  ...
+# Subtest: administrator edits and explicitly blank values override defaults
+ok 38 - administrator edits and explicitly blank values override defaults
+  ---
+  duration_ms: 0.223917
+  type: 'test'
+  ...
+# Subtest: service metadata uses actual image, canonical, update date and visible answer
+ok 39 - service metadata uses actual image, canonical, update date and visible answer
+  ---
+  duration_ms: 1.35058
+  type: 'test'
+  ...
+# Subtest: Organization and Service areaServed match the configured international coverage
+ok 40 - Organization and Service areaServed match the configured international coverage
+  ---
+  duration_ms: 0.903559
+  type: 'test'
+  ...
+# Subtest: only approved visible valid prices have offers
+ok 41 - only approved visible valid prices have offers
+  ---
+  duration_ms: 17.624726
+  type: 'test'
+  ...
+# Subtest: FAQ schema matches visible FAQ items and never includes drafts
+ok 42 - FAQ schema matches visible FAQ items and never includes drafts
+  ---
+  duration_ms: 0.821074
+  type: 'test'
+  ...
+# Subtest: noindex service and unknown page omit canonical and JSON-LD
+ok 43 - noindex service and unknown page omit canonical and JSON-LD
+  ---
+  duration_ms: 0.461173
+  type: 'test'
+  ...
+# Subtest: robots group directives distinguish search and training while preserving private paths
+ok 44 - robots group directives distinguish search and training while preserving private paths
+  ---
+  duration_ms: 0.403867
+  type: 'test'
+  ...
+# Subtest: sitemap canonical filtering and revision-based lastmod
+ok 45 - sitemap canonical filtering and revision-based lastmod
+  ---
+  duration_ms: 0.846683
+  type: 'test'
+  ...
+# Subtest: page breadcrumbs use the same model for SSR and visible content
+ok 46 - page breadcrumbs use the same model for SSR and visible content
+  ---
+  duration_ms: 0.926473
+  type: 'test'
+  ...
+# Subtest: IndexNow change detection includes new, modified and removed URLs only
+ok 47 - IndexNow change detection includes new, modified and removed URLs only
+  ---
+  duration_ms: 0.37921
+  type: 'test'
+  ...
+# Subtest: exact supplied 16 homepage/service targets, canonical and unique
+ok 48 - exact supplied 16 homepage/service targets, canonical and unique
+  ---
+  duration_ms: 4.59608
+  type: 'test'
+  ...
+# Subtest: retain original industry catalogue keywords and two existing industry targets
+ok 49 - retain original industry catalogue keywords and two existing industry targets
+  ---
+  duration_ms: 0.183125
+  type: 'test'
+  ...
+# Subtest: blank targets get assignments without modifying input or status
+ok 50 - blank targets get assignments without modifying input or status
+  ---
+  duration_ms: 0.882036
+  type: 'test'
+  ...
+# Subtest: preserve administrator edits, recorded clears, and exact whitespace
+ok 51 - preserve administrator edits, recorded clears, and exact whitespace
+  ---
+  duration_ms: 0.272239
+  type: 'test'
+  ...
+# Subtest: no recreation of missing/renamed pages or assignment to unrelated/legacy records
+ok 52 - no recreation of missing/renamed pages or assignment to unrelated/legacy records
+  ---
+  duration_ms: 0.338218
+  type: 'test'
+  ...
+# Subtest: reports cross-type conflicts, preserves all existing assignments and is idempotent after applying
+ok 53 - reports cross-type conflicts, preserves all existing assignments and is idempotent after applying
+  ---
+  duration_ms: 1.644492
+  type: 'test'
+  ...
+# Subtest: British terminology only in default intro; explicit administrator text and blanks win
+ok 54 - British terminology only in default intro; explicit administrator text and blanks win
+  ---
+  duration_ms: 0.486181
+  type: 'test'
+  ...
+# Subtest: keywords remain internal, not price data, SSR metadata or public card payload
+ok 55 - keywords remain internal, not price data, SSR metadata or public card payload
+  ---
+  duration_ms: 1.126233
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 320.931361

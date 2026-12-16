@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+client/dist/
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/backups/
+test-results/
+playwright-report/
+coverage/
+*.log
+.DS_Store
+*.zip
+design-preview/
+__pycache__/
+*/dist/

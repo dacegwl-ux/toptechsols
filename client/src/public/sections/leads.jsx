@@ -1,0 +1,198 @@
+import { CardThumbnail } from '../ui/CardThumbnail.jsx';
+import { cardSlotKey } from '../../../../shared/slotKeys.js';
+import { isPublicLink } from '../../../../shared/publicVisibility.js';
+import { useId, useMemo, useState } from 'react';
+
+import { ArrowRight, Clock, Search } from 'lucide-react';
+import { useSite } from '../site.jsx';
+import { Icon } from '../ui/Icon.jsx';
+import { ProductArt, usePageDesign } from '../ui/PageDesign.jsx';
+import { Picture } from '../ui/Picture.jsx';
+import { SmartLink } from '../ui/SmartLink.jsx';
+import { ConsultationForm, WebsiteAudit } from '../ui/LeadForms.jsx';
+import { Band, SectionIntro } from './home.jsx';
+
+/* Free website audit: instant check + manual audit request. */
+export function AuditTool({ id, data, preview }) {
+  return (
+    <section id={id} className="page-container tts-content-section">
+      <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} className="mb-8 max-w-3xl" />
+      <div className="tts-audit-workspace"><WebsiteAudit preview={preview}/></div>
+    </section>
+  );
+}
+
+/* Free consultation: what to expect + booking form. */
+export function Consultation({ id, data, preview }) {
+  const points = (data.points ?? []).filter((p) => p.text);
+  return (
+    <section id={id} className="page-container tts-content-section">
+      <div className="tts-consultation-layout">
+        <div className="tts-consultation-info">
+          <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
+          {points.length ? (
+            <ul className="mt-6 space-y-3">
+              {points.map((p, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-blue-strong text-white">
+                    <Icon name="check" size={14} strokeWidth={3.5} />
+                  </span>
+                  <span>{p.text}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <ProductArt art="consult"/>
+        </div>
+        <div className="panel tts-form-panel p-5 sm:p-7">
+          <ConsultationForm preview={preview} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Two highlighted cards: free audit and free consultation. */
+export function LeadChoices({ id, data }) {
+  const site = useSite();
+  const cards = [data.audit, data.consult].filter((c) => c?.title && isPublicLink(site,c.url));
+  if (!cards.length) return null;
+  return (
+    <Band id={id} tone={data.tone} className="py-12 lg:py-16">
+      <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} centered />
+      <ul className="mt-9 grid gap-5 md:grid-cols-2">
+        {cards.map((c, i) => (
+          <li key={i} className={`lead-card ${i === 0 ? 'lead-card-primary' : ''}`}>
+            <CardThumbnail topic={`${c.title} ${c.icon}`} slot={cardSlotKey('free-offers', c.title)}/>
+            <h3 className="mt-4 text-2xl font-extrabold">{c.title}</h3>
+            {c.text ? <p className="lead-card-text mt-2">{c.text}</p> : null}
+            {c.ctaLabel && c.url ? (
+              <SmartLink to={c.url} className={`btn mt-6 ${i === 0 ? 'btn-light' : 'btn-primary'}`}>
+                {c.ctaLabel}
+                <ArrowRight size={18} className="arrow-shift" aria-hidden="true" />
+              </SmartLink>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </Band>
+  );
+}
+
+const dateLabel = (iso) => {
+  if (!iso) return '';
+  try {
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Karachi' });
+  } catch {
+    return '';
+  }
+};
+
+/* Articles & guides: newest first, with search and category filters. Works without JavaScript (all shown). */
+export function ArticleList({ id, data }) {
+  const { articles = [] } = useSite();
+  const design = usePageDesign();
+  const uid = useId();
+  const [q, setQ] = useState('');
+  const [cat, setCat] = useState('All');
+  const categories = useMemo(() => ['All', ...new Set(articles.map((a) => a.category))], [articles]);
+  const limit = data.limit === 'all' || !data.limit ? Infinity : Number(data.limit);
+  const searchable = data.showSearch !== false && limit === Infinity;
+
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return articles
+      .filter((a) => a.slug !== design.slug)
+      .filter((a) => cat === 'All' || a.category === cat)
+      .filter((a) => !needle || `${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(needle))
+      .slice(0, limit);
+  }, [articles, cat, q, limit, design.slug]);
+
+  if (!articles.length && !searchable) return null;
+  return (
+    <Band id={id} tone={data.tone} className="py-12 lg:py-16">
+      <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} centered />
+      {searchable ? (
+        <div className="tts-article-controls">
+          <div className="relative">
+            <label htmlFor={`${uid}-q`} className="sr-only">
+              Search articles
+            </label>
+            <Search size={20} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate" aria-hidden="true" />
+            <input
+              id={`${uid}-q`}
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search guides — e.g. Search Console, ChatGPT, ranking…"
+              className="min-h-12 w-full rounded-full border border-line bg-white pl-12 pr-4 text-base shadow-[var(--shadow-card)] outline-none focus:border-blue-strong focus:ring-2 focus:ring-blue/30"
+            />
+          </div>
+          <div role="group" aria-label="Filter by category" className="flex flex-wrap justify-center gap-2">
+            {categories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={cat === c}
+                onClick={() => setCat(c)}
+                className={`min-h-10 rounded-full border px-4 text-sm font-bold transition-colors duration-300 ${
+                  cat === c ? 'border-blue-strong bg-blue-strong text-white' : 'border-line bg-white text-navy hover:border-blue-strong'
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+      <p className="sr-only" aria-live="polite">
+        {searchable ? `${list.length} article${list.length === 1 ? '' : 's'} shown` : ''}
+      </p>
+      {list.length ? (
+        <ul className={`mt-9 grid gap-6 sm:grid-cols-2 ${searchable ? 'lg:grid-cols-3 tts-editorial-grid' : 'lg:grid-cols-4 tts-latest-grid'}`}>
+          {list.map((a) => (
+            <li key={a.slug} className="img-card group">
+              <div className="img-card-media">
+                {a.cover ? (
+                  <Picture media={a.cover} alt={a.cover.alt || ""} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw" imgClassName="img-card-img" />
+                ) : (
+                  <div className="tts-article-placeholder"><CardThumbnail topic={`${a.title} ${a.category}`} /></div>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-5 lg:p-6">
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wider text-blue-strong">
+                  <span>{a.category}</span>
+                  <span className="flex items-center gap-1 font-semibold normal-case tracking-normal text-slate">
+                    <Clock size={13} aria-hidden="true" />
+                    {a.readingMinutes} min read
+                  </span>
+                </p>
+                <h3 className="mt-2 text-lg font-extrabold leading-snug">
+                  <SmartLink to={`/${a.slug}`} className="img-card-link">
+                    {a.title}
+                  </SmartLink>
+                </h3>
+                {a.excerpt ? <p className="img-card-text mt-1.5 line-clamp-3 text-sm">{a.excerpt}</p> : null}
+                <span className="img-card-more mt-auto pt-4 text-sm" aria-hidden="true">
+                  Read article
+                  <ArrowRight size={16} className="arrow-shift" />
+                </span>
+                {a.publishedAt ? <time className="mt-2 text-xs text-slate" dateTime={a.publishedAt}>Published {dateLabel(a.publishedAt)}</time> : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-9 text-center text-slate">No articles match your search. Try another word or category.</p>
+      )}
+      {data.cta?.label && data.cta?.url ? (
+        <p className="mt-9 text-center">
+          <SmartLink to={data.cta.url} className="btn btn-outline">
+            {data.cta.label}
+            <ArrowRight size={18} className="arrow-shift" aria-hidden="true" />
+          </SmartLink>
+        </p>
+      ) : null}
+    </Band>
+  );
+}

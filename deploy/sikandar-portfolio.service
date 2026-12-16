@@ -1,0 +1,29 @@
+# systemd unit: keeps the Node process running and restarts it on failure / reboot.
+#   sudo cp deploy/sikandar-portfolio.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now sikandar-portfolio
+#   journalctl -u sikandar-portfolio -f        (logs, JSON lines)
+[Unit]
+Description=Sikandar Iqbal portfolio (Express + SSR)
+After=network.target mariadb.service
+Wants=mariadb.service
+
+[Service]
+Type=simple
+User=sikandar
+Group=sikandar
+WorkingDirectory=/var/www/sikandar-portfolio
+# Secrets are read from this file (chmod 600, owned by the service user) — not from the repository.
+EnvironmentFile=/var/www/sikandar-portfolio/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server/src/index.js
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/sikandar-portfolio/storage
+
+[Install]
+WantedBy=multi-user.target

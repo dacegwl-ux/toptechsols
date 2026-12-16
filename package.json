@@ -1,0 +1,44 @@
+{
+  "name": "sikandar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sikandar Iqbal \u2014 Web Developer & Designer. Portfolio website with integrated admin CMS (React + Vite, Tailwind CSS v4, Express, MariaDB).",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w server",
+    "build": "npm run build -w client",
+    "start": "node server/start.js",
+    "cms:upgrade": "node server/src/cli/cms-upgrade.js",
+    "migrate": "npm run migrate -w server",
+    "migrate:status": "npm run migrate:status -w server",
+    "seed": "npm run seed -w server",
+    "create-admin": "npm run create-admin -w server",
+    "backup": "npm run backup -w server",
+    "restore": "npm run restore -w server --",
+    "retention": "npm run retention -w server",
+    "test": "npm run test -w client && npm run test -w server",
+    "test:client": "npm run test -w client",
+    "test:server": "npm run test -w server",
+    "test:e2e": "playwright test --trace off",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "1.63.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react": "^7.37.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.0"
+  }
+}

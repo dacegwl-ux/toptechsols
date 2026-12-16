@@ -1,0 +1,1619 @@
+openapi: 3.1.0
+info:
+  title: Sikandar Iqbal portfolio API
+  version: 1.0.0
+  description: >
+    REST API for the public website and the admin CMS. Every response uses the envelope
+    { data, error, meta }. Admin endpoints require the session cookie, an X-CSRF-Token header on
+    mutations, and the permission named in x-permission (see docs/PERMISSIONS.md).
+servers:
+  - url: /api
+tags:
+  - { name: Public }
+  - { name: Auth }
+  - { name: Dashboard }
+  - { name: Content }
+  - { name: Collections }
+  - { name: Media }
+  - { name: Quotes }
+  - { name: Users }
+  - { name: Settings }
+  - { name: SEO }
+  - { name: Audit }
+paths:
+  /health:
+    get:
+      tags: [Public]
+      summary: 'Readiness probe'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+  /public/site:
+    get:
+      tags: [Public]
+      summary: 'Published site-wide data'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+  /public/pages/{slug}:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Public]
+      summary: 'Published page by slug ("home" = homepage)'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /public/projects:
+    get:
+      tags: [Public]
+      summary: 'Published project cards'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+  /public/projects/{slug}:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Public]
+      summary: 'Published project'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /public/services/{slug}:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Public]
+      summary: 'Published service'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /quotes:
+    post:
+      tags: [Public]
+      summary: 'Submit a quote request (public, rate limited, idempotent)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/QuoteInput' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /admin/auth/login:
+    post:
+      tags: [Auth]
+      summary: 'Sign in'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Login' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /admin/auth/me:
+    get:
+      tags: [Auth]
+      summary: 'Current session'
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: 'Rotate session and CSRF tokens'
+      security: [{ sessionCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/auth/logout:
+    post:
+      tags: [Auth]
+      summary: 'Sign out'
+      security: [{ sessionCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/auth/change-password:
+    post:
+      tags: [Auth]
+      summary: 'Change own password'
+      security: [{ sessionCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ChangePassword' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/auth/token/{token}:
+    parameters:
+      - { name: token, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Auth]
+      summary: 'Validate an invitation or reset link'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/auth/set-password:
+    post:
+      tags: [Auth]
+      summary: 'Set a password with a single-use link'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SetPassword' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/dashboard:
+    get:
+      tags: [Dashboard]
+      summary: 'Live dashboard figures (role-filtered)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'dashboard:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/pages:
+    get:
+      tags: [Content]
+      summary: 'List pages'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Content]
+      summary: 'Create a page (unpublished draft)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PageCreate' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/pages/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Content]
+      summary: 'Page with draft content'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Content]
+      summary: 'Save the draft'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PageDraft' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Content]
+      summary: 'Delete a non-system page'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/pages/{id}/meta:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    patch:
+      tags: [Content]
+      summary: 'Update SEO metadata'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'seo:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PageMeta' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/pages/{id}/unpublish:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Content]
+      summary: 'Unpublish a page'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:publish'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/pages/{id}/revisions:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Content]
+      summary: 'Revision history'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/pages/{id}/revisions/{revisionId}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+      - { name: revisionId, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Content]
+      summary: 'One revision with content'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/pages/{id}/sections:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Content]
+      summary: 'Sections of the draft'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Content]
+      summary: 'Add a section to the draft'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SectionCreate' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/pages/{id}/sections/{sectionId}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+      - { name: sectionId, in: path, required: true, schema: { type: string } }
+    patch:
+      tags: [Content]
+      summary: 'Update a draft section (visibility, data)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SectionPatch' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Content]
+      summary: 'Remove a draft section'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/pages/{id}/sections/reorder:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Content]
+      summary: 'Reorder draft sections'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReorderStrings' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/sections:
+    get:
+      tags: [Content]
+      summary: 'Catalogue of section types and their fields'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/content/{id}/preview:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Content]
+      summary: 'Render-ready preview of the draft (never public)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PreviewInput' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/content/{id}/publish:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Content]
+      summary: 'Publish the draft atomically'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:publish'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PublishInput' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/content/{id}/rollback:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Content]
+      summary: 'Roll back to an earlier revision'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:publish'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RollbackInput' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/projects:
+    get:
+      tags: [Collections]
+      summary: 'List projects'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Collections]
+      summary: 'Create'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Project' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/projects/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Collections]
+      summary: 'Read one'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Collections]
+      summary: 'Replace'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Project' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Collections]
+      summary: 'Delete'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/projects/reorder:
+    post:
+      tags: [Collections]
+      summary: 'Set the display order'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReorderIds' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/services:
+    get:
+      tags: [Collections]
+      summary: 'List services'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Collections]
+      summary: 'Create'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Service' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/services/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Collections]
+      summary: 'Read one'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Collections]
+      summary: 'Replace'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Service' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Collections]
+      summary: 'Delete'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/services/reorder:
+    post:
+      tags: [Collections]
+      summary: 'Set the display order'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReorderIds' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/faqs:
+    get:
+      tags: [Collections]
+      summary: 'List faqs'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Collections]
+      summary: 'Create'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Faq' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/faqs/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Collections]
+      summary: 'Read one'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Collections]
+      summary: 'Replace'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Faq' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Collections]
+      summary: 'Delete'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/faqs/reorder:
+    post:
+      tags: [Collections]
+      summary: 'Set the display order'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReorderIds' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/tools:
+    get:
+      tags: [Collections]
+      summary: 'List tools'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Collections]
+      summary: 'Create'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Tool' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/tools/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Collections]
+      summary: 'Read one'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Collections]
+      summary: 'Replace'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Tool' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Collections]
+      summary: 'Delete'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/tools/reorder:
+    post:
+      tags: [Collections]
+      summary: 'Set the display order'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReorderIds' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/navigation:
+    get:
+      tags: [Collections]
+      summary: 'List navigation'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Collections]
+      summary: 'Create'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NavigationItem' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/navigation/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Collections]
+      summary: 'Read one'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Collections]
+      summary: 'Replace'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NavigationItem' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Collections]
+      summary: 'Delete'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/navigation/reorder:
+    post:
+      tags: [Collections]
+      summary: 'Set the display order'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReorderIds' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/social-links:
+    get:
+      tags: [Collections]
+      summary: 'List social links'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Collections]
+      summary: 'Create'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SocialLink' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/social-links/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Collections]
+      summary: 'Read one'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Collections]
+      summary: 'Replace'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SocialLink' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Collections]
+      summary: 'Delete'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/social-links/reorder:
+    post:
+      tags: [Collections]
+      summary: 'Set the display order'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReorderIds' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/redirects:
+    get:
+      tags: [Collections]
+      summary: 'List redirects'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Collections]
+      summary: 'Create'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Redirect' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/redirects/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Collections]
+      summary: 'Read one'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Collections]
+      summary: 'Replace'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Redirect' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Collections]
+      summary: 'Delete'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/media:
+    get:
+      tags: [Media]
+      summary: 'List media (search, pagination)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'media:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Media]
+      summary: 'Upload an image (multipart/form-data: file, altText, title)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'media:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: '#/components/schemas/MediaUpload' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /admin/media/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Media]
+      summary: 'Media item with usage'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'media:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Media]
+      summary: 'Update title and alt text'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'media:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MediaPatch' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Media]
+      summary: 'Delete (soft-delete when still referenced)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'media:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/media/{id}/replace:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Media]
+      summary: 'Replace the file (multipart/form-data: file)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'media:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: '#/components/schemas/MediaUpload' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/media/{id}/restore:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Media]
+      summary: 'Restore a soft-deleted item'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'media:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/quotes:
+    get:
+      tags: [Quotes]
+      summary: 'List quote requests (search, filter, sort, paginate)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/quotes/export.csv:
+    get:
+      tags: [Quotes]
+      summary: 'CSV export (formula-injection safe)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:export'
+      responses:
+        '200': { description: CSV file, content: { text/csv: { schema: { type: string } } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/quotes/assignees:
+    get:
+      tags: [Quotes]
+      summary: 'Users a quote can be assigned to'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/quotes/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Quotes]
+      summary: 'Quote request with internal notes'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Quotes]
+      summary: 'Update status and/or assignee'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/QuotePatch' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Quotes]
+      summary: 'Soft delete (?permanent=1: super admin only)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:delete'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/quotes/{id}/notes:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Quotes]
+      summary: 'Add an internal note'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:write'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NoteInput' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/quotes/{id}/restore:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Quotes]
+      summary: 'Restore a soft-deleted request'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:delete'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/quotes/retention/run:
+    post:
+      tags: [Quotes]
+      summary: 'Apply the retention policy now'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'quotes:purge'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/users:
+    get:
+      tags: [Users]
+      summary: 'List users'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'users:manage'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Users]
+      summary: 'Invite a user (returns a one-time setup link)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'users:manage'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UserInvite' }
+      responses:
+        '201': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/users/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    patch:
+      tags: [Users]
+      summary: 'Update name, role or active flag'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'users:manage'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UserPatch' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [Users]
+      summary: 'Delete a user'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'users:manage'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /admin/users/{id}/reset-password:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [Users]
+      summary: 'Create a reset link and revoke sessions'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'users:manage'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /admin/settings:
+    get:
+      tags: [Settings]
+      summary: 'Settings groups the caller may edit'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'settings:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/settings/{key}:
+    parameters:
+      - { name: key, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [Settings]
+      summary: 'Replace one settings group'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'settings:write:content or settings:write:sensitive'
+      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SettingsGroup' }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /admin/seo/overview:
+    get:
+      tags: [SEO]
+      summary: 'Every public URL with its metadata and sitemap status'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'content:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/audit:
+    get:
+      tags: [Audit]
+      summary: 'Audit events (filter, paginate)'
+      security: [{ sessionCookie: [] }]
+      x-permission: 'audit:read'
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: sid
+      description: Opaque session token. HttpOnly, Secure, SameSite=Strict, path /api/admin.
+  parameters:
+    CsrfToken:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema: { type: string }
+      description: Token returned by login / me / refresh. Required on every non-GET admin request.
+  responses:
+    Envelope:
+      description: Success
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+    BadRequest: { description: Malformed request, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    Unauthenticated: { description: Not signed in or session expired, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    Forbidden: { description: 'Not permitted, invalid CSRF token or cross-site origin', content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    NotFound: { description: Not found, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    Conflict: { description: Conflicts with existing data, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    TooLarge: { description: Request or file too large, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    ValidationFailed:
+      { description: 'Validation failed; error.details.fields maps field to message', content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    RateLimited: { description: Rate limited or account temporarily locked, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  schemas:
+    Envelope:
+      type: object
+      required: [data, error, meta]
+      properties:
+        data: {}
+        error: { type: 'null' }
+        meta:
+          oneOf:
+            - { type: 'null' }
+            - type: object
+              properties: { page: { type: integer }, pageSize: { type: integer }, total: { type: integer }, totalPages: { type: integer } }
+    ErrorEnvelope:
+      type: object
+      required: [data, error, meta]
+      properties:
+        data: { type: 'null' }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, examples: [validation_error] }
+            message: { type: string }
+            details: { type: object, properties: { fields: { type: object, additionalProperties: { type: string } } } }
+        meta: { type: 'null' }
+    QuoteInput:
+      type: object
+      required: [fullName, email, projectType, projectDetails]
+      properties:
+        fullName: { type: string, minLength: 2, maxLength: 150 }
+        email: { type: string, format: email, maxLength: 255 }
+        phone: { type: string, maxLength: 30 }
+        projectType: { type: string, description: One of the configured project types }
+        budgetRange: { type: string, description: Optional. One of the configured budget ranges }
+        expectedLaunch: { type: string, description: Optional. One of the configured timeframes }
+        projectDetails: { type: string, minLength: 20, maxLength: 5000 }
+        website: { type: string, description: Honeypot. Must be empty }
+        elapsedMs: { type: number, description: Milliseconds since the form was shown (anti-bot signal) }
+        sourcePath: { type: string }
+    Login: { type: object, required: [email, password], properties: { email: { type: string, format: email }, password: { type: string } } }
+    ChangePassword: { type: object, required: [currentPassword, newPassword], properties: { currentPassword: { type: string }, newPassword: { type: string, minLength: 12 } } }
+    SetPassword: { type: object, required: [token, password], properties: { token: { type: string }, password: { type: string, minLength: 12 } } }
+    PageCreate: { type: object, required: [title, slug], properties: { title: { type: string }, slug: { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' } } }
+    Section:
+      type: object
+      required: [id, type]
+      properties:
+        id: { type: string, pattern: '^[a-z][a-z0-9-]{0,39}$' }
+        type:
+          {
+            type: string,
+            enum:
+              [
+                hero,
+                capabilities,
+                services,
+                services_detail,
+                projects,
+                differentiators,
+                process,
+                tools,
+                about,
+                quote,
+                faq,
+                page_header,
+                rich_text,
+                image_text,
+                cta_banner,
+                contact_details,
+              ],
+          }
+        visible: { type: boolean, default: true }
+        data: { type: object, description: Fields for the section type; see GET /admin/sections }
+    PageDraft:
+      {
+        type: object,
+        required: [title, content],
+        properties:
+          {
+            title: { type: string },
+            content: { type: object, required: [sections], properties: { sections: { type: array, maxItems: 40, items: { $ref: '#/components/schemas/Section' } } } },
+          },
+      }
+    PageMeta:
+      {
+        type: object,
+        required: [metaTitle, metaDescription, canonicalUrl, noindex, ogMediaId],
+        properties:
+          {
+            metaTitle: { type: string, maxLength: 110 },
+            metaDescription: { type: string, maxLength: 320 },
+            canonicalUrl: { type: string },
+            noindex: { type: boolean },
+            ogMediaId: { type: [integer, 'null'] },
+          },
+      }
+    SectionCreate: { type: object, required: [type, id], properties: { type: { type: string }, id: { type: string }, position: { type: integer, minimum: 0 } } }
+    SectionPatch: { type: object, properties: { visible: { type: boolean }, data: { type: object } } }
+    ReorderStrings: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string } } } }
+    ReorderIds: { type: object, required: [ids], properties: { ids: { type: array, items: { type: integer } } } }
+    PreviewInput: { type: object, properties: { title: { type: string }, content: { type: object } } }
+    PublishInput: { type: object, properties: { note: { type: string, maxLength: 255 } } }
+    RollbackInput: { type: object, required: [revisionId], properties: { revisionId: { type: integer }, target: { type: string, enum: [published, draft], default: published } } }
+    Project:
+      type: object
+      required: [name, slug, category, summary, liveUrl, liveUrlVerified, coverMediaId, coverAlt, featured, status, noindex, metaTitle, metaDescription, tags, sections, images]
+      properties:
+        name: { type: string, maxLength: 200 }
+        slug: { type: string }
+        category: { type: string }
+        summary: '{ type: string, maxLength: 600 }'
+        liveUrl: { type: string, description: 'https URL or empty. Only public when liveUrlVerified is true' }
+        liveUrlVerified: { type: boolean }
+        coverMediaId: { type: [integer, 'null'] }
+        coverAlt: { type: string }
+        featured: { type: boolean }
+        status: { type: string, enum: [draft, published] }
+        noindex: { type: boolean }
+        metaTitle: { type: string }
+        metaDescription: { type: string }
+        tags: { type: array, items: { type: string }, maxItems: 20 }
+        sections: { type: array, items: { type: object, properties: { heading: { type: string }, bodyHtml: { type: string } } } }
+        images: { type: array, items: { type: object, properties: { mediaId: { type: integer }, alt: { type: string }, caption: { type: string } } } }
+    Service:
+      {
+        type: object,
+        required: [title, slug, icon, summary, detailsHtml, status],
+        properties:
+          {
+            title: { type: string },
+            slug: { type: string },
+            icon: { type: string },
+            summary: { type: string },
+            detailsHtml: { type: string },
+            metaTitle: { type: string },
+            metaDescription: { type: string },
+            status: { type: string, enum: [draft, published] },
+          },
+      }
+    Faq:
+      {
+        type: object,
+        required: [question, answerHtml, icon, status],
+        properties: { question: { type: string }, answerHtml: { type: string }, icon: { type: string }, status: { type: string, enum: [draft, published] } },
+      }
+    Tool:
+      {
+        type: object,
+        required: [label, logoKey, logoMediaId, status],
+        properties: { label: { type: string }, logoKey: { type: string }, logoMediaId: { type: [integer, 'null'] }, status: { type: string, enum: [draft, published] } },
+      }
+    NavigationItem:
+      {
+        type: object,
+        required: [location, label, url, newTab, visible],
+        properties:
+          {
+            location: { type: string, enum: [header, footer_quick, footer_services, footer_legal] },
+            label: { type: string },
+            url: { type: string },
+            newTab: { type: boolean },
+            visible: { type: boolean },
+          },
+      }
+    SocialLink:
+      {
+        type: object,
+        required: [platform, label, url, verified, visible],
+        properties: { platform: { type: string }, label: { type: string }, url: { type: string }, verified: { type: boolean }, visible: { type: boolean } },
+      }
+    Redirect:
+      {
+        type: object,
+        required: [fromPath, toUrl, statusCode, active],
+        properties: { fromPath: { type: string }, toUrl: { type: string }, statusCode: { type: integer, enum: [301, 302] }, active: { type: boolean } },
+      }
+    MediaUpload:
+      {
+        type: object,
+        required: [file],
+        properties:
+          { file: { type: string, format: binary, description: 'JPEG, PNG, WebP or AVIF (verified by file signature)' }, altText: { type: string }, title: { type: string } },
+      }
+    MediaPatch: { type: object, required: [title, altText], properties: { title: { type: string }, altText: { type: string } } }
+    QuotePatch: { type: object, properties: { status: { type: string, enum: [new, contacted, in_progress, closed, spam] }, assignedTo: { type: [integer, 'null'] } } }
+    NoteInput: { type: object, required: [body], properties: { body: { type: string, maxLength: 4000 } } }
+    UserInvite:
+      {
+        type: object,
+        required: [email, name, role],
+        properties: { email: { type: string, format: email }, name: { type: string }, role: { type: string, enum: [super_admin, editor, leads_manager] } },
+      }
+    UserPatch: { type: object, properties: { name: { type: string }, role: { type: string, enum: [super_admin, editor, leads_manager] }, active: { type: boolean } } }
+    SettingsGroup: { type: object, description: 'Shape depends on the key (brand, theme, contact, seo, layout, quoteForm, notifications, integrations, maintenance, retention)' }

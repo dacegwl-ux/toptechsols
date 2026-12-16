@@ -1,0 +1,12 @@
+/* Site integration for the cinematic hero (the package styles live in /cinematic-hero/hero.css). */
+.tth-hero.tts-cine-hero {
+  --tth-font: var(--font-body);
+  scroll-margin-top: 80px;
+}
+.tts-cine-hero .tth-hero__title { font-family: var(--font-heading); }
+/* Site link reset must not underline or recolour the hero buttons. */
+.tts-cine-hero a.tth-btn { text-decoration: none; }
+.tts-cine-hero .tts-cine-hero__note { margin: 14px 0 0; font-size: 14px; color: var(--tth-slate); }
+
+/* v44: no on-screen subtitles in the site hero (voices still play when sound is on) */
+.tth-hero .tth-subtitle { display: none !important; }

@@ -1,0 +1,45 @@
+-- 006: site settings, navigation, social links and redirects.
+CREATE TABLE settings (
+  setting_key VARCHAR(64) NOT NULL PRIMARY KEY,
+  value_json LONGTEXT NOT NULL CHECK (JSON_VALID(value_json)),
+  updated_by BIGINT UNSIGNED NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_settings_user FOREIGN KEY (updated_by) REFERENCES admin_users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE navigation_items (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  location ENUM('header','footer_quick','footer_services','footer_legal') NOT NULL,
+  label VARCHAR(80) NOT NULL,
+  url VARCHAR(1024) NOT NULL,
+  open_new_tab BOOLEAN NOT NULL DEFAULT FALSE,
+  visible BOOLEAN NOT NULL DEFAULT TRUE,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_navigation_location_order (location, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- A social link is only shown publicly when it has a URL, is visible AND is marked verified.
+CREATE TABLE social_links (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  platform VARCHAR(40) NOT NULL,
+  label VARCHAR(80) NOT NULL DEFAULT '',
+  url VARCHAR(1024) NOT NULL DEFAULT '',
+  verified BOOLEAN NOT NULL DEFAULT FALSE,
+  visible BOOLEAN NOT NULL DEFAULT TRUE,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE redirects (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  from_path VARCHAR(190) NOT NULL,
+  to_url VARCHAR(1024) NOT NULL,
+  status_code SMALLINT UNSIGNED NOT NULL DEFAULT 301,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_redirects_from (from_path)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
