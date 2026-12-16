@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
 import { artFor, priceLabel } from '../../../../shared/serviceCards.js';
 import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { useCardImage } from '../site.jsx';
@@ -115,5 +115,57 @@ export function ServiceMorphGrid({ services, withHelp = false }) {
       {services.map((s, i) => <ServiceMorphCard key={s.id ?? s.slug} service={s} index={i} />)}
       {withHelp && <ServiceHelpCard index={services.length} />}
     </ul>
+  );
+}
+
+// Homepage: four cards at a time. The main services come first; numbered buttons slide the
+// next four in. Swipe works on touch screens. Hidden pages are inert so keyboard and screen
+// readers only reach the cards on screen.
+export const HOME_FEATURED_SERVICES = ['web-application-development', 'mobile-app-development', 'custom-software-development', 'digital-marketing'];
+
+export function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEATURED_SERVICES, perPage = 4 }) {
+  const ordered = [...featured.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean), ...services.filter((s) => !featured.includes(s.slug))];
+  const items = ordered.map((s, i) => ({ key: s.id ?? s.slug, node: <ServiceMorphCard service={s} index={i} /> }));
+  if (withHelp) items.push({ key: 'help', node: <ServiceHelpCard index={ordered.length} /> });
+  const pages = [];
+  for (let i = 0; i < items.length; i += perPage) pages.push(items.slice(i, i + perPage));
+  const [page, setPage] = useState(0);
+  const rootRef = useRef(null);
+  const touch = useRef(null);
+  const go = (n) => {
+    const next = Math.max(0, Math.min(pages.length - 1, n));
+    if (next === page) return;
+    setPage(next);
+    const top = rootRef.current?.getBoundingClientRect().top;
+    if (top < 0) rootRef.current.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const onKey = (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(page + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(page - 1); } };
+  const onTouchStart = (e) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY }; };
+  const onTouchEnd = (e) => {
+    if (!touch.current) return;
+    const t = e.changedTouches[0]; const dx = t.clientX - touch.current.x; const dy = t.clientY - touch.current.y; touch.current = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(page + (dx < 0 ? 1 : -1));
+  };
+  return (
+    <div className="tsm-carousel" ref={rootRef}>
+      <div className="tsm-viewport" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <div className="tsm-track" style={{ '--page': page }}>
+          {pages.map((group, pi) => (
+            <ul key={pi} role="list" className={`tsm-grid tsm-page${pi === page ? ' is-current' : ''}`} aria-hidden={pi !== page} inert={pi !== page} aria-label={`Services ${pi + 1} of ${pages.length}`}>
+              {group.map((it) => <Fragment key={it.key}>{it.node}</Fragment>)}
+            </ul>
+          ))}
+        </div>
+      </div>
+      {pages.length > 1 && (
+        <nav className="tsm-pager" aria-label="More services" onKeyDown={onKey}>
+          <button type="button" className="tsm-pager-arrow" onClick={() => go(page - 1)} disabled={page === 0} aria-label="Previous services"><ArrowLeft size={18} aria-hidden="true" /></button>
+          {pages.map((_, pi) => (
+            <button key={pi} type="button" className={`tsm-pager-num${pi === page ? ' is-current' : ''}`} onClick={() => go(pi)} aria-current={pi === page ? 'true' : undefined} aria-label={`Show services ${pi * perPage + 1}–${Math.min(items.length, (pi + 1) * perPage)}`}>{pi + 1}</button>
+          ))}
+          <button type="button" className="tsm-pager-arrow" onClick={() => go(page + 1)} disabled={page === pages.length - 1} aria-label="Next services"><ArrowRight size={18} aria-hidden="true" /></button>
+        </nav>
+      )}
+    </div>
   );
 }

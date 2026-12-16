@@ -3,15 +3,17 @@ import { solutionCardVisible } from '../../../../shared/serviceCards.js';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
 import { useSite } from '../site.jsx';
 import { SmartLink } from './SmartLink.jsx';
-import { ServiceMorphGrid } from './ServiceMorphCard.jsx';
+import { ServiceMorphGrid, ServiceMorphCarousel } from './ServiceMorphCard.jsx';
 
 export function SolutionGrid({ id, data = {}, embedded = false }) {
   const site = useSite();
   const services = (site.services || []).filter((service) => solutionCardVisible(service) && isPublicLink(site, `/services/${service.slug}`));
   if (!services.length) return null;
 
-  const grid = <ServiceMorphGrid services={services} />;
-  if (embedded) return grid;
+  if (embedded) return <ServiceMorphGrid services={services} />;
+  // Homepage: every public service, four at a time, the main four first.
+  const all = (site.services || []).filter((service) => isPublicLink(site, `/services/${service.slug}`));
+  const grid = <ServiceMorphCarousel services={all} withHelp={isPublicLink(site, '/contact')} />;
   return (
     <section id={id} className="tts-preview-band">
       <div className="page-container">

@@ -1,9 +1,9 @@
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-import { createContext, useContext, Children, isValidElement, useState, useRef, useEffect, useId, useMemo, useLayoutEffect, Fragment as Fragment$1, useCallback, StrictMode } from "react";
+import { createContext, useContext, Children, isValidElement, useState, useRef, useEffect, Fragment as Fragment$1, useId, useMemo, useLayoutEffect, useCallback, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, useScroll, useSpring, useTransform, useMotionValueEvent, motion, LazyMotion, domAnimation } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, CircleCheck, Wallet, TriangleAlert, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, Database, Users, Package, BarChart3, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, CircleCheck, Wallet, TriangleAlert, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, Database, Users, Package, BarChart3, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
   const site = useContext(SiteContext);
@@ -1547,12 +1547,61 @@ function ServiceMorphGrid({ services, withHelp = false }) {
     withHelp && /* @__PURE__ */ jsx(ServiceHelpCard, { index: services.length })
   ] });
 }
+const HOME_FEATURED_SERVICES = ["web-application-development", "mobile-app-development", "custom-software-development", "digital-marketing"];
+function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEATURED_SERVICES, perPage = 4 }) {
+  const ordered = [...featured.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean), ...services.filter((s) => !featured.includes(s.slug))];
+  const items = ordered.map((s, i) => ({ key: s.id ?? s.slug, node: /* @__PURE__ */ jsx(ServiceMorphCard, { service: s, index: i }) }));
+  if (withHelp) items.push({ key: "help", node: /* @__PURE__ */ jsx(ServiceHelpCard, { index: ordered.length }) });
+  const pages = [];
+  for (let i = 0; i < items.length; i += perPage) pages.push(items.slice(i, i + perPage));
+  const [page, setPage] = useState(0);
+  const rootRef = useRef(null);
+  const touch = useRef(null);
+  const go = (n) => {
+    const next = Math.max(0, Math.min(pages.length - 1, n));
+    if (next === page) return;
+    setPage(next);
+    const top = rootRef.current?.getBoundingClientRect().top;
+    if (top < 0) rootRef.current.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const onKey = (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(page + 1);
+    }
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(page - 1);
+    }
+  };
+  const onTouchStart = (e) => {
+    const t2 = e.touches[0];
+    touch.current = { x: t2.clientX, y: t2.clientY };
+  };
+  const onTouchEnd = (e) => {
+    if (!touch.current) return;
+    const t2 = e.changedTouches[0];
+    const dx = t2.clientX - touch.current.x;
+    const dy = t2.clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(page + (dx < 0 ? 1 : -1));
+  };
+  return /* @__PURE__ */ jsxs("div", { className: "tsm-carousel", ref: rootRef, children: [
+    /* @__PURE__ */ jsx("div", { className: "tsm-viewport", onTouchStart, onTouchEnd, children: /* @__PURE__ */ jsx("div", { className: "tsm-track", style: { "--page": page }, children: pages.map((group, pi) => /* @__PURE__ */ jsx("ul", { role: "list", className: `tsm-grid tsm-page${pi === page ? " is-current" : ""}`, "aria-hidden": pi !== page, inert: pi !== page, "aria-label": `Services ${pi + 1} of ${pages.length}`, children: group.map((it) => /* @__PURE__ */ jsx(Fragment$1, { children: it.node }, it.key)) }, pi)) }) }),
+    pages.length > 1 && /* @__PURE__ */ jsxs("nav", { className: "tsm-pager", "aria-label": "More services", onKeyDown: onKey, children: [
+      /* @__PURE__ */ jsx("button", { type: "button", className: "tsm-pager-arrow", onClick: () => go(page - 1), disabled: page === 0, "aria-label": "Previous services", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18, "aria-hidden": "true" }) }),
+      pages.map((_, pi) => /* @__PURE__ */ jsx("button", { type: "button", className: `tsm-pager-num${pi === page ? " is-current" : ""}`, onClick: () => go(pi), "aria-current": pi === page ? "true" : void 0, "aria-label": `Show services ${pi * perPage + 1}–${Math.min(items.length, (pi + 1) * perPage)}`, children: pi + 1 }, pi)),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "tsm-pager-arrow", onClick: () => go(page + 1), disabled: page === pages.length - 1, "aria-label": "Next services", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" }) })
+    ] })
+  ] });
+}
 function SolutionGrid({ id, data = {}, embedded = false }) {
   const site = useSite();
   const services = (site.services || []).filter((service) => solutionCardVisible(service) && isPublicLink(site, `/services/${service.slug}`));
   if (!services.length) return null;
-  const grid = /* @__PURE__ */ jsx(ServiceMorphGrid, { services });
-  if (embedded) return grid;
+  if (embedded) return /* @__PURE__ */ jsx(ServiceMorphGrid, { services });
+  const all = (site.services || []).filter((service) => isPublicLink(site, `/services/${service.slug}`));
+  const grid = /* @__PURE__ */ jsx(ServiceMorphCarousel, { services: all, withHelp: isPublicLink(site, "/contact") });
   return /* @__PURE__ */ jsx("section", { id, className: "tts-preview-band", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
     data.eyebrow && /* @__PURE__ */ jsx("p", { className: "eyebrow", children: data.eyebrow }),
     /* @__PURE__ */ jsx("h2", { className: "section-title", children: data.heading || "Explore all solutions" }),

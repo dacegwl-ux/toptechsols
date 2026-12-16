@@ -91,3 +91,22 @@
 .tsm-card:not(.is-open):is(:hover,:focus-visible,.is-active) .tsm-lift{transition-delay:.15s}
 .tsm-card.is-open:is(:hover,:focus-visible,.is-active) .tsm-photo.is-layered img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.tsm-lift{transform:none!important;filter:none!important}}
+
+/* Homepage carousel: four cards a page, sliding left/right. Pages sit side by side in a track
+   that moves by one page width (plus the gap); the incoming cards also ease in one after another. */
+.tsm-carousel{margin-top:2rem;scroll-margin-top:6rem}
+.tsm-viewport{overflow:clip;overflow-clip-margin:1rem;padding:2rem 0 4rem;margin:-2rem 0 -4rem}
+.tsm-track{--gap:2.5rem;display:flex;gap:var(--gap);transform:translateX(calc(var(--page) * (-100% - var(--gap))));transition:transform .95s cubic-bezier(.65,.02,.2,1)}
+.tsm-page{flex:0 0 100%;margin:0}
+.tsm-page .tsm-item{transition:opacity .7s ease,transform .9s cubic-bezier(.22,.8,.24,1)}
+.tsm-page:not(.is-current) .tsm-item{opacity:.25;transform:translateX(40px)}
+.tsm-page.is-current .tsm-item:nth-child(2){transition-delay:.06s}
+.tsm-page.is-current .tsm-item:nth-child(3){transition-delay:.12s}
+.tsm-page.is-current .tsm-item:nth-child(4){transition-delay:.18s}
+.tsm-pager{display:flex;justify-content:center;align-items:center;gap:.55rem;margin-top:2rem}
+.tsm-pager button{display:grid;place-items:center;height:2.75rem;min-width:2.75rem;padding:0 .9rem;border-radius:999px;border:1px solid #d3e0ee;background:#fff;color:#13284a;font:700 .95rem/1 inherit;cursor:pointer;transition:background-color .35s ease,color .35s ease,border-color .35s ease,min-width .45s cubic-bezier(.22,.8,.24,1),box-shadow .35s ease}
+.tsm-pager button:hover:not(:disabled){border-color:#1565c0;color:#1565c0}
+.tsm-pager button:focus-visible{outline:3px solid #6fb2ff;outline-offset:2px}
+.tsm-pager .tsm-pager-num.is-current{min-width:4rem;background:#13284a;border-color:#13284a;color:#fff;box-shadow:0 10px 22px -12px rgb(19 40 74 / 70%)}
+.tsm-pager .tsm-pager-arrow:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){.tsm-track,.tsm-page .tsm-item,.tsm-pager button{transition:none}.tsm-page:not(.is-current) .tsm-item{transform:none}}
