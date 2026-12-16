@@ -4775,7 +4775,7 @@ async function startLenis(gsap, ScrollTrigger) {
   };
 }
 let gsapPromise = null;
-const loadGsap = () => gsapPromise ?? (gsapPromise = Promise.all([import("gsap"), import("gsap/ScrollTrigger.js")]).then(([g, st]) => {
+const loadGsap = () => gsapPromise ?? (gsapPromise = Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([g, st]) => {
   const gsap = g.gsap || g.default;
   const ScrollTrigger = st.ScrollTrigger || st.default;
   gsap.registerPlugin(ScrollTrigger);
