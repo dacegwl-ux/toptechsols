@@ -1438,6 +1438,13 @@ const SERVICE_ICONS = {
   "saas-development": '<path class="ly ly1 f2" d="M32 8 56 20 32 32 8 20z"/><path class="ly ly1" d="M32 8 56 20 32 32 8 20z"/><path class="ly ly2" d="m8 32 24 12 24-12"/><path class="ly ly3 a" d="m8 44 24 12 24-12"/>',
   "mvp-development": '<g class="rk"><path d="M32 5c8 6 12 15 12 26v13H20V31c0-11 4-20 12-26z"/><circle class="f" cx="32" cy="25" r="5"/><path d="m20 35-8 8v7l8-4M44 35l8 8v7l-8-4"/><path class="rk-fl fa" d="M26 46h12l-3 11h-6z"/></g>'
 };
+const TILES = Array.from({ length: 12 }, (_, i) => i);
+function MorphPhoto({ media, alt }) {
+  return /* @__PURE__ */ jsx("span", { className: "tsm-photo", children: /* @__PURE__ */ jsxs("span", { className: "tsm-media", children: [
+    /* @__PURE__ */ jsx(Picture, { media, alt, sizes: "(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" }),
+    /* @__PURE__ */ jsx("span", { className: "tsm-tiles", "aria-hidden": "true", children: TILES.map((i) => /* @__PURE__ */ jsx("span", { style: { "--w": i % 4 + Math.floor(i / 4) } }, i)) })
+  ] }) });
+}
 const ICON_FOR_ART = { software: "custom-software-development", web: "web-application-development", mobile: "mobile-app-development", cloud: "cloud-devops", ai: "ai-automation", consult: "it-consulting-support", store: "ecommerce-development", seo: "seo-services", audit: "seo-services", marketing: "digital-marketing" };
 const GROUP_FOR_ART = { software: "Development", web: "Development", mobile: "Development", cloud: "Cloud & AI", ai: "Cloud & AI", consult: "Support", store: "E-commerce", seo: "Marketing", audit: "Marketing", marketing: "Marketing" };
 const CONTENT = /reels|video|social-media|content/;
@@ -1471,7 +1478,7 @@ function ServiceMorphCard({ service, index = 0 }) {
   return /* @__PURE__ */ jsxs(MorphShell, { to: `/services/${service.slug}`, tone: index % 3 === 1 ? "blue" : "navy", className: image2 ? "has-image" : "", children: [
     /* @__PURE__ */ jsxs("span", { className: "tsm-frame", children: [
       /* @__PURE__ */ jsx(ServiceIcon, { slug: service.slug, topic: `${service.slug} ${service.title} ${service.icon || ""}` }),
-      image2 && /* @__PURE__ */ jsx(Picture, { media: image2, alt: service.imageAlt || image2.alt || "", className: "tsm-photo", sizes: "(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" })
+      image2 && /* @__PURE__ */ jsx(MorphPhoto, { media: image2, alt: service.imageAlt || image2.alt || "" })
     ] }),
     /* @__PURE__ */ jsxs("span", { className: "tsm-body", children: [
       /* @__PURE__ */ jsx("span", { className: "tsm-tag", children: serviceGroup(service) }),
@@ -1491,7 +1498,7 @@ function ServiceHelpCard({ index = 0 }) {
   return /* @__PURE__ */ jsxs(MorphShell, { to: "/contact", tone: index % 3 === 1 ? "blue" : "navy", className: `tsm-help${image2 ? " has-image" : ""}`, children: [
     /* @__PURE__ */ jsxs("span", { className: "tsm-frame", children: [
       /* @__PURE__ */ jsx(MessageCircle, { className: "tsm-icon tsm-icon-lucide", strokeWidth: 1.6, "aria-hidden": "true" }),
-      image2 && /* @__PURE__ */ jsx(Picture, { media: image2, alt: "", className: "tsm-photo", sizes: "(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" })
+      image2 && /* @__PURE__ */ jsx(MorphPhoto, { media: image2, alt: "" })
     ] }),
     /* @__PURE__ */ jsxs("span", { className: "tsm-body", children: [
       /* @__PURE__ */ jsx("span", { className: "tsm-tag", children: "Not sure?" }),

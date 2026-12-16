@@ -6,6 +6,21 @@ import { useCardImage } from '../site.jsx';
 import { SmartLink } from './SmartLink.jsx';
 import { Picture } from './Picture.jsx';
 import { SERVICE_ICONS } from './serviceIcons.js';
+
+// Photo with a 4 × 3 grid of light tiles over it; on hover the tiles ripple across the picture.
+const TILES = Array.from({ length: 12 }, (_, i) => i);
+function MorphPhoto({ media, alt }) {
+  return (
+    <span className="tsm-photo">
+      <span className="tsm-media">
+        <Picture media={media} alt={alt} sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" />
+        <span className="tsm-tiles" aria-hidden="true">
+          {TILES.map((i) => <span key={i} style={{ '--w': (i % 4) + Math.floor(i / 4) }} />)}
+        </span>
+      </span>
+    </span>
+  );
+}
 import '../sections/service-morph.css';
 
 // Icon for services added later in the admin: pick by topic.
@@ -54,7 +69,7 @@ export function ServiceMorphCard({ service, index = 0 }) {
     <MorphShell to={`/services/${service.slug}`} tone={index % 3 === 1 ? 'blue' : 'navy'} className={image ? 'has-image' : ''}>
       <span className="tsm-frame">
         <ServiceIcon slug={service.slug} topic={`${service.slug} ${service.title} ${service.icon || ''}`} />
-        {image && <Picture media={image} alt={service.imageAlt || image.alt || ''} className="tsm-photo" sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" />}
+        {image && <MorphPhoto media={image} alt={service.imageAlt || image.alt || ''} />}
       </span>
       <span className="tsm-body">
         <span className="tsm-tag">{serviceGroup(service)}</span>
@@ -76,7 +91,7 @@ export function ServiceHelpCard({ index = 0 }) {
     <MorphShell to="/contact" tone={index % 3 === 1 ? 'blue' : 'navy'} className={`tsm-help${image ? ' has-image' : ''}`}>
       <span className="tsm-frame">
         <MessageCircle className="tsm-icon tsm-icon-lucide" strokeWidth={1.6} aria-hidden="true" />
-        {image && <Picture media={image} alt="" className="tsm-photo" sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" />}
+        {image && <MorphPhoto media={image} alt="" />}
       </span>
       <span className="tsm-body">
         <span className="tsm-tag">Not sure?</span>
