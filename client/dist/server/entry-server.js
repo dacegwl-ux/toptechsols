@@ -1597,104 +1597,124 @@ function StackHeroVisual() {
     ] })
   ] });
 }
-const splitTech = (value = "") => String(value).split(/\s*[·•|,]\s*/).filter(Boolean);
-const ROLE_RULES = [["user", /user|client|customer/i], ["fe", /front|interface|ui/i], ["api", /\bapi\b|integration/i], ["be", /back|server|logic/i], ["db", /data/i], ["cloud", /cloud|host|deploy/i]];
-const roleOf = (title = "") => (ROLE_RULES.find(([, re]) => re.test(title)) || [])[0];
-function ArchitectureFlow({ items }) {
+const REAL_FLOW = [
+  ["Request", "Your browser asks the server for a page, for example /technology."],
+  ["Protect", "Express adds security headers (Helmet) and compresses the reply."],
+  ["Read", "The published page content is read from MariaDB."],
+  ["Render", "React renders the page to HTML on the server, so it arrives ready to read."],
+  ["Hydrate", "In the browser React takes over, so menus, forms and animations work."]
+];
+function RealSiteArchitecture() {
   const ref = useRef(null);
   const anim = useInView(ref);
-  const byRole = {};
-  items.forEach((item, i) => {
-    const r = roleOf(item.title);
-    if (r && !byRole[r]) byRole[r] = { ...item, n: i + 1 };
-  });
-  const complete = ["user", "fe", "api", "be", "db", "cloud"].every((r) => byRole[r]);
-  if (!complete) return /* @__PURE__ */ jsx(SimpleFlow, { items });
-  const Tier = ({ role, className = "" }) => {
-    const { title, text: text2, icon: icon2, technology } = byRole[role];
-    return /* @__PURE__ */ jsxs("div", { className: `saf2-tier saf2-${role} ${className}`, children: [
-      /* @__PURE__ */ jsx("span", { className: "saf2-icon", children: /* @__PURE__ */ jsx(Icon, { name: icon2, size: 20 }) }),
-      /* @__PURE__ */ jsxs("span", { className: "saf2-copy", children: [
-        /* @__PURE__ */ jsx("b", { children: title }),
-        text2 && /* @__PURE__ */ jsx("small", { children: text2 })
-      ] }),
-      technology && /* @__PURE__ */ jsx("ul", { className: "saf2-tech", children: splitTech(technology).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
-    ] });
-  };
-  const cloud = byRole.cloud;
-  return /* @__PURE__ */ jsxs("div", { ref, className: `saf2 saf2-${anim}`, children: [
-    /* @__PURE__ */ jsxs("div", { className: "saf2-users", children: [
-      /* @__PURE__ */ jsx("span", { className: "saf2-label", children: byRole.user.title }),
-      splitTech(byRole.user.technology || "Web · Mobile · Desktop").map((d) => /* @__PURE__ */ jsxs("span", { className: "saf2-device", children: [
-        /* @__PURE__ */ jsx(Icon, { name: /mobile|phone/i.test(d) ? "smartphone" : /desk/i.test(d) ? "monitor-code" : "globe", size: 16 }),
-        d
-      ] }, d)),
-      byRole.user.text && /* @__PURE__ */ jsx("small", { children: byRole.user.text })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "saf2-cloud", children: [
-      /* @__PURE__ */ jsxs("div", { className: "saf2-cloud-head", children: [
-        /* @__PURE__ */ jsxs("span", { children: [
-          /* @__PURE__ */ jsx(Icon, { name: "cloud", size: 16 }),
-          /* @__PURE__ */ jsx("b", { children: cloud.title }),
-          cloud.text && /* @__PURE__ */ jsxs("small", { children: [
-            " · ",
-            cloud.text
-          ] })
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (anim !== "play") return void 0;
+    const t2 = setInterval(() => setStep((s) => (s + 1) % REAL_FLOW.length), 2200);
+    return () => clearInterval(t2);
+  }, [anim]);
+  return /* @__PURE__ */ jsxs("div", { ref, className: `rsa rsa-${anim}`, style: { "--s": step }, children: [
+    /* @__PURE__ */ jsxs("div", { className: "rsa-top", children: [
+      /* @__PURE__ */ jsxs("figure", { className: "rsa-site", children: [
+        /* @__PURE__ */ jsxs("span", { className: "rsa-badge", children: [
+          /* @__PURE__ */ jsx("i", {}),
+          "Live example · this website"
         ] }),
-        cloud.technology && /* @__PURE__ */ jsx("ul", { className: "saf2-tech", children: splitTech(cloud.technology).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "saf2-grid", children: [
-        /* @__PURE__ */ jsx(Tier, { role: "fe" }),
-        /* @__PURE__ */ jsx("span", { className: "saf2-link saf2-l1", children: /* @__PURE__ */ jsx("i", {}) }),
-        /* @__PURE__ */ jsx(Tier, { role: "api" }),
-        /* @__PURE__ */ jsx("span", { className: "saf2-link saf2-l2", children: /* @__PURE__ */ jsx("i", {}) }),
-        /* @__PURE__ */ jsx(Tier, { role: "be" }),
-        /* @__PURE__ */ jsx("span", { className: "saf2-link saf2-down", children: /* @__PURE__ */ jsx("i", {}) }),
-        /* @__PURE__ */ jsxs("div", { className: "saf2-trace", "aria-hidden": "true", children: [
-          /* @__PURE__ */ jsxs("span", { className: "saf2-trace-head", children: [
+        /* @__PURE__ */ jsxs("div", { className: "rsa-browser", children: [
+          /* @__PURE__ */ jsxs("div", { className: "rsa-bar", children: [
             /* @__PURE__ */ jsx("i", {}),
-            "Example request"
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsxs("span", { children: [
+              /* @__PURE__ */ jsx(Icon, { name: "lock", size: 11 }),
+              "TopTechSolutions · Home page"
+            ] })
           ] }),
-          /* @__PURE__ */ jsxs("code", { children: [
-            /* @__PURE__ */ jsx("em", { children: "GET" }),
-            " /orders",
-            /* @__PURE__ */ jsx("span", { children: byRole.fe.title }),
-            /* @__PURE__ */ jsx("u", { children: "12 ms" })
+          /* @__PURE__ */ jsx("img", { src: "/tts/case/toptech-home.webp", width: "1200", height: "717", loading: "lazy", alt: "The TopTechSolutions home page" })
+        ] }),
+        /* @__PURE__ */ jsxs("figcaption", { children: [
+          /* @__PURE__ */ jsx("b", { children: "Our own website, as a live example." }),
+          " Every part of the diagram is what this site really runs on.",
+          /* @__PURE__ */ jsx("span", { className: "rsa-facts", children: ["Server-rendered React", "Own admin CMS", "WebP images", "Rate-limited forms"].map((f) => /* @__PURE__ */ jsxs("em", { children: [
+            /* @__PURE__ */ jsx(Icon, { name: "check", size: 12 }),
+            f
+          ] }, f)) })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "rsa-stack", children: [
+        /* @__PURE__ */ jsxs("div", { className: "rsa-layer rsa-l-browser", "data-on": step === 0 || step === 4 ? "" : void 0, children: [
+          /* @__PURE__ */ jsx("span", { className: "rsa-ic", children: /* @__PURE__ */ jsx(Icon, { name: "globe", size: 18 }) }),
+          /* @__PURE__ */ jsxs("span", { className: "rsa-tx", children: [
+            /* @__PURE__ */ jsx("b", { children: "Visitor’s browser" }),
+            /* @__PURE__ */ jsx("small", { children: "Web and mobile" })
           ] }),
-          /* @__PURE__ */ jsxs("code", { children: [
-            /* @__PURE__ */ jsx("em", { children: "GET" }),
-            " /api/orders",
-            /* @__PURE__ */ jsx("span", { children: byRole.api.title }),
-            /* @__PURE__ */ jsx("u", { children: "18 ms" })
-          ] }),
-          /* @__PURE__ */ jsxs("code", { children: [
-            /* @__PURE__ */ jsx("em", { children: "SQL" }),
-            " SELECT … FROM orders",
-            /* @__PURE__ */ jsx("span", { children: byRole.db.title }),
-            /* @__PURE__ */ jsx("u", { children: "6 ms" })
-          ] }),
-          /* @__PURE__ */ jsxs("code", { className: "ok", children: [
-            /* @__PURE__ */ jsx("em", { children: "200" }),
-            " OK, page rendered",
-            /* @__PURE__ */ jsx("span", {}),
-            /* @__PURE__ */ jsx("u", { children: "36 ms" })
+          /* @__PURE__ */ jsxs("ul", { className: "rsa-chips", children: [
+            /* @__PURE__ */ jsx("li", { children: "React 19" }),
+            /* @__PURE__ */ jsx("li", { children: "React Router" }),
+            /* @__PURE__ */ jsx("li", { children: "GSAP · Motion" }),
+            /* @__PURE__ */ jsx("li", { children: "Tailwind CSS" })
           ] })
         ] }),
-        /* @__PURE__ */ jsx(Tier, { role: "db", className: "saf2-dbtier" })
+        /* @__PURE__ */ jsx("span", { className: "rsa-wire", children: /* @__PURE__ */ jsx("i", {}) }),
+        /* @__PURE__ */ jsxs("div", { className: "rsa-host", children: [
+          /* @__PURE__ */ jsxs("span", { className: "rsa-host-head", children: [
+            /* @__PURE__ */ jsx(Icon, { name: "cloud", size: 15 }),
+            /* @__PURE__ */ jsx("b", { children: "Hostinger managed Node.js" }),
+            /* @__PURE__ */ jsx("small", { children: "deployed from GitHub · SSL" })
+          ] }),
+          /* @__PURE__ */ jsxs("div", { className: "rsa-layer rsa-l-server", "data-on": step === 1 || step === 3 ? "" : void 0, children: [
+            /* @__PURE__ */ jsx("span", { className: "rsa-ic", children: /* @__PURE__ */ jsx(Icon, { name: "code", size: 18 }) }),
+            /* @__PURE__ */ jsxs("span", { className: "rsa-tx", children: [
+              /* @__PURE__ */ jsx("b", { children: "Web server" }),
+              /* @__PURE__ */ jsx("small", { children: "Node.js 22 · Express 5" })
+            ] }),
+            /* @__PURE__ */ jsxs("ul", { className: "rsa-chips", children: [
+              /* @__PURE__ */ jsx("li", { children: "Server-side rendering" }),
+              /* @__PURE__ */ jsx("li", { children: "Helmet" }),
+              /* @__PURE__ */ jsx("li", { children: "Compression" }),
+              /* @__PURE__ */ jsx("li", { children: "Rate limits" }),
+              /* @__PURE__ */ jsx("li", { children: "Zod validation" })
+            ] }),
+            /* @__PURE__ */ jsxs("div", { className: "rsa-split", children: [
+              /* @__PURE__ */ jsxs("span", { children: [
+                /* @__PURE__ */ jsx("b", { children: "Public API" }),
+                /* @__PURE__ */ jsx("code", { children: "/api/public/*" }),
+                /* @__PURE__ */ jsx("code", { children: "POST /api/quotes" })
+              ] }),
+              /* @__PURE__ */ jsxs("span", { children: [
+                /* @__PURE__ */ jsx("b", { children: "Admin CMS" }),
+                /* @__PURE__ */ jsx("code", { children: "/api/admin/*" }),
+                /* @__PURE__ */ jsx("small", { children: "Argon2id sign-in · drafts & revisions" })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsx("span", { className: "rsa-wire", children: /* @__PURE__ */ jsx("i", {}) }),
+          /* @__PURE__ */ jsxs("div", { className: "rsa-data", children: [
+            /* @__PURE__ */ jsxs("span", { className: "rsa-tile", "data-on": step === 2 ? "" : void 0, children: [
+              /* @__PURE__ */ jsx(Icon, { name: "lock", size: 16 }),
+              /* @__PURE__ */ jsx("b", { children: "MariaDB" }),
+              /* @__PURE__ */ jsx("small", { children: "pages, revisions, services, projects, enquiries" })
+            ] }),
+            /* @__PURE__ */ jsxs("span", { className: "rsa-tile", children: [
+              /* @__PURE__ */ jsx(Icon, { name: "layers", size: 16 }),
+              /* @__PURE__ */ jsx("b", { children: "Media" }),
+              /* @__PURE__ */ jsx("small", { children: "Sharp makes WebP sizes of every upload" })
+            ] }),
+            /* @__PURE__ */ jsxs("span", { className: "rsa-tile", children: [
+              /* @__PURE__ */ jsx(Icon, { name: "mail", size: 16 }),
+              /* @__PURE__ */ jsx("b", { children: "Email" }),
+              /* @__PURE__ */ jsx("small", { children: "Nodemailer sends new enquiries" })
+            ] })
+          ] })
+        ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsx("span", { className: "saf2-entry", "aria-hidden": "true", children: /* @__PURE__ */ jsx("i", {}) })
-  ] });
-}
-function SimpleFlow({ items }) {
-  return /* @__PURE__ */ jsx("ol", { className: "saf2-simple", children: items.map(({ title, text: text2, icon: icon2, technology }, i) => /* @__PURE__ */ jsxs("li", { className: "saf2-tier", children: [
-    /* @__PURE__ */ jsx("span", { className: "saf2-icon", children: /* @__PURE__ */ jsx(Icon, { name: icon2, size: 20 }) }),
-    /* @__PURE__ */ jsxs("span", { className: "saf2-copy", children: [
+    /* @__PURE__ */ jsx("ol", { className: "rsa-flow", "aria-label": "What happens when you open a page", children: REAL_FLOW.map(([title, text2], i) => /* @__PURE__ */ jsxs("li", { className: i === step ? "on" : "", children: [
+      /* @__PURE__ */ jsx("span", { children: String(i + 1).padStart(2, "0") }),
       /* @__PURE__ */ jsx("b", { children: title }),
-      text2 && /* @__PURE__ */ jsx("small", { children: text2 })
-    ] }),
-    technology && /* @__PURE__ */ jsx("ul", { className: "saf2-tech", children: splitTech(technology).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
-  ] }, `${title}-${i}`)) });
+      /* @__PURE__ */ jsx("p", { children: text2 })
+    ] }, title)) })
+  ] });
 }
 function ArchitectureDiagram({ id, data = {} }) {
   const items = data.items ?? ARCHITECTURE_STAGES;
@@ -1702,7 +1722,7 @@ function ArchitectureDiagram({ id, data = {} }) {
   return /* @__PURE__ */ jsxs("section", { id, className: "page-container tts-content-section", children: [
     data.heading && /* @__PURE__ */ jsx("h2", { className: "section-title", children: data.heading }),
     data.intro && /* @__PURE__ */ jsx("p", { className: "mt-3 text-slate", children: data.intro }),
-    /* @__PURE__ */ jsx(ArchitectureFlow, { items })
+    /* @__PURE__ */ jsx(RealSiteArchitecture, {})
   ] });
 }
 function ProcessRoadmap({ id, data = {} }) {

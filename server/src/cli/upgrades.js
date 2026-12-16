@@ -786,6 +786,16 @@ const UPGRADES = [
       'Technology page tidy');
     },
   },
+  {
+    // The architecture section now shows this website as a real example; the intro says so.
+    name: '2026-12-technology-real-example-v1',
+    async run(conn) {
+      await updatePage(conn, 'technology', (sections) => sections.map((s) => (
+        s.type === 'architecture_diagram' && /illustrative architecture/i.test(s.data?.intro || '')
+          ? { ...s, data: { ...s.data, intro: 'A real example: how this website is built and what happens when you open one of its pages. For your project, we choose the stack that fits it.' } }
+          : s)), 'Architecture intro: real example');
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

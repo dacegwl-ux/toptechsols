@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { useInView } from '../sections/CompanyCards.jsx';
 import './stack-visuals.css';
@@ -52,79 +52,75 @@ export function StackHeroVisual() {
   );
 }
 
-const splitTech = (value = '') => String(value).split(/\s*[·•|,]\s*/).filter(Boolean);
-
-const ROLE_RULES = [['user', /user|client|customer/i], ['fe', /front|interface|ui/i], ['api', /\bapi\b|integration/i], ['be', /back|server|logic/i], ['db', /data/i], ['cloud', /cloud|host|deploy/i]];
-const roleOf = (title = '') => (ROLE_RULES.find(([, re]) => re.test(title)) || [])[0];
-
-// Architecture: how a request really travels. The user's device calls the frontend, the frontend
-// calls the API, the backend applies the rules and reads/writes the database; all of it runs inside
-// the cloud hosting, deployed from GitHub. Falls back to a simple flow if the stages don't map.
-export function ArchitectureFlow({ items }) {
+// A real case study: this website and the stack it actually runs on (taken from its own code).
+const REAL_FLOW = [
+  ['Request', 'Your browser asks the server for a page, for example /technology.'],
+  ['Protect', 'Express adds security headers (Helmet) and compresses the reply.'],
+  ['Read', 'The published page content is read from MariaDB.'],
+  ['Render', 'React renders the page to HTML on the server, so it arrives ready to read.'],
+  ['Hydrate', 'In the browser React takes over, so menus, forms and animations work.'],
+];
+export function RealSiteArchitecture() {
   const ref = useRef(null);
   const anim = useInView(ref);
-  const byRole = {};
-  items.forEach((item, i) => { const r = roleOf(item.title); if (r && !byRole[r]) byRole[r] = { ...item, n: i + 1 }; });
-  const complete = ['user', 'fe', 'api', 'be', 'db', 'cloud'].every((r) => byRole[r]);
-  if (!complete) return <SimpleFlow items={items} />;
-  const Tier = ({ role, className = '' }) => {
-    const { title, text, icon, technology } = byRole[role];
-    return (
-      <div className={`saf2-tier saf2-${role} ${className}`}>
-        <span className="saf2-icon"><Icon name={icon} size={20} /></span>
-        <span className="saf2-copy"><b>{title}</b>{text && <small>{text}</small>}</span>
-        {technology && <ul className="saf2-tech">{splitTech(technology).map((t) => <li key={t}>{t}</li>)}</ul>}
-      </div>
-    );
-  };
-  const cloud = byRole.cloud;
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (anim !== 'play') return undefined;
+    const t = setInterval(() => setStep((s) => (s + 1) % REAL_FLOW.length), 2200);
+    return () => clearInterval(t);
+  }, [anim]);
   return (
-    <div ref={ref} className={`saf2 saf2-${anim}`}>
-      <div className="saf2-users">
-        <span className="saf2-label">{byRole.user.title}</span>
-        {splitTech(byRole.user.technology || 'Web · Mobile · Desktop').map((d) => (
-          <span key={d} className="saf2-device"><Icon name={/mobile|phone/i.test(d) ? 'smartphone' : /desk/i.test(d) ? 'monitor-code' : 'globe'} size={16} />{d}</span>
-        ))}
-        {byRole.user.text && <small>{byRole.user.text}</small>}
-      </div>
-      <div className="saf2-cloud">
-        <div className="saf2-cloud-head">
-          <span><Icon name="cloud" size={16} /><b>{cloud.title}</b>{cloud.text && <small> · {cloud.text}</small>}</span>
-          {cloud.technology && <ul className="saf2-tech">{splitTech(cloud.technology).map((t) => <li key={t}>{t}</li>)}</ul>}
-        </div>
-        <div className="saf2-grid">
-          <Tier role="fe" />
-          <span className="saf2-link saf2-l1"><i /></span>
-          <Tier role="api" />
-          <span className="saf2-link saf2-l2"><i /></span>
-          <Tier role="be" />
-          <span className="saf2-link saf2-down"><i /></span>
-          <div className="saf2-trace" aria-hidden="true">
-            <span className="saf2-trace-head"><i />Example request</span>
-            <code><em>GET</em> /orders<span>{byRole.fe.title}</span><u>12 ms</u></code>
-            <code><em>GET</em> /api/orders<span>{byRole.api.title}</span><u>18 ms</u></code>
-            <code><em>SQL</em> SELECT … FROM orders<span>{byRole.db.title}</span><u>6 ms</u></code>
-            <code className="ok"><em>200</em> OK, page rendered<span /><u>36 ms</u></code>
+    <div ref={ref} className={`rsa rsa-${anim}`} style={{ '--s': step }}>
+      <div className="rsa-top">
+        <figure className="rsa-site">
+          <span className="rsa-badge"><i />Live example · this website</span>
+          <div className="rsa-browser">
+            <div className="rsa-bar"><i /><i /><i /><span><Icon name="lock" size={11} />TopTechSolutions · Home page</span></div>
+            <img src="/tts/case/toptech-home.webp" width="1200" height="717" loading="lazy" alt="The TopTechSolutions home page" />
           </div>
-          <Tier role="db" className="saf2-dbtier" />
+          <figcaption>
+            <b>Our own website, as a live example.</b> Every part of the diagram is what this site really runs on.
+            <span className="rsa-facts">{['Server-rendered React', 'Own admin CMS', 'WebP images', 'Rate-limited forms'].map((f) => <em key={f}><Icon name="check" size={12} />{f}</em>)}</span>
+          </figcaption>
+        </figure>
+
+        <div className="rsa-stack">
+          <div className="rsa-layer rsa-l-browser" data-on={step === 0 || step === 4 ? '' : undefined}>
+            <span className="rsa-ic"><Icon name="globe" size={18} /></span>
+            <span className="rsa-tx"><b>Visitor’s browser</b><small>Web and mobile</small></span>
+            <ul className="rsa-chips"><li>React 19</li><li>React Router</li><li>GSAP · Motion</li><li>Tailwind CSS</li></ul>
+          </div>
+          <span className="rsa-wire"><i /></span>
+          <div className="rsa-host">
+            <span className="rsa-host-head"><Icon name="cloud" size={15} /><b>Hostinger managed Node.js</b><small>deployed from GitHub · SSL</small></span>
+            <div className="rsa-layer rsa-l-server" data-on={step === 1 || step === 3 ? '' : undefined}>
+              <span className="rsa-ic"><Icon name="code" size={18} /></span>
+              <span className="rsa-tx"><b>Web server</b><small>Node.js 22 · Express 5</small></span>
+              <ul className="rsa-chips"><li>Server-side rendering</li><li>Helmet</li><li>Compression</li><li>Rate limits</li><li>Zod validation</li></ul>
+              <div className="rsa-split">
+                <span><b>Public API</b><code>/api/public/*</code><code>POST /api/quotes</code></span>
+                <span><b>Admin CMS</b><code>/api/admin/*</code><small>Argon2id sign-in · drafts &amp; revisions</small></span>
+              </div>
+            </div>
+            <span className="rsa-wire"><i /></span>
+            <div className="rsa-data">
+              <span className="rsa-tile" data-on={step === 2 ? '' : undefined}><Icon name="lock" size={16} /><b>MariaDB</b><small>pages, revisions, services, projects, enquiries</small></span>
+              <span className="rsa-tile"><Icon name="layers" size={16} /><b>Media</b><small>Sharp makes WebP sizes of every upload</small></span>
+              <span className="rsa-tile"><Icon name="mail" size={16} /><b>Email</b><small>Nodemailer sends new enquiries</small></span>
+            </div>
+          </div>
         </div>
       </div>
-      <span className="saf2-entry" aria-hidden="true"><i /></span>
-    </div>
-  );
-}
 
-// Plain fallback when the admin's stages don't map onto the standard tiers.
-function SimpleFlow({ items }) {
-  return (
-    <ol className="saf2-simple">
-      {items.map(({ title, text, icon, technology }, i) => (
-        <li key={`${title}-${i}`} className="saf2-tier">
-          <span className="saf2-icon"><Icon name={icon} size={20} /></span>
-          <span className="saf2-copy"><b>{title}</b>{text && <small>{text}</small>}</span>
-          {technology && <ul className="saf2-tech">{splitTech(technology).map((t) => <li key={t}>{t}</li>)}</ul>}
-        </li>
-      ))}
-    </ol>
+      <ol className="rsa-flow" aria-label="What happens when you open a page">
+        {REAL_FLOW.map(([title, text], i) => (
+          <li key={title} className={i === step ? 'on' : ''}>
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            <b>{title}</b>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
