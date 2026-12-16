@@ -14,7 +14,7 @@ import { createAsset, getMediaMap } from './media.js';
 import { IMAGE_SLOT_CATALOG, GROUP_PREFIX, ICON_SLOT, cardSlotKey, slotSlug } from '../../../shared/imageSlots.js';
 
 const SETTING_KEY = 'card_images';
-const SETTING_GROUPS = new Set(['Packages', 'Free offers', 'Homepage tiles', 'About']);
+const SETTING_GROUPS = new Set(['Packages', 'Free offers', 'Homepage tiles', 'About', 'Service help card']);
 const parseJson = (v) => (typeof v === 'string' ? JSON.parse(v) : v);
 const isImage = (v) => v && typeof v === 'object' && !Array.isArray(v) && 'mediaId' in v;
 const BY_KEY = new Map(IMAGE_SLOT_CATALOG.map((s) => [s.key, s]));

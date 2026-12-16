@@ -67,10 +67,17 @@ export function ServiceMorphCard({ service, index = 0 }) {
 }
 
 // Last tile on the full services list, for visitors who are not sure what they need.
+// Its image is uploaded as "services-find-the-right-service" (Admin → Bulk image upload).
+export const HELP_CARD_SLOT = 'services-find-the-right-service';
+
 export function ServiceHelpCard({ index = 0 }) {
+  const image = useCardImage(HELP_CARD_SLOT);
   return (
-    <MorphShell to="/contact" tone={index % 3 === 1 ? 'blue' : 'navy'} className="tsm-help">
-      <span className="tsm-frame"><MessageCircle className="tsm-icon tsm-icon-lucide" strokeWidth={1.6} aria-hidden="true" /></span>
+    <MorphShell to="/contact" tone={index % 3 === 1 ? 'blue' : 'navy'} className={`tsm-help${image ? ' has-image' : ''}`}>
+      <span className="tsm-frame">
+        <MessageCircle className="tsm-icon tsm-icon-lucide" strokeWidth={1.6} aria-hidden="true" />
+        {image && <Picture media={image} alt="" className="tsm-photo" sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" />}
+      </span>
       <span className="tsm-body">
         <span className="tsm-tag">Not sure?</span>
         <h3 className="tsm-title">Not sure which service you need?</h3>

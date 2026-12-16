@@ -21,13 +21,14 @@ describe('bulk image upload', () => {
     expect(matchSlot('16-industries-restaurants-and-caf-s.webp')?.key).toBe('industries-restaurants-and-caf-s');
     expect(matchSlot('industries-restaurants-and-cafes (1).jpg')?.key).toBe('industries-restaurants-and-caf-s');
     expect(matchSlot('Conversion-Fluent.PNG')?.key).toBe('conversion-fluent');
+    expect(matchSlot('services-find-the-right-service.webp')?.key).toBe('services-find-the-right-service');
     expect(matchSlot('holiday-photo.png')).toBeNull();
   });
 
   it('lists every slot with its file name and places', async () => {
     const res = await editor.get('/media/slots');
     expect(res.status).toBe(200);
-    expect(res.body.data).toHaveLength(90);
+    expect(res.body.data).toHaveLength(91);
     expect(res.body.data[0]).toMatchObject({ key: 'services-custom-software-development', file: 'services-custom-software-development.webp' });
   });
 
@@ -39,6 +40,13 @@ describe('bulk image upload', () => {
     const site = await request(app).get('/api/public/site');
     expect(site.body.data.cardImages['packages-landing-page'].id).toBe(res.body.data.mediaId);
     expect(site.body.data.cardImages['conversion-fluent'].id).toBe(icon.body.data.mediaId);
+  });
+
+  it('stores the "Not sure which service you need?" card image', async () => {
+    const res = await editor.post('/media/slots/services-find-the-right-service').attach('file', await png(60), 'services-find-the-right-service.webp');
+    expect(res.status).toBe(201);
+    const site = await request(app).get('/api/public/site');
+    expect(site.body.data.cardImages['services-find-the-right-service'].id).toBe(res.body.data.mediaId);
   });
 
   it('replaces a page-section image in the draft and the live page, recording a revision', async () => {

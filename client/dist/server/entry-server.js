@@ -1485,9 +1485,14 @@ function ServiceMorphCard({ service, index = 0 }) {
     ] })
   ] });
 }
+const HELP_CARD_SLOT = "services-find-the-right-service";
 function ServiceHelpCard({ index = 0 }) {
-  return /* @__PURE__ */ jsxs(MorphShell, { to: "/contact", tone: index % 3 === 1 ? "blue" : "navy", className: "tsm-help", children: [
-    /* @__PURE__ */ jsx("span", { className: "tsm-frame", children: /* @__PURE__ */ jsx(MessageCircle, { className: "tsm-icon tsm-icon-lucide", strokeWidth: 1.6, "aria-hidden": "true" }) }),
+  const image2 = useCardImage(HELP_CARD_SLOT);
+  return /* @__PURE__ */ jsxs(MorphShell, { to: "/contact", tone: index % 3 === 1 ? "blue" : "navy", className: `tsm-help${image2 ? " has-image" : ""}`, children: [
+    /* @__PURE__ */ jsxs("span", { className: "tsm-frame", children: [
+      /* @__PURE__ */ jsx(MessageCircle, { className: "tsm-icon tsm-icon-lucide", strokeWidth: 1.6, "aria-hidden": "true" }),
+      image2 && /* @__PURE__ */ jsx(Picture, { media: image2, alt: "", className: "tsm-photo", sizes: "(min-width: 64rem) 24vw, (min-width: 40rem) 46vw, 92vw" })
+    ] }),
     /* @__PURE__ */ jsxs("span", { className: "tsm-body", children: [
       /* @__PURE__ */ jsx("span", { className: "tsm-tag", children: "Not sure?" }),
       /* @__PURE__ */ jsx("h3", { className: "tsm-title", children: "Not sure which service you need?" }),
