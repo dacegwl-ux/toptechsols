@@ -37,7 +37,7 @@ export function useInView(ref, { replay = true } = {}) {
   return state;
 }
 
-function useCounter(active, to = 100, delay = 900, duration = 1500) {
+function useCounter(active, to = 100, delay = 900, duration = 1500, replay = 0) {
   const [value, setValue] = useState(to);
   useEffect(() => {
     if (active === 'wait') setValue(0);
@@ -52,18 +52,19 @@ function useCounter(active, to = 100, delay = 900, duration = 1500) {
     setValue(0);
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, to, delay, duration]);
+  }, [active, to, delay, duration, replay]);
   return value;
 }
 
-function WebsiteMock({ anim }) {
-  const percent = useCounter(anim);
+function WebsiteMock({ anim, replay }) {
+  const percent = useCounter(anim, 100, replay ? 150 : 900, replay ? 1100 : 1500, replay);
   return (
     <div className="tcc-visual" aria-hidden="true">
       <div className="tcc-browser">
         <div className="tcc-browser-bar"><i /><i /><i /><span /></div>
         <div className="tcc-browser-hero"><b /><em /><em className="short" /></div>
         <div className="tcc-browser-boxes"><span /><span /><span /></div>
+        <span className="tcc-cursor" />
       </div>
       <div className="tcc-progress">
         <div className="tcc-progress-info">
@@ -135,18 +136,21 @@ const MOCKS = [WebsiteMock, SystemsMock, ControlMock];
 export function CompanyCards({ points }) {
   const ref = useRef(null);
   const anim = useInView(ref);
+  const [replays, setReplays] = useState({});
+  // Hovering a card replays its little demo (the website build counts up again).
+  const replay = (i) => setReplays((r) => ({ ...r, [i]: (r[i] || 0) + 1 }));
   return (
-    <ul ref={ref} className={`tcc-grid tcc-${anim}`}>
+    <ul ref={ref} className={`tcc-grid tcc-co tcc-${anim}`}>
       {points.map((point, i) => {
         const Mock = MOCKS[i % MOCKS.length];
         const checks = String(point.checks || '').split('\n').map((c) => c.trim()).filter(Boolean);
         return (
-          <li key={i} className="tcc-card" style={{ '--card': i }}>
+          <li key={i} className="tcc-card" style={{ '--card': i }} onMouseEnter={() => replay(i)}>
             <div className="tcc-card-head">
               {point.label && <div className="tcc-label"><span>{point.label}</span></div>}
               {point.title && <h3>{point.title}</h3>}
             </div>
-            <Mock anim={anim} />
+            <Mock anim={anim} replay={replays[i] || 0} />
             {checks.length ? (
               <ul className="tcc-checks">
                 {checks.map((c) => (
