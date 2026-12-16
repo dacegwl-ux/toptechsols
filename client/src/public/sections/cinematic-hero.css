@@ -13,3 +13,10 @@
 
 /* v69: the hero lines up with every other section (same width as .page-container) */
 .tts-cine-hero .tth-hero__inner { width: min(92%, 80rem); padding-inline: 0; }
+
+/* v71: more room for the hero copy, the film sits right and up (top-aligned with the copy) */
+@media (min-width: 1101px) {
+  .tts-cine-hero .tth-hero__inner { grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); align-items: start; }
+  .tts-cine-hero .tth-hero__film { align-self: start; justify-self: end; width: 100%; margin-top: 8px; }
+  .tts-cine-hero .tth-hero__lead { max-width: 36em; }
+}
