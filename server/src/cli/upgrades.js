@@ -796,6 +796,16 @@ const UPGRADES = [
           : s)), 'Architecture intro: real example');
     },
   },
+  {
+    // The architecture section now uses a fictional demo site (a dental clinic) with an interactive route map.
+    name: '2026-12-technology-demo-example-v1',
+    async run(conn) {
+      await updatePage(conn, 'technology', (sections) => sections.map((s) => (
+        s.type === 'architecture_diagram' && /illustrative architecture|^a real example/i.test(s.data?.intro || '')
+          ? { ...s, data: { ...s.data, intro: 'A demo project: a booking website for a fictional dental clinic and the stack behind it. Pick an action to see the route each request takes. For your project, we choose the stack that fits.' } }
+          : s)), 'Architecture intro: demo project');
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

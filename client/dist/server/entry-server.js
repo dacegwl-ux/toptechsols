@@ -1597,122 +1597,140 @@ function StackHeroVisual() {
     ] })
   ] });
 }
-const REAL_FLOW = [
-  ["Request", "Your browser asks the server for a page, for example /technology."],
-  ["Protect", "Express adds security headers (Helmet) and compresses the reply."],
-  ["Read", "The published page content is read from MariaDB."],
-  ["Render", "React renders the page to HTML on the server, so it arrives ready to read."],
-  ["Hydrate", "In the browser React takes over, so menus, forms and animations work."]
+const DEMO_NODES = {
+  web: ["globe", "Patient website", "Web · mobile"],
+  staff: ["monitor-code", "Staff dashboard", "Desktop"],
+  host: ["cloud", "Cloud hosting", "SSL · CDN · GitHub deploys"],
+  fe: ["layers", "Next.js frontend", "React · TypeScript · Tailwind"],
+  api: ["code", "Node.js API", "Express · REST · sign-in"],
+  jobs: ["clock", "Scheduled jobs", "Runs every hour"],
+  db: ["lock", "MySQL database", "patients · slots · bookings"],
+  mail: ["mail", "Email service", "confirmations · reminders"]
+};
+const DEMO_COLS = [["Users", ["web", "staff"]], ["Hosting", ["host"]], ["Application", ["fe", "api", "jobs"]], ["Data & services", ["db", "mail"]]];
+const DEMO_FLOWS = [
+  { id: "book", label: "Book a visit", icon: "calendar", path: ["web", "host", "fe", "api", "db", "mail"], steps: [
+    ["GET", "/book", "Booking page is rendered and sent"],
+    ["POST", "/api/appointments", "Chosen slot is checked and held"],
+    ["SQL", "INSERT INTO bookings", "Booking is saved"],
+    ["MAIL", "Confirmation email", "Patient gets the details"],
+    ["201", "Created", "Page shows “You’re booked”"]
+  ] },
+  { id: "staff", label: "Staff dashboard", icon: "user", path: ["staff", "host", "fe", "api", "db"], steps: [
+    ["POST", "/api/login", "Receptionist signs in"],
+    ["GET", "/api/bookings?day=today", "Only signed-in staff may ask"],
+    ["SQL", "SELECT … FROM bookings", "Today’s list is read"],
+    ["200", "OK", "Dashboard shows the day"]
+  ] },
+  { id: "remind", label: "Reminder email", icon: "mail", path: ["jobs", "db", "mail"], steps: [
+    ["CRON", "Every hour", "The reminder job wakes up"],
+    ["SQL", "Bookings in 24 h", "Finds tomorrow’s visits"],
+    ["MAIL", "Reminder sent", "One email per patient"],
+    ["SQL", "UPDATE reminded = 1", "Never sent twice"]
+  ] }
 ];
-function RealSiteArchitecture() {
-  const ref = useRef(null);
-  const anim = useInView(ref);
-  const [step, setStep] = useState(0);
-  useEffect(() => {
-    if (anim !== "play") return void 0;
-    const t2 = setInterval(() => setStep((s) => (s + 1) % REAL_FLOW.length), 2200);
-    return () => clearInterval(t2);
-  }, [anim]);
-  return /* @__PURE__ */ jsxs("div", { ref, className: `rsa rsa-${anim}`, style: { "--s": step }, children: [
-    /* @__PURE__ */ jsxs("div", { className: "rsa-top", children: [
-      /* @__PURE__ */ jsxs("figure", { className: "rsa-site", children: [
-        /* @__PURE__ */ jsxs("span", { className: "rsa-badge", children: [
-          /* @__PURE__ */ jsx("i", {}),
-          "Live example · this website"
-        ] }),
-        /* @__PURE__ */ jsxs("div", { className: "rsa-browser", children: [
-          /* @__PURE__ */ jsxs("div", { className: "rsa-bar", children: [
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsxs("span", { children: [
-              /* @__PURE__ */ jsx(Icon, { name: "lock", size: 11 }),
-              "TopTechSolutions · Home page"
-            ] })
-          ] }),
-          /* @__PURE__ */ jsx("img", { src: "/tts/case/toptech-home.webp", width: "1200", height: "717", loading: "lazy", alt: "The TopTechSolutions home page" })
-        ] }),
-        /* @__PURE__ */ jsxs("figcaption", { children: [
-          /* @__PURE__ */ jsx("b", { children: "Our own website, as a live example." }),
-          " Every part of the diagram is what this site really runs on.",
-          /* @__PURE__ */ jsx("span", { className: "rsa-facts", children: ["Server-rendered React", "Own admin CMS", "WebP images", "Rate-limited forms"].map((f) => /* @__PURE__ */ jsxs("em", { children: [
-            /* @__PURE__ */ jsx(Icon, { name: "check", size: 12 }),
-            f
-          ] }, f)) })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "rsa-stack", children: [
-        /* @__PURE__ */ jsxs("div", { className: "rsa-layer rsa-l-browser", "data-on": step === 0 || step === 4 ? "" : void 0, children: [
-          /* @__PURE__ */ jsx("span", { className: "rsa-ic", children: /* @__PURE__ */ jsx(Icon, { name: "globe", size: 18 }) }),
-          /* @__PURE__ */ jsxs("span", { className: "rsa-tx", children: [
-            /* @__PURE__ */ jsx("b", { children: "Visitor’s browser" }),
-            /* @__PURE__ */ jsx("small", { children: "Web and mobile" })
-          ] }),
-          /* @__PURE__ */ jsxs("ul", { className: "rsa-chips", children: [
-            /* @__PURE__ */ jsx("li", { children: "React 19" }),
-            /* @__PURE__ */ jsx("li", { children: "React Router" }),
-            /* @__PURE__ */ jsx("li", { children: "GSAP · Motion" }),
-            /* @__PURE__ */ jsx("li", { children: "Tailwind CSS" })
-          ] })
-        ] }),
-        /* @__PURE__ */ jsx("span", { className: "rsa-wire", children: /* @__PURE__ */ jsx("i", {}) }),
-        /* @__PURE__ */ jsxs("div", { className: "rsa-host", children: [
-          /* @__PURE__ */ jsxs("span", { className: "rsa-host-head", children: [
-            /* @__PURE__ */ jsx(Icon, { name: "cloud", size: 15 }),
-            /* @__PURE__ */ jsx("b", { children: "Hostinger managed Node.js" }),
-            /* @__PURE__ */ jsx("small", { children: "deployed from GitHub · SSL" })
-          ] }),
-          /* @__PURE__ */ jsxs("div", { className: "rsa-layer rsa-l-server", "data-on": step === 1 || step === 3 ? "" : void 0, children: [
-            /* @__PURE__ */ jsx("span", { className: "rsa-ic", children: /* @__PURE__ */ jsx(Icon, { name: "code", size: 18 }) }),
-            /* @__PURE__ */ jsxs("span", { className: "rsa-tx", children: [
-              /* @__PURE__ */ jsx("b", { children: "Web server" }),
-              /* @__PURE__ */ jsx("small", { children: "Node.js 22 · Express 5" })
-            ] }),
-            /* @__PURE__ */ jsxs("ul", { className: "rsa-chips", children: [
-              /* @__PURE__ */ jsx("li", { children: "Server-side rendering" }),
-              /* @__PURE__ */ jsx("li", { children: "Helmet" }),
-              /* @__PURE__ */ jsx("li", { children: "Compression" }),
-              /* @__PURE__ */ jsx("li", { children: "Rate limits" }),
-              /* @__PURE__ */ jsx("li", { children: "Zod validation" })
-            ] }),
-            /* @__PURE__ */ jsxs("div", { className: "rsa-split", children: [
-              /* @__PURE__ */ jsxs("span", { children: [
-                /* @__PURE__ */ jsx("b", { children: "Public API" }),
-                /* @__PURE__ */ jsx("code", { children: "/api/public/*" }),
-                /* @__PURE__ */ jsx("code", { children: "POST /api/quotes" })
-              ] }),
-              /* @__PURE__ */ jsxs("span", { children: [
-                /* @__PURE__ */ jsx("b", { children: "Admin CMS" }),
-                /* @__PURE__ */ jsx("code", { children: "/api/admin/*" }),
-                /* @__PURE__ */ jsx("small", { children: "Argon2id sign-in · drafts & revisions" })
-              ] })
-            ] })
-          ] }),
-          /* @__PURE__ */ jsx("span", { className: "rsa-wire", children: /* @__PURE__ */ jsx("i", {}) }),
-          /* @__PURE__ */ jsxs("div", { className: "rsa-data", children: [
-            /* @__PURE__ */ jsxs("span", { className: "rsa-tile", "data-on": step === 2 ? "" : void 0, children: [
-              /* @__PURE__ */ jsx(Icon, { name: "lock", size: 16 }),
-              /* @__PURE__ */ jsx("b", { children: "MariaDB" }),
-              /* @__PURE__ */ jsx("small", { children: "pages, revisions, services, projects, enquiries" })
-            ] }),
-            /* @__PURE__ */ jsxs("span", { className: "rsa-tile", children: [
-              /* @__PURE__ */ jsx(Icon, { name: "layers", size: 16 }),
-              /* @__PURE__ */ jsx("b", { children: "Media" }),
-              /* @__PURE__ */ jsx("small", { children: "Sharp makes WebP sizes of every upload" })
-            ] }),
-            /* @__PURE__ */ jsxs("span", { className: "rsa-tile", children: [
-              /* @__PURE__ */ jsx(Icon, { name: "mail", size: 16 }),
-              /* @__PURE__ */ jsx("b", { children: "Email" }),
-              /* @__PURE__ */ jsx("small", { children: "Nodemailer sends new enquiries" })
-            ] })
-          ] })
-        ] })
+function DemoSite({ flow }) {
+  return /* @__PURE__ */ jsxs("div", { className: "dsa-browser", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsxs("div", { className: "dsa-bar", children: [
+      /* @__PURE__ */ jsx("i", {}),
+      /* @__PURE__ */ jsx("i", {}),
+      /* @__PURE__ */ jsx("i", {}),
+      /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx(Icon, { name: "lock", size: 10 }),
+        "brightsmile-demo.com/book"
       ] })
     ] }),
-    /* @__PURE__ */ jsx("ol", { className: "rsa-flow", "aria-label": "What happens when you open a page", children: REAL_FLOW.map(([title, text2], i) => /* @__PURE__ */ jsxs("li", { className: i === step ? "on" : "", children: [
-      /* @__PURE__ */ jsx("span", { children: String(i + 1).padStart(2, "0") }),
-      /* @__PURE__ */ jsx("b", { children: title }),
-      /* @__PURE__ */ jsx("p", { children: text2 })
+    /* @__PURE__ */ jsxs("div", { className: "dsa-page", children: [
+      /* @__PURE__ */ jsxs("div", { className: "dsa-nav", children: [
+        /* @__PURE__ */ jsxs("b", { children: [
+          /* @__PURE__ */ jsx("span", { children: "✦" }),
+          "BrightSmile"
+        ] }),
+        /* @__PURE__ */ jsx("em", { children: "Treatments" }),
+        /* @__PURE__ */ jsx("em", { children: "Dentists" }),
+        /* @__PURE__ */ jsx("em", { children: "Prices" }),
+        /* @__PURE__ */ jsx("u", { children: "Book now" })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "dsa-hero", children: [
+        /* @__PURE__ */ jsxs("div", { className: "dsa-copy", children: [
+          /* @__PURE__ */ jsx("small", { children: "Family dental clinic" }),
+          /* @__PURE__ */ jsx("h4", { children: "Book your check-up in under a minute." }),
+          /* @__PURE__ */ jsx("p", { children: "Pick a day and time that suits you. We’ll email a confirmation and a reminder." }),
+          /* @__PURE__ */ jsxs("span", { className: "dsa-rating", children: [
+            "★★★★★ ",
+            /* @__PURE__ */ jsx("em", { children: "Demo reviews" })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { className: `dsa-book ${flow === "book" ? "is-live" : ""}`, children: [
+          /* @__PURE__ */ jsx("b", { children: "Choose a time" }),
+          /* @__PURE__ */ jsx("span", { className: "dsa-days", children: ["Mon 14", "Tue 15", "Wed 16", "Thu 17"].map((d, i) => /* @__PURE__ */ jsx("em", { className: i === 1 ? "on" : "", children: d }, d)) }),
+          /* @__PURE__ */ jsx("span", { className: "dsa-slots", children: ["09:00", "09:30", "11:00", "14:30", "15:00", "16:30"].map((t2, i) => /* @__PURE__ */ jsx("em", { className: i === 1 ? "on" : i === 4 ? "off" : "", children: t2 }, t2)) }),
+          /* @__PURE__ */ jsx("u", { children: "Confirm booking" }),
+          /* @__PURE__ */ jsxs("span", { className: "dsa-toast", children: [
+            /* @__PURE__ */ jsx(Icon, { name: "check", size: 11 }),
+            "You’re booked · Tue 15, 09:30"
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx("div", { className: "dsa-cards", children: [["Check-up", "from $60"], ["Whitening", "from $180"], ["Emergency", "same day"]].map(([t2, p]) => /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx("b", { children: t2 }),
+        /* @__PURE__ */ jsx("small", { children: p })
+      ] }, t2)) })
+    ] })
+  ] });
+}
+function DemoStackArchitecture() {
+  const ref = useRef(null);
+  const anim = useInView(ref);
+  const [flowId, setFlowId] = useState("book");
+  const [step, setStep] = useState(0);
+  const flow = DEMO_FLOWS.find((f) => f.id === flowId);
+  useEffect(() => {
+    if (anim !== "play") return void 0;
+    setStep(0);
+    const t2 = setInterval(() => setStep((s) => (s + 1) % (flow.steps.length + 1)), 1400);
+    return () => clearInterval(t2);
+  }, [anim, flow]);
+  const on = new Set(flow.path);
+  const colOn = DEMO_COLS.map(([, ids]) => ids.some((id) => on.has(id)));
+  return /* @__PURE__ */ jsxs("div", { ref, className: `dsa dsa-${anim}`, children: [
+    /* @__PURE__ */ jsxs("div", { className: "dsa-top", children: [
+      /* @__PURE__ */ jsxs("figure", { className: "dsa-site", children: [
+        /* @__PURE__ */ jsx("span", { className: "dsa-badge", children: "Demo project · fictional clinic" }),
+        /* @__PURE__ */ jsx(DemoSite, { flow: flowId }),
+        /* @__PURE__ */ jsxs("figcaption", { children: [
+          /* @__PURE__ */ jsx("b", { children: "BrightSmile Dental" }),
+          " is a made-up clinic we use to show how a booking website is put together."
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "dsa-panel", children: [
+        /* @__PURE__ */ jsx("span", { className: "dsa-kicker", children: "Pick an action" }),
+        /* @__PURE__ */ jsx("div", { className: "dsa-tabs", role: "tablist", "aria-label": "Demo actions", children: DEMO_FLOWS.map((f) => /* @__PURE__ */ jsxs("button", { type: "button", role: "tab", "aria-selected": f.id === flowId, className: f.id === flowId ? "on" : "", onClick: () => setFlowId(f.id), children: [
+          /* @__PURE__ */ jsx(Icon, { name: f.icon, size: 15 }),
+          f.label
+        ] }, f.id)) }),
+        /* @__PURE__ */ jsx("ol", { className: "dsa-trace", children: flow.steps.map(([verb, what, note], i) => /* @__PURE__ */ jsxs("li", { className: i < step ? "done" : i === step ? "now" : "", children: [
+          /* @__PURE__ */ jsx("code", { children: verb }),
+          /* @__PURE__ */ jsxs("span", { children: [
+            /* @__PURE__ */ jsx("b", { children: what }),
+            /* @__PURE__ */ jsx("small", { children: note })
+          ] })
+        ] }, what)) }, flowId)
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx("div", { className: "dsa-map", role: "img", "aria-label": `Architecture of the demo site. Highlighted route for “${flow.label}”: ${flow.path.map((id) => DEMO_NODES[id][1]).join(", ")}.`, children: DEMO_COLS.map(([title, ids], c2) => /* @__PURE__ */ jsxs("div", { className: `dsa-col ${colOn[c2] ? "on" : ""}`, children: [
+      /* @__PURE__ */ jsx("span", { className: "dsa-col-title", children: title }),
+      ids.map((id) => {
+        const [icon2, name, note] = DEMO_NODES[id];
+        return /* @__PURE__ */ jsxs("span", { className: `dsa-node ${on.has(id) ? "on" : ""}`, children: [
+          /* @__PURE__ */ jsx("span", { className: "dsa-ic", children: /* @__PURE__ */ jsx(Icon, { name: icon2, size: 17 }) }),
+          /* @__PURE__ */ jsxs("span", { children: [
+            /* @__PURE__ */ jsx("b", { children: name }),
+            /* @__PURE__ */ jsx("small", { children: note })
+          ] })
+        ] }, id);
+      }),
+      c2 < DEMO_COLS.length - 1 && /* @__PURE__ */ jsx("span", { className: `dsa-link ${colOn[c2] && colOn[c2 + 1] ? "on" : ""}`, children: /* @__PURE__ */ jsx("i", {}) })
     ] }, title)) })
   ] });
 }
@@ -1722,7 +1740,7 @@ function ArchitectureDiagram({ id, data = {} }) {
   return /* @__PURE__ */ jsxs("section", { id, className: "page-container tts-content-section", children: [
     data.heading && /* @__PURE__ */ jsx("h2", { className: "section-title", children: data.heading }),
     data.intro && /* @__PURE__ */ jsx("p", { className: "mt-3 text-slate", children: data.intro }),
-    /* @__PURE__ */ jsx(RealSiteArchitecture, {})
+    /* @__PURE__ */ jsx(DemoStackArchitecture, {})
   ] });
 }
 function ProcessRoadmap({ id, data = {} }) {

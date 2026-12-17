@@ -1,10 +1,10 @@
 import { Icon } from './Icon.jsx';
-import { RealSiteArchitecture } from './StackVisuals.jsx';
+import { DemoStackArchitecture } from './StackVisuals.jsx';
 import { ARCHITECTURE_STAGES,PROCESS_STEPS } from '../../../../shared/journeyContent.js';
 export function ArchitectureDiagram({id,data={}}) {
  const items=data.items ?? ARCHITECTURE_STAGES;
  if(!items.length) return null;
- return <section id={id} className="page-container tts-content-section">{data.heading && <h2 className="section-title">{data.heading}</h2>}{data.intro && <p className="mt-3 text-slate">{data.intro}</p>}<RealSiteArchitecture/></section>;
+ return <section id={id} className="page-container tts-content-section">{data.heading && <h2 className="section-title">{data.heading}</h2>}{data.intro && <p className="mt-3 text-slate">{data.intro}</p>}<DemoStackArchitecture/></section>;
 }
 export function ProcessRoadmap({id,data={}}) {
  const items=data.steps ?? PROCESS_STEPS;
