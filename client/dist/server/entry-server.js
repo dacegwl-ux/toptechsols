@@ -1,9 +1,9 @@
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-import { createContext, useContext, Children, isValidElement, useState, useRef, useEffect, Fragment as Fragment$1, useId, useMemo, useLayoutEffect, useCallback, StrictMode } from "react";
+import { createContext, useContext, Children, isValidElement, useState, useRef, useEffect, Fragment as Fragment$1, useMemo, useId, useLayoutEffect, useCallback, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, domMax, domAnimation } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, ScanSearch, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, ScanSearch, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
   const site = useContext(SiteContext);
@@ -1957,11 +1957,152 @@ function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEAT
     ] })
   ] });
 }
+const EASE$3 = [0.22, 1, 0.36, 1];
+const pad$2 = (n) => String(n).padStart(2, "0");
+function usePublicServices() {
+  const site = useSite();
+  return (site.services || []).filter((s) => isPublicLink(site, `/services/${s.slug}`));
+}
+function SolutionsHeroLinks() {
+  const services = usePublicServices().filter((s) => !s.parentServiceId).slice(0, 6);
+  const reduce = useReducedMotion();
+  if (!services.length) return null;
+  return /* @__PURE__ */ jsxs("div", { className: "sph", children: [
+    /* @__PURE__ */ jsx("p", { className: "sph-title", children: "Popular solutions" }),
+    /* @__PURE__ */ jsx("ul", { className: "sph-list", children: services.map((s, i) => /* @__PURE__ */ jsx(m.li, { ...reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: EASE$3, delay: 0.45 + i * 0.06 } }, children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${s.slug}`, className: "sph-link", children: [
+      /* @__PURE__ */ jsx("span", { className: "sph-ic", children: /* @__PURE__ */ jsx(Icon, { name: s.icon, size: 16 }) }),
+      s.title
+    ] }) }, s.id)) })
+  ] });
+}
+function SolutionsHeroVisual() {
+  const site = useSite();
+  const reduce = useReducedMotion();
+  const nodes = usePublicServices().filter((s) => !s.parentServiceId).slice(0, 6);
+  const n = nodes.length || 1;
+  return /* @__PURE__ */ jsx("div", { className: "sov", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "sov-board", children: [
+    /* @__PURE__ */ jsx("div", { className: "sov-ring r1" }),
+    /* @__PURE__ */ jsx("div", { className: "sov-ring r2" }),
+    /* @__PURE__ */ jsx("svg", { className: "sov-lines", viewBox: "-50 -50 100 100", preserveAspectRatio: "none", children: nodes.map((s, i) => {
+      const a2 = i / n * Math.PI * 2 - Math.PI / 2;
+      return /* @__PURE__ */ jsx("line", { x1: "0", y1: "0", x2: Math.cos(a2) * 31, y2: Math.sin(a2) * 37, style: { "--d": `${i * 0.35}s` } }, s.id);
+    }) }),
+    /* @__PURE__ */ jsxs(m.div, { className: "sov-hub", ...reduce ? {} : { initial: { opacity: 0, scale: 0.7 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.8, ease: EASE$3, delay: 0.15 } }, children: [
+      /* @__PURE__ */ jsx("span", { className: "sov-hub-mark", children: (site.brand?.name || "TTS").replace(/[^A-Z]/g, "").slice(0, 3) || "TTS" }),
+      /* @__PURE__ */ jsx("strong", { children: "Your business" }),
+      /* @__PURE__ */ jsx("small", { children: "One team, end to end" })
+    ] }),
+    nodes.map((s, i) => {
+      const a2 = i / n * Math.PI * 2 - Math.PI / 2;
+      return /* @__PURE__ */ jsxs(
+        m.div,
+        {
+          className: "sov-node",
+          style: { left: `${50 + Math.cos(a2) * 31}%`, top: `${50 + Math.sin(a2) * 37}%` },
+          ...reduce ? {} : { initial: { opacity: 0, scale: 0.6 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.6, ease: EASE$3, delay: 0.4 + i * 0.1 } },
+          children: [
+            /* @__PURE__ */ jsx("span", { children: /* @__PURE__ */ jsx(Icon, { name: s.icon, size: 18 }) }),
+            /* @__PURE__ */ jsx("em", { children: s.title })
+          ]
+        },
+        s.id
+      );
+    })
+  ] }) });
+}
+function groupsOf(services) {
+  const byId = new Map(services.map((s) => [String(s.id), s]));
+  const parents = new Set(services.filter((s) => s.parentServiceId).map((s) => String(s.parentServiceId)));
+  const groups2 = [{ key: "all", label: "All solutions", test: () => true }];
+  const core = (s) => !s.parentServiceId && !parents.has(String(s.id));
+  if (parents.size && services.some(core)) groups2.push({ key: "core", label: "Development & web", test: core });
+  parents.forEach((pid) => {
+    const p = byId.get(pid);
+    if (p) groups2.push({ key: `p${pid}`, label: p.title, test: (s) => String(s.id) === pid || String(s.parentServiceId) === pid });
+  });
+  return groups2.map((g) => ({ ...g, count: services.filter(g.test).length }));
+}
+function ServiceCard({ service, number, parent, index, reduce, ref }) {
+  return /* @__PURE__ */ jsxs(
+    m.li,
+    {
+      ref,
+      layout: !reduce,
+      className: "spc",
+      initial: { opacity: 0, y: 22 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, scale: 0.97, transition: { duration: 0.2 } },
+      transition: { duration: 0.5, ease: EASE$3, delay: reduce ? 0 : Math.min(index, 8) * 0.05, layout: { duration: 0.45, ease: EASE$3 } },
+      children: [
+        /* @__PURE__ */ jsxs("div", { className: "spc-media", children: [
+          service.image ? /* @__PURE__ */ jsx(Picture, { media: service.image, alt: service.imageAlt || "", sizes: "(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 92vw", imgClassName: "spc-img" }) : /* @__PURE__ */ jsx("div", { className: "spc-fallback", children: /* @__PURE__ */ jsx(Icon, { name: service.icon, size: 40 }) }),
+          /* @__PURE__ */ jsx("span", { className: "spc-num", children: pad$2(number) })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { className: "spc-body", children: [
+          /* @__PURE__ */ jsxs("div", { className: "spc-top", children: [
+            /* @__PURE__ */ jsx("span", { className: "spc-ic", children: /* @__PURE__ */ jsx(Icon, { name: service.icon, size: 18 }) }),
+            parent ? /* @__PURE__ */ jsx("span", { className: "spc-parent", children: parent.title }) : null
+          ] }),
+          /* @__PURE__ */ jsx("h3", { className: "spc-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/services/${service.slug}`, className: "spc-link", children: service.title }) }),
+          service.summary ? /* @__PURE__ */ jsx("p", { className: "spc-text", children: service.summary }) : null,
+          /* @__PURE__ */ jsxs("span", { className: "spc-more", "aria-hidden": "true", children: [
+            "Explore solution ",
+            /* @__PURE__ */ jsx(ArrowRight, { size: 16 })
+          ] })
+        ] })
+      ]
+    }
+  );
+}
+function SolutionsCatalog({ id, data = {} }) {
+  const site = useSite();
+  const reduce = useReducedMotion();
+  const services = usePublicServices();
+  const groups2 = useMemo(() => groupsOf(services), [services]);
+  const [active, setActive] = useState("all");
+  if (!services.length) return null;
+  const group = groups2.find((g) => g.key === active) || groups2[0];
+  const byId = new Map(services.map((s) => [String(s.id), s]));
+  const numbered = services.map((s, i) => ({ s, n: i + 1 }));
+  const list = numbered.filter(({ s }) => group.test(s));
+  const canQuote = isPublicLink(site, "/contact");
+  return /* @__PURE__ */ jsx(LazyMotion, { features: domMax, children: /* @__PURE__ */ jsx("section", { id, className: "spg", "aria-label": data.heading || "Explore all solutions", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
+    /* @__PURE__ */ jsxs("div", { className: "spg-head", children: [
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsxs("p", { className: "spg-eyebrow", children: [
+          /* @__PURE__ */ jsx(LayoutGrid, { size: 15, "aria-hidden": "true" }),
+          data.eyebrow || "Solutions"
+        ] }),
+        /* @__PURE__ */ jsx("h2", { className: "spg-heading", children: data.heading || "Explore all solutions" }),
+        data.intro ? /* @__PURE__ */ jsx("p", { className: "spg-intro", children: data.intro }) : null
+      ] }),
+      groups2.length > 1 ? /* @__PURE__ */ jsx("div", { className: "pw-filters spg-tabs", role: "toolbar", "aria-label": "Filter solutions", children: groups2.map((g) => /* @__PURE__ */ jsxs("button", { type: "button", className: `pw-chip${g.key === active ? " is-on" : ""}`, "aria-pressed": g.key === active, onClick: () => setActive(g.key), children: [
+        g.key === active ? /* @__PURE__ */ jsx(m.span, { layoutId: "spg-pill", className: "pw-chip-pill", transition: { type: "spring", stiffness: 420, damping: 34 } }) : null,
+        /* @__PURE__ */ jsx("span", { className: "pw-chip-label", children: g.label }),
+        /* @__PURE__ */ jsx("small", { children: g.count })
+      ] }, g.key)) }) : null
+    ] }),
+    /* @__PURE__ */ jsxs(m.ul, { layout: !reduce, className: "spg-grid", children: [
+      /* @__PURE__ */ jsx(AnimatePresence, { mode: "popLayout", initial: false, children: list.map(({ s, n }, i) => /* @__PURE__ */ jsx(ServiceCard, { service: s, number: n, index: i, reduce, parent: s.parentServiceId ? byId.get(String(s.parentServiceId)) : null }, s.id)) }),
+      canQuote ? /* @__PURE__ */ jsx(m.li, { layout: !reduce, className: "spc spc-help", children: /* @__PURE__ */ jsxs("div", { className: "spc-body", children: [
+        /* @__PURE__ */ jsx("span", { className: "spc-ic", children: /* @__PURE__ */ jsx(Icon, { name: "messages", size: 18 }) }),
+        /* @__PURE__ */ jsx("h3", { className: "spc-title", children: /* @__PURE__ */ jsx(SmartLink, { to: "/contact", className: "spc-link", children: "Not sure what you need?" }) }),
+        /* @__PURE__ */ jsx("p", { className: "spc-text", children: "Tell us about your goals and we will suggest the right mix of solutions." }),
+        /* @__PURE__ */ jsxs("span", { className: "spc-more", "aria-hidden": "true", children: [
+          "Get a custom quote ",
+          /* @__PURE__ */ jsx(ArrowRight, { size: 16 })
+        ] })
+      ] }) }, "help") : null
+    ] })
+  ] }) }) });
+}
 function SolutionGrid({ id, data = {}, embedded = false }) {
   const site = useSite();
+  const design = usePageDesign();
   const services = (site.services || []).filter((service) => solutionCardVisible(service) && isPublicLink(site, `/services/${service.slug}`));
   if (!services.length) return null;
   if (embedded) return /* @__PURE__ */ jsx(ServiceMorphGrid, { services });
+  if (design.slug === "solutions") return /* @__PURE__ */ jsx(SolutionsCatalog, { id, data });
   const all = (site.services || []).filter((service) => isPublicLink(site, `/services/${service.slug}`));
   const grid = /* @__PURE__ */ jsx(ServiceMorphCarousel, { services: all, withHelp: isPublicLink(site, "/contact") });
   return /* @__PURE__ */ jsx("section", { id, className: "tts-preview-band", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
@@ -2060,7 +2201,7 @@ function LaptopFrame({ media, alt, title, sizes = "(min-width: 64rem) 26rem, (mi
     /* @__PURE__ */ jsx("div", { className: "relative -mx-[6%] h-2.5 rounded-b-xl bg-[#aab5c3]", children: /* @__PURE__ */ jsx("span", { className: "absolute left-1/2 top-0 h-1 w-[16%] -translate-x-1/2 rounded-b bg-[#7c8898]" }) })
   ] });
 }
-const EASE$1 = [0.22, 1, 0.36, 1];
+const EASE$2 = [0.22, 1, 0.36, 1];
 const pad$1 = (n) => String(n).padStart(2, "0");
 const hostOf$1 = (url) => {
   try {
@@ -2078,9 +2219,9 @@ function buildFilters(projects) {
   [...counts.entries()].filter(([, n]) => n >= 2 && n < projects.length).sort((a2, b) => b[1] - a2[1] || a2[0].localeCompare(b[0])).slice(0, 4).forEach(([tag]) => filters.push({ key: `tag:${tag}`, label: tag, test: (p) => (p.tags || []).includes(tag) }));
   return filters.map((f) => ({ ...f, count: projects.filter(f.test).length }));
 }
-const TONES = ["#1565c0", "#0d2946", "#0f766e", "#7c3aed", "#b45309"];
+const TONES$1 = ["#1565c0", "#0d2946", "#0f766e", "#7c3aed", "#b45309"];
 function CodedPreview({ project, index }) {
-  const tone2 = TONES[index % TONES.length];
+  const tone2 = TONES$1[index % TONES$1.length];
   const initials = project.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return /* @__PURE__ */ jsxs("div", { className: "pw-coded", style: { "--tone": tone2 }, "aria-hidden": "true", children: [
     /* @__PURE__ */ jsxs("div", { className: "pw-coded-bar", children: [
@@ -2149,7 +2290,7 @@ function LiveLink({ project }) {
     /* @__PURE__ */ jsx(ArrowUpRight, { size: 15, "aria-hidden": "true" })
   ] });
 }
-function Spotlight({ project, number }) {
+function Spotlight$1({ project, number }) {
   return /* @__PURE__ */ jsxs(
     m.article,
     {
@@ -2157,7 +2298,7 @@ function Spotlight({ project, number }) {
       initial: { opacity: 0, y: 28 },
       whileInView: { opacity: 1, y: 0 },
       viewport: { once: true, amount: 0.25 },
-      transition: { duration: 0.7, ease: EASE$1 },
+      transition: { duration: 0.7, ease: EASE$2 },
       children: [
         /* @__PURE__ */ jsx(Stage, { project, index: 0, priority: true, sizes: "(min-width: 64rem) 46vw, 92vw" }),
         /* @__PURE__ */ jsxs("div", { className: "pw-spot-body", children: [
@@ -2191,7 +2332,7 @@ function ProjectCard({ project, number, index, reduce, ref }) {
       initial: { opacity: 0, y: 24 },
       animate: { opacity: 1, y: 0 },
       exit: { opacity: 0, scale: 0.97, transition: { duration: 0.2 } },
-      transition: { duration: 0.55, ease: EASE$1, delay: reduce ? 0 : Math.min(index, 5) * 0.07, layout: { duration: 0.5, ease: EASE$1 } },
+      transition: { duration: 0.55, ease: EASE$2, delay: reduce ? 0 : Math.min(index, 5) * 0.07, layout: { duration: 0.5, ease: EASE$2 } },
       children: [
         /* @__PURE__ */ jsx(Stage, { project, index: number, sizes: "(min-width: 64rem) 40vw, (min-width: 40rem) 46vw, 92vw" }),
         /* @__PURE__ */ jsxs("div", { className: "pw-card-body", children: [
@@ -2232,7 +2373,7 @@ function PortfolioShowcase({ id, projects, data = {} }) {
       /* @__PURE__ */ jsx("h2", { className: "pw-heading", children: data.heading || "Projects we have designed and built" }),
       data.intro ? /* @__PURE__ */ jsx("p", { className: "pw-intro", children: data.intro }) : null
     ] }) }),
-    showSpot ? /* @__PURE__ */ jsx(Spotlight, { project: spot.p, number: spot.n }) : null,
+    showSpot ? /* @__PURE__ */ jsx(Spotlight$1, { project: spot.p, number: spot.n }) : null,
     filters.length > 1 ? /* @__PURE__ */ jsx("div", { className: "pw-filters", role: "toolbar", "aria-label": "Filter projects", children: filters.map((f) => /* @__PURE__ */ jsxs("button", { type: "button", className: `pw-chip${f.key === active ? " is-on" : ""}`, "aria-pressed": f.key === active, onClick: () => setActive(f.key), children: [
       f.key === active ? /* @__PURE__ */ jsx(m.span, { layoutId: "pw-chip-pill", className: "pw-chip-pill", transition: { type: "spring", stiffness: 420, damping: 34 } }) : null,
       /* @__PURE__ */ jsx("span", { className: "pw-chip-label", children: f.label }),
@@ -2264,7 +2405,7 @@ function PortfolioHeroVisual() {
         style: { zIndex: pose.z },
         initial: reduce ? false : { opacity: 0, y: 40, x: "0%", rotate: 0 },
         animate: { opacity: 1, y: 0, x: pose.x, rotate: pose.r },
-        transition: { duration: 0.9, ease: EASE$1, delay: pose.d },
+        transition: { duration: 0.9, ease: EASE$2, delay: pose.d },
         children: [
           /* @__PURE__ */ jsxs("div", { className: "pwh-shot-bar", children: [
             /* @__PURE__ */ jsx("i", {}),
@@ -2287,7 +2428,7 @@ function PortfolioHeroList() {
   const counts = /* @__PURE__ */ new Map();
   (site.projects || []).forEach((p) => (p.tags || []).forEach((t2) => counts.set(t2, (counts.get(t2) || 0) + 1)));
   const stack = [...counts.entries()].sort((a2, b) => b[1] - a2[1] || a2[0].localeCompare(b[0])).slice(0, 6).map(([t2]) => t2);
-  const anim = (d) => reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE$1, delay: d } };
+  const anim = (d) => reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE$2, delay: d } };
   return /* @__PURE__ */ jsxs("div", { className: "pwl", children: [
     /* @__PURE__ */ jsx("p", { className: "pwl-title", children: "Recent projects" }),
     /* @__PURE__ */ jsx("ul", { className: "pwl-list", children: projects.map((p, i) => /* @__PURE__ */ jsx(m.li, { ...anim(0.5 + i * 0.08), children: /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${p.slug}`, className: "pwl-item", children: [
@@ -3375,6 +3516,207 @@ function ConsultationForm({ preview = false, submitLabel = "Book My Free Consult
     ] })
   ] });
 }
+const EASE$1 = [0.22, 1, 0.36, 1];
+const dateLabel$1 = (iso) => {
+  if (!iso) return "";
+  try {
+    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Karachi" });
+  } catch {
+    return "";
+  }
+};
+const TONES = ["#1565c0", "#0d2946", "#0f766e", "#7c3aed", "#b45309"];
+function ArticleCover({ article, index = 0, size = "md" }) {
+  if (article.cover) return /* @__PURE__ */ jsx(Picture, { media: article.cover, alt: article.cover.alt || "", sizes: size === "lg" ? "(min-width: 64rem) 46vw, 92vw" : "(min-width: 64rem) 30vw, 92vw", imgClassName: "bc-img" });
+  return /* @__PURE__ */ jsxs("div", { className: `bc-type bc-${size}`, style: { "--tone": TONES[index % TONES.length] }, "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx("span", { className: "bc-type-icon", children: /* @__PURE__ */ jsx(BookOpen, { size: size === "lg" ? 30 : 22 }) }),
+    /* @__PURE__ */ jsx("span", { className: "bc-type-cat", children: article.category }),
+    /* @__PURE__ */ jsxs("span", { className: "bc-type-lines", children: [
+      /* @__PURE__ */ jsx("i", {}),
+      /* @__PURE__ */ jsx("i", {}),
+      /* @__PURE__ */ jsx("i", { className: "short" })
+    ] })
+  ] });
+}
+function BlogHeroLinks() {
+  const { articles = [] } = useSite();
+  const reduce = useReducedMotion();
+  const latest = articles.slice(0, 3);
+  if (!latest.length) return null;
+  return /* @__PURE__ */ jsxs("div", { className: "bhl", children: [
+    /* @__PURE__ */ jsx("p", { className: "bhl-title", children: "Latest reads" }),
+    /* @__PURE__ */ jsx("ul", { children: latest.map((a2, i) => /* @__PURE__ */ jsx(m.li, { ...reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: EASE$1, delay: 0.45 + i * 0.08 } }, children: /* @__PURE__ */ jsxs(SmartLink, { to: `/${a2.slug}`, className: "bhl-link", children: [
+      /* @__PURE__ */ jsx("span", { className: "bhl-num", children: String(i + 1).padStart(2, "0") }),
+      /* @__PURE__ */ jsxs("span", { className: "bhl-text", children: [
+        /* @__PURE__ */ jsx("strong", { children: a2.title }),
+        /* @__PURE__ */ jsxs("small", { children: [
+          /* @__PURE__ */ jsx(Clock, { size: 12, "aria-hidden": "true" }),
+          a2.readingMinutes,
+          " min read · ",
+          a2.category
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx(ArrowRight, { size: 16, className: "bhl-arrow", "aria-hidden": "true" })
+    ] }) }, a2.slug)) })
+  ] });
+}
+function BlogHeroVisual() {
+  const { articles = [] } = useSite();
+  const reduce = useReducedMotion();
+  const [first, second] = articles;
+  const pop = (d, rot = 0) => reduce ? {} : { initial: { opacity: 0, y: 26, rotate: 0 }, animate: { opacity: 1, y: 0, rotate: rot }, transition: { duration: 0.85, ease: EASE$1, delay: d } };
+  return /* @__PURE__ */ jsx("div", { className: "bhv", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "bhv-board", children: [
+    second ? /* @__PURE__ */ jsx(m.div, { className: "bhv-card is-back", ...pop(0.15, 4), style: reduce ? { rotate: 4 } : void 0, children: /* @__PURE__ */ jsx("div", { className: "bhv-cover", children: /* @__PURE__ */ jsx(ArticleCover, { article: second, index: 1 }) }) }) : null,
+    first ? /* @__PURE__ */ jsxs(m.div, { className: "bhv-card", ...pop(0.35, -2), style: reduce ? { rotate: -2 } : void 0, children: [
+      /* @__PURE__ */ jsx("div", { className: "bhv-cover", children: /* @__PURE__ */ jsx(ArticleCover, { article: first, index: 0 }) }),
+      /* @__PURE__ */ jsxs("div", { className: "bhv-body", children: [
+        /* @__PURE__ */ jsxs("span", { className: "bhv-chip", children: [
+          /* @__PURE__ */ jsx("i", {}),
+          first.category
+        ] }),
+        /* @__PURE__ */ jsx("strong", { children: first.title }),
+        /* @__PURE__ */ jsxs("small", { children: [
+          /* @__PURE__ */ jsx(Clock, { size: 12 }),
+          first.readingMinutes,
+          " min read",
+          first.publishedAt ? ` · ${dateLabel$1(first.publishedAt)}` : ""
+        ] }),
+        /* @__PURE__ */ jsx("span", { className: "bhv-progress", children: /* @__PURE__ */ jsx("b", {}) })
+      ] })
+    ] }) : /* @__PURE__ */ jsx("div", { className: "bhv-card", children: /* @__PURE__ */ jsxs("div", { className: "bhv-body", children: [
+      /* @__PURE__ */ jsxs("span", { className: "bhv-chip", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        "Guides"
+      ] }),
+      /* @__PURE__ */ jsx("strong", { children: "Practical guides are on the way" })
+    ] }) }),
+    /* @__PURE__ */ jsxs(m.span, { className: "bhv-badge", ...pop(0.8), children: [
+      /* @__PURE__ */ jsx(BookOpen, { size: 15 }),
+      "Practical guides"
+    ] })
+  ] }) });
+}
+function Spotlight({ article }) {
+  return /* @__PURE__ */ jsxs(m.article, { className: "bsp", initial: { opacity: 0, y: 26 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.25 }, transition: { duration: 0.7, ease: EASE$1 }, children: [
+    /* @__PURE__ */ jsx("div", { className: "bsp-media", children: /* @__PURE__ */ jsx(ArticleCover, { article, index: 0, size: "lg" }) }),
+    /* @__PURE__ */ jsxs("div", { className: "bsp-body", children: [
+      /* @__PURE__ */ jsxs("p", { className: "bsp-kicker", children: [
+        /* @__PURE__ */ jsx("span", { children: "Latest guide" }),
+        /* @__PURE__ */ jsxs("span", { className: "bsp-cat", children: [
+          /* @__PURE__ */ jsx("i", {}),
+          article.category
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx("h3", { className: "bsp-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${article.slug}`, className: "bsp-link", children: article.title }) }),
+      article.excerpt ? /* @__PURE__ */ jsx("p", { className: "bsp-text", children: article.excerpt }) : null,
+      /* @__PURE__ */ jsxs("p", { className: "bsp-meta", children: [
+        /* @__PURE__ */ jsx(Clock, { size: 14, "aria-hidden": "true" }),
+        article.readingMinutes,
+        " min read",
+        article.publishedAt ? /* @__PURE__ */ jsxs(Fragment, { children: [
+          /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
+          /* @__PURE__ */ jsx("time", { dateTime: article.publishedAt, children: dateLabel$1(article.publishedAt) })
+        ] }) : null
+      ] }),
+      /* @__PURE__ */ jsxs("span", { className: "btn btn-primary bsp-btn", "aria-hidden": "true", children: [
+        "Read article ",
+        /* @__PURE__ */ jsx(ArrowRight, { size: 17 })
+      ] })
+    ] })
+  ] });
+}
+function BlogIndex({ id, data = {} }) {
+  const { articles = [] } = useSite();
+  const design = usePageDesign();
+  const uid = useId();
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("All");
+  const [page, setPage] = useState(0);
+  const gridRef = useRef(null);
+  const pool = articles.filter((a2) => a2.slug !== design.slug);
+  const categories = useMemo(() => ["All", ...new Set(pool.map((a2) => a2.category).filter(Boolean))], [pool]);
+  const needle = q.trim().toLowerCase();
+  const browsing = cat === "All" && !needle;
+  const spot = browsing && pool.length > 1 ? pool[0] : null;
+  const list = pool.filter((a2) => !(spot && a2.slug === spot.slug)).filter((a2) => cat === "All" || a2.category === cat).filter((a2) => !needle || `${a2.title} ${a2.excerpt} ${a2.category}`.toLowerCase().includes(needle));
+  const perPage = 9;
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  const current = Math.min(page, pages - 1);
+  const shown = list.slice(current * perPage, current * perPage + perPage);
+  const goTo = (n) => {
+    setPage(n);
+    const top = gridRef.current?.getBoundingClientRect().top;
+    if (top !== void 0 && top < 80) gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const count = list.length + (spot ? 1 : 0);
+  return /* @__PURE__ */ jsx(LazyMotion, { features: domMax, children: /* @__PURE__ */ jsx("section", { id, className: "bix", "aria-label": data.heading || "Articles", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
+    /* @__PURE__ */ jsxs("div", { className: "bix-head", children: [
+      /* @__PURE__ */ jsxs("p", { className: "bix-eyebrow", children: [
+        /* @__PURE__ */ jsx(BookOpen, { size: 15, "aria-hidden": "true" }),
+        data.eyebrow || "Knowledge hub"
+      ] }),
+      /* @__PURE__ */ jsx("h2", { className: "bix-heading", children: data.heading || "Latest Articles & Guides" }),
+      data.intro ? /* @__PURE__ */ jsx("p", { className: "bix-intro", children: data.intro }) : null
+    ] }),
+    spot ? /* @__PURE__ */ jsx(Spotlight, { article: spot }) : null,
+    /* @__PURE__ */ jsxs("div", { className: "bix-tools", children: [
+      /* @__PURE__ */ jsxs("div", { className: "bix-search", children: [
+        /* @__PURE__ */ jsx("label", { htmlFor: `${uid}-q`, className: "sr-only", children: "Search articles" }),
+        /* @__PURE__ */ jsx(Search, { size: 19, "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx("input", { id: `${uid}-q`, type: "search", value: q, onChange: (e) => {
+          setQ(e.target.value);
+          setPage(0);
+        }, placeholder: "Search guides, e.g. cost, SEO, timeline…" }),
+        q ? /* @__PURE__ */ jsx("button", { type: "button", onClick: () => {
+          setQ("");
+          setPage(0);
+        }, "aria-label": "Clear search", children: /* @__PURE__ */ jsx(X, { size: 16 }) }) : null
+      ] }),
+      categories.length > 1 ? /* @__PURE__ */ jsx("div", { className: "pw-filters bix-chips", role: "group", "aria-label": "Filter by category", children: categories.map((c2) => /* @__PURE__ */ jsxs("button", { type: "button", className: `pw-chip${c2 === cat ? " is-on" : ""}`, "aria-pressed": c2 === cat, onClick: () => {
+        setCat(c2);
+        setPage(0);
+      }, children: [
+        c2 === cat ? /* @__PURE__ */ jsx(m.span, { layoutId: "bix-pill", className: "pw-chip-pill", transition: { type: "spring", stiffness: 420, damping: 34 } }) : null,
+        /* @__PURE__ */ jsx("span", { className: "pw-chip-label", children: c2 === "All" ? "All topics" : c2 })
+      ] }, c2)) }) : null
+    ] }),
+    /* @__PURE__ */ jsx("p", { className: "sr-only", "aria-live": "polite", children: `${count} article${count === 1 ? "" : "s"} shown` }),
+    shown.length ? /* @__PURE__ */ jsx("ul", { ref: gridRef, className: "ar-grid ar-grid-3 bix-grid", children: shown.map((a2, i) => /* @__PURE__ */ jsxs("li", { className: "ar-card bix-card", style: { "--i": i }, children: [
+      /* @__PURE__ */ jsxs("div", { className: "ar-media", children: [
+        /* @__PURE__ */ jsx(ArticleCover, { article: a2, index: i + 1 }),
+        /* @__PURE__ */ jsxs("span", { className: "ar-cat", children: [
+          /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
+          a2.category
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "ar-body", children: [
+        /* @__PURE__ */ jsxs("p", { className: "ar-meta", children: [
+          /* @__PURE__ */ jsx(Clock, { size: 13, "aria-hidden": "true" }),
+          a2.readingMinutes,
+          " min read",
+          a2.publishedAt ? /* @__PURE__ */ jsxs(Fragment, { children: [
+            /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
+            /* @__PURE__ */ jsx("time", { dateTime: a2.publishedAt, children: dateLabel$1(a2.publishedAt) })
+          ] }) : null
+        ] }),
+        /* @__PURE__ */ jsx("h3", { className: "ar-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${a2.slug}`, className: "ar-link", children: a2.title }) }),
+        a2.excerpt ? /* @__PURE__ */ jsx("p", { className: "ar-text", children: a2.excerpt }) : null,
+        /* @__PURE__ */ jsxs("span", { className: "ar-more", "aria-hidden": "true", children: [
+          "Read article ",
+          /* @__PURE__ */ jsx("span", { className: "ar-arrow", children: /* @__PURE__ */ jsx(ArrowRight, { size: 16 }) })
+        ] })
+      ] })
+    ] }, a2.slug)) }, `${current}-${cat}-${needle}`) : spot ? null : /* @__PURE__ */ jsxs("div", { className: "bix-empty", children: [
+      /* @__PURE__ */ jsx(Search, { size: 22, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx("p", { children: "No articles match your search. Try another word or topic." })
+    ] }),
+    pages > 1 ? /* @__PURE__ */ jsxs("nav", { className: "ar-pager", "aria-label": "Article pages", children: [
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.max(0, current - 1)), disabled: current === 0, "aria-label": "Previous page", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18 }) }),
+      Array.from({ length: pages }, (_, n) => /* @__PURE__ */ jsx("button", { type: "button", className: `ar-pg${n === current ? " is-current" : ""}`, "aria-current": n === current ? "page" : void 0, "aria-label": `Page ${n + 1}`, onClick: () => goTo(n), children: n + 1 }, n)),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.min(pages - 1, current + 1)), disabled: current === pages - 1, "aria-label": "Next page", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18 }) })
+    ] }) : null
+  ] }) }) });
+}
 function AuditTool({ id, data, preview }) {
   return /* @__PURE__ */ jsxs("section", { id, className: "page-container tts-content-section", children: [
     /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, className: "mb-8 max-w-3xl" }),
@@ -3489,6 +3831,7 @@ function ArticleList({ id, data }) {
     if (top !== void 0 && top < 80) gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   if (!articles.length && !searchable) return null;
+  if (searchable) return /* @__PURE__ */ jsx(BlogIndex, { id, data });
   return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "py-12 lg:py-16", children: [
     /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, centered: true }),
     searchable ? /* @__PURE__ */ jsxs("div", { className: "tts-article-controls", children: [
@@ -4138,9 +4481,11 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
         ] }),
         /* @__PURE__ */ jsx(HeroActions, { kind: design.kind }),
         design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroList, {}) : null,
-        design.kind === "contact" ? /* @__PURE__ */ jsx(ContactHeroLinks, {}) : null
+        design.kind === "contact" ? /* @__PURE__ */ jsx(ContactHeroLinks, {}) : null,
+        design.slug === "solutions" ? /* @__PURE__ */ jsx(SolutionsHeroLinks, {}) : null,
+        design.kind === "editorial" ? /* @__PURE__ */ jsx(BlogHeroLinks, {}) : null
       ] }),
-      !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : design.slug === "technology" ? /* @__PURE__ */ jsx(StackHeroVisual, {}) : design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroVisual, {}) : design.kind === "contact" ? /* @__PURE__ */ jsx(ContactHeroVisual, {}) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
+      !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : design.slug === "technology" ? /* @__PURE__ */ jsx(StackHeroVisual, {}) : design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroVisual, {}) : design.kind === "contact" ? /* @__PURE__ */ jsx(ContactHeroVisual, {}) : design.slug === "solutions" ? /* @__PURE__ */ jsx(SolutionsHeroVisual, {}) : design.kind === "editorial" ? /* @__PURE__ */ jsx(BlogHeroVisual, {}) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
     ] })
   ] }) });
 }

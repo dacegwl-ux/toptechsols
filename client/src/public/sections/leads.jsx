@@ -13,6 +13,7 @@ import { usePageDesign } from '../ui/PageDesign.jsx';
 import { Picture } from '../ui/Picture.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
 import { ConsultationForm, WebsiteAudit } from '../ui/LeadForms.jsx';
+import { BlogIndex } from '../ui/BlogPage.jsx';
 import { Band, SectionIntro } from './home.jsx';
 
 /* Free website audit: instant check + manual audit request. */
@@ -147,6 +148,7 @@ export function ArticleList({ id, data }) {
   };
 
   if (!articles.length && !searchable) return null;
+  if (searchable) return <BlogIndex id={id} data={data} />;
   return (
     <Band id={id} tone={data.tone} className="py-12 lg:py-16">
       <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} centered />

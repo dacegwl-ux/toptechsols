@@ -12,6 +12,8 @@ import { StackHeroVisual } from '../ui/StackVisuals.jsx';
 import { PortfolioHeroList, PortfolioHeroVisual } from '../ui/PortfolioShowcase.jsx';
 import { ProductArt, HeroActions, ReadingAside, usePageDesign } from '../ui/PageDesign.jsx';
 import { Picture } from '../ui/Picture.jsx';
+import { SolutionsHeroLinks, SolutionsHeroVisual } from '../ui/SolutionsPage.jsx';
+import { BlogHeroLinks, BlogHeroVisual } from '../ui/BlogPage.jsx';
 import { ContactChannels, ContactHeroLinks, ContactHeroVisual, QuoteSection } from '../ui/ContactPage.jsx';
 import { Band, ImageCard, SectionIntro, Services, isRedundantLabel } from './home.jsx';
 
@@ -333,8 +335,10 @@ export function PageHeader({ id, data, headingTag: H = 'h1', crumbs }) {
           <HeroActions kind={design.kind}/>
           {design.kind === 'portfolio' ? <PortfolioHeroList/> : null}
           {design.kind === 'contact' ? <ContactHeroLinks/> : null}
+          {design.slug === 'solutions' ? <SolutionsHeroLinks/> : null}
+          {design.kind === 'editorial' ? <BlogHeroLinks/> : null}
         </div>
-        {!compact && <div className="tts-inner-hero-visual">{reading && design.article?.cover ? <Picture media={design.article.cover} alt={design.article.cover.alt || ""} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : data.image?.media ? <Picture media={data.image.media} alt={data.image.alt || ''} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : design.slug === 'technology' ? <StackHeroVisual/> : design.kind === 'portfolio' ? <PortfolioHeroVisual/> : design.kind === 'contact' ? <ContactHeroVisual/> : <ProductArt art={design.art} priority/>}</div>}
+        {!compact && <div className="tts-inner-hero-visual">{reading && design.article?.cover ? <Picture media={design.article.cover} alt={design.article.cover.alt || ""} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : data.image?.media ? <Picture media={data.image.media} alt={data.image.alt || ''} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : design.slug === 'technology' ? <StackHeroVisual/> : design.kind === 'portfolio' ? <PortfolioHeroVisual/> : design.kind === 'contact' ? <ContactHeroVisual/> : design.slug === 'solutions' ? <SolutionsHeroVisual/> : design.kind === 'editorial' ? <BlogHeroVisual/> : <ProductArt art={design.art} priority/>}</div>}
       </div>
     </div>
   </header>;
