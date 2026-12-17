@@ -1911,7 +1911,7 @@ function ServiceMorphGrid({ services, withHelp = false }) {
 const HOME_FEATURED_SERVICES = ["web-application-development", "mobile-app-development", "custom-software-development", "digital-marketing"];
 function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEATURED_SERVICES, perPage = 4 }) {
   const ordered = [...featured.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean), ...services.filter((s) => !featured.includes(s.slug))];
-  const toneAt = (i) => i % perPage % 2 === 1 ? "navy" : "blue";
+  const toneAt = (i) => i % perPage === 0 ? "blue" : "navy";
   const items = ordered.map((s, i) => ({ key: s.id ?? s.slug, node: /* @__PURE__ */ jsx(ServiceMorphCard, { service: s, index: i, tone: toneAt(i) }) }));
   if (withHelp) items.push({ key: "help", node: /* @__PURE__ */ jsx(ServiceHelpCard, { index: ordered.length, tone: toneAt(ordered.length) }) });
   const pages = [];

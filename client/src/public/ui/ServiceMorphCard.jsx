@@ -125,8 +125,8 @@ export const HOME_FEATURED_SERVICES = ['web-application-development', 'mobile-ap
 
 export function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEATURED_SERVICES, perPage = 4 }) {
   const ordered = [...featured.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean), ...services.filter((s) => !featured.includes(s.slug))];
-  // Within each page the cards alternate: 1st and 3rd closed, 2nd and 4th open.
-  const toneAt = (i) => ((i % perPage) % 2 === 1 ? 'navy' : 'blue');
+  // Within each page the 1st card is closed and the other three are open.
+  const toneAt = (i) => (i % perPage === 0 ? 'blue' : 'navy');
   const items = ordered.map((s, i) => ({ key: s.id ?? s.slug, node: <ServiceMorphCard service={s} index={i} tone={toneAt(i)} /> }));
   if (withHelp) items.push({ key: 'help', node: <ServiceHelpCard index={ordered.length} tone={toneAt(ordered.length)} /> });
   const pages = [];
