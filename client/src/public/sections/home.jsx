@@ -12,6 +12,7 @@ import { ServiceMorphGrid } from '../ui/ServiceMorphCard.jsx';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
 import { Comparison } from '../ui/Comparison.jsx';
 import { LaptopFrame } from '../ui/LaptopFrame.jsx';
+import { PortfolioShowcase } from '../ui/PortfolioShowcase.jsx';
 
 // A small label that only repeats words already in the heading (e.g. "Blog" above "Latest From Our Blog") is hidden.
 export function isRedundantLabel(label, ...texts) {
@@ -218,6 +219,7 @@ export function Projects({ id, data }) {
   const others = site.projects.filter((p) => !p.featured).sort((x, y) => Number(Boolean(y.cover)) - Number(Boolean(x.cover)));
   const projects = data.mode === 'all' ? site.projects : [...featured, ...others].slice(0, Number(data.limit) || Math.max(3, featured.length));
   if (!projects.length) return null;
+  if (design.kind === 'portfolio' && data.mode === 'all') return <PortfolioShowcase id={id} data={data} projects={projects} />;
   const hasIntro = data.eyebrow || data.heading || data.intro;
   const withCovers = projects.some((p) => p.cover);
   if (withCovers) {
