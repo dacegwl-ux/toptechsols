@@ -10,7 +10,7 @@ import { Icon } from '../ui/Icon.jsx';
 import { SocialLogo } from '../ui/BrandLogo.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
 import { StackHeroVisual } from '../ui/StackVisuals.jsx';
-import { PortfolioHeroVisual } from '../ui/PortfolioShowcase.jsx';
+import { PortfolioHeroList, PortfolioHeroVisual } from '../ui/PortfolioShowcase.jsx';
 import { ProductArt, HeroActions, ReadingAside, usePageDesign } from '../ui/PageDesign.jsx';
 import { Picture } from '../ui/Picture.jsx';
 import { QuoteForm } from '../ui/QuoteForm.jsx';
@@ -361,6 +361,7 @@ export function PageHeader({ id, data, headingTag: H = 'h1', crumbs }) {
           {data.intro ? <p className="tts-inner-intro">{data.intro}</p> : null}
           {reading && <p className="tts-article-meta">{design.article?.readingMinutes ? <><Icon name="clock" size={17}/> {design.article.readingMinutes} min read</> : null}{design.publishedAt && <time dateTime={design.publishedAt}>Published {new Intl.DateTimeFormat("en-GB",{dateStyle:"long",timeZone:"Asia/Karachi"}).format(new Date(design.publishedAt))}</time>}</p>}
           <HeroActions kind={design.kind}/>
+          {design.kind === 'portfolio' ? <PortfolioHeroList/> : null}
         </div>
         {!compact && <div className="tts-inner-hero-visual">{reading && design.article?.cover ? <Picture media={design.article.cover} alt={design.article.cover.alt || ""} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : data.image?.media ? <Picture media={data.image.media} alt={data.image.alt || ''} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : design.slug === 'technology' ? <StackHeroVisual/> : design.kind === 'portfolio' ? <PortfolioHeroVisual/> : <ProductArt art={design.art} priority/>}</div>}
       </div>

@@ -205,19 +205,10 @@ export function PortfolioHeroVisual() {
   const reduce = useReducedMotion();
   const projects = site.projects || [];
   const covers = projects.filter((p) => p.cover).slice(0, 3);
-  const live = projects.filter((p) => p.liveUrl).length;
-  const tech = new Set(projects.flatMap((p) => p.tags || [])).size;
-  const cats = new Set(projects.map((p) => p.category).filter(Boolean)).size;
   const poses = [
     { x: '-30%', r: -7, z: 1, d: 0.15 },
     { x: '30%', r: 7, z: 2, d: 0.3 },
     { x: '0%', r: 0, z: 3, d: 0.45 },
-  ];
-  const stats = [
-    [projects.length, 'Projects'],
-    [cats, 'Project types'],
-    [tech, 'Technologies'],
-    ...(live ? [[live, 'Live sites']] : []),
   ];
   return (
     <div className="pwh" aria-hidden="true">
@@ -240,15 +231,39 @@ export function PortfolioHeroVisual() {
             );
           })}
         </div>
-        <m.ul
-          className="pwh-stats"
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.75 }}
-        >
-          {stats.map(([n, label]) => <li key={label}><b>{pad(n)}</b><span>{label}</span></li>)}
-        </m.ul>
       </div>
+    </div>
+  );
+}
+
+// Left side of the /portfolio header: the projects themselves as quick links, then the stack they share.
+export function PortfolioHeroList() {
+  const site = useSite();
+  const reduce = useReducedMotion();
+  const projects = (site.projects || []).slice(0, 4);
+  if (!projects.length) return null;
+  const counts = new Map();
+  (site.projects || []).forEach((p) => (p.tags || []).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
+  const stack = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6).map(([t]) => t);
+  const anim = (d) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay: d } });
+  return (
+    <div className="pwl">
+      <p className="pwl-title">Recent projects</p>
+      <ul className="pwl-list">
+        {projects.map((p, i) => (
+          <m.li key={p.id} {...anim(0.5 + i * 0.08)}>
+            <SmartLink to={`/portfolio/${p.slug}`} className="pwl-item">
+              <span className="pwl-thumb">{p.cover ? <Picture media={p.cover} alt="" sizes="64px" imgClassName="pwl-img" /> : <b>{p.name.slice(0, 1)}</b>}</span>
+              <span className="pwl-text"><strong>{p.name}</strong><small>{p.category || 'Website'}</small></span>
+              {p.liveUrl ? <span className="pwl-live" title="Live website"><i />Live</span> : null}
+              <ArrowRight size={16} className="pwl-arrow" aria-hidden="true" />
+            </SmartLink>
+          </m.li>
+        ))}
+      </ul>
+      {stack.length ? (
+        <m.p className="pwl-stack" {...anim(0.9)}><span>Built with</span>{stack.map((t) => <em key={t}>{t}</em>)}</m.p>
+      ) : null}
     </div>
   );
 }

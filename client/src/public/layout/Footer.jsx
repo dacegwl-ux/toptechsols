@@ -26,8 +26,7 @@ function LinkColumn({ title, items, twoCol = false }) {
 // 12 — Footer: (call to action when the page has none), brand, links, services, verified
 // contact/social details, legal, and a large faint wordmark. Social icons and contact details
 // appear only once they have been verified in the admin area.
-// The faint brand name rises slowly from the bottom of the screen once the visitor reaches the
-// end of the page, and sinks back when they scroll away, so it plays again next time.
+// The faint brand name starts rising the moment it enters the screen and glides up smoothly, and sinks back when they scroll away, so it plays again next time.
 function Wordmark({ name }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -36,9 +35,9 @@ function Wordmark({ name }) {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { el.classList.add('is-up'); return undefined; }
     el.classList.add('is-armed');
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.6) el.classList.add('is-up');
-      else if (!entry.isIntersecting) el.classList.remove('is-up');
-    }, { threshold: [0, 0.6] });
+      if (entry.isIntersecting) el.classList.add('is-up');
+      else el.classList.remove('is-up');
+    }, { threshold: 0, rootMargin: '0px 0px 60px 0px' });
     io.observe(el);
     return () => io.disconnect();
   }, []);

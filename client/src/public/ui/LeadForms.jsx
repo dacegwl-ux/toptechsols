@@ -7,10 +7,8 @@ import {
   CircleAlert,
   CircleCheck,
   CircleX,
-  Clock,
   ExternalLink,
   Globe,
-  Layers,
   LoaderCircle,
   Mail,
   MessageSquareMore,
@@ -482,6 +480,29 @@ export function WebsiteAudit({ preview = false }) {
   );
 }
 
+/* A required single choice shown as pill buttons (native radios, so keyboard and forms work). */
+function ChipChoice({ id, name, label, options = [], value, onChange, error }) {
+  return (
+    <fieldset id={id} tabIndex={-1} className="cst-chips" aria-describedby={error ? `${id}-error` : undefined} data-invalid={error ? 'true' : undefined}>
+      <legend>{label}<span className="text-danger" aria-hidden="true"> *</span></legend>
+      <div>
+        {options.map((o) => (
+          <label key={o} className={`cst-chip${value === o ? ' is-on' : ''}`}>
+            <input type="radio" name={name} value={o} checked={value === o} onChange={onChange} required aria-invalid={error ? 'true' : undefined} />
+            <span>{o}</span>
+          </label>
+        ))}
+      </div>
+      {error ? (
+        <p id={`${id}-error`} className="mt-1 flex items-start gap-1.5 text-sm font-medium text-danger">
+          <TriangleAlert size={16} className="mt-0.5 flex-none" aria-hidden="true" />
+          {error}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Free consultation                                                    */
 /* ------------------------------------------------------------------ */
@@ -533,7 +554,7 @@ export function ConsultationForm({ preview = false, submitLabel = 'Book My Free 
           </a>
         </div>
       ) : null}
-      <form onSubmit={f.submit} onFocusCapture={loadLeads} noValidate aria-label="Free consultation request" className="grid gap-3 sm:grid-cols-2">
+      <form onSubmit={f.submit} onFocusCapture={loadLeads} noValidate aria-label="Free consultation request" className="cst-form">
         <ErrorSummary
           errors={f.errors}
           id={id}
@@ -549,68 +570,63 @@ export function ConsultationForm({ preview = false, submitLabel = 'Book My Free 
             message: 'Message',
           }}
         />
-        <ContactFields id={id} f={f} d={d} />
-        <FieldBox id={id('phone')} icon={Phone} label="Phone / WhatsApp" optional error={f.errors.phone}>
-          <input
-            id={id('phone')}
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            maxLength={30}
-            placeholder="e.g. +92 300 1234567"
-            value={f.values.phone}
-            onChange={f.set('phone')}
-            {...d('phone')}
-          />
-        </FieldBox>
-        <FieldBox id={id('topic')} icon={Layers} label="What would you like to discuss?" required error={f.errors.topic}>
-          <select id={id('topic')} name="topic" value={f.values.topic} onChange={f.set('topic')} {...d('topic')}>
-            <option value="">Select a topic</option>
-            {options.consultationTopics.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </FieldBox>
-        <FieldBox id={id('preferredDate')} icon={CalendarDays} label="Preferred Date" optional error={f.errors.preferredDate}>
-          <input
-            id={id('preferredDate')}
-            name="preferredDate"
-            type="date"
-            min={today || undefined}
-            value={f.values.preferredDate}
-            onChange={f.set('preferredDate')}
-            {...d('preferredDate')}
-          />
-        </FieldBox>
-        <FieldBox id={id('timeWindow')} icon={Clock} label="Preferred Time" required error={f.errors.timeWindow}>
-          <select id={id('timeWindow')} name="timeWindow" value={f.values.timeWindow} onChange={f.set('timeWindow')} {...d('timeWindow')}>
-            <option value="">Select a time</option>
-            {options.timeWindows.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </FieldBox>
-        <FieldBox id={id('timeZone')} icon={Globe} label="Your Time Zone" optional error={f.errors.timeZone} className="sm:col-span-2">
-          <input id={id('timeZone')} name="timeZone" maxLength={64} placeholder="e.g. Asia/Karachi" value={f.values.timeZone} onChange={f.set('timeZone')} {...d('timeZone')} />
-        </FieldBox>
-        <FieldBox id={id('message')} icon={MessageSquareMore} label="What do you need help with?" required error={f.errors.message} className="sm:col-span-2">
-          <textarea
-            id={id('message')}
-            name="message"
-            rows={4}
-            maxLength={3000}
-            placeholder="A few lines about your business and what you'd like to achieve…"
-            value={f.values.message}
-            onChange={f.set('message')}
-            className="resize-y"
-            {...d('message')}
-          />
-        </FieldBox>
+        <fieldset className="cst-step">
+          <legend><b>01</b>About you</legend>
+          <div className="cst-fields">
+            <ContactFields id={id} f={f} d={d} />
+            <FieldBox id={id('phone')} icon={Phone} label="Phone / WhatsApp" optional error={f.errors.phone} className="sm:col-span-2">
+              <input
+                id={id('phone')}
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                maxLength={30}
+                placeholder="e.g. +92 300 1234567"
+                value={f.values.phone}
+                onChange={f.set('phone')}
+                {...d('phone')}
+              />
+            </FieldBox>
+          </div>
+        </fieldset>
+        <fieldset className="cst-step">
+          <legend><b>02</b>Your project</legend>
+          <ChipChoice id={id('topic')} name="topic" label="What would you like to discuss?" options={options.consultationTopics} value={f.values.topic} onChange={f.set('topic')} error={f.errors.topic} />
+          <FieldBox id={id('message')} icon={MessageSquareMore} label="What do you need help with?" required error={f.errors.message}>
+            <textarea
+              id={id('message')}
+              name="message"
+              rows={4}
+              maxLength={3000}
+              placeholder="A few lines about your business and what you'd like to achieve…"
+              value={f.values.message}
+              onChange={f.set('message')}
+              className="resize-y"
+              {...d('message')}
+            />
+          </FieldBox>
+        </fieldset>
+        <fieldset className="cst-step">
+          <legend><b>03</b>When suits you</legend>
+          <ChipChoice id={id('timeWindow')} name="timeWindow" label="Preferred Time" options={options.timeWindows} value={f.values.timeWindow} onChange={f.set('timeWindow')} error={f.errors.timeWindow} />
+          <div className="cst-fields">
+            <FieldBox id={id('preferredDate')} icon={CalendarDays} label="Preferred Date" optional error={f.errors.preferredDate}>
+              <input
+                id={id('preferredDate')}
+                name="preferredDate"
+                type="date"
+                min={today || undefined}
+                value={f.values.preferredDate}
+                onChange={f.set('preferredDate')}
+                {...d('preferredDate')}
+              />
+            </FieldBox>
+            <FieldBox id={id('timeZone')} icon={Globe} label="Your Time Zone" optional error={f.errors.timeZone}>
+              <input id={id('timeZone')} name="timeZone" maxLength={64} placeholder="e.g. Asia/Karachi" value={f.values.timeZone} onChange={f.set('timeZone')} {...d('timeZone')} />
+            </FieldBox>
+          </div>
+        </fieldset>
         <Honeypot id={id('website')} value={f.values.website} onChange={f.set('website')} />
         <FormFooter status={f.status} serverMessage={f.serverMessage} submitLabel={submitLabel} privacyNote={site.quoteForm.privacyNote} />
       </form>

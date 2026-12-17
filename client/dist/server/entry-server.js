@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, domMax, domAnimation } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, CircleCheck, Wallet, TriangleAlert, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, CircleCheck, Wallet, TriangleAlert, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
   const site = useContext(SiteContext);
@@ -1108,9 +1108,9 @@ function Wordmark({ name }) {
     }
     el.classList.add("is-armed");
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.6) el.classList.add("is-up");
-      else if (!entry.isIntersecting) el.classList.remove("is-up");
-    }, { threshold: [0, 0.6] });
+      if (entry.isIntersecting) el.classList.add("is-up");
+      else el.classList.remove("is-up");
+    }, { threshold: 0, rootMargin: "0px 0px 60px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -2250,58 +2250,63 @@ function PortfolioHeroVisual() {
   const reduce = useReducedMotion();
   const projects = site.projects || [];
   const covers = projects.filter((p) => p.cover).slice(0, 3);
-  const live = projects.filter((p) => p.liveUrl).length;
-  const tech = new Set(projects.flatMap((p) => p.tags || [])).size;
-  const cats = new Set(projects.map((p) => p.category).filter(Boolean)).size;
   const poses = [
     { x: "-30%", r: -7, z: 1, d: 0.15 },
     { x: "30%", r: 7, z: 2, d: 0.3 },
     { x: "0%", r: 0, z: 3, d: 0.45 }
   ];
-  const stats = [
-    [projects.length, "Projects"],
-    [cats, "Project types"],
-    [tech, "Technologies"],
-    ...live ? [[live, "Live sites"]] : []
-  ];
-  return /* @__PURE__ */ jsx("div", { className: "pwh", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "pwh-board", children: [
-    /* @__PURE__ */ jsx("div", { className: "pwh-fan", children: covers.map((p, i) => {
-      const pose = poses[(i + (3 - covers.length)) % 3];
-      return /* @__PURE__ */ jsxs(
-        m.div,
-        {
-          className: "pwh-shot",
-          style: { zIndex: pose.z },
-          initial: reduce ? false : { opacity: 0, y: 40, x: "0%", rotate: 0 },
-          animate: { opacity: 1, y: 0, x: pose.x, rotate: pose.r },
-          transition: { duration: 0.9, ease: EASE, delay: pose.d },
-          children: [
-            /* @__PURE__ */ jsxs("div", { className: "pwh-shot-bar", children: [
-              /* @__PURE__ */ jsx("i", {}),
-              /* @__PURE__ */ jsx("i", {}),
-              /* @__PURE__ */ jsx("i", {}),
-              /* @__PURE__ */ jsx("span", { children: p.name })
-            ] }),
-            /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: "", priority: i === covers.length - 1, sizes: "(min-width: 64rem) 22vw, 60vw", imgClassName: "pwh-shot-img" })
-          ]
-        },
-        p.id
-      );
-    }) }),
-    /* @__PURE__ */ jsx(
-      m.ul,
+  return /* @__PURE__ */ jsx("div", { className: "pwh", "aria-hidden": "true", children: /* @__PURE__ */ jsx("div", { className: "pwh-board", children: /* @__PURE__ */ jsx("div", { className: "pwh-fan", children: covers.map((p, i) => {
+    const pose = poses[(i + (3 - covers.length)) % 3];
+    return /* @__PURE__ */ jsxs(
+      m.div,
       {
-        className: "pwh-stats",
-        initial: reduce ? false : { opacity: 0, y: 16 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.7, ease: EASE, delay: 0.75 },
-        children: stats.map(([n, label]) => /* @__PURE__ */ jsxs("li", { children: [
-          /* @__PURE__ */ jsx("b", { children: pad$1(n) }),
-          /* @__PURE__ */ jsx("span", { children: label })
-        ] }, label))
-      }
-    )
-  ] }) });
+        className: "pwh-shot",
+        style: { zIndex: pose.z },
+        initial: reduce ? false : { opacity: 0, y: 40, x: "0%", rotate: 0 },
+        animate: { opacity: 1, y: 0, x: pose.x, rotate: pose.r },
+        transition: { duration: 0.9, ease: EASE, delay: pose.d },
+        children: [
+          /* @__PURE__ */ jsxs("div", { className: "pwh-shot-bar", children: [
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("span", { children: p.name })
+          ] }),
+          /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: "", priority: i === covers.length - 1, sizes: "(min-width: 64rem) 22vw, 60vw", imgClassName: "pwh-shot-img" })
+        ]
+      },
+      p.id
+    );
+  }) }) }) });
+}
+function PortfolioHeroList() {
+  const site = useSite();
+  const reduce = useReducedMotion();
+  const projects = (site.projects || []).slice(0, 4);
+  if (!projects.length) return null;
+  const counts = /* @__PURE__ */ new Map();
+  (site.projects || []).forEach((p) => (p.tags || []).forEach((t2) => counts.set(t2, (counts.get(t2) || 0) + 1)));
+  const stack = [...counts.entries()].sort((a2, b) => b[1] - a2[1] || a2[0].localeCompare(b[0])).slice(0, 6).map(([t2]) => t2);
+  const anim = (d) => reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay: d } };
+  return /* @__PURE__ */ jsxs("div", { className: "pwl", children: [
+    /* @__PURE__ */ jsx("p", { className: "pwl-title", children: "Recent projects" }),
+    /* @__PURE__ */ jsx("ul", { className: "pwl-list", children: projects.map((p, i) => /* @__PURE__ */ jsx(m.li, { ...anim(0.5 + i * 0.08), children: /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${p.slug}`, className: "pwl-item", children: [
+      /* @__PURE__ */ jsx("span", { className: "pwl-thumb", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: "", sizes: "64px", imgClassName: "pwl-img" }) : /* @__PURE__ */ jsx("b", { children: p.name.slice(0, 1) }) }),
+      /* @__PURE__ */ jsxs("span", { className: "pwl-text", children: [
+        /* @__PURE__ */ jsx("strong", { children: p.name }),
+        /* @__PURE__ */ jsx("small", { children: p.category || "Website" })
+      ] }),
+      p.liveUrl ? /* @__PURE__ */ jsxs("span", { className: "pwl-live", title: "Live website", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        "Live"
+      ] }) : null,
+      /* @__PURE__ */ jsx(ArrowRight, { size: 16, className: "pwl-arrow", "aria-hidden": "true" })
+    ] }) }, p.id)) }),
+    stack.length ? /* @__PURE__ */ jsxs(m.p, { className: "pwl-stack", ...anim(0.9), children: [
+      /* @__PURE__ */ jsx("span", { children: "Built with" }),
+      stack.map((t2) => /* @__PURE__ */ jsx("em", { children: t2 }, t2))
+    ] }) : null
+  ] });
 }
 function isRedundantLabel(label, ...texts) {
   const words = String(label || "").toLowerCase().match(/[a-z0-9]+/g);
@@ -3221,6 +3226,22 @@ function WebsiteAudit({ preview = false }) {
     ] })
   ] });
 }
+function ChipChoice({ id, name, label, options = [], value, onChange, error }) {
+  return /* @__PURE__ */ jsxs("fieldset", { id, tabIndex: -1, className: "cst-chips", "aria-describedby": error ? `${id}-error` : void 0, "data-invalid": error ? "true" : void 0, children: [
+    /* @__PURE__ */ jsxs("legend", { children: [
+      label,
+      /* @__PURE__ */ jsx("span", { className: "text-danger", "aria-hidden": "true", children: " *" })
+    ] }),
+    /* @__PURE__ */ jsx("div", { children: options.map((o) => /* @__PURE__ */ jsxs("label", { className: `cst-chip${value === o ? " is-on" : ""}`, children: [
+      /* @__PURE__ */ jsx("input", { type: "radio", name, value: o, checked: value === o, onChange, required: true, "aria-invalid": error ? "true" : void 0 }),
+      /* @__PURE__ */ jsx("span", { children: o })
+    ] }, o)) }),
+    error ? /* @__PURE__ */ jsxs("p", { id: `${id}-error`, className: "mt-1 flex items-start gap-1.5 text-sm font-medium text-danger", children: [
+      /* @__PURE__ */ jsx(TriangleAlert, { size: 16, className: "mt-0.5 flex-none", "aria-hidden": "true" }),
+      error
+    ] }) : null
+  ] });
+}
 const CONSULT_EMPTY = { fullName: "", email: "", phone: "", topic: "", preferredDate: "", timeWindow: "", timeZone: "", message: "", website: "" };
 function ConsultationForm({ preview = false, submitLabel = "Book My Free Consultation" }) {
   const site = useSite();
@@ -3263,7 +3284,7 @@ function ConsultationForm({ preview = false, submitLabel = "Book My Free Consult
         /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
       ] })
     ] }) : null,
-    /* @__PURE__ */ jsxs("form", { onSubmit: f.submit, onFocusCapture: loadLeads, noValidate: true, "aria-label": "Free consultation request", className: "grid gap-3 sm:grid-cols-2", children: [
+    /* @__PURE__ */ jsxs("form", { onSubmit: f.submit, onFocusCapture: loadLeads, noValidate: true, "aria-label": "Free consultation request", className: "cst-form", children: [
       /* @__PURE__ */ jsx(
         ErrorSummary,
         {
@@ -3282,57 +3303,73 @@ function ConsultationForm({ preview = false, submitLabel = "Book My Free Consult
           }
         }
       ),
-      /* @__PURE__ */ jsx(ContactFields, { id, f, d }),
-      /* @__PURE__ */ jsx(FieldBox, { id: id("phone"), icon: Phone, label: "Phone / WhatsApp", optional: true, error: f.errors.phone, children: /* @__PURE__ */ jsx(
-        "input",
-        {
-          id: id("phone"),
-          name: "phone",
-          type: "tel",
-          inputMode: "tel",
-          autoComplete: "tel",
-          maxLength: 30,
-          placeholder: "e.g. +92 300 1234567",
-          value: f.values.phone,
-          onChange: f.set("phone"),
-          ...d("phone")
-        }
-      ) }),
-      /* @__PURE__ */ jsx(FieldBox, { id: id("topic"), icon: Layers, label: "What would you like to discuss?", required: true, error: f.errors.topic, children: /* @__PURE__ */ jsxs("select", { id: id("topic"), name: "topic", value: f.values.topic, onChange: f.set("topic"), ...d("topic"), children: [
-        /* @__PURE__ */ jsx("option", { value: "", children: "Select a topic" }),
-        options.consultationTopics.map((o) => /* @__PURE__ */ jsx("option", { value: o, children: o }, o))
-      ] }) }),
-      /* @__PURE__ */ jsx(FieldBox, { id: id("preferredDate"), icon: CalendarDays, label: "Preferred Date", optional: true, error: f.errors.preferredDate, children: /* @__PURE__ */ jsx(
-        "input",
-        {
-          id: id("preferredDate"),
-          name: "preferredDate",
-          type: "date",
-          min: today || void 0,
-          value: f.values.preferredDate,
-          onChange: f.set("preferredDate"),
-          ...d("preferredDate")
-        }
-      ) }),
-      /* @__PURE__ */ jsx(FieldBox, { id: id("timeWindow"), icon: Clock, label: "Preferred Time", required: true, error: f.errors.timeWindow, children: /* @__PURE__ */ jsxs("select", { id: id("timeWindow"), name: "timeWindow", value: f.values.timeWindow, onChange: f.set("timeWindow"), ...d("timeWindow"), children: [
-        /* @__PURE__ */ jsx("option", { value: "", children: "Select a time" }),
-        options.timeWindows.map((o) => /* @__PURE__ */ jsx("option", { value: o, children: o }, o))
-      ] }) }),
-      /* @__PURE__ */ jsx(FieldBox, { id: id("timeZone"), icon: Globe, label: "Your Time Zone", optional: true, error: f.errors.timeZone, className: "sm:col-span-2", children: /* @__PURE__ */ jsx("input", { id: id("timeZone"), name: "timeZone", maxLength: 64, placeholder: "e.g. Asia/Karachi", value: f.values.timeZone, onChange: f.set("timeZone"), ...d("timeZone") }) }),
-      /* @__PURE__ */ jsx(FieldBox, { id: id("message"), icon: MessageSquareMore, label: "What do you need help with?", required: true, error: f.errors.message, className: "sm:col-span-2", children: /* @__PURE__ */ jsx(
-        "textarea",
-        {
-          id: id("message"),
-          name: "message",
-          rows: 4,
-          maxLength: 3e3,
-          placeholder: "A few lines about your business and what you'd like to achieve…",
-          value: f.values.message,
-          onChange: f.set("message"),
-          className: "resize-y",
-          ...d("message")
-        }
-      ) }),
+      /* @__PURE__ */ jsxs("fieldset", { className: "cst-step", children: [
+        /* @__PURE__ */ jsxs("legend", { children: [
+          /* @__PURE__ */ jsx("b", { children: "01" }),
+          "About you"
+        ] }),
+        /* @__PURE__ */ jsxs("div", { className: "cst-fields", children: [
+          /* @__PURE__ */ jsx(ContactFields, { id, f, d }),
+          /* @__PURE__ */ jsx(FieldBox, { id: id("phone"), icon: Phone, label: "Phone / WhatsApp", optional: true, error: f.errors.phone, className: "sm:col-span-2", children: /* @__PURE__ */ jsx(
+            "input",
+            {
+              id: id("phone"),
+              name: "phone",
+              type: "tel",
+              inputMode: "tel",
+              autoComplete: "tel",
+              maxLength: 30,
+              placeholder: "e.g. +92 300 1234567",
+              value: f.values.phone,
+              onChange: f.set("phone"),
+              ...d("phone")
+            }
+          ) })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("fieldset", { className: "cst-step", children: [
+        /* @__PURE__ */ jsxs("legend", { children: [
+          /* @__PURE__ */ jsx("b", { children: "02" }),
+          "Your project"
+        ] }),
+        /* @__PURE__ */ jsx(ChipChoice, { id: id("topic"), name: "topic", label: "What would you like to discuss?", options: options.consultationTopics, value: f.values.topic, onChange: f.set("topic"), error: f.errors.topic }),
+        /* @__PURE__ */ jsx(FieldBox, { id: id("message"), icon: MessageSquareMore, label: "What do you need help with?", required: true, error: f.errors.message, children: /* @__PURE__ */ jsx(
+          "textarea",
+          {
+            id: id("message"),
+            name: "message",
+            rows: 4,
+            maxLength: 3e3,
+            placeholder: "A few lines about your business and what you'd like to achieve…",
+            value: f.values.message,
+            onChange: f.set("message"),
+            className: "resize-y",
+            ...d("message")
+          }
+        ) })
+      ] }),
+      /* @__PURE__ */ jsxs("fieldset", { className: "cst-step", children: [
+        /* @__PURE__ */ jsxs("legend", { children: [
+          /* @__PURE__ */ jsx("b", { children: "03" }),
+          "When suits you"
+        ] }),
+        /* @__PURE__ */ jsx(ChipChoice, { id: id("timeWindow"), name: "timeWindow", label: "Preferred Time", options: options.timeWindows, value: f.values.timeWindow, onChange: f.set("timeWindow"), error: f.errors.timeWindow }),
+        /* @__PURE__ */ jsxs("div", { className: "cst-fields", children: [
+          /* @__PURE__ */ jsx(FieldBox, { id: id("preferredDate"), icon: CalendarDays, label: "Preferred Date", optional: true, error: f.errors.preferredDate, children: /* @__PURE__ */ jsx(
+            "input",
+            {
+              id: id("preferredDate"),
+              name: "preferredDate",
+              type: "date",
+              min: today || void 0,
+              value: f.values.preferredDate,
+              onChange: f.set("preferredDate"),
+              ...d("preferredDate")
+            }
+          ) }),
+          /* @__PURE__ */ jsx(FieldBox, { id: id("timeZone"), icon: Globe, label: "Your Time Zone", optional: true, error: f.errors.timeZone, children: /* @__PURE__ */ jsx("input", { id: id("timeZone"), name: "timeZone", maxLength: 64, placeholder: "e.g. Asia/Karachi", value: f.values.timeZone, onChange: f.set("timeZone"), ...d("timeZone") }) })
+        ] })
+      ] }),
       /* @__PURE__ */ jsx(Honeypot, { id: id("website"), value: f.values.website, onChange: f.set("website") }),
       /* @__PURE__ */ jsx(FormFooter, { status: f.status, serverMessage: f.serverMessage, submitLabel, privacyNote: site.quoteForm.privacyNote })
     ] })
@@ -3344,18 +3381,62 @@ function AuditTool({ id, data, preview }) {
     /* @__PURE__ */ jsx("div", { className: "tts-audit-workspace", children: /* @__PURE__ */ jsx(WebsiteAudit, { preview }) })
   ] });
 }
+const CONSULT_STEPS = [
+  ["Send your request", "Tell us a little about your project and when suits you."],
+  ["We confirm by email", "We reply to agree a time that works for both sides."],
+  ["Meet online", "Talk it through and leave with a clear next step."]
+];
 function Consultation({ id, data, preview }) {
   const points = (data.points ?? []).filter((p) => p.text);
-  return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section", children: /* @__PURE__ */ jsxs("div", { className: "tts-consultation-layout", children: [
-    /* @__PURE__ */ jsxs("div", { className: "tts-consultation-info", children: [
-      /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro }),
-      points.length ? /* @__PURE__ */ jsx("ul", { className: "mt-6 space-y-3", children: points.map((p, i) => /* @__PURE__ */ jsxs("li", { className: "flex items-start gap-3", children: [
-        /* @__PURE__ */ jsx("span", { className: "mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-blue-strong text-white", children: /* @__PURE__ */ jsx(Icon, { name: "check", size: 14, strokeWidth: 3.5 }) }),
-        /* @__PURE__ */ jsx("span", { children: p.text })
+  const reveal = (d = 0) => ({ initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: d } });
+  return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section", children: /* @__PURE__ */ jsxs("div", { className: "cst", children: [
+    /* @__PURE__ */ jsxs(m.aside, { className: "cst-aside", ...reveal(0), children: [
+      /* @__PURE__ */ jsxs("p", { className: "cst-eyebrow", children: [
+        /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
+        data.eyebrow || "Free consultation"
+      ] }),
+      data.heading ? /* @__PURE__ */ jsx("h2", { className: "cst-heading", children: data.heading }) : null,
+      data.intro ? /* @__PURE__ */ jsx("p", { className: "cst-intro", children: data.intro }) : null,
+      points.length ? /* @__PURE__ */ jsx("ul", { className: "cst-points", children: points.map((p, i) => /* @__PURE__ */ jsxs("li", { children: [
+        /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon, { name: "check", size: 13, strokeWidth: 3.5 }) }),
+        p.text
       ] }, i)) }) : null,
-      /* @__PURE__ */ jsx(ProductArt, { art: "consult" })
+      /* @__PURE__ */ jsxs("div", { className: "cst-how", children: [
+        /* @__PURE__ */ jsx("p", { className: "cst-how-title", children: "How it works" }),
+        /* @__PURE__ */ jsx("ol", { children: CONSULT_STEPS.map(([title, text2], i) => /* @__PURE__ */ jsxs("li", { children: [
+          /* @__PURE__ */ jsx("b", { children: String(i + 1).padStart(2, "0") }),
+          /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsx("strong", { children: title }),
+            /* @__PURE__ */ jsx("span", { children: text2 })
+          ] })
+        ] }, title)) })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "cst-invite", "aria-hidden": "true", children: [
+        /* @__PURE__ */ jsxs("div", { className: "cst-cal", children: [
+          /* @__PURE__ */ jsx("small", { children: "Free" }),
+          /* @__PURE__ */ jsx(CalendarCheck, { size: 22 })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("strong", { children: "Your consultation" }),
+          /* @__PURE__ */ jsxs("span", { children: [
+            /* @__PURE__ */ jsx(Video, { size: 13 }),
+            " Online meeting · ",
+            /* @__PURE__ */ jsx(MailCheck, { size: 13 }),
+            " Confirmed by email"
+          ] })
+        ] })
+      ] })
     ] }),
-    /* @__PURE__ */ jsx("div", { className: "panel tts-form-panel p-5 sm:p-7", children: /* @__PURE__ */ jsx(ConsultationForm, { preview }) })
+    /* @__PURE__ */ jsxs(m.div, { className: "cst-panel", ...reveal(0.12), children: [
+      /* @__PURE__ */ jsxs("div", { className: "cst-panel-head", children: [
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("p", { children: "Book in three short steps" }),
+          /* @__PURE__ */ jsx("h3", { children: "Request your free consultation" })
+        ] }),
+        /* @__PURE__ */ jsx("span", { className: "cst-badge", children: "No obligation" })
+      ] }),
+      /* @__PURE__ */ jsx(ConsultationForm, { preview })
+    ] })
   ] }) });
 }
 function LeadChoices({ id, data }) {
@@ -3886,7 +3967,8 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
             new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Asia/Karachi" }).format(new Date(design.publishedAt))
           ] })
         ] }),
-        /* @__PURE__ */ jsx(HeroActions, { kind: design.kind })
+        /* @__PURE__ */ jsx(HeroActions, { kind: design.kind }),
+        design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroList, {}) : null
       ] }),
       !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : design.slug === "technology" ? /* @__PURE__ */ jsx(StackHeroVisual, {}) : design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroVisual, {}) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
     ] })
