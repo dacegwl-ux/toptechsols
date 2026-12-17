@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, domMax, domAnimation } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, CircleCheck, Wallet, TriangleAlert, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Sparkles, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, ScanSearch, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, LayoutGrid, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
   const site = useContext(SiteContext);
@@ -1120,7 +1120,7 @@ function Footer() {
   const site = useSite();
   const { navigation, layout, social, contact, brand } = site;
   const year = (/* @__PURE__ */ new Date()).getFullYear();
-  const contactItems = [
+  const contactItems2 = [
     contact.email ? { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` } : null,
     contact.phone ? { icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` } : null,
     contact.whatsapp ? { icon: MessageCircle, label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true } : null,
@@ -1157,7 +1157,7 @@ function Footer() {
       /* @__PURE__ */ jsxs("div", { className: "ft-col ft-connect", children: [
         /* @__PURE__ */ jsx("h2", { className: "ft-heading", children: layout.footerConnectHeading || "Let’s connect" }),
         /* @__PURE__ */ jsxs("div", { className: "ft-card", children: [
-          contactItems.length ? /* @__PURE__ */ jsx("ul", { className: "ft-contact", children: contactItems.map(({ icon: Icon2, label, value, href, external }) => /* @__PURE__ */ jsxs("li", { children: [
+          contactItems2.length ? /* @__PURE__ */ jsx("ul", { className: "ft-contact", children: contactItems2.map(({ icon: Icon2, label, value, href, external }) => /* @__PURE__ */ jsxs("li", { children: [
             /* @__PURE__ */ jsx("span", { className: "ft-contact-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon2, { size: 16 }) }),
             /* @__PURE__ */ jsxs("span", { children: [
               /* @__PURE__ */ jsx("span", { className: "ft-contact-label", children: label }),
@@ -2060,7 +2060,7 @@ function LaptopFrame({ media, alt, title, sizes = "(min-width: 64rem) 26rem, (mi
     /* @__PURE__ */ jsx("div", { className: "relative -mx-[6%] h-2.5 rounded-b-xl bg-[#aab5c3]", children: /* @__PURE__ */ jsx("span", { className: "absolute left-1/2 top-0 h-1 w-[16%] -translate-x-1/2 rounded-b bg-[#7c8898]" }) })
   ] });
 }
-const EASE = [0.22, 1, 0.36, 1];
+const EASE$1 = [0.22, 1, 0.36, 1];
 const pad$1 = (n) => String(n).padStart(2, "0");
 const hostOf$1 = (url) => {
   try {
@@ -2157,7 +2157,7 @@ function Spotlight({ project, number }) {
       initial: { opacity: 0, y: 28 },
       whileInView: { opacity: 1, y: 0 },
       viewport: { once: true, amount: 0.25 },
-      transition: { duration: 0.7, ease: EASE },
+      transition: { duration: 0.7, ease: EASE$1 },
       children: [
         /* @__PURE__ */ jsx(Stage, { project, index: 0, priority: true, sizes: "(min-width: 64rem) 46vw, 92vw" }),
         /* @__PURE__ */ jsxs("div", { className: "pw-spot-body", children: [
@@ -2191,7 +2191,7 @@ function ProjectCard({ project, number, index, reduce, ref }) {
       initial: { opacity: 0, y: 24 },
       animate: { opacity: 1, y: 0 },
       exit: { opacity: 0, scale: 0.97, transition: { duration: 0.2 } },
-      transition: { duration: 0.55, ease: EASE, delay: reduce ? 0 : Math.min(index, 5) * 0.07, layout: { duration: 0.5, ease: EASE } },
+      transition: { duration: 0.55, ease: EASE$1, delay: reduce ? 0 : Math.min(index, 5) * 0.07, layout: { duration: 0.5, ease: EASE$1 } },
       children: [
         /* @__PURE__ */ jsx(Stage, { project, index: number, sizes: "(min-width: 64rem) 40vw, (min-width: 40rem) 46vw, 92vw" }),
         /* @__PURE__ */ jsxs("div", { className: "pw-card-body", children: [
@@ -2264,7 +2264,7 @@ function PortfolioHeroVisual() {
         style: { zIndex: pose.z },
         initial: reduce ? false : { opacity: 0, y: 40, x: "0%", rotate: 0 },
         animate: { opacity: 1, y: 0, x: pose.x, rotate: pose.r },
-        transition: { duration: 0.9, ease: EASE, delay: pose.d },
+        transition: { duration: 0.9, ease: EASE$1, delay: pose.d },
         children: [
           /* @__PURE__ */ jsxs("div", { className: "pwh-shot-bar", children: [
             /* @__PURE__ */ jsx("i", {}),
@@ -2287,7 +2287,7 @@ function PortfolioHeroList() {
   const counts = /* @__PURE__ */ new Map();
   (site.projects || []).forEach((p) => (p.tags || []).forEach((t2) => counts.set(t2, (counts.get(t2) || 0) + 1)));
   const stack = [...counts.entries()].sort((a2, b) => b[1] - a2[1] || a2[0].localeCompare(b[0])).slice(0, 6).map(([t2]) => t2);
-  const anim = (d) => reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay: d } };
+  const anim = (d) => reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE$1, delay: d } };
   return /* @__PURE__ */ jsxs("div", { className: "pwl", children: [
     /* @__PURE__ */ jsx("p", { className: "pwl-title", children: "Recent projects" }),
     /* @__PURE__ */ jsx("ul", { className: "pwl-list", children: projects.map((p, i) => /* @__PURE__ */ jsx(m.li, { ...anim(0.5 + i * 0.08), children: /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${p.slug}`, className: "pwl-item", children: [
@@ -3388,9 +3388,9 @@ const CONSULT_STEPS = [
 ];
 function Consultation({ id, data, preview }) {
   const points = (data.points ?? []).filter((p) => p.text);
-  const reveal = (d = 0) => ({ initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: d } });
+  const reveal2 = (d = 0) => ({ initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: d } });
   return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section", children: /* @__PURE__ */ jsxs("div", { className: "cst", children: [
-    /* @__PURE__ */ jsxs(m.aside, { className: "cst-aside", ...reveal(0), children: [
+    /* @__PURE__ */ jsxs(m.aside, { className: "cst-aside", ...reveal2(0), children: [
       /* @__PURE__ */ jsxs("p", { className: "cst-eyebrow", children: [
         /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
         data.eyebrow || "Free consultation"
@@ -3427,7 +3427,7 @@ function Consultation({ id, data, preview }) {
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs(m.div, { className: "cst-panel", ...reveal(0.12), children: [
+    /* @__PURE__ */ jsxs(m.div, { className: "cst-panel", ...reveal2(0.12), children: [
       /* @__PURE__ */ jsxs("div", { className: "cst-panel-head", children: [
         /* @__PURE__ */ jsxs("div", { children: [
           /* @__PURE__ */ jsx("p", { children: "Book in three short steps" }),
@@ -3721,25 +3721,194 @@ function ChallengeCards({ items }) {
     ] }) }, item.title + item.url);
   }) });
 }
+const EASE = [0.22, 1, 0.36, 1];
+const reveal = (reduce, d = 0) => reduce ? {} : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: EASE, delay: d } };
+function contactItems(contact) {
+  const items = [];
+  if (contact.email) items.push({ key: "email", icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, action: "Send an email" });
+  if (contact.whatsapp) items.push({ key: "wa", icon: MessageCircle, label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true, action: "Start a chat" });
+  if (contact.phone) items.push({ key: "phone", icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}`, action: "Call us" });
+  if (contact.location) items.push({ key: "loc", icon: MapPin, label: "Location", value: contact.location });
+  return items;
+}
+function ContactHeroLinks() {
+  const site = useSite();
+  const reduce = useReducedMotion();
+  const routes = [
+    { to: "#quote", icon: FileText, title: "Request a quote", text: "Share your brief below" },
+    { to: "/free-consultation", icon: CalendarCheck, title: "Book a free consultation", text: "Talk it through online" },
+    { to: "/free-website-audit", icon: ScanSearch, title: "Get a free website audit", text: "See what to fix first" }
+  ].filter((r) => r.to.startsWith("#") || isPublicLink(site, r.to));
+  return /* @__PURE__ */ jsx("ul", { className: "cth-links", children: routes.map((r, i) => /* @__PURE__ */ jsx(m.li, { ...reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay: 0.45 + i * 0.08 } }, children: r.to.startsWith("#") ? /* @__PURE__ */ jsxs("a", { href: r.to, className: "cth-link is-main", children: [
+    /* @__PURE__ */ jsx("span", { className: "cth-ic", children: /* @__PURE__ */ jsx(r.icon, { size: 19, "aria-hidden": "true" }) }),
+    /* @__PURE__ */ jsxs("span", { children: [
+      /* @__PURE__ */ jsx("strong", { children: r.title }),
+      /* @__PURE__ */ jsx("small", { children: r.text })
+    ] }),
+    /* @__PURE__ */ jsx(ArrowRight, { size: 17, className: "cth-arrow", "aria-hidden": "true" })
+  ] }) : /* @__PURE__ */ jsxs(SmartLink, { to: r.to, className: "cth-link", children: [
+    /* @__PURE__ */ jsx("span", { className: "cth-ic", children: /* @__PURE__ */ jsx(r.icon, { size: 19, "aria-hidden": "true" }) }),
+    /* @__PURE__ */ jsxs("span", { children: [
+      /* @__PURE__ */ jsx("strong", { children: r.title }),
+      /* @__PURE__ */ jsx("small", { children: r.text })
+    ] }),
+    /* @__PURE__ */ jsx(ArrowRight, { size: 17, className: "cth-arrow", "aria-hidden": "true" })
+  ] }) }, r.to)) });
+}
+function ContactHeroVisual() {
+  const reduce = useReducedMotion();
+  const stages = ["Brief received", "Reviewed", "Proposal sent"];
+  const pop = (d) => reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: EASE, delay: d } };
+  return /* @__PURE__ */ jsx("div", { className: "cth", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "cth-board", children: [
+    /* @__PURE__ */ jsxs(m.div, { className: "cth-mail", ...pop(0.2), children: [
+      /* @__PURE__ */ jsxs("div", { className: "cth-mail-bar", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("span", { children: "New project enquiry" })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "cth-mail-body", children: [
+        /* @__PURE__ */ jsxs("div", { className: "cth-from", children: [
+          /* @__PURE__ */ jsx("b", { children: /* @__PURE__ */ jsx(Mail, { size: 16 }) }),
+          /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsx("strong", { children: "Website for a growing business" }),
+            /* @__PURE__ */ jsx("small", { children: "Project type · Budget · Launch date" })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx("p", { className: "cth-line w90" }),
+        /* @__PURE__ */ jsx("p", { className: "cth-line w75" }),
+        /* @__PURE__ */ jsx("p", { className: "cth-line w60" }),
+        /* @__PURE__ */ jsxs("div", { className: "cth-tags", children: [
+          /* @__PURE__ */ jsx("span", { children: "Web app" }),
+          /* @__PURE__ */ jsx("span", { children: "SEO" }),
+          /* @__PURE__ */ jsx("span", { children: "Hosting" })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx(m.ol, { className: "cth-stages", ...pop(0.55), children: stages.map((s, i) => /* @__PURE__ */ jsxs("li", { className: reduce ? "is-done" : "", style: { "--d": `${0.9 + i * 0.55}s` }, children: [
+      /* @__PURE__ */ jsx("i", {}),
+      s
+    ] }, s)) }),
+    /* @__PURE__ */ jsxs(m.div, { className: "cth-reply", ...pop(1.1), children: [
+      /* @__PURE__ */ jsx("span", { children: /* @__PURE__ */ jsx(Send, { size: 15 }) }),
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsx("strong", { children: "Tailored proposal" }),
+        /* @__PURE__ */ jsx("small", { children: "Scope, timeline and quotation" })
+      ] })
+    ] })
+  ] }) });
+}
+function ContactChannels({ id, data }) {
+  const { contact, social } = useSite();
+  const reduce = useReducedMotion();
+  const items = contactItems(contact);
+  const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
+  const others = social.filter((s) => !HIRE_PLATFORMS.includes(s.platform));
+  if (!items.length && !social.length) return null;
+  return /* @__PURE__ */ jsxs("section", { id, className: `page-container ctc${items.length ? "" : " is-slim"}`, children: [
+    /* @__PURE__ */ jsxs(m.div, { className: `ctc-head${items.length ? "" : " sr-only"}`, ...reveal(reduce), children: [
+      /* @__PURE__ */ jsx("h2", { children: data.heading || "Contact details" }),
+      data.intro ? /* @__PURE__ */ jsx("p", { children: data.intro }) : null
+    ] }),
+    items.length ? /* @__PURE__ */ jsx("ul", { className: "ctc-grid", children: items.map((it, i) => {
+      const inner = /* @__PURE__ */ jsxs(Fragment, { children: [
+        /* @__PURE__ */ jsx("span", { className: "ctc-ic", children: /* @__PURE__ */ jsx(it.icon, { size: 22, "aria-hidden": "true" }) }),
+        /* @__PURE__ */ jsx("span", { className: "ctc-label", children: it.label }),
+        /* @__PURE__ */ jsx("span", { className: "ctc-value", children: it.value }),
+        it.action ? /* @__PURE__ */ jsxs("span", { className: "ctc-action", children: [
+          it.action,
+          /* @__PURE__ */ jsx(ArrowUpRight, { size: 15, "aria-hidden": "true" })
+        ] }) : null
+      ] });
+      return /* @__PURE__ */ jsx(m.li, { ...reveal(reduce, i * 0.06), children: it.href ? /* @__PURE__ */ jsx("a", { href: it.href, className: "ctc-card", ...it.external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: inner }) : /* @__PURE__ */ jsx("div", { className: "ctc-card", children: inner }) }, it.key);
+    }) }) : null,
+    others.length || hire.length ? /* @__PURE__ */ jsxs(m.div, { className: "ctc-social", ...reveal(reduce, 0.1), children: [
+      others.length ? /* @__PURE__ */ jsxs("div", { className: "ctc-follow", children: [
+        /* @__PURE__ */ jsx("p", { children: "Follow us" }),
+        /* @__PURE__ */ jsx("ul", { children: others.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", className: "ctc-pill", children: [
+          /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }),
+          s.label || SOCIAL_LABELS[s.platform] || s.platform,
+          /* @__PURE__ */ jsx(ArrowUpRight, { size: 14, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
+        ] }) }, s.id)) })
+      ] }) : null,
+      hire.length ? /* @__PURE__ */ jsxs("div", { className: "ctc-hire", children: [
+        /* @__PURE__ */ jsxs("p", { children: [
+          "Prefer a freelance platform? Work with us on ",
+          hire.map((s) => SOCIAL_LABELS[s.platform]).join(" or "),
+          "."
+        ] }),
+        /* @__PURE__ */ jsx("div", { children: hire.map((s) => /* @__PURE__ */ jsxs("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", className: "ctc-pill is-dark", children: [
+          "Hire us on ",
+          SOCIAL_LABELS[s.platform],
+          /* @__PURE__ */ jsx(ArrowRight, { size: 15, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
+        ] }, s.id)) })
+      ] }) : null
+    ] }) : null
+  ] });
+}
 const QUOTE_POINTS = [
   { icon: "shield-check", title: "No Obligation", text: "Get expert advice and a clear quote." },
   { icon: "layers", title: "Tailored Solutions", text: "A plan that fits your business goals." },
   { icon: "handshake", title: "Direct Communication", text: "Clear, quick and transparent process." }
 ];
-function Quote({ id, data, preview }) {
-  return /* @__PURE__ */ jsx("section", { id, className: "page-container py-4 lg:py-6", children: /* @__PURE__ */ jsxs("div", { className: "panel tts-quote-layout grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-10", children: [
-    /* @__PURE__ */ jsxs("div", { className: "flex flex-col justify-between gap-8 lg:border-r lg:border-line lg:pr-10", children: [
-      /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, pill: true }),
-      /* @__PURE__ */ jsx("ul", { className: "space-y-5", children: QUOTE_POINTS.map((point) => /* @__PURE__ */ jsxs("li", { className: "flex items-center gap-3.5", children: [
-        /* @__PURE__ */ jsx("span", { className: "icon-chip !h-11 !w-11", children: /* @__PURE__ */ jsx(Icon, { name: point.icon, size: 20 }) }),
-        /* @__PURE__ */ jsxs("span", { children: [
-          /* @__PURE__ */ jsx("span", { className: "block font-[family-name:var(--font-heading)] font-extrabold leading-tight", children: point.title }),
-          /* @__PURE__ */ jsx("span", { className: "block text-sm text-slate", children: point.text })
+const QUOTE_STEPS = [
+  ["Share your brief", "What you need, your budget range and timing."],
+  ["We review it", "We may ask a few questions to get the scope right."],
+  ["Get your proposal", "A tailored plan with scope, timeline and quotation."]
+];
+function QuoteSection({ id, data, preview }) {
+  const { contact } = useSite();
+  const reduce = useReducedMotion();
+  const direct = contactItems(contact).filter((it) => it.href).slice(0, 2);
+  return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section cq", children: /* @__PURE__ */ jsxs("div", { className: "cst", children: [
+    /* @__PURE__ */ jsxs(m.aside, { className: "cst-aside", ...reveal(reduce), children: [
+      /* @__PURE__ */ jsxs("p", { className: "cst-eyebrow", children: [
+        /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
+        data.eyebrow || "Quote request"
+      ] }),
+      data.heading ? /* @__PURE__ */ jsx("h2", { className: "cst-heading", children: data.heading }) : null,
+      data.intro ? /* @__PURE__ */ jsx("p", { className: "cst-intro", children: data.intro }) : null,
+      /* @__PURE__ */ jsx("ul", { className: "cq-points", children: QUOTE_POINTS.map((p) => /* @__PURE__ */ jsxs("li", { children: [
+        /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon, { name: p.icon, size: 18 }) }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("strong", { children: p.title }),
+          /* @__PURE__ */ jsx("small", { children: p.text })
         ] })
-      ] }, point.title)) })
+      ] }, p.title)) }),
+      /* @__PURE__ */ jsxs("div", { className: "cst-how", children: [
+        /* @__PURE__ */ jsx("p", { className: "cst-how-title", children: "What happens next" }),
+        /* @__PURE__ */ jsx("ol", { children: QUOTE_STEPS.map(([title, text2], i) => /* @__PURE__ */ jsxs("li", { children: [
+          /* @__PURE__ */ jsx("b", { children: String(i + 1).padStart(2, "0") }),
+          /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsx("strong", { children: title }),
+            /* @__PURE__ */ jsx("span", { children: text2 })
+          ] })
+        ] }, title)) })
+      ] }),
+      direct.length ? /* @__PURE__ */ jsxs("div", { className: "cq-direct", children: [
+        /* @__PURE__ */ jsx("p", { children: "Prefer to write directly?" }),
+        direct.map((it) => /* @__PURE__ */ jsxs("a", { href: it.href, ...it.external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: [
+          /* @__PURE__ */ jsx(it.icon, { size: 16, "aria-hidden": "true" }),
+          it.value
+        ] }, it.key))
+      ] }) : null
     ] }),
-    /* @__PURE__ */ jsx(QuoteForm, { submitLabel: data.submitLabel || "Get My Free Quote", preview })
+    /* @__PURE__ */ jsxs(m.div, { className: "cst-panel", ...reveal(reduce, 0.12), children: [
+      /* @__PURE__ */ jsxs("div", { className: "cst-panel-head", children: [
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("p", { children: "Project brief" }),
+          /* @__PURE__ */ jsx("h3", { children: "Tell us about your project" })
+        ] }),
+        /* @__PURE__ */ jsx("span", { className: "cst-badge", children: "Free quote" })
+      ] }),
+      /* @__PURE__ */ jsx("div", { className: "cst-form-wrap", children: /* @__PURE__ */ jsx(QuoteForm, { submitLabel: data.submitLabel || "Get My Free Quote", preview }) })
+    ] })
   ] }) });
+}
+function Quote({ id, data, preview }) {
+  return /* @__PURE__ */ jsx(QuoteSection, { id, data, preview });
 }
 function Faq({ id, data }) {
   const { faqs } = useSite();
@@ -3968,9 +4137,10 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
           ] })
         ] }),
         /* @__PURE__ */ jsx(HeroActions, { kind: design.kind }),
-        design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroList, {}) : null
+        design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroList, {}) : null,
+        design.kind === "contact" ? /* @__PURE__ */ jsx(ContactHeroLinks, {}) : null
       ] }),
-      !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : design.slug === "technology" ? /* @__PURE__ */ jsx(StackHeroVisual, {}) : design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroVisual, {}) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
+      !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : design.slug === "technology" ? /* @__PURE__ */ jsx(StackHeroVisual, {}) : design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroVisual, {}) : design.kind === "contact" ? /* @__PURE__ */ jsx(ContactHeroVisual, {}) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
     ] })
   ] }) });
 }
@@ -4072,57 +4242,7 @@ function CtaBanner({ id, data }) {
   ) });
 }
 function ContactDetails({ id, data }) {
-  const { contact, social } = useSite();
-  const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
-  const others = social.filter((s) => !HIRE_PLATFORMS.includes(s.platform));
-  const items = [];
-  if (contact.email) items.push({ icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` });
-  if (contact.phone) items.push({ icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` });
-  if (contact.whatsapp) items.push({ icon: Phone, label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true });
-  if (contact.location) items.push({ icon: MapPin, label: "Location", value: contact.location });
-  if (!items.length && !social.length) return null;
-  return /* @__PURE__ */ jsxs("section", { id, className: "page-container py-8", children: [
-    /* @__PURE__ */ jsx(SectionIntro, { heading: data.heading, intro: data.intro }),
-    /* @__PURE__ */ jsx("ul", { className: "mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4", children: items.map((item) => /* @__PURE__ */ jsxs("li", { className: "card tts-contact-card flex items-center gap-3 p-4", children: [
-      /* @__PURE__ */ jsx("span", { className: "icon-chip", children: /* @__PURE__ */ jsx(item.icon, { size: 22, "aria-hidden": "true" }) }),
-      /* @__PURE__ */ jsxs("span", { className: "min-w-0", children: [
-        /* @__PURE__ */ jsx("span", { className: "block text-sm font-semibold text-slate", children: item.label }),
-        item.href ? /* @__PURE__ */ jsx(
-          "a",
-          {
-            href: item.href,
-            ...item.external ? { target: "_blank", rel: "noopener noreferrer" } : {},
-            className: "block break-words font-bold text-blue-strong underline underline-offset-2",
-            children: item.value
-          }
-        ) : /* @__PURE__ */ jsx("span", { className: "block break-words font-bold", children: item.value })
-      ] })
-    ] }, item.label)) }),
-    hire.length ? /* @__PURE__ */ jsxs("div", { className: "mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:p-6", children: [
-      /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("p", { className: "font-[family-name:var(--font-heading)] text-lg font-extrabold", children: "Prefer to hire through a freelance platform?" }),
-        /* @__PURE__ */ jsxs("p", { className: "mt-1 text-slate", children: [
-          "You can also work with us on ",
-          hire.map((s) => SOCIAL_LABELS[s.platform]).join(" or "),
-          " — same team, with the platform’s secure payments."
-        ] })
-      ] }),
-      /* @__PURE__ */ jsx("div", { className: "flex flex-none flex-wrap gap-3", children: hire.map((s) => /* @__PURE__ */ jsxs("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", className: "btn btn-primary btn-sm", children: [
-        "Hire us on ",
-        SOCIAL_LABELS[s.platform],
-        /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
-      ] }, s.id)) })
-    ] }) : null,
-    others.length ? /* @__PURE__ */ jsxs("div", { className: "mt-6", children: [
-      /* @__PURE__ */ jsx("p", { className: "text-sm font-bold uppercase tracking-[0.12em] text-slate", children: "Follow us" }),
-      /* @__PURE__ */ jsx("ul", { className: "mt-3 flex flex-wrap gap-3", children: others.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", className: "btn btn-outline btn-sm", children: [
-        /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }),
-        s.label || SOCIAL_LABELS[s.platform] || s.platform,
-        /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
-      ] }) }, s.id)) })
-    ] }) : null
-  ] });
+  return /* @__PURE__ */ jsx(ContactChannels, { id, data });
 }
 function ServicesDetail({ id, data }) {
   return /* @__PURE__ */ jsx(Services, { id, data: { ...data, heading: data.heading || "Explore our services" } });
@@ -5273,7 +5393,7 @@ function setupStory({ gsap, ScrollTrigger, element, content, motion, refs, setGe
         const chars = [...panels[i].querySelectorAll(".code-scene .ch")];
         if (chars.length) {
           let shown = -1;
-          const reveal = (count2) => {
+          const reveal2 = (count2) => {
             const n = Math.round(count2);
             if (n === shown) return;
             chars.forEach((ch, k) => {
@@ -5283,8 +5403,8 @@ function setupStory({ gsap, ScrollTrigger, element, content, motion, refs, setGe
             shown = n;
           };
           const typing = { n: 0 };
-          reveal(0);
-          tl.to(typing, { n: chars.length, duration: 2.4, ease: "none", onUpdate: () => reveal(typing.n) }, t2 + 2.3);
+          reveal2(0);
+          tl.to(typing, { n: chars.length, duration: 2.4, ease: "none", onUpdate: () => reveal2(typing.n) }, t2 + 2.3);
         }
       } else {
         const sets = [...panels[i].querySelectorAll(".signal-set")];

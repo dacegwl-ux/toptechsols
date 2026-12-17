@@ -4,51 +4,21 @@ import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
 import { useId, useRef, useState } from 'react';
 
-import { ArrowRight, ArrowUpRight, ChevronRight, Mail, MapPin, MessageCircle, Minus, Phone, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight, MessageCircle, Minus, Plus } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from '../ui/Icon.jsx';
-import { SocialLogo } from '../ui/BrandLogo.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
 import { StackHeroVisual } from '../ui/StackVisuals.jsx';
 import { PortfolioHeroList, PortfolioHeroVisual } from '../ui/PortfolioShowcase.jsx';
 import { ProductArt, HeroActions, ReadingAside, usePageDesign } from '../ui/PageDesign.jsx';
 import { Picture } from '../ui/Picture.jsx';
-import { QuoteForm } from '../ui/QuoteForm.jsx';
+import { ContactChannels, ContactHeroLinks, ContactHeroVisual, QuoteSection } from '../ui/ContactPage.jsx';
 import { Band, ImageCard, SectionIntro, Services, isRedundantLabel } from './home.jsx';
-import { HIRE_PLATFORMS, SOCIAL_LABELS } from '../../../../shared/constants.js';
 
 /* 10 — Get a Free Quote */
-const QUOTE_POINTS = [
-  { icon: 'shield-check', title: 'No Obligation', text: 'Get expert advice and a clear quote.' },
-  { icon: 'layers', title: 'Tailored Solutions', text: 'A plan that fits your business goals.' },
-  { icon: 'handshake', title: 'Direct Communication', text: 'Clear, quick and transparent process.' },
-];
 
 export function Quote({ id, data, preview }) {
-  return (
-    <section id={id} className="page-container py-4 lg:py-6">
-      <div className="panel tts-quote-layout grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-10">
-        {/* Intro on top, reassurance points at the bottom: the column spans the full height of the form. */}
-        <div className="flex flex-col justify-between gap-8 lg:border-r lg:border-line lg:pr-10">
-          <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} pill />
-          <ul className="space-y-5">
-            {QUOTE_POINTS.map((point) => (
-              <li key={point.title} className="flex items-center gap-3.5">
-                <span className="icon-chip !h-11 !w-11">
-                  <Icon name={point.icon} size={20} />
-                </span>
-                <span>
-                  <span className="block font-[family-name:var(--font-heading)] font-extrabold leading-tight">{point.title}</span>
-                  <span className="block text-sm text-slate">{point.text}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <QuoteForm submitLabel={data.submitLabel || 'Get My Free Quote'} preview={preview} />
-      </div>
-    </section>
-  );
+  return <QuoteSection id={id} data={data} preview={preview} />;
 }
 
 /* 11 — FAQ: buttons with aria-expanded, arrow-key navigation, answers always present in the HTML. */
@@ -362,8 +332,9 @@ export function PageHeader({ id, data, headingTag: H = 'h1', crumbs }) {
           {reading && <p className="tts-article-meta">{design.article?.readingMinutes ? <><Icon name="clock" size={17}/> {design.article.readingMinutes} min read</> : null}{design.publishedAt && <time dateTime={design.publishedAt}>Published {new Intl.DateTimeFormat("en-GB",{dateStyle:"long",timeZone:"Asia/Karachi"}).format(new Date(design.publishedAt))}</time>}</p>}
           <HeroActions kind={design.kind}/>
           {design.kind === 'portfolio' ? <PortfolioHeroList/> : null}
+          {design.kind === 'contact' ? <ContactHeroLinks/> : null}
         </div>
-        {!compact && <div className="tts-inner-hero-visual">{reading && design.article?.cover ? <Picture media={design.article.cover} alt={design.article.cover.alt || ""} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : data.image?.media ? <Picture media={data.image.media} alt={data.image.alt || ''} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : design.slug === 'technology' ? <StackHeroVisual/> : design.kind === 'portfolio' ? <PortfolioHeroVisual/> : <ProductArt art={design.art} priority/>}</div>}
+        {!compact && <div className="tts-inner-hero-visual">{reading && design.article?.cover ? <Picture media={design.article.cover} alt={design.article.cover.alt || ""} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : data.image?.media ? <Picture media={data.image.media} alt={data.image.alt || ''} priority sizes="(min-width: 64rem) 34vw, 90vw" imgClassName="tts-article-hero-image"/> : design.slug === 'technology' ? <StackHeroVisual/> : design.kind === 'portfolio' ? <PortfolioHeroVisual/> : design.kind === 'contact' ? <ContactHeroVisual/> : <ProductArt art={design.art} priority/>}</div>}
       </div>
     </div>
   </header>;
@@ -474,78 +445,7 @@ export function CtaBanner({ id, data }) {
 
 // Only verified, non-empty details from Settings are shown. With nothing configured the block is hidden.
 export function ContactDetails({ id, data }) {
-  const { contact, social } = useSite();
-  const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
-  const others = social.filter((s) => !HIRE_PLATFORMS.includes(s.platform));
-  const items = [];
-  if (contact.email) items.push({ icon: Mail, label: 'Email', value: contact.email, href: `mailto:${contact.email}` });
-  if (contact.phone) items.push({ icon: Phone, label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, '')}` });
-  if (contact.whatsapp) items.push({ icon: Phone, label: 'WhatsApp', value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`, external: true });
-  if (contact.location) items.push({ icon: MapPin, label: 'Location', value: contact.location });
-  if (!items.length && !social.length) return null;
-  return (
-    <section id={id} className="page-container py-8">
-      <SectionIntro heading={data.heading} intro={data.intro} />
-      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((item) => (
-          <li key={item.label} className="card tts-contact-card flex items-center gap-3 p-4">
-            <span className="icon-chip">
-              <item.icon size={22} aria-hidden="true" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-sm font-semibold text-slate">{item.label}</span>
-              {item.href ? (
-                <a
-                  href={item.href}
-                  {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="block break-words font-bold text-blue-strong underline underline-offset-2"
-                >
-                  {item.value}
-                </a>
-              ) : (
-                <span className="block break-words font-bold">{item.value}</span>
-              )}
-            </span>
-          </li>
-        ))}
-      </ul>
-      {hire.length ? (
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:p-6">
-          <div>
-            <p className="font-[family-name:var(--font-heading)] text-lg font-extrabold">Prefer to hire through a freelance platform?</p>
-            <p className="mt-1 text-slate">
-              You can also work with us on {hire.map((s) => SOCIAL_LABELS[s.platform]).join(' or ')} — same team, with the platform’s secure payments.
-            </p>
-          </div>
-          <div className="flex flex-none flex-wrap gap-3">
-            {hire.map((s) => (
-              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" className="btn btn-primary btn-sm">
-                Hire us on {SOCIAL_LABELS[s.platform]}
-                <ArrowRight size={16} aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      ) : null}
-      {others.length ? (
-        <div className="mt-6">
-          <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate">Follow us</p>
-          <ul className="mt-3 flex flex-wrap gap-3">
-            {others.map((s) => (
-              <li key={s.id}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer me" className="btn btn-outline btn-sm">
-                  <SocialLogo platform={s.platform} size={18} />
-                  {s.label || SOCIAL_LABELS[s.platform] || s.platform}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </section>
-  );
+  return <ContactChannels id={id} data={data} />;
 }
 
 export function ServicesDetail({ id, data }) {
