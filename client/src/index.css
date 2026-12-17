@@ -2290,3 +2290,17 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 
 /* v80: homepage cards never move on hover */
 .tts-public .tcc-card:hover, .tts-public .tcc-co .tcc-card:hover, .tts-public .tch-link:hover, .tts-public .tch-card:hover, .tts-public .tsm-card:hover { transform:none !important; translate:none !important; }
+
+/* v81: YouTube-Shorts-style hover. A pale blue-grey surface spreads out ~12px around the card with a
+   soft smoky edge. The card itself never moves. */
+.tts-public { --ring-hide:0 0 0 0 rgb(226 236 248 / 0%), 0 0 0 0 rgb(200 218 240 / 0%); --ring-show:0 0 0 12px #e4edf8, 0 0 22px 14px rgb(190 210 236 / 45%); }
+.tts-public .tcc-card, .tts-public .ar-card { box-shadow:var(--card-edge), var(--card-lift), var(--ring-hide) !important; transition:box-shadow .45s cubic-bezier(.22,1,.36,1), border-color .3s ease !important; }
+.tts-public .tcc-card:hover, .tts-public .ar-card:hover { box-shadow:var(--card-edge), var(--card-lift), var(--ring-show) !important; }
+.tts-public .tsm-card { transition:box-shadow .45s cubic-bezier(.22,1,.36,1) !important; }
+.tts-public .tsm-card:not(.tsm-blue):hover, .tts-public .tsm-card:not(.tsm-blue):focus-visible { box-shadow:0 0 0 1px var(--card-line-hover), var(--card-edge), var(--card-lift), var(--ring-show) !important; }
+.tts-public .tsm-card.tsm-blue:hover, .tts-public .tsm-card.tsm-blue:focus-visible { box-shadow:0 0 0 1px rgb(13 41 70 / 22%), inset 0 0 0 1px rgb(255 255 255 / 18%), var(--card-lift), var(--ring-show) !important; }
+@media (prefers-reduced-motion:reduce) { .tts-public .tcc-card, .tts-public .tch-link, .tts-public .ar-card, .tts-public .tsm-card { transition:none !important; } }
+/* the challenge card's inner link sits inside the bordered card, so it has no frame of its own */
+.tts-public .tch-card .tch-link { border:0 !important; box-shadow:none !important; }
+/* let the hover surface show around service cards at the carousel edges */
+.tts-public .tsm-viewport { overflow-clip-margin:2.5rem; }
