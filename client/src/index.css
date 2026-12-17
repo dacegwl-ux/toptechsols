@@ -2273,3 +2273,8 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
   .tts-public .site-header .tts-nav-item { padding-inline:0; }
   .tts-public .site-header .nav-link { padding-inline:8px !important; }
 }
+
+/* v78: the logo glides in from the far left edge of the screen on first load */
+@keyframes ttsLogoIn { from { opacity:0; transform:translateX(calc(-1 * (50vw - 50%))); } 40% { opacity:1; } to { opacity:1; transform:none; } }
+.tts-public .site-header .tts-nav-brand { animation:ttsLogoIn 1.1s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion:reduce) { .tts-public .site-header .tts-nav-brand { animation:none; } }
