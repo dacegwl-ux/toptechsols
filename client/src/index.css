@@ -2287,3 +2287,6 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 .tts-public .tsm-card { box-shadow:0 0 0 1px var(--card-line), var(--card-edge), var(--card-lift) !important; }
 .tts-public .tsm-card.tsm-blue { box-shadow:0 0 0 1px rgb(13 41 70 / 22%), inset 0 0 0 1px rgb(255 255 255 / 18%), var(--card-lift) !important; }
 .tts-public .tsm-card:hover { box-shadow:0 0 0 1px var(--card-line-hover), var(--card-edge), var(--card-lift) !important; }
+
+/* v80: homepage cards never move on hover */
+.tts-public .tcc-card:hover, .tts-public .tcc-co .tcc-card:hover, .tts-public .tch-link:hover, .tts-public .tch-card:hover, .tts-public .tsm-card:hover { transform:none !important; translate:none !important; }
