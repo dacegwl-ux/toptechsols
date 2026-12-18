@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+import { MobileHome } from '../ui/MobileHome.jsx';
 import { CardThumbnail } from '../ui/CardThumbnail.jsx';
 import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { RecentProjects } from '../sections/RecentProjects.jsx';
@@ -44,7 +46,8 @@ export function HomePreview({page,preview=false}) {
  const hasHero=sections.some(s=>s.type==='hero');
  // The hero's trust points come from the Capabilities block (it can stay hidden as its own band).
  const trust=(page.sections||[]).find(s=>s.type==='capabilities')?.data?.items || [];
- return <>{!hasHero && <h1 className="page-container section-title py-8">{page.title}</h1>}{sections.map(s=>{
+ // Phones: the hero stays, then a compact mobile layout (MobileHome) replaces the other sections.
+ const render=(s)=>{
   const {id,type,data}=s;
   if(type==='hero') return <CinematicHero key={id} id={id} data={data} trust={trust}/>;
   if(type==='capabilities' && hasHero) return null;
@@ -58,5 +61,11 @@ export function HomePreview({page,preview=false}) {
   if(type==='process'||type==='process_roadmap') return <HomeProcess key={id} id={id} data={data}/>;
   if(destinations[type]) return <Preview key={id} id={id} data={data} kind={type}/>;
   return <SectionBlock key={id} section={s} preview={preview}/>;
+ };
+ return <>{!hasHero && <h1 className="page-container section-title py-8">{page.title}</h1>}{sections.map(s=>{
+  const block=render(s);
+  if(!block) return null;
+  if(s.type==='hero') return <Fragment key={s.id}>{block}<MobileHome sections={sections}/></Fragment>;
+  return hasHero ? <div key={s.id} className="tts-desk-only">{block}</div> : block;
  })}</>;
 }

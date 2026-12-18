@@ -2304,6 +2304,8 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 .tts-public .tch-card .tch-link { border:0 !important; box-shadow:none !important; }
 /* let the hover surface show around service cards at the carousel edges */
 .tts-public .tsm-viewport { overflow-clip-margin:2.5rem; }
+@media (max-width:47.99rem) { .tts-public .tsm-viewport { overflow-clip-margin:.75rem; } }
+.tts-public { overflow-x:clip; }
 
 /* v82: hover shows only the flat outer surface (no blur, no drop shadow), like YouTube Shorts */
 .tts-public { --ring-hide:0 0 0 0 rgb(228 237 248 / 0%); --ring-show:0 0 0 12px #e4edf8; }

@@ -20,6 +20,7 @@ import {
   User,
 } from 'lucide-react';
 import { useSite } from '../site.jsx';
+import { Icon } from './Icon.jsx';
 import { FieldBox, newKey } from './QuoteForm.jsx';
 
 let leadsModule;
@@ -481,15 +482,30 @@ export function WebsiteAudit({ preview = false }) {
 }
 
 /* A required single choice shown as pill buttons (native radios, so keyboard and forms work). */
-function ChipChoice({ id, name, label, options = [], value, onChange, error }) {
+const TOPIC_ICONS = [
+  [/web ?app|website or/i, 'monitor-code'],
+  [/package/i, 'layers'],
+  [/seo|google|rank/i, 'search'],
+  [/facebook|instagram|\bads?\b/i, 'zap'],
+  [/reel|social|content|video/i, 'star'],
+  [/\bai\b|automation/i, 'sparkles'],
+  [/mobile|app\b/i, 'smartphone'],
+  [/e-?commerce|store|shop/i, 'shopping-cart'],
+  [/morning/i, 'clock'],
+  [/afternoon|evening/i, 'clock'],
+  [/any time/i, 'calendar'],
+];
+const topicIcon = (text) => TOPIC_ICONS.find(([re]) => re.test(text))?.[1] || 'circle-help';
+
+function ChipChoice({ id, name, label, options = [], value, onChange, error, tiles = false }) {
   return (
-    <fieldset id={id} tabIndex={-1} className="cst-chips" aria-describedby={error ? `${id}-error` : undefined} data-invalid={error ? 'true' : undefined}>
+    <fieldset id={id} tabIndex={-1} className={`cst-chips${tiles ? ' is-tiles' : ''}`} aria-describedby={error ? `${id}-error` : undefined} data-invalid={error ? 'true' : undefined}>
       <legend>{label}<span className="text-danger" aria-hidden="true"> *</span></legend>
       <div>
         {options.map((o) => (
           <label key={o} className={`cst-chip${value === o ? ' is-on' : ''}`}>
             <input type="radio" name={name} value={o} checked={value === o} onChange={onChange} required aria-invalid={error ? 'true' : undefined} />
-            <span>{o}</span>
+            <span>{tiles ? <i className="cst-chip-ic" aria-hidden="true"><Icon name={topicIcon(o)} size={22} /></i> : null}{o}</span>
           </label>
         ))}
       </div>
@@ -592,7 +608,7 @@ export function ConsultationForm({ preview = false, submitLabel = 'Book My Free 
         </fieldset>
         <fieldset className="cst-step">
           <legend><b>02</b>Your project</legend>
-          <ChipChoice id={id('topic')} name="topic" label="What would you like to discuss?" options={options.consultationTopics} value={f.values.topic} onChange={f.set('topic')} error={f.errors.topic} />
+          <ChipChoice tiles id={id('topic')} name="topic" label="What would you like to discuss?" options={options.consultationTopics} value={f.values.topic} onChange={f.set('topic')} error={f.errors.topic} />
           <FieldBox id={id('message')} icon={MessageSquareMore} label="What do you need help with?" required error={f.errors.message}>
             <textarea
               id={id('message')}

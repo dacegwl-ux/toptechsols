@@ -113,3 +113,20 @@ a.ft-contact-value:hover { color:#8cc4ff; }
 /* v65: the wordmark rises with the scroll as the page ends */
 .ft-wordmark.is-armed span { transform:translate(-50%, 110%); opacity:0; transition:transform 1.7s cubic-bezier(.16,1,.3,1), opacity 1.1s cubic-bezier(.33,1,.68,1); }
 .ft-wordmark.is-armed.is-up span { transform:translate(-50%, 0); opacity:1; }
+
+/* Phones: a compact, centred footer (links inline with separators, as on classic agency sites). */
+@media (max-width:47.99rem) {
+  body:has(main .mh) footer.ft.ft { margin-top:0; padding-top:2.5rem; }
+  .ft-main { grid-template-columns:1fr !important; gap:1.6rem; padding-top:1rem; padding-bottom:2rem; text-align:center; }
+  .ft-brand, .ft-connect, .ft-col { grid-column:auto !important; }
+  .ft-brand { display:flex; flex-direction:column; align-items:center; }
+  .ft-blurb, .ft-note { max-width:30rem; margin-inline:auto; }
+  .ft-social { justify-content:center; }
+  .ft-heading { margin-bottom:.6rem; }
+  .ft-links, .ft-links.is-two { display:flex; flex-wrap:wrap; justify-content:center; gap:.1rem 1.2rem; }
+  .ft-link { min-height:2rem; font-size:.9rem; }
+  .ft-link::after { display:none; }
+  .ft-connect .ft-card { margin-inline:auto; text-align:center; }
+  .ft-contact { text-align:left; }
+  .ft-bottom { flex-direction:column; align-items:center; gap:.6rem; text-align:center; }
+}

@@ -73,3 +73,14 @@
 @media (prefers-reduced-motion: reduce) {
   .cst-chip span, .tts-public .cst .field-box { transition:none; }
 }
+
+/* Phones: the topic choice becomes a two-column grid of icon tiles. */
+.cst-chip-ic { display:none; }
+@media (max-width: 47.99rem) {
+  .cst-chips.is-tiles > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+  .cst-chips.is-tiles .cst-chip span { flex-direction:column; justify-content:center; gap:.5rem; width:100%; min-height:6.4rem; padding:.8rem .5rem; border-radius:1rem; font-size:.82rem; line-height:1.25; text-align:center; }
+  .cst-chips.is-tiles .cst-chip { display:flex; }
+  .cst-chips.is-tiles .cst-chip:last-child:nth-child(odd) { grid-column:1/-1; }
+  .cst-chips.is-tiles .cst-chip-ic { display:grid; place-items:center; width:2.7rem; height:2.7rem; border-radius:50%; background:#eaf2fc; color:#1565c0; font-style:normal; }
+  .cst-chips.is-tiles .cst-chip.is-on .cst-chip-ic { background:#e5484d; color:#fff; }
+}
