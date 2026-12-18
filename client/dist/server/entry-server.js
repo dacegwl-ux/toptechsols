@@ -4931,23 +4931,59 @@ function Solutions({ data, services }) {
     ] }) })
   ] });
 }
+function useAutoplay(ref, count, delay, onTick) {
+  const [stopped, setStopped] = useState(false);
+  const tick = useRef(onTick);
+  useEffect(() => {
+    tick.current = onTick;
+  });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || stopped || count < 2) return void 0;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
+    let visible = false;
+    let timer = 0;
+    const run = () => {
+      window.clearInterval(timer);
+      if (visible && !document.hidden) timer = window.setInterval(() => tick.current(), delay);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      run();
+    }, { threshold: 0.35 });
+    io.observe(el);
+    document.addEventListener("visibilitychange", run);
+    const stop = () => setStopped(true);
+    el.addEventListener("pointerdown", stop);
+    el.addEventListener("keydown", stop);
+    return () => {
+      window.clearInterval(timer);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", run);
+      el.removeEventListener("pointerdown", stop);
+      el.removeEventListener("keydown", stop);
+    };
+  }, [ref, count, delay, stopped]);
+}
 function CaseStudy({ data, projects }) {
   const list = [...projects.filter((p) => p.featured && p.cover), ...projects.filter((p) => !(p.featured && p.cover))];
   const track = useRef(null);
+  const box = useRef(null);
   const [at, setAt] = useState(0);
+  const go = (i) => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+  };
+  useAutoplay(box, list.length, 5500, () => go((at + 1) % list.length));
   if (!list.length) return null;
   const onScroll = () => {
     const el = track.current;
-    if (el) setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth * 0.86)));
+    if (el) setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
   };
-  const go = (i) => {
-    const el = track.current;
-    if (el) el.scrollTo({ left: i * el.clientWidth * 0.86, behavior: "smooth" });
-  };
-  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-case", children: [
+  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-case", ref: box, children: [
     /* @__PURE__ */ jsx(Head, { eyebrow: data?.eyebrow || "Our work", title: "Case Study", dark: true }),
-    /* @__PURE__ */ jsx("div", { className: "mh-case-track", ref: track, onScroll, children: list.map((p) => /* @__PURE__ */ jsxs("article", { className: "mh-case-card", children: [
-      /* @__PURE__ */ jsx("div", { className: "mh-case-media", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "86vw", imgClassName: "mh-case-img" }) : /* @__PURE__ */ jsx("span", { className: "mh-case-initial", children: p.name.slice(0, 1) }) }),
+    /* @__PURE__ */ jsx("div", { className: "mh-case-track", ref: track, onScroll, "aria-live": "off", children: list.map((p) => /* @__PURE__ */ jsxs("article", { className: "mh-case-card", children: [
+      /* @__PURE__ */ jsx("div", { className: "mh-case-media", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "92vw", imgClassName: "mh-case-img" }) : /* @__PURE__ */ jsx("span", { className: "mh-case-initial", children: p.name.slice(0, 1) }) }),
       /* @__PURE__ */ jsxs("div", { className: "mh-case-body", children: [
         /* @__PURE__ */ jsx("h3", { children: p.name }),
         p.category ? /* @__PURE__ */ jsx("p", { className: "mh-case-cat", children: p.category }) : null,
@@ -4995,15 +5031,23 @@ function Expertise({ tools }) {
   const rest = tools.filter((t2) => !known.has(t2.logoKey));
   if (rest.length) groups2.push(["More", rest]);
   const [tab, setTab] = useState(0);
+  const box = useRef(null);
+  const strip = useRef(null);
+  const show = (i) => {
+    setTab(i);
+    const btn = strip.current?.children[i];
+    if (btn) strip.current.scrollTo({ left: btn.offsetLeft - strip.current.offsetLeft - 16, behavior: "smooth" });
+  };
+  useAutoplay(box, groups2.length, 3500, () => show((tab + 1) % groups2.length));
   if (!groups2.length) return null;
   const [, current] = groups2[Math.min(tab, groups2.length - 1)];
-  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-expertise", children: [
+  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-expertise", ref: box, children: [
     /* @__PURE__ */ jsx(Head, { eyebrow: "Why us", title: "Our Expertise", dark: true }),
-    /* @__PURE__ */ jsx("div", { className: "mh-tabs", role: "tablist", "aria-label": "Technology groups", children: groups2.map(([label], i) => /* @__PURE__ */ jsx("button", { type: "button", role: "tab", "aria-selected": i === tab, className: i === tab ? "is-on" : "", onClick: () => setTab(i), children: label }, label)) }),
+    /* @__PURE__ */ jsx("div", { className: "mh-tabs", role: "tablist", "aria-label": "Technology groups", ref: strip, children: groups2.map(([label], i) => /* @__PURE__ */ jsx("button", { type: "button", role: "tab", "aria-selected": i === tab, className: i === tab ? "is-on" : "", onClick: () => show(i), children: label }, label)) }),
     /* @__PURE__ */ jsx("ul", { className: "mh-logos", role: "tabpanel", children: current.map((t2) => /* @__PURE__ */ jsxs("li", { children: [
       /* @__PURE__ */ jsx(ToolMark, { tool: t2, size: 30 }),
       /* @__PURE__ */ jsx("span", { children: t2.label })
-    ] }, t2.id)) }),
+    ] }, t2.id)) }, tab),
     isPublicLink(site, "/technology") ? /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/technology", className: "mh-btn is-light", children: [
       "View our expertise ",
       /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CalendarCheck, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from './Icon.jsx';
@@ -96,24 +96,61 @@ function Solutions({ data, services }) {
   );
 }
 
+/*
+  Advances an index every `delay` ms while the block is on screen. It stops for good once the
+  visitor touches or taps it (they are in control from then on), pauses while it is off screen
+  or the tab is hidden, and never runs for visitors who ask for reduced motion.
+*/
+function useAutoplay(ref, count, delay, onTick) {
+  const [stopped, setStopped] = useState(false);
+  const tick = useRef(onTick);
+  useEffect(() => { tick.current = onTick; });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || stopped || count < 2) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let visible = false;
+    let timer = 0;
+    const run = () => {
+      window.clearInterval(timer);
+      if (visible && !document.hidden) timer = window.setInterval(() => tick.current(), delay);
+    };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.35 });
+    io.observe(el);
+    document.addEventListener('visibilitychange', run);
+    const stop = () => setStopped(true);
+    el.addEventListener('pointerdown', stop);
+    el.addEventListener('keydown', stop);
+    return () => {
+      window.clearInterval(timer);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', run);
+      el.removeEventListener('pointerdown', stop);
+      el.removeEventListener('keydown', stop);
+    };
+  }, [ref, count, delay, stopped]);
+}
+
 function CaseStudy({ data, projects }) {
   const list = [...projects.filter((p) => p.featured && p.cover), ...projects.filter((p) => !(p.featured && p.cover))];
   const track = useRef(null);
+  const box = useRef(null);
   const [at, setAt] = useState(0);
+  const go = (i) => { const el = track.current; if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' }); };
+  useAutoplay(box, list.length, 5500, () => go((at + 1) % list.length));
   if (!list.length) return null;
   const onScroll = () => {
     const el = track.current;
-    if (el) setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth * 0.86)));
+    if (el) setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
   };
-  const go = (i) => { const el = track.current; if (el) el.scrollTo({ left: i * el.clientWidth * 0.86, behavior: 'smooth' }); };
   return (
-    <section className="mh-sec mh-case">
+    <section className="mh-sec mh-case" ref={box}>
       <Head eyebrow={data?.eyebrow || 'Our work'} title="Case Study" dark />
-      <div className="mh-case-track" ref={track} onScroll={onScroll}>
+      <div className="mh-case-track" ref={track} onScroll={onScroll} aria-live="off">
         {list.map((p) => (
           <article key={p.id} className="mh-case-card">
             <div className="mh-case-media">
-              {p.cover ? <Picture media={p.cover} alt={p.coverAlt || `Preview of the ${p.name} website`} sizes="86vw" imgClassName="mh-case-img" /> : <span className="mh-case-initial">{p.name.slice(0, 1)}</span>}
+              {p.cover ? <Picture media={p.cover} alt={p.coverAlt || `Preview of the ${p.name} website`} sizes="92vw" imgClassName="mh-case-img" /> : <span className="mh-case-initial">{p.name.slice(0, 1)}</span>}
             </div>
             <div className="mh-case-body">
               <h3>{p.name}</h3>
@@ -162,17 +199,25 @@ function Expertise({ tools }) {
   const rest = tools.filter((t) => !known.has(t.logoKey));
   if (rest.length) groups.push(['More', rest]);
   const [tab, setTab] = useState(0);
+  const box = useRef(null);
+  const strip = useRef(null);
+  const show = (i) => {
+    setTab(i);
+    const btn = strip.current?.children[i];
+    if (btn) strip.current.scrollTo({ left: btn.offsetLeft - strip.current.offsetLeft - 16, behavior: 'smooth' });
+  };
+  useAutoplay(box, groups.length, 3500, () => show((tab + 1) % groups.length));
   if (!groups.length) return null;
   const [, current] = groups[Math.min(tab, groups.length - 1)];
   return (
-    <section className="mh-sec mh-expertise">
+    <section className="mh-sec mh-expertise" ref={box}>
       <Head eyebrow="Why us" title="Our Expertise" dark />
-      <div className="mh-tabs" role="tablist" aria-label="Technology groups">
+      <div className="mh-tabs" role="tablist" aria-label="Technology groups" ref={strip}>
         {groups.map(([label], i) => (
-          <button key={label} type="button" role="tab" aria-selected={i === tab} className={i === tab ? 'is-on' : ''} onClick={() => setTab(i)}>{label}</button>
+          <button key={label} type="button" role="tab" aria-selected={i === tab} className={i === tab ? 'is-on' : ''} onClick={() => show(i)}>{label}</button>
         ))}
       </div>
-      <ul className="mh-logos" role="tabpanel">
+      <ul className="mh-logos" role="tabpanel" key={tab}>
         {current.map((t) => <li key={t.id}><ToolMark tool={t} size={30} /><span>{t.label}</span></li>)}
       </ul>
       {isPublicLink(site, '/technology') ? <p className="mh-more"><SmartLink to="/technology" className="mh-btn is-light">View our expertise <ArrowRight size={16} aria-hidden="true" /></SmartLink></p> : null}
