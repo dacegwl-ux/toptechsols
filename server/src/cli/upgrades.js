@@ -806,6 +806,14 @@ const UPGRADES = [
           : s)), 'Architecture intro: demo project');
     },
   },
+  {
+    // Headings get their own typeface (Schibsted Grotesk) instead of Inter; only when the
+    // heading font is still the starter Inter, so an admin's own choice is kept.
+    name: '2026-12-heading-font-schibsted-v1',
+    async run(conn) {
+      await updateSetting(conn, 'theme', (theme) => (theme.headingFont === 'inter' ? { ...theme, headingFont: 'schibsted' } : theme));
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

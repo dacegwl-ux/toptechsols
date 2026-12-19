@@ -25,7 +25,7 @@ import {
   ShieldCheck,
   ShoppingCart,
   Smartphone,
-  Sparkles,
+  Workflow,
   Star,
   User,
   Wrench,
@@ -85,7 +85,7 @@ const ICONS = {
   user: User,
   calendar: CalendarDays,
   check: Check,
-  sparkles: Sparkles,
+  sparkles: Workflow,
   lock: Lock,
   'file-text': FileText,
 };

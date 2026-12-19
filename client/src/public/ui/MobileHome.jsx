@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CalendarCheck, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from './Icon.jsx';
+import { CardGallery, industryGallery } from './CardGallery.jsx';
 import { Picture } from './Picture.jsx';
 import { SmartLink } from './SmartLink.jsx';
 import { SocialLogo, ToolLogo } from './BrandLogo.jsx';
@@ -184,7 +185,9 @@ function Industries({ data }) {
       <Head eyebrow={data.eyebrow || 'Industries'} title={data.heading || 'Industries We Serve'} />
       <ul className="mh-wall">
         {items.map((it) => {
-          const inner = <><span className="mh-wall-ic"><Icon name={it.icon} size={22} /></span><strong>{it.title}</strong></>;
+          const photos = industryGallery(it.title);
+          const own = !photos && it.image?.media ? <span className="mh-wall-photo"><Picture media={it.image.media} alt={it.image.alt || ''} sizes="45vw" imgClassName="mh-wall-img" /></span> : null;
+          const inner = photos ? <><span className="mh-wall-photo"><CardGallery images={photos} alt={it.title} host=".mh-wall-tile" /></span><strong>{it.title}</strong></> : own ? <>{own}<strong>{it.title}</strong></> : <><span className="mh-wall-ic"><Icon name={it.icon} size={22} /></span><strong>{it.title}</strong></>;
           return <li key={it.title}>{it.url ? <SmartLink to={it.url} className="mh-wall-tile">{inner}</SmartLink> : <span className="mh-wall-tile">{inner}</span>}</li>;
         })}
       </ul>

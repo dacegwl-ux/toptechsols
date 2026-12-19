@@ -1,0 +1,785 @@
+{
+ "services/custom-software-development/1": {
+  "alt": "A professional at a laptop beside gear, database and checkmark icons representing tailored software workflows.",
+  "title": "Custom Software for Tailored Workflows",
+  "caption": "Simplify daily operations with software built around your processes.",
+  "description": "TopTechSolutions illustrates how custom software can connect business data and workflows in a solution tailored to operational requirements.",
+  "question": "How does custom software simplify business workflows?",
+  "keyword": "custom software development",
+  "keywords": "tailored business software; workflow optimization; software integration"
+ },
+ "services/custom-software-development/2": {
+  "alt": "A professional beside connected CRM, ERP and automation icons on a custom software development graphic.",
+  "title": "Connected CRM, ERP and Automation",
+  "caption": "Bring business systems together with custom integrations.",
+  "description": "The graphic presents customer relationship management, enterprise resource planning and automated workflows as connected components of custom business software.",
+  "question": "How can custom software connect CRM and ERP systems?",
+  "keyword": "CRM and ERP integration",
+  "keywords": "custom enterprise software; business process automation; connected systems"
+ },
+ "services/custom-software-development/3": {
+  "alt": "Two professionals reviewing a laptop beneath security, code, cloud and scalability icons.",
+  "title": "Scalable and Secure Custom Software",
+  "caption": "Plan flexible software that can evolve with your business.",
+  "description": "Custom software development can be planned around security requirements, integrations and future expansion. The illustration shows professionals reviewing the solution.",
+  "question": "What makes custom software ready for future growth?",
+  "keyword": "scalable custom software",
+  "keywords": "secure software development; flexible architecture; business growth"
+ },
+ "services/web-application-development/1": {
+  "alt": "A professional working beside desktop, tablet and mobile mockups of a responsive web application.",
+  "title": "Responsive Business Web Applications",
+  "caption": "Build a web app that reaches customers across devices.",
+  "description": "TopTechSolutions illustrates browser-based application development for businesses seeking fast, responsive interfaces that customers can access on different devices.",
+  "question": "What is responsive web application development?",
+  "keyword": "web application development",
+  "keywords": "responsive web apps; business applications; customer experience"
+ },
+ "services/web-application-development/2": {
+  "alt": "A desktop, tablet and phone show a matching web application beside a speed gauge.",
+  "title": "Fast Web Apps Across Devices",
+  "caption": "Design for a consistent experience on desktop and mobile.",
+  "description": "The visual compares the same interface across screen sizes and highlights speed as a consideration when developing responsive web apps.",
+  "question": "How can a web app work across different devices?",
+  "keyword": "responsive web app development",
+  "keywords": "cross-device web design; web app performance; mobile usability"
+ },
+ "services/web-application-development/3": {
+  "alt": "An application dashboard connects to cloud, database and security shield icons.",
+  "title": "Connected and Secure Web Applications",
+  "caption": "Connect application features, data and infrastructure.",
+  "description": "A web application architecture can connect frontend interfaces with backend data and cloud services while accounting for access and security requirements.",
+  "question": "How are secure web applications connected to business data?",
+  "keyword": "secure web application development",
+  "keywords": "database integration; cloud connectivity; scalable web apps"
+ },
+ "services/mobile-app-development/1": {
+  "alt": "A professional holding a smartphone beside iOS and Android mobile application mockups.",
+  "title": "Mobile App Development for iOS and Android",
+  "caption": "Reach customers through a mobile-first application.",
+  "description": "TopTechSolutions presents mobile application development for businesses exploring iOS, Android and cross-platform delivery.",
+  "question": "How can businesses develop apps for iOS and Android?",
+  "keyword": "mobile app development",
+  "keywords": "iOS app development; Android app development; cross-platform apps"
+ },
+ "services/mobile-app-development/2": {
+  "alt": "Two smartphones show matching app screens connected by a synchronization arrow and platform icons.",
+  "title": "Cross-Platform Mobile Apps",
+  "caption": "Bring a consistent app experience to multiple platforms.",
+  "description": "This infographic illustrates cross-platform mobile app delivery with comparable interfaces across devices, helping businesses consider a unified app experience.",
+  "question": "What are the benefits of cross-platform mobile app development?",
+  "keyword": "cross-platform mobile app development",
+  "keywords": "multi-platform mobile apps; iOS and Android apps; shared app experience"
+ },
+ "services/mobile-app-development/3": {
+  "alt": "A phone with app icons is surrounded by a lightning bolt, cursor and security shield.",
+  "title": "Mobile App Performance and Experience",
+  "caption": "Prioritize speed, usability and security in mobile app design.",
+  "description": "The visual highlights three considerations for mobile app development: responsive performance, intuitive interaction and appropriate security measures.",
+  "question": "What makes a mobile app experience better?",
+  "keyword": "mobile app user experience",
+  "keywords": "mobile app performance; intuitive design; app security"
+ },
+ "services/cloud-devops/1": {
+  "alt": "A professional at a laptop beside cloud, server, continuous delivery and shield icons.",
+  "title": "Cloud and DevOps for Modern Infrastructure",
+  "caption": "Plan cloud infrastructure and automated deployment.",
+  "description": "TopTechSolutions illustrates cloud and DevOps consulting for businesses looking to modernize systems, scale resources and streamline releases.",
+  "question": "How can cloud and DevOps improve business infrastructure?",
+  "keyword": "cloud and DevOps consulting",
+  "keywords": "cloud migration; CI/CD; infrastructure scalability"
+ },
+ "services/cloud-devops/2": {
+  "alt": "Connected server stacks sit beneath a cloud with synchronization arrows and a shield.",
+  "title": "Reliable and Scalable Cloud Infrastructure",
+  "caption": "Connect cloud resources as workloads change.",
+  "description": "The illustration shows connected cloud and server infrastructure, representing scalable resource planning and reliability considerations for hosted applications.",
+  "question": "How does scalable cloud infrastructure support growth?",
+  "keyword": "scalable cloud infrastructure",
+  "keywords": "cloud hosting; server resources; cloud security"
+ },
+ "services/cloud-devops/3": {
+  "alt": "Code, testing, container and launch icons form a connected DevOps deployment loop.",
+  "title": "Automated CI/CD Deployment Pipeline",
+  "caption": "Automate build, test and release steps.",
+  "description": "A continuous integration and delivery pipeline connects development, validation, packaging and deployment to streamline software releases.",
+  "question": "What is a CI/CD deployment pipeline?",
+  "keyword": "DevOps CI/CD automation",
+  "keywords": "deployment pipeline; continuous integration; continuous delivery"
+ },
+ "services/ai-automation/1": {
+  "alt": "A professional at a laptop next to an AI chip connected to documents, messages and task checks.",
+  "title": "AI and Automation for Business",
+  "caption": "Identify routine work that can benefit from AI.",
+  "description": "TopTechSolutions illustrates practical AI adoption through connected workflows, intelligent assistants and business data analysis.",
+  "question": "How can AI automation help a business?",
+  "keyword": "AI business automation",
+  "keywords": "AI agents; intelligent workflows; business insights"
+ },
+ "services/ai-automation/2": {
+  "alt": "An AI chip receives document, message and task icons and connects to a completion checkmark.",
+  "title": "Automate Repetitive Workflows With AI",
+  "caption": "Reduce manual steps in routine processes.",
+  "description": "The workflow illustration shows how AI tools can assist with processing information and recurring tasks, subject to suitable controls and review.",
+  "question": "Which routine business tasks can AI help automate?",
+  "keyword": "AI workflow automation",
+  "keywords": "automated document processing; repetitive task automation; AI integration"
+ },
+ "services/ai-automation/3": {
+  "alt": "An illustrated AI assistant interface connects to a database and analytics dashboard.",
+  "title": "AI Assistants and Business Insights",
+  "caption": "Connect intelligent assistants with relevant business data.",
+  "description": "The graphic highlights AI-assisted communication and analytics as potential use cases for business applications connected to data sources.",
+  "question": "How can AI assistants support business decisions?",
+  "keyword": "AI business assistants",
+  "keywords": "AI chatbot; business analytics; data integration"
+ },
+ "services/it-consulting-support/1": {
+  "alt": "A professional stands beside monitoring, maintenance and security icons.",
+  "title": "IT Consulting and Technical Support",
+  "caption": "Align technology strategy with daily business needs.",
+  "description": "TopTechSolutions illustrates IT consulting and support across infrastructure planning, technical maintenance and operational assistance.",
+  "question": "What does IT consulting and support include?",
+  "keyword": "IT consulting and support",
+  "keywords": "technology strategy; technical support; infrastructure maintenance"
+ },
+ "services/it-consulting-support/2": {
+  "alt": "Server and computer screens show tools, a shield and green system status checkmarks.",
+  "title": "IT Maintenance and System Monitoring",
+  "caption": "Identify infrastructure issues and plan preventive maintenance.",
+  "description": "This infographic represents monitoring, maintenance and security checks used to keep business technology systems functioning reliably.",
+  "question": "How does preventive IT maintenance help businesses?",
+  "keyword": "IT infrastructure maintenance",
+  "keywords": "system monitoring; preventive maintenance; IT security"
+ },
+ "services/it-consulting-support/3": {
+  "alt": "A headset and help desk ticket connect to a computer with a resolved checkmark.",
+  "title": "Technical Help Desk and Issue Resolution",
+  "caption": "Get assistance with IT problems and troubleshooting.",
+  "description": "The graphic shows an IT support process from a help desk request to resolution, illustrating technical support for day-to-day issues.",
+  "question": "How does an IT help desk resolve technical issues?",
+  "keyword": "IT help desk support",
+  "keywords": "technical issue resolution; service desk; IT troubleshooting"
+ },
+ "services/e-commerce/1": {
+  "alt": "A professional wearing a headscarf sits beside an online storefront and secure checkout graphic.",
+  "title": "E-commerce Website Development",
+  "caption": "Create an online storefront for your products.",
+  "description": "TopTechSolutions presents e-commerce solutions for businesses that need a customer-facing store, product browsing and payment integration.",
+  "question": "What does e-commerce website development include?",
+  "keyword": "ecommerce website development",
+  "keywords": "online store development; ecommerce payments; retail website design"
+ },
+ "services/e-commerce/2": {
+  "alt": "Desktop and mobile storefront mockups show product cards, a shopping cart and checkmark.",
+  "title": "Responsive Online Storefronts",
+  "caption": "Make browsing and shopping easy across devices.",
+  "description": "The illustration highlights a responsive e-commerce storefront with product listings and mobile-friendly shopping interfaces.",
+  "question": "How can an online store support mobile shoppers?",
+  "keyword": "responsive ecommerce storefront",
+  "keywords": "mobile shopping; product catalog; online store design"
+ },
+ "services/e-commerce/3": {
+  "alt": "A shopping cart leads to payment and a package with a completion checkmark.",
+  "title": "E-commerce Checkout and Order Workflow",
+  "caption": "Connect shopping, payment and order processing.",
+  "description": "A simplified e-commerce journey links product selection, payment processing and order fulfillment, representing the core stages of online purchasing.",
+  "question": "How does the e-commerce checkout process work?",
+  "keyword": "secure ecommerce checkout",
+  "keywords": "payment integration; order fulfillment; shopping cart"
+ },
+ "services/seo-services/1": {
+  "alt": "A professional at a laptop beside search visibility and website speed graphics.",
+  "title": "SEO and Website Performance Optimization",
+  "caption": "Help relevant customers discover your website.",
+  "description": "TopTechSolutions illustrates search engine optimization and performance improvements that can support a more discoverable and usable website.",
+  "question": "How can SEO and website performance help a business?",
+  "keyword": "SEO and website performance",
+  "keywords": "search visibility; technical SEO; website optimization"
+ },
+ "services/seo-services/2": {
+  "alt": "A magnifying glass highlights search results beside a target and rising chart.",
+  "title": "Improve Organic Search Visibility",
+  "caption": "Optimize pages for relevant search queries.",
+  "description": "The visual represents technical and content optimization to help search engines understand website pages and users find relevant information.",
+  "question": "How can businesses improve search visibility?",
+  "keyword": "search engine optimization",
+  "keywords": "organic search visibility; SEO strategy; relevant website traffic"
+ },
+ "services/seo-services/3": {
+  "alt": "A website and smartphone display a speed gauge with a green checkmark.",
+  "title": "Website Speed and Mobile Performance",
+  "caption": "Create a faster, more responsive browsing experience.",
+  "description": "The graphic highlights page performance and mobile usability, two practical areas to assess when improving a business website.",
+  "question": "How can website loading speed be improved?",
+  "keyword": "website speed optimization",
+  "keywords": "page loading speed; mobile performance; website usability"
+ },
+ "services/digital-marketing/1": {
+  "alt": "A professional gestures toward digital advertising, target and growth graphics.",
+  "title": "Digital Marketing for Business Growth",
+  "caption": "Reach relevant audiences through digital campaigns.",
+  "description": "TopTechSolutions illustrates digital marketing planning around audience selection, communication channels and customer acquisition objectives.",
+  "question": "What digital marketing services help businesses reach customers?",
+  "keyword": "digital marketing services",
+  "keywords": "audience targeting; campaign strategy; lead generation"
+ },
+ "services/digital-marketing/2": {
+  "alt": "Digital channel icons, a megaphone and a target represent connected marketing campaigns.",
+  "title": "Digital Marketing Campaign Planning",
+  "caption": "Plan coordinated campaigns across relevant channels.",
+  "description": "The visual shows how different digital channels and audience targeting can support a coordinated campaign strategy.",
+  "question": "How do businesses plan a digital marketing campaign?",
+  "keyword": "digital marketing campaign strategy",
+  "keywords": "online advertising; campaign engagement; audience reach"
+ },
+ "services/digital-marketing/3": {
+  "alt": "A funnel receives digital channel icons and leads to a checkmark and analytics chart.",
+  "title": "Digital Marketing Conversion Funnel",
+  "caption": "Turn relevant interest into customer enquiries.",
+  "description": "The funnel illustration represents the progression from audience engagement to enquiries, helping explain lead generation and campaign measurement.",
+  "question": "How can digital marketing generate customer enquiries?",
+  "keyword": "digital marketing lead generation",
+  "keywords": "conversion funnel; customer enquiries; campaign optimization"
+ },
+ "services/saas-development/1": {
+  "alt": "A professional sits beside cloud software, calendar and dashboard mockups.",
+  "title": "Software as a Service Development",
+  "caption": "Build cloud-based software around a subscription model.",
+  "description": "TopTechSolutions presents SaaS product development for businesses planning hosted applications, account features and subscription-based access.",
+  "question": "What is SaaS development for businesses?",
+  "keyword": "SaaS development",
+  "keywords": "cloud software; subscription software; SaaS platforms"
+ },
+ "services/saas-development/2": {
+  "alt": "A cloud application connects to code, calendar, database and infrastructure icons.",
+  "title": "Cloud-Based SaaS Subscription Platform",
+  "caption": "Plan subscription features and scalable application infrastructure.",
+  "description": "The infographic illustrates components of a SaaS platform, including cloud hosting, application data, subscription workflows and integrations.",
+  "question": "What components does a SaaS subscription platform need?",
+  "keyword": "SaaS subscription platform development",
+  "keywords": "recurring subscription models; scalable software; cloud applications"
+ },
+ "services/saas-development/3": {
+  "alt": "A laptop showing a software dashboard is surrounded by cloud, security and launch graphics.",
+  "title": "Launching a SaaS Product",
+  "caption": "Bring a cloud software product from concept to launch.",
+  "description": "The graphic presents a SaaS product launch through application development, infrastructure planning and operational readiness.",
+  "question": "How do businesses launch a SaaS product?",
+  "keyword": "SaaS product launch",
+  "keywords": "cloud product development; SaaS architecture; software launch"
+ },
+ "services/mvp-development/1": {
+  "alt": "A professional beside a lightbulb, device prototype, checkmark and rocket.",
+  "title": "MVP Development for Startups",
+  "caption": "Test a focused product idea before expanding it.",
+  "description": "TopTechSolutions illustrates the minimum viable product approach, which can help startups prioritize core features and learn from initial users.",
+  "question": "Why should startups build an MVP?",
+  "keyword": "MVP development for startups",
+  "keywords": "minimum viable product; prototype development; startup validation"
+ },
+ "services/mvp-development/2": {
+  "alt": "A lightbulb leads to a prototype webpage and validation checkmark with a feedback arrow.",
+  "title": "Validate an MVP Before Scaling",
+  "caption": "Test the idea, prototype and gather feedback.",
+  "description": "The infographic shows an iterative path from idea to prototype and validation, illustrating how a startup can learn before investing in more features.",
+  "question": "How can a startup validate an MVP?",
+  "keyword": "minimum viable product validation",
+  "keywords": "startup idea testing; product prototype; user feedback"
+ },
+ "services/mvp-development/3": {
+  "alt": "A laptop and mobile product mockup sit below a rocket with progress and check icons.",
+  "title": "Launch a Startup MVP",
+  "caption": "Start with essential features and learn from usage.",
+  "description": "The visual presents a focused first product release and iterative refinement as a practical approach to startup app development.",
+  "question": "How can a startup launch its first digital product?",
+  "keyword": "startup product launch",
+  "keywords": "MVP launch; first product release; iterative development"
+ },
+ "services/facebook-ads/1": {
+  "alt": "A professional at a laptop beside Facebook-branded advertising and audience analytics illustrations.",
+  "title": "Facebook Ads Campaign Management",
+  "caption": "Plan campaigns around relevant customers and business goals.",
+  "description": "TopTechSolutions illustrates Facebook advertising management with campaign planning, audience targeting and measurement.",
+  "question": "What does Facebook Ads management involve?",
+  "keyword": "Facebook Ads management",
+  "keywords": "Meta advertising; Facebook campaigns; targeted lead generation"
+ },
+ "services/facebook-ads/2": {
+  "alt": "A smartphone shows an ad next to a target, map pin and audience filter graphics.",
+  "title": "Facebook Advertising Audience Targeting",
+  "caption": "Reach audiences aligned with your campaign objectives.",
+  "description": "The graphic represents Facebook advertising audience selection and placement considerations used to improve campaign relevance.",
+  "question": "How does Facebook Ads audience targeting work?",
+  "keyword": "Facebook ad audience targeting",
+  "keywords": "Meta Ads audience selection; Facebook campaign reach; ad relevance"
+ },
+ "services/facebook-ads/3": {
+  "alt": "Facebook ad cards and analytics charts connect around an optimization gear.",
+  "title": "Facebook Ads Performance Optimization",
+  "caption": "Measure campaign results and refine advertising decisions.",
+  "description": "The infographic shows an iterative Facebook Ads workflow using performance data, creative review and conversion measurement.",
+  "question": "How can Facebook ad campaigns be optimized?",
+  "keyword": "Facebook ad campaign optimization",
+  "keywords": "Meta Ads performance; conversion tracking; campaign analytics"
+ },
+ "services/instagram-ads/1": {
+  "alt": "A professional holds a phone beside Instagram product ad mockups.",
+  "title": "Instagram Ads for Business",
+  "caption": "Create advertising for Instagram feed, stories and reels.",
+  "description": "TopTechSolutions presents Instagram Ads management across visual placements, creative planning and customer engagement objectives.",
+  "question": "What types of Instagram ads can businesses use?",
+  "keyword": "Instagram Ads management",
+  "keywords": "Instagram advertising; feed ads; stories and reels ads"
+ },
+ "services/instagram-ads/2": {
+  "alt": "A smartphone displays two overlapping Instagram product advertisements.",
+  "title": "Instagram Ad Creative and Product Showcase",
+  "caption": "Make product advertising visually relevant to the audience.",
+  "description": "The illustration highlights visual product presentation and mobile-first ad creative for Instagram campaigns.",
+  "question": "How can Instagram ad creative showcase products?",
+  "keyword": "Instagram advertising creative",
+  "keywords": "Instagram product ads; visual ad design; mobile advertising"
+ },
+ "services/instagram-ads/3": {
+  "alt": "Instagram advertising icons lead through a target to performance and shopping graphics.",
+  "title": "Instagram Engagement and Conversion Campaigns",
+  "caption": "Connect engaging ad creative with campaign objectives.",
+  "description": "The visual represents the relationship between ad engagement, target audiences and measured conversion actions on Instagram.",
+  "question": "How can Instagram ad campaigns encourage action?",
+  "keyword": "Instagram conversion campaigns",
+  "keywords": "Instagram ad engagement; campaign analytics; social commerce"
+ },
+ "services/reels-production/1": {
+  "alt": "A videographer works beside a camera, phone video preview and editing timeline.",
+  "title": "Reels and Short-Video Content Production",
+  "caption": "Create short videos designed for digital audiences.",
+  "description": "TopTechSolutions illustrates reels production through shooting, editing and mobile-oriented storytelling for social media content.",
+  "question": "What is involved in producing reels and short videos?",
+  "keyword": "reels and short-video production",
+  "keywords": "social media video; videography; short-form content"
+ },
+ "services/reels-production/2": {
+  "alt": "Several smartphones show vertical video scenes with play and engagement icons.",
+  "title": "Engaging Short-Form Video Content",
+  "caption": "Develop short video content for mobile viewing.",
+  "description": "The graphic showcases vertical video formats that businesses can use for product storytelling, brand awareness and social engagement.",
+  "question": "How can businesses use short-form videos?",
+  "keyword": "short-form video content",
+  "keywords": "social media reels; video storytelling; vertical video"
+ },
+ "services/reels-production/3": {
+  "alt": "A camera, studio lighting, editing screen and phone preview show a video production workflow.",
+  "title": "From Filming to Short-Video Publishing",
+  "caption": "Move from concept through filming and editing to finished content.",
+  "description": "This illustration presents the stages of short-form video production, including planning, recording, editing and preparing clips for publication.",
+  "question": "What are the stages of short-video production?",
+  "keyword": "short-video production workflow",
+  "keywords": "video editing; filming; social video publishing"
+ },
+ "services/social-media-management/1": {
+  "alt": "A professional at a desk beside a social content calendar and post engagement icons.",
+  "title": "Content and Social Media Management",
+  "caption": "Plan, publish and manage a consistent social presence.",
+  "description": "TopTechSolutions presents social media management as a coordinated approach to content planning, publishing and audience interaction.",
+  "question": "What does content and social media management include?",
+  "keyword": "social media management",
+  "keywords": "content planning; publishing; social media engagement"
+ },
+ "services/social-media-management/2": {
+  "alt": "A calendar with scheduled posts sits beside a clock and platform content cards.",
+  "title": "Social Media Content Calendar and Strategy",
+  "caption": "Organize content themes and publishing schedules.",
+  "description": "The graphic illustrates how a content calendar can help teams coordinate social media posts, timing and visual content across channels.",
+  "question": "How can a content calendar improve social media planning?",
+  "keyword": "social media content strategy",
+  "keywords": "content calendar; post scheduling; social media planning"
+ },
+ "services/social-media-management/3": {
+  "alt": "Two mobile post previews connect to engagement icons and an analytics chart.",
+  "title": "Social Media Engagement and Growth",
+  "caption": "Build meaningful connections with your audience.",
+  "description": "The visual highlights audience interaction and analytics as inputs for improving a business's social content strategy.",
+  "question": "How can businesses improve social media engagement?",
+  "keyword": "social media audience engagement",
+  "keywords": "social media growth; community engagement; social analytics"
+ },
+ "challenges/conversion/1": {
+  "alt": "A business professional sits beside a website-to-enquiry flow under the headline Website Not Generating Customers?",
+  "title": "Why Your Website Is Not Generating Customers",
+  "caption": "Improve the customer journey from visit to enquiry.",
+  "description": "This challenge graphic illustrates how website clarity, calls to action and conversion paths can influence whether visitors contact a business.",
+  "question": "Why is my website not generating customers?",
+  "keyword": "website conversion optimization",
+  "keywords": "website not generating customers; customer enquiries; conversion rate optimization"
+ },
+ "challenges/conversion/2": {
+  "alt": "A website, funnel and enquiry form connect to a completion checkmark.",
+  "title": "Turn Website Visitors Into Enquiries",
+  "caption": "Make it easier for visitors to take the next step.",
+  "description": "The infographic maps a visitor journey from browsing to an enquiry form, showing where clear navigation and lead capture can help.",
+  "question": "How can I turn website visitors into enquiries?",
+  "keyword": "website customer journey optimization",
+  "keywords": "website enquiries; conversion funnel; lead capture"
+ },
+ "challenges/conversion/3": {
+  "alt": "A laptop with a contact button connects to a message and enquiry checkmark beside a growth chart.",
+  "title": "Website Traffic to Customer Enquiries",
+  "caption": "Identify opportunities to improve conversion through a website audit.",
+  "description": "The visual connects traffic, clear contact actions and enquiries, illustrating areas an audit can review to improve the browsing experience.",
+  "question": "What should a website conversion audit examine?",
+  "keyword": "website conversion audit",
+  "keywords": "website traffic conversion; website audit; customer experience"
+ },
+ "challenges/visibility/1": {
+  "alt": "A Pakistani professional beside illustrated Google search results and an upward arrow.",
+  "title": "My Business Is Not Ranking on Google",
+  "caption": "Improve website discoverability through relevant SEO work.",
+  "description": "This business challenge presents SEO as a way to identify technical and content opportunities when a business is difficult to find in search results.",
+  "question": "Why is my business not ranking on Google?",
+  "keyword": "Google SEO search visibility",
+  "keywords": "business not ranking on Google; organic search; search engine optimization"
+ },
+ "challenges/visibility/2": {
+  "alt": "Two search result panels show weak visibility on the left and an improved business listing on the right.",
+  "title": "Improving Google Search Visibility",
+  "caption": "Focus on relevant search queries and clearer listings.",
+  "description": "The comparison represents a search visibility improvement opportunity through better relevance and website optimization, rather than a guaranteed ranking change.",
+  "question": "How can I improve my Google search visibility?",
+  "keyword": "improve Google search visibility",
+  "keywords": "search listing optimization; relevant keywords; organic discoverability"
+ },
+ "challenges/visibility/3": {
+  "alt": "A laptop, magnifying glass and checklist show technical SEO, content relevance and discoverability.",
+  "title": "Technical SEO and Website Audit",
+  "caption": "Review technical and content opportunities for search visibility.",
+  "description": "An illustrated website audit examines technical accessibility, content relevance and discoverability to help identify SEO improvements.",
+  "question": "What does a technical SEO website audit check?",
+  "keyword": "technical SEO website audit",
+  "keywords": "content relevance; technical SEO; website discoverability"
+ },
+ "challenges/speed/1": {
+  "alt": "A Pakistani professional beside a web page, speed gauge and rising arrow.",
+  "title": "My Website Is Slow and Outdated",
+  "caption": "Upgrade the design and performance of an old website.",
+  "description": "The graphic introduces website modernization for businesses experiencing slow loading or outdated layouts, with an emphasis on usability and performance.",
+  "question": "What can I do if my website is slow and outdated?",
+  "keyword": "slow website redesign",
+  "keywords": "website performance optimization; outdated website; user experience"
+ },
+ "challenges/speed/2": {
+  "alt": "An outdated grey desktop page with loading spinner is compared with an optimized desktop and mobile layout.",
+  "title": "Speed Up an Outdated Website",
+  "caption": "Move from a slow layout to a more responsive experience.",
+  "description": "The before-and-after illustration contrasts a cluttered website with a modern responsive design, showing priorities for a website performance review.",
+  "question": "How can I speed up an outdated website?",
+  "keyword": "website speed improvement",
+  "keywords": "outdated website optimization; responsive redesign; page loading"
+ },
+ "challenges/speed/3": {
+  "alt": "A desktop, tablet and smartphone show matching layouts above speed, device and design icons.",
+  "title": "Modern Responsive Website Design",
+  "caption": "Prioritize fast loading, mobile usability and clear design.",
+  "description": "This infographic presents responsive design and page performance as complementary objectives when modernizing a business website.",
+  "question": "What are the benefits of a modern responsive website?",
+  "keyword": "responsive website modernization",
+  "keywords": "mobile-friendly website; fast loading; modern web design"
+ },
+ "challenges/workflow/1": {
+  "alt": "A Pakistani professional at a laptop between paper files and a digital task workflow.",
+  "title": "My Business Processes Are Inefficient",
+  "caption": "Replace unnecessary manual work with connected workflows.",
+  "description": "The business challenge illustrates the shift from paperwork and disconnected tasks toward digital workflow management and automation.",
+  "question": "How can I improve inefficient business processes?",
+  "keyword": "business process automation",
+  "keywords": "inefficient business processes; digital workflows; operational efficiency"
+ },
+ "challenges/workflow/2": {
+  "alt": "Scattered documents and a clock transition to a connected document intake, workflow and completion process.",
+  "title": "From Manual Tasks to Smart Workflows",
+  "caption": "Automate repeatable processes where appropriate.",
+  "description": "The visual illustrates a workflow from document intake through processing and completion, contrasting fragmented manual tasks with an organized digital sequence.",
+  "question": "How can manual tasks be replaced with automated workflows?",
+  "keyword": "automated business workflows",
+  "keywords": "manual task automation; workflow management; digital approvals"
+ },
+ "challenges/workflow/3": {
+  "alt": "A central automation gear connects to a clock, checked document and rising productivity chart.",
+  "title": "Benefits of Business Process Automation",
+  "caption": "Reduce repetitive work and support more consistent processes.",
+  "description": "The infographic highlights potential benefits of well-designed automation: saving time, reducing avoidable errors and supporting productivity.",
+  "question": "What are the benefits of business process automation?",
+  "keyword": "business automation benefits",
+  "keywords": "time savings; reduce errors; workflow productivity"
+ },
+ "challenges/tailored/1": {
+  "alt": "A Pakistani businessman at a laptop beside a dashboard linked to inventory, sales and reporting.",
+  "title": "I Need Customized Business Software",
+  "caption": "Design software around business-specific requirements.",
+  "description": "TopTechSolutions illustrates how a customized application can bring inventory, sales and reporting into a system tailored to business workflows.",
+  "question": "Why might my business need customized software?",
+  "keyword": "customized business software",
+  "keywords": "business management software; tailored systems; inventory and sales software"
+ },
+ "challenges/tailored/2": {
+  "alt": "Disconnected spreadsheet windows transition to a laptop linked to inventory, ordering and analytics.",
+  "title": "Connect Disconnected Business Tools",
+  "caption": "Bring related workflows and information into one system.",
+  "description": "The comparison shows how a tailored application may connect information previously scattered across separate business tools.",
+  "question": "How can custom software connect disconnected business tools?",
+  "keyword": "connected business software",
+  "keywords": "replace disconnected tools; integrated dashboard; business data integration"
+ },
+ "challenges/tailored/3": {
+  "alt": "Desktop and tablet dashboards connect to puzzle pieces, a cloud database and growth chart.",
+  "title": "Software That Fits Your Business",
+  "caption": "Plan features, integrations and future growth together.",
+  "description": "The graphic presents three planning priorities for custom software: tailored features, integration with existing systems and capacity for expansion.",
+  "question": "What features should customized business software include?",
+  "keyword": "tailored software features and scalability",
+  "keywords": "software customization; system integration; flexible architecture"
+ },
+ "challenges/ai-opportunity/1": {
+  "alt": "A Pakistani professional wearing a green hijab works beside an AI chip and workflow graphics.",
+  "title": "I Want to Use AI in My Business",
+  "caption": "Identify practical ways to introduce AI into daily operations.",
+  "description": "This business challenge illustrates AI adoption for routine tasks, customer interactions and information analysis, with implementation shaped by business needs.",
+  "question": "How can I start using AI in my business?",
+  "keyword": "AI adoption for business",
+  "keywords": "how to use AI in business; AI automation; business workflow improvement"
+ },
+ "challenges/ai-opportunity/2": {
+  "alt": "Manual email, spreadsheet and task icons transition to an AI-powered document, chat and analytics workflow.",
+  "title": "Manual Work to AI-Powered Workflows",
+  "caption": "Explore repeatable processes that AI can assist with.",
+  "description": "The infographic contrasts manual information handling with an AI-assisted workflow that connects documents, communication and analytics.",
+  "question": "How can AI help automate manual business workflows?",
+  "keyword": "AI-powered business workflows",
+  "keywords": "manual work automation; AI task processing; business AI integration"
+ },
+ "challenges/ai-opportunity/3": {
+  "alt": "An AI chip connects to a checked gear, chat bubbles and an analytics chart.",
+  "title": "Practical AI Use Cases for Businesses",
+  "caption": "Explore AI for routine tasks, customer support and insights.",
+  "description": "The visual introduces three practical business uses of AI: assisting task automation, supporting customer communication and surfacing insights from data.",
+  "question": "What are practical AI use cases for small businesses?",
+  "keyword": "business AI use cases",
+  "keywords": "AI task automation; AI customer support; data insights"
+ },
+ "industries/healthcare/1": {
+  "alt": "A Pakistani doctor holds a tablet beside appointment, patient record and medical shield icons.",
+  "title": "Smarter Healthcare Technology",
+  "caption": "Modernize your clinic with connected digital tools.",
+  "description": "TopTechSolutions depicts a clinic professional using a tablet, showing how custom healthcare software can support appointments, digital patient records and clinic workflows.",
+  "question": "How can healthcare software modernize clinic operations?",
+  "keyword": "healthcare software development",
+  "keywords": "clinic management software; digital healthcare solutions; healthcare IT"
+ },
+ "industries/healthcare/2": {
+  "alt": "A healthcare laptop dashboard links a clock and gear, medical records folder and security shield.",
+  "title": "Better Healthcare Workflows",
+  "caption": "Streamline tasks, connect clinical records and prioritize data protection.",
+  "description": "The infographic shows potential benefits of healthcare workflow automation: less repetitive administrative work, connected clinical records and data protection measures suited to healthcare operations.",
+  "question": "How can healthcare workflow automation help clinics save time?",
+  "keyword": "healthcare workflow automation",
+  "keywords": "clinical records integration; healthcare data protection; clinic process optimization"
+ },
+ "industries/healthcare/3": {
+  "alt": "A hospital management dashboard connects appointment, patient record, billing and data security icons.",
+  "title": "Connected Healthcare Systems",
+  "caption": "Connect appointments, patient records, billing and data protection in one system.",
+  "description": "A connected hospital management system can bring together appointment scheduling, patient records and billing while incorporating appropriate safeguards for sensitive healthcare data.",
+  "question": "What features should a hospital management system include?",
+  "keyword": "hospital management system",
+  "keywords": "appointment scheduling software; electronic patient records; healthcare billing; data security"
+ },
+ "industries/education/1": {
+  "alt": "A Pakistani educator in a lavender headscarf holds a tablet beside book, graduation cap and laptop icons.",
+  "title": "Smarter Education Technology",
+  "caption": "Empower your institution with digital learning and administrative tools.",
+  "description": "TopTechSolutions illustrates technology for educational institutions through an educator using a tablet, with digital learning tools and academic resources represented by book and graduation icons.",
+  "question": "How can educational institutions use technology to improve their operations?",
+  "keyword": "education technology solutions",
+  "keywords": "school software development; digital education; education management platforms"
+ },
+ "industries/education/2": {
+  "alt": "A learning dashboard connects clock, digital book and progress chart icons.",
+  "title": "Better Learning, Simpler Management",
+  "caption": "Support learning, simplify routine tasks and track student progress.",
+  "description": "The infographic shows how educational software can reduce routine administrative work, provide digital learning access and support progress monitoring across an institution.",
+  "question": "How can digital learning software support student progress tracking?",
+  "keyword": "digital learning and education automation",
+  "keywords": "education workflow automation; learning progress tracking; academic management software"
+ },
+ "industries/education/3": {
+  "alt": "A school management dashboard connects online learning, attendance, student records and fee management icons.",
+  "title": "Connected Learning Systems",
+  "caption": "Manage learning, attendance, student information and fees through connected software.",
+  "description": "An integrated school management platform can combine learning management with attendance, student records and fee administration to support schools and other educational institutions.",
+  "question": "What features should schools look for in a management system?",
+  "keyword": "school management system",
+  "keywords": "learning management system; attendance tracking; student information system; school fee management"
+ },
+ "industries/ecommerce/1": {
+  "alt": "A Pakistani online store owner works at a laptop beside shipping boxes, shopping cart and storefront icons.",
+  "title": "Smarter E-commerce Solutions",
+  "caption": "Grow your online store with technology designed for digital retail.",
+  "description": "TopTechSolutions illustrates e-commerce technology for online retailers using a store owner, parcels and storefront graphics to represent the link between sales channels and order fulfillment.",
+  "question": "How can e-commerce software help online retailers grow?",
+  "keyword": "e-commerce software solutions",
+  "keywords": "online store development; digital retail technology; e-commerce business software"
+ },
+ "industries/ecommerce/2": {
+  "alt": "A shopping cart and store dashboard connect to faster shopping, secure checkout and scalable sales icons.",
+  "title": "Build a Better Online Store",
+  "caption": "Improve shopping speed, checkout design and readiness for growth.",
+  "description": "The infographic presents Faster Shopping, Secure Checkout and Scale Sales as design goals for online store optimization. Payment safeguards, performance and scalable architecture depend on implementation.",
+  "question": "How can an online store improve checkout and prepare for higher demand?",
+  "keyword": "e-commerce store optimization",
+  "keywords": "secure checkout; online shopping experience; scalable e-commerce platform"
+ },
+ "industries/ecommerce/3": {
+  "alt": "Desktop and mobile storefronts connect to online store, payments, inventory and order management icons.",
+  "title": "Connected E-commerce Systems",
+  "caption": "Connect your storefront, payments, inventory and order management.",
+  "description": "A connected e-commerce platform can integrate a responsive storefront with payment processing, inventory management and order workflows, helping retailers coordinate online sales and fulfillment.",
+  "question": "What systems should an online store integrate?",
+  "keyword": "integrated e-commerce systems",
+  "keywords": "online storefront development; payment integration; inventory software; order management"
+ },
+ "industries/real-estate/1": {
+  "alt": "A Pakistani property consultant holds a tablet beside a building model, listing page and key icons.",
+  "title": "Smarter Real Estate Technology",
+  "caption": "Grow your property business with digital property tools.",
+  "description": "TopTechSolutions depicts a property consultant using a tablet in a real estate showroom, illustrating technology for property listings, client inquiries and business operations.",
+  "question": "How can real estate software support property businesses?",
+  "keyword": "real estate software development",
+  "keywords": "property technology solutions; real estate digital platforms; property listing software"
+ },
+ "industries/real-estate/2": {
+  "alt": "A property portal on desktop and phone connects listings, lead management, site visits and records.",
+  "title": "Connected Real Estate Systems",
+  "caption": "Connect property listings, prospective clients, site visits and property records.",
+  "description": "A real estate management platform can combine online listings, lead management, site visit scheduling and organized records to coordinate property sales and management workflows.",
+  "question": "What features should a real estate management system include?",
+  "keyword": "real estate property management system",
+  "keywords": "property listing management; real estate lead management; site visit scheduling; property records"
+ },
+ "industries/real-estate/3": {
+  "alt": "A property dashboard connects calendar, building search and lead tracking chart icons.",
+  "title": "Simplify Property Operations",
+  "caption": "Save administrative time, manage listings and track incoming leads.",
+  "description": "The infographic illustrates how real estate workflow tools can simplify listing management, appointment coordination and lead tracking for property agencies and consultants.",
+  "question": "How can real estate workflow automation simplify listing and lead management?",
+  "keyword": "real estate workflow automation",
+  "keywords": "property listing automation; real estate lead tracking; property workflow software"
+ },
+ "industries/manufacturing/1": {
+  "alt": "A Pakistani factory engineer in a safety helmet holds a tablet beside gear, checklist and factory icons.",
+  "title": "Smarter Manufacturing Technology",
+  "caption": "Upgrade your factory with connected digital production tools.",
+  "description": "TopTechSolutions depicts an engineer using a tablet in a manufacturing facility, illustrating software that can help connect production information, inspection tasks and factory operations.",
+  "question": "How can custom software support factory operations?",
+  "keyword": "manufacturing software development",
+  "keywords": "factory management software; industrial digital transformation; production technology"
+ },
+ "industries/manufacturing/2": {
+  "alt": "A factory dashboard connects inventory boxes, production conveyor, quality checklist and reporting chart icons.",
+  "title": "Connected Manufacturing Systems",
+  "caption": "Bring inventory, production, quality control and reporting together.",
+  "description": "An integrated manufacturing management system can coordinate inventory records, production workflows, quality checks and reporting for factory teams.",
+  "question": "What features are useful in a manufacturing management system?",
+  "keyword": "manufacturing management system",
+  "keywords": "production management software; inventory control; quality control software; manufacturing reporting"
+ },
+ "industries/manufacturing/3": {
+  "alt": "A factory laptop dashboard connects gear and clock, workflow checklist and quality shield icons.",
+  "title": "Optimize Your Production",
+  "caption": "Streamline workflows, monitor downtime and support quality improvement.",
+  "description": "The infographic presents production optimization goals, including reduced downtime, streamlined workflows and quality management. Digital tools can help monitor and coordinate these factory processes.",
+  "question": "How can manufacturing workflow software help reduce production downtime?",
+  "keyword": "production workflow optimization",
+  "keywords": "manufacturing process automation; downtime monitoring; quality management systems"
+ },
+ "industries/logistics/1": {
+  "alt": "A Pakistani logistics manager holds a tablet beside parcel, delivery truck and location pin icons.",
+  "title": "Smarter Logistics Technology",
+  "caption": "Upgrade your logistics business with connected shipment and dispatch tools.",
+  "description": "TopTechSolutions depicts a logistics manager in a dispatch office, with parcel, vehicle and location graphics representing digital tools for shipment visibility and transport coordination.",
+  "question": "How can logistics software improve dispatch and shipment visibility?",
+  "keyword": "logistics software development",
+  "keywords": "transport management software; logistics IT solutions; digital dispatch operations"
+ },
+ "industries/logistics/2": {
+  "alt": "A logistics laptop dashboard connects clock, route pins and parcel tracking icons.",
+  "title": "Deliver Smarter, Operate Better",
+  "caption": "Plan routes, monitor delays and track deliveries.",
+  "description": "The infographic illustrates how delivery software can support route planning, shipment status tracking and monitoring of potential delays. Actual delivery outcomes depend on operational conditions.",
+  "question": "How can logistics software help optimize routes and track deliveries?",
+  "keyword": "delivery route optimization",
+  "keywords": "delivery tracking; logistics workflow automation; route planning software; delivery delay monitoring"
+ },
+ "industries/logistics/3": {
+  "alt": "A transport dashboard links shipment tracking, fleet management, warehousing and route planning icons.",
+  "title": "Connected Logistics Systems",
+  "caption": "Coordinate shipments, fleets, warehouses and routes through integrated software.",
+  "description": "A logistics management system can combine shipment tracking, fleet coordination, warehouse records and route planning to give transport businesses a connected view of operations.",
+  "question": "What features should a logistics management system include?",
+  "keyword": "logistics management system",
+  "keywords": "shipment tracking software; fleet management; warehouse management; route planning"
+ },
+ "industries/finance/1": {
+  "alt": "A Pakistani finance professional sits at a laptop beside calculator, financial chart and payment shield icons.",
+  "title": "Smarter Financial Technology",
+  "caption": "Modernize finance operations with connected digital tools.",
+  "description": "TopTechSolutions depicts a finance professional and icons for accounting, reporting and secure payments, illustrating digital systems that can support financial operations.",
+  "question": "How can financial technology help modernize business finance operations?",
+  "keyword": "financial technology software development",
+  "keywords": "finance automation; accounting software solutions; fintech software"
+ },
+ "industries/finance/2": {
+  "alt": "A finance laptop dashboard links document and gear, chart magnifier and lock shield icons.",
+  "title": "Simplify Financial Operations",
+  "caption": "Automate routine tasks, improve reporting visibility and prioritize data protection.",
+  "description": "The infographic presents finance workflow automation through routine task management, financial reporting visibility and data safeguards. These are design objectives rather than guarantees of results.",
+  "question": "How can finance automation help organizations improve reporting visibility?",
+  "keyword": "finance workflow automation",
+  "keywords": "financial reporting visibility; automated financial tasks; financial data protection"
+ },
+ "industries/finance/3": {
+  "alt": "A finance dashboard connects accounting, digital payments, financial reporting and data security icons.",
+  "title": "Connected Finance Systems",
+  "caption": "Connect accounting, payment processes, reporting and data protection.",
+  "description": "An integrated finance system can connect transaction records, digital payment workflows and financial reports, with security controls appropriate to the data and organization.",
+  "question": "What features should a financial management system include?",
+  "keyword": "financial management system",
+  "keywords": "accounting system integration; digital payments; financial reporting software; data security"
+ },
+ "industries/startups/1": {
+  "alt": "A Pakistani startup founder works at a laptop beside lightbulb, mobile app wireframe and rocket icons.",
+  "title": "Technology for Ambitious Startups",
+  "caption": "Bring your business idea to life with digital product development.",
+  "description": "TopTechSolutions depicts a startup founder working on a laptop, with idea, mobile prototype and launch graphics representing technology support from concept to digital product.",
+  "question": "How can software development help startup founders bring an idea to life?",
+  "keyword": "startup technology solutions",
+  "keywords": "startup software development; custom MVP development; digital product innovation"
+ },
+ "industries/startups/2": {
+  "alt": "Four connected cards show idea validation, MVP development, product launch and scaling in sequence.",
+  "title": "From Idea to Launch",
+  "caption": "Validate your idea, build an MVP, launch your product and plan for growth.",
+  "description": "The roadmap illustrates four stages of startup product development: validate the idea, build a minimum viable product (MVP), launch, and scale according to demand and feedback.",
+  "question": "What are the steps from a startup idea to a launched digital product?",
+  "keyword": "startup product development roadmap",
+  "keywords": "idea validation; minimum viable product development; product launch; scalable cloud architecture"
+ },
+ "industries/startups/3": {
+  "alt": "Desktop and mobile dashboards connect clock, agile checklist and scalable cloud growth icons.",
+  "title": "Build Smart. Grow Strong.",
+  "caption": "Build iteratively, prepare for launch and plan scalable technology.",
+  "description": "The infographic illustrates startup development goals of faster launch, agile iteration and scalable architecture, showing desktop and mobile product dashboards supported by flexible software systems.",
+  "question": "How can agile software development help startups launch and scale?",
+  "keyword": "scalable startup software development",
+  "keywords": "agile software development; rapid product launch; scalable web and mobile applications"
+ }
+}

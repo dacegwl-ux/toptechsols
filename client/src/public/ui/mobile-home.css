@@ -121,3 +121,7 @@
 @keyframes mh-fade { from { opacity:0 } to { opacity:1 } }
 @keyframes mh-rise { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
 @media (prefers-reduced-motion: reduce) { .mh-logos, .mh-logos li { animation:none; } }
+/* Industries with a photo set: the tile shows the photos (they play mid-screen), name below. */
+.mh-wall-photo { display:block; width:100%; overflow:hidden; border-radius:.7rem; }
+.mh-wall-tile:has(.mh-wall-photo) { justify-content:flex-start; padding:.5rem .5rem .8rem; }
+.mh-wall-photo picture { display:block; } .mh-wall-img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; }

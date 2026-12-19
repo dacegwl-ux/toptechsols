@@ -488,7 +488,7 @@ const TOPIC_ICONS = [
   [/seo|google|rank/i, 'search'],
   [/facebook|instagram|\bads?\b/i, 'zap'],
   [/reel|social|content|video/i, 'star'],
-  [/\bai\b|automation/i, 'sparkles'],
+  [/\bai\b|automation/i, 'refresh'],
   [/mobile|app\b/i, 'smartphone'],
   [/e-?commerce|store|shop/i, 'shopping-cart'],
   [/morning/i, 'clock'],

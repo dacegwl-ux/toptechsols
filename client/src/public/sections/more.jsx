@@ -1,5 +1,6 @@
 import { ChallengeCards } from './ChallengeCards.jsx';
 import { challengeKind } from '../ui/CardSymbol.jsx';
+import { industryGallery } from '../ui/CardGallery.jsx';
 import { CardThumbnail } from '../ui/CardThumbnail.jsx';
 import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
@@ -244,10 +245,12 @@ export function LinkGrid({ id, data }) {
     {data.cta?.label && data.cta?.url && <SmartLink to={data.cta.url} className="btn btn-outline mt-7">{data.cta.label}<ArrowRight size={18}/></SmartLink>}
   </Band>;
   const visual = true;
+  // Industry cards with a photo set (see CardGallery) show the photos and play them on hover.
+  const galleries = items.map(item => (/industr/i.test(`${id} ${data.heading || ''}`) ? industryGallery(item.title) : null));
   return <Band id={id} tone={data.tone} className="tts-preview-band tts-link-section">
     <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro}/>
-    <ul className={`tts-link-grid ${visual ? 'tts-link-visual' : ''}`}>
-      {items.map((item,i) => item.image?.media ? <ImageCard key={`${item.url}-${item.title}`} to={item.url} media={item.image.media} alt={item.image.alt || ''} title={item.title} text={item.text} icon={item.icon}/> : <li key={`${item.url}-${item.title}`}><SmartLink to={item.url} className={`tts-preview-tile tts-inner-tile tts-tile-${i%4}`}>
+    <ul className={`tts-link-grid ${visual ? 'tts-link-visual' : ''}${galleries.some(Boolean) ? ' has-galleries' : ''}`}>
+      {items.map((item,i) => galleries[i] ? <ImageCard key={`${item.url}-${item.title}`} to={item.url} title={item.title} text={item.text} gallery={galleries[i]}/> : item.image?.media ? <ImageCard key={`${item.url}-${item.title}`} to={item.url} media={item.image.media} alt={item.image.alt || ''} title={item.title} text={item.text} icon={item.icon}/> : <li key={`${item.url}-${item.title}`}><SmartLink to={item.url} className={`tts-preview-tile tts-inner-tile tts-tile-${i%4}`}>
         <CardThumbnail topic={`${item.title} ${item.icon}`} />
         <h3>{item.title}</h3>{item.text && <p>{item.text}</p>}
         <span>Explore details <ArrowRight size={16}/></span>

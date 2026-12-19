@@ -1,3 +1,4 @@
+import { CardGallery } from '../ui/CardGallery.jsx';
 import { CardThumbnail } from '../ui/CardThumbnail.jsx';
 import { cardSlotKey } from '../../../../shared/slotKeys.js';
 
@@ -25,7 +26,8 @@ export function isRedundantLabel(label, ...texts) {
 }
 
 export function SectionIntro({ eyebrow: rawEyebrow, heading, intro, centered = false, pill = false, headingTag: H = 'h2', className = '' }) {
-  const eyebrow = rawEyebrow && !isRedundantLabel(rawEyebrow, heading) ? rawEyebrow : '';
+  // v90: sections open with the heading itself; the small uppercase label above it is dropped.
+  const eyebrow = rawEyebrow && pill && !isRedundantLabel(rawEyebrow, heading) ? rawEyebrow : '';
   if (!eyebrow && !heading && !intro) return null;
   return (
     <div className={`${centered ? 'mx-auto max-w-2xl text-center' : ''} ${className}`}>
@@ -55,10 +57,10 @@ export function Band({ id, tone, className = '', children, ...rest }) {
 }
 
 /* Picture card: image on top, title, short text and an "Explore details" link. The whole card is clickable. */
-export function ImageCard({ to, media, alt, title, text, icon, linkLabel = 'Explore details', headingTag: H = 'h3', tags = [] }) {
+export function ImageCard({ to, media, alt, title, text, icon, linkLabel = 'Explore details', headingTag: H = 'h3', tags = [], gallery = null }) {
   return (
     <li className="img-card group">
-      <div className="img-card-media">
+      {gallery ? <div className="img-card-media is-gallery"><CardGallery images={gallery} alt={title} host=".img-card" /></div> : <div className="img-card-media">
         {media ? (
           <Picture media={media} alt={alt ?? ''} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw" imgClassName="img-card-img" />
         ) : (
@@ -67,7 +69,7 @@ export function ImageCard({ to, media, alt, title, text, icon, linkLabel = 'Expl
           </div>
         )}
         {tags.length ? <div className="tts-project-tags"><span>Built with / technologies</span><div>{tags.map(tag => <span key={tag}>{tag}</span>)}</div></div> : to ? <div className="tts-project-tags"><span>{title}</span><div><span>View project details</span></div></div> : null}
-      </div>
+      </div>}
       <div className="flex flex-1 flex-col p-5 lg:p-6">
         <H className="text-xl font-extrabold leading-snug">
           {to ? (

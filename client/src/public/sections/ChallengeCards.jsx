@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ArrowRight, Bell, Check, ClipboardList, FileInput, Search, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Bell, Check, ClipboardList, FileInput, Search, Users, Workflow } from 'lucide-react';
 import { SmartLink } from '../ui/SmartLink.jsx';
 import { useInView } from './CompanyCards.jsx';
 import { challengeSymbol } from '../ui/CardSymbol.jsx';
@@ -106,7 +106,7 @@ function AiMock() {
   return (
     <div className="tcc-visual tcc-stack tch-chat" aria-hidden="true">
       <div className="tch-bubble tch-user">Summarise today’s enquiries</div>
-      <div className="tch-bubble tch-ai"><Sparkles size={14} /><span>Here’s a short summary, grouped by service.</span></div>
+      <div className="tch-bubble tch-ai"><Workflow size={14} /><span>Here’s a short summary, grouped by service.</span></div>
       <div className="tch-bubble tch-ai tch-typing"><i /><i /><i /></div>
     </div>
   );
@@ -128,7 +128,6 @@ export function ChallengeCards({ items }) {
             <SmartLink to={item.url} className="tch-link">
               <span className="tch-photo"><CardGallery images={photos} alt={item.title} /></span>
               <div className="tcc-card-head">
-                {LABELS[kind] && <div className="tcc-label"><span>{LABELS[kind]}</span></div>}
                 <h3>{item.title}</h3>
               </div>
               <div className="tch-foot">

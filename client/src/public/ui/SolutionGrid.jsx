@@ -21,7 +21,7 @@ export function SolutionGrid({ id, data = {}, embedded = false }) {
   return (
     <section id={id} className="tts-preview-band">
       <div className="page-container">
-        {data.eyebrow && <p className="eyebrow">{data.eyebrow}</p>}
+        
         <h2 className="section-title">{data.heading || 'Explore all solutions'}</h2>
         {data.intro && <p className="text-slate mt-2">{data.intro}</p>}
         {grid}

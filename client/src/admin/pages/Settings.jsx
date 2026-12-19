@@ -7,7 +7,7 @@ import { BrandMark } from '../../public/layout/Header.jsx';
 import { cachedMedia } from '../components/MediaPicker.jsx';
 import { DEFAULT_THEME, FONT_OPTIONS, contrastRatio, isHexColor, validateTheme } from '../../../../shared/contrast.js';
 
-const fontOptions = Object.keys(FONT_OPTIONS).map((k) => ({ value: k, label: k === 'system' ? 'System font' : k[0].toUpperCase() + k.slice(1) }));
+const fontOptions = Object.keys(FONT_OPTIONS).map((k) => ({ value: k, label: k === 'system' ? 'System font' : k === 'schibsted' ? 'Schibsted Grotesk' : k[0].toUpperCase() + k.slice(1) }));
 
 function ThemePreview({ value }) {
   const ok = ['navy', 'blue', 'blueStrong', 'ice','red'].every((k) => isHexColor(value[k]));

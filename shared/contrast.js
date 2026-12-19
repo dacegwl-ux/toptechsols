@@ -33,11 +33,12 @@ export const DEFAULT_THEME = {
   blueStrong: '#1565C0',
   ice: '#EAF2FC',
   red: '#C62828',
-  headingFont: 'inter',
+  headingFont: 'schibsted',
   bodyFont: 'inter',
 };
 
 export const FONT_OPTIONS = {
+  schibsted: '"Schibsted Grotesk Variable", "Schibsted Grotesk", "Inter Variable", ui-sans-serif, system-ui, sans-serif',
   manrope: '"Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif',
   inter: '"Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif',
   system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',

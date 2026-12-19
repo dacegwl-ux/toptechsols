@@ -77,7 +77,6 @@ function ServicePhotoCard({ service, images }) {
       <SmartLink to={`/services/${service.slug}`} className="tgc">
         <span className="tgc-media"><CardGallery images={images} alt={service.imageAlt || `${service.title} by TopTechSolutions`} host=".tgc" /></span>
         <span className="tgc-body">
-          <span className="tgc-tag">{serviceGroup(service)}</span>
           <h3 className="tgc-title">{service.title}</h3>
           {service.summary && <span className="tgc-sum">{service.summary}</span>}
           <span className="tgc-btn">{priceLabel(service)} <ArrowRight size={16} aria-hidden="true" /></span>
@@ -125,7 +124,6 @@ export function ServiceHelpCard({ index = 0, tone, photo = true }) {
           {image ? <Picture media={image} alt="" sizes="400px" /> : <span className="tgc-help-art" aria-hidden="true"><MessageCircle size={56} strokeWidth={1.5} /></span>}
         </span>
         <span className="tgc-body">
-          <span className="tgc-tag">Not sure?</span>
           <h3 className="tgc-title">Not sure which service you need?</h3>
           <span className="tgc-sum">Tell us about the problem and we’ll suggest where to start.</span>
           <span className="tgc-btn">Talk to us <ArrowRight size={16} aria-hidden="true" /></span>

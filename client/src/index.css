@@ -1,5 +1,6 @@
 @import '@fontsource-variable/manrope/wght.css';
 @import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
 @import 'tailwindcss';
 
 /*
@@ -21,7 +22,7 @@
   --color-success: #067647;
   --color-warning: #93370d;
 
-  --font-heading: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --shadow-card: 0 4px 20px rgb(9 45 55 / 8%);
@@ -2312,3 +2313,19 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 .tts-public .tcc-card:hover, .tts-public .ar-card:hover { box-shadow:var(--card-edge), var(--ring-show) !important; }
 .tts-public .tsm-card:not(.tsm-blue):hover, .tts-public .tsm-card:not(.tsm-blue):focus-visible { box-shadow:0 0 0 1px var(--card-line-hover), var(--card-edge), var(--ring-show) !important; }
 .tts-public .tsm-card.tsm-blue:hover, .tts-public .tsm-card.tsm-blue:focus-visible { box-shadow:0 0 0 1px rgb(13 41 70 / 22%), inset 0 0 0 1px rgb(255 255 255 / 18%), var(--ring-show) !important; }
+
+/* ==== v90: less "AI template" look ====
+   Headings get their own typeface instead of the default Inter; colored glows, pulsing halos
+   and blurred light blobs are removed; shadows are neutral. */
+.tts-public { --shadow-button:none; }
+.tts-public :is(h1,h2,h3,h4) { font-family:var(--font-heading); }
+.tts-public .tts-whatsapp::after { display:none; animation:none; }
+.tts-public .tts-whatsapp, .tts-public .tts-whatsapp:is(:hover,:focus-visible) { box-shadow:0 4px 12px rgb(0 0 0/16%); }
+.tsm-pager .tsm-pager-num.is-current { box-shadow:none; }
+.sth::after, .rp2-story::after, .ctb-card::after, .ctb-glow { display:none !important; }
+.tts-public .mh-btn.is-primary { box-shadow:none; }
+.tts-public :is(.spg-eyebrow, .pw-eyebrow, .mh-eyebrow, .bix-eyebrow, .rp2-eyebrow) { display:none; }
+.tts-public .mh-head h2, .tts-public .mh-head h3 { margin-top:0; }
+/* Industry photo sets on link cards: square media so the photos (with text) are not cropped. */
+.tts-public .has-galleries .img-card-media { aspect-ratio:1/1; }
+.tts-public .img-card-media.is-gallery { aspect-ratio:auto; }

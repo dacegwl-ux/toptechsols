@@ -1,25 +1,46 @@
 import { useEffect, useRef, useState } from 'react';
 import './card-gallery.css';
 
+import META from '../../assets/cards/meta.json';
+
 /*
-  Photo sets for the service and business-challenge cards (three square images each, shipped
-  with the site so they go live with a normal deploy). Files are named <key>-<n>.webp:
+  Photo sets for the service, business-challenge and industry cards (three square images each,
+  shipped with the site so they go live with a normal deploy). Files live at
+  assets/cards/<group>/<key>/<n>-<seo-file-name>.webp and their SEO text (ALT text, title,
+  caption, description, keywords) is in assets/cards/meta.json under "<group>/<key>/<n>".
     services:   the service slug (both e-commerce services share "e-commerce")
     challenges: the challenge kind from challengeSymbol() (conversion, visibility, speed, ...)
+    industries: see INDUSTRY below
 */
-const FILES = import.meta.glob('../../assets/cards/**/*.webp', { eager: true, query: '?url', import: 'default' });
+const FILES = import.meta.glob('../../assets/cards/*/*/*.webp', { eager: true, query: '?url', import: 'default' });
 
 const SETS = {};
-for (const [path, url] of Object.entries(FILES)) {
-  const m = path.match(/cards\/(\w+)\/(.+)-(\d+)\.webp$/);
+for (const [path, src] of Object.entries(FILES)) {
+  const m = path.match(/cards\/([\w-]+)\/([\w-]+)\/(\d+)-[^/]+\.webp$/);
   if (!m) continue;
   const key = `${m[1]}/${m[2]}`;
-  (SETS[key] ||= [])[Number(m[3]) - 1] = url;
+  (SETS[key] ||= [])[Number(m[3]) - 1] = { src, ...(META[`${key}/${m[3]}`] || {}) };
 }
+const set = (key) => SETS[key]?.filter(Boolean) || null;
 
 const SERVICE_ALIAS = { 'e-commerce-solutions': 'e-commerce', 'ecommerce-development': 'e-commerce' };
-export const serviceGallery = (slug) => SETS[`services/${SERVICE_ALIAS[slug] || slug}`]?.filter(Boolean) || null;
-export const challengeGallery = (kind) => SETS[`challenges/${kind}`]?.filter(Boolean) || null;
+export const serviceGallery = (slug) => set(`services/${SERVICE_ALIAS[slug] || slug}`);
+export const challengeGallery = (kind) => set(`challenges/${kind}`);
+
+const INDUSTRY = [
+  [/fintech|financ|bank/i, 'finance'],
+  [/health|clinic|hospital(?!ity)|medical/i, 'healthcare'],
+  [/education|school|academ|course|learning/i, 'education'],
+  [/e-?commerce|online store|retail/i, 'ecommerce'],
+  [/real estate|property/i, 'real-estate'],
+  [/manufactur|factory/i, 'manufacturing'],
+  [/startup|saas/i, 'startups'],
+  [/logistic|transport|delivery/i, 'logistics'],
+];
+export const industryGallery = (title = '') => {
+  const key = INDUSTRY.find(([re]) => re.test(title))?.[1];
+  return key ? set(`industries/${key}`) : null;
+};
 
 const STEP = 1500;
 
@@ -70,22 +91,30 @@ export function CardGallery({ images, alt = '', host = 'li', className = "" }) {
 
   return (
     <span ref={ref} className={`cgl${playing ? ' is-playing' : ''} ${className}`} style={{ '--step': `${STEP}ms` }}>
-      {images.map((src, i) => (
-        <img
-          key={src}
-          src={src}
-          alt={i === 0 ? alt : ''}
-          aria-hidden={i === 0 ? undefined : 'true'}
-          className={i === at ? 'is-on' : ''}
-          width="800"
-          height="800"
-          loading="lazy"
-          decoding="async"
-        />
+      {images.map((img, i) => (
+        // Each photo carries its own SEO text as schema.org ImageObject microdata.
+        <span key={img.src} className="cgl-item" itemScope itemType="https://schema.org/ImageObject">
+          <img
+            src={img.src}
+            alt={img.alt || (i === 0 ? alt : '')}
+            aria-hidden={i === 0 ? undefined : 'true'}
+            className={i === at ? 'is-on' : ''}
+            itemProp="contentUrl"
+            width="800"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          {img.title ? <meta itemProp="name" content={img.title} /> : null}
+          {img.caption ? <meta itemProp="caption" content={img.caption} /> : null}
+          {img.description ? <meta itemProp="description" content={img.description} /> : null}
+          {img.keyword ? <meta itemProp="keywords" content={[img.keyword, img.keywords].filter(Boolean).join('; ')} /> : null}
+          <meta itemProp="creditText" content="TopTechSolutions" />
+        </span>
       ))}
       {images.length > 1 ? (
         <span className="cgl-bars" aria-hidden="true">
-          {images.map((src, i) => <i key={src} className={i < at ? 'is-done' : i === at ? 'is-now' : ''} />)}
+          {images.map((img, i) => <i key={img.src} className={i < at ? 'is-done' : i === at ? 'is-now' : ''} />)}
         </span>
       ) : null}
     </span>
