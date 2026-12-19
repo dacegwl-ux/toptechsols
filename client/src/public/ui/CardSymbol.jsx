@@ -10,6 +10,9 @@ const challenges = [
   [/\bAI\b|artificial intelligence/i, 'ai-opportunity'],
 ];
 
+// Only a real challenge title matches (no fallback), so other card lists are never mistaken for it.
+export const challengeKind = (item) => challenges.find(([pattern]) => pattern.test(item.title || ''))?.[1] || null;
+
 export function challengeSymbol(item) {
   return challenges.find(([pattern]) => pattern.test(item.title))?.[1] || artFor(item.icon);
 }

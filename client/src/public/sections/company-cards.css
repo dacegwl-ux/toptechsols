@@ -640,3 +640,10 @@
 .tcc-wait .tsk-tools li { opacity: 0; transform: translateY(10px) scale(.92); }
 .tcc-play .tsk-tools li { animation: tskToolIn .5s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(.7s + var(--t, 0) * .11s); }
 @keyframes tskToolIn { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
+
+/* Challenge card with a photo set: square photos at the top (they play on hover), text below. */
+.tch-photo-card .tch-link { padding:8px 8px 1.4rem; }
+.tch-photo { display:block; margin-bottom:1.1rem; overflow:hidden; border:1px solid #e3ebf5; border-radius:16px; }
+.tch-photo-card .tcc-card-head, .tch-photo-card .tch-foot { padding-inline:1rem; }
+.tch-photo-card .tcc-card-head { margin-bottom:.8rem; }
+@media (max-width: 40rem) { .tch-photo-card .tch-link { padding:8px 8px 1.2rem; } .tch-photo-card .tcc-card-head, .tch-photo-card .tch-foot { padding-inline:.75rem; } }

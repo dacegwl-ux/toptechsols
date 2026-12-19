@@ -1829,6 +1829,140 @@ function imageLayer(key, media) {
     scale: tall ? 1.07 : 1.16
   };
 }
+const __vite_glob_0_0$1 = "/assets/ai-opportunity-1-DQMzPeta.webp";
+const __vite_glob_0_1$1 = "/assets/ai-opportunity-2-C61Hbqe3.webp";
+const __vite_glob_0_2$1 = "/assets/ai-opportunity-3-ZGkZSw3I.webp";
+const __vite_glob_0_3$1 = "/assets/conversion-1-DjYEi5_v.webp";
+const __vite_glob_0_4$1 = "/assets/conversion-2-CDrC9Gkw.webp";
+const __vite_glob_0_5$1 = "/assets/conversion-3-8-z1USYU.webp";
+const __vite_glob_0_6$1 = "/assets/speed-1-Dx4uG34v.webp";
+const __vite_glob_0_7$1 = "/assets/speed-2-BY70n4g9.webp";
+const __vite_glob_0_8$1 = "/assets/speed-3-DAwg1Vv5.webp";
+const __vite_glob_0_9$1 = "/assets/tailored-1-DImOfrQ6.webp";
+const __vite_glob_0_10$1 = "/assets/tailored-2-vseAkbIU.webp";
+const __vite_glob_0_11$1 = "/assets/tailored-3-bjnmzUdY.webp";
+const __vite_glob_0_12$1 = "/assets/visibility-1-DjyKSSn6.webp";
+const __vite_glob_0_13$1 = "/assets/visibility-2-XTJ-lBfV.webp";
+const __vite_glob_0_14$1 = "/assets/visibility-3-DE9kPN6l.webp";
+const __vite_glob_0_15$1 = "/assets/workflow-1-BR-EZhNM.webp";
+const __vite_glob_0_16$1 = "/assets/workflow-2-CVYunWdg.webp";
+const __vite_glob_0_17$1 = "/assets/workflow-3-C2xt2EsS.webp";
+const __vite_glob_0_18$1 = "/assets/ai-automation-1-CIuBcG4f.webp";
+const __vite_glob_0_19$1 = "/assets/ai-automation-2-CfDFkjQu.webp";
+const __vite_glob_0_20$1 = "/assets/ai-automation-3-ClpeAHp-.webp";
+const __vite_glob_0_21$1 = "/assets/cloud-devops-1-jUJU2Z8o.webp";
+const __vite_glob_0_22$1 = "/assets/cloud-devops-2-BlblrKWJ.webp";
+const __vite_glob_0_23$1 = "/assets/cloud-devops-3-BV7o0DHf.webp";
+const __vite_glob_0_24$1 = "/assets/custom-software-development-1-C3JR0GWT.webp";
+const __vite_glob_0_25$1 = "/assets/custom-software-development-2-Cs8C8gdB.webp";
+const __vite_glob_0_26$1 = "/assets/custom-software-development-3-BXJVARd3.webp";
+const __vite_glob_0_27$1 = "/assets/digital-marketing-1-BsTGtR3k.webp";
+const __vite_glob_0_28$1 = "/assets/digital-marketing-2-Blkgt78P.webp";
+const __vite_glob_0_29$1 = "/assets/digital-marketing-3-B9ub9yMo.webp";
+const __vite_glob_0_30$1 = "/assets/e-commerce-1-CexyknSZ.webp";
+const __vite_glob_0_31$1 = "/assets/e-commerce-2-C0Xu81xa.webp";
+const __vite_glob_0_32$1 = "/assets/e-commerce-3-CzxrrSqT.webp";
+const __vite_glob_0_33$1 = "/assets/facebook-ads-1-wFkqQjTQ.webp";
+const __vite_glob_0_34$1 = "/assets/facebook-ads-2-DTESt8rS.webp";
+const __vite_glob_0_35$1 = "/assets/facebook-ads-3-XOoF1E3a.webp";
+const __vite_glob_0_36$1 = "/assets/instagram-ads-1-iToxoqqB.webp";
+const __vite_glob_0_37$1 = "/assets/instagram-ads-2-DBvUsWRt.webp";
+const __vite_glob_0_38$1 = "/assets/instagram-ads-3-BSCgx6X5.webp";
+const __vite_glob_0_39$1 = "/assets/it-consulting-support-1-q3yufMr_.webp";
+const __vite_glob_0_40$1 = "/assets/it-consulting-support-2-t9cPQl10.webp";
+const __vite_glob_0_41$1 = "/assets/it-consulting-support-3-9S5xUx8F.webp";
+const __vite_glob_0_42$1 = "/assets/mobile-app-development-1-DCJkS-gt.webp";
+const __vite_glob_0_43$1 = "/assets/mobile-app-development-2-BGWhlO8O.webp";
+const __vite_glob_0_44$1 = "/assets/mobile-app-development-3-DchoNGfj.webp";
+const __vite_glob_0_45$1 = "/assets/mvp-development-1-Bpt0HSmD.webp";
+const __vite_glob_0_46$1 = "/assets/mvp-development-2-CW9FpdOU.webp";
+const __vite_glob_0_47$1 = "/assets/mvp-development-3-C2zPxMfR.webp";
+const __vite_glob_0_48$1 = "/assets/reels-production-1-B-KUo7T_.webp";
+const __vite_glob_0_49$1 = "/assets/reels-production-2-DwUJe5_s.webp";
+const __vite_glob_0_50$1 = "/assets/reels-production-3-Cj3iTfDO.webp";
+const __vite_glob_0_51$1 = "/assets/saas-development-1-tT07KydV.webp";
+const __vite_glob_0_52$1 = "/assets/saas-development-2-V1bSW7cg.webp";
+const __vite_glob_0_53$1 = "/assets/saas-development-3-hS13JiYJ.webp";
+const __vite_glob_0_54$1 = "/assets/seo-services-1-u-vuDjRs.webp";
+const __vite_glob_0_55$1 = "/assets/seo-services-2-BSDpCquW.webp";
+const __vite_glob_0_56$1 = "/assets/seo-services-3-NsUo1iKF.webp";
+const __vite_glob_0_57$1 = "/assets/social-media-management-1-D1GJP_i1.webp";
+const __vite_glob_0_58$1 = "/assets/social-media-management-2-CVCHkarm.webp";
+const __vite_glob_0_59$1 = "/assets/social-media-management-3-HbRNXmhu.webp";
+const __vite_glob_0_60$1 = "/assets/web-application-development-1-D39Q59bp.webp";
+const __vite_glob_0_61$1 = "/assets/web-application-development-2-CM4AWMv7.webp";
+const __vite_glob_0_62$1 = "/assets/web-application-development-3-CbDjRCKO.webp";
+const FILES = /* @__PURE__ */ Object.assign({ "../../assets/cards/challenges/ai-opportunity-1.webp": __vite_glob_0_0$1, "../../assets/cards/challenges/ai-opportunity-2.webp": __vite_glob_0_1$1, "../../assets/cards/challenges/ai-opportunity-3.webp": __vite_glob_0_2$1, "../../assets/cards/challenges/conversion-1.webp": __vite_glob_0_3$1, "../../assets/cards/challenges/conversion-2.webp": __vite_glob_0_4$1, "../../assets/cards/challenges/conversion-3.webp": __vite_glob_0_5$1, "../../assets/cards/challenges/speed-1.webp": __vite_glob_0_6$1, "../../assets/cards/challenges/speed-2.webp": __vite_glob_0_7$1, "../../assets/cards/challenges/speed-3.webp": __vite_glob_0_8$1, "../../assets/cards/challenges/tailored-1.webp": __vite_glob_0_9$1, "../../assets/cards/challenges/tailored-2.webp": __vite_glob_0_10$1, "../../assets/cards/challenges/tailored-3.webp": __vite_glob_0_11$1, "../../assets/cards/challenges/visibility-1.webp": __vite_glob_0_12$1, "../../assets/cards/challenges/visibility-2.webp": __vite_glob_0_13$1, "../../assets/cards/challenges/visibility-3.webp": __vite_glob_0_14$1, "../../assets/cards/challenges/workflow-1.webp": __vite_glob_0_15$1, "../../assets/cards/challenges/workflow-2.webp": __vite_glob_0_16$1, "../../assets/cards/challenges/workflow-3.webp": __vite_glob_0_17$1, "../../assets/cards/services/ai-automation-1.webp": __vite_glob_0_18$1, "../../assets/cards/services/ai-automation-2.webp": __vite_glob_0_19$1, "../../assets/cards/services/ai-automation-3.webp": __vite_glob_0_20$1, "../../assets/cards/services/cloud-devops-1.webp": __vite_glob_0_21$1, "../../assets/cards/services/cloud-devops-2.webp": __vite_glob_0_22$1, "../../assets/cards/services/cloud-devops-3.webp": __vite_glob_0_23$1, "../../assets/cards/services/custom-software-development-1.webp": __vite_glob_0_24$1, "../../assets/cards/services/custom-software-development-2.webp": __vite_glob_0_25$1, "../../assets/cards/services/custom-software-development-3.webp": __vite_glob_0_26$1, "../../assets/cards/services/digital-marketing-1.webp": __vite_glob_0_27$1, "../../assets/cards/services/digital-marketing-2.webp": __vite_glob_0_28$1, "../../assets/cards/services/digital-marketing-3.webp": __vite_glob_0_29$1, "../../assets/cards/services/e-commerce-1.webp": __vite_glob_0_30$1, "../../assets/cards/services/e-commerce-2.webp": __vite_glob_0_31$1, "../../assets/cards/services/e-commerce-3.webp": __vite_glob_0_32$1, "../../assets/cards/services/facebook-ads-1.webp": __vite_glob_0_33$1, "../../assets/cards/services/facebook-ads-2.webp": __vite_glob_0_34$1, "../../assets/cards/services/facebook-ads-3.webp": __vite_glob_0_35$1, "../../assets/cards/services/instagram-ads-1.webp": __vite_glob_0_36$1, "../../assets/cards/services/instagram-ads-2.webp": __vite_glob_0_37$1, "../../assets/cards/services/instagram-ads-3.webp": __vite_glob_0_38$1, "../../assets/cards/services/it-consulting-support-1.webp": __vite_glob_0_39$1, "../../assets/cards/services/it-consulting-support-2.webp": __vite_glob_0_40$1, "../../assets/cards/services/it-consulting-support-3.webp": __vite_glob_0_41$1, "../../assets/cards/services/mobile-app-development-1.webp": __vite_glob_0_42$1, "../../assets/cards/services/mobile-app-development-2.webp": __vite_glob_0_43$1, "../../assets/cards/services/mobile-app-development-3.webp": __vite_glob_0_44$1, "../../assets/cards/services/mvp-development-1.webp": __vite_glob_0_45$1, "../../assets/cards/services/mvp-development-2.webp": __vite_glob_0_46$1, "../../assets/cards/services/mvp-development-3.webp": __vite_glob_0_47$1, "../../assets/cards/services/reels-production-1.webp": __vite_glob_0_48$1, "../../assets/cards/services/reels-production-2.webp": __vite_glob_0_49$1, "../../assets/cards/services/reels-production-3.webp": __vite_glob_0_50$1, "../../assets/cards/services/saas-development-1.webp": __vite_glob_0_51$1, "../../assets/cards/services/saas-development-2.webp": __vite_glob_0_52$1, "../../assets/cards/services/saas-development-3.webp": __vite_glob_0_53$1, "../../assets/cards/services/seo-services-1.webp": __vite_glob_0_54$1, "../../assets/cards/services/seo-services-2.webp": __vite_glob_0_55$1, "../../assets/cards/services/seo-services-3.webp": __vite_glob_0_56$1, "../../assets/cards/services/social-media-management-1.webp": __vite_glob_0_57$1, "../../assets/cards/services/social-media-management-2.webp": __vite_glob_0_58$1, "../../assets/cards/services/social-media-management-3.webp": __vite_glob_0_59$1, "../../assets/cards/services/web-application-development-1.webp": __vite_glob_0_60$1, "../../assets/cards/services/web-application-development-2.webp": __vite_glob_0_61$1, "../../assets/cards/services/web-application-development-3.webp": __vite_glob_0_62$1 });
+const SETS = {};
+for (const [path, url] of Object.entries(FILES)) {
+  const m2 = path.match(/cards\/(\w+)\/(.+)-(\d+)\.webp$/);
+  if (!m2) continue;
+  const key = `${m2[1]}/${m2[2]}`;
+  (SETS[key] || (SETS[key] = []))[Number(m2[3]) - 1] = url;
+}
+const SERVICE_ALIAS = { "e-commerce-solutions": "e-commerce", "ecommerce-development": "e-commerce" };
+const serviceGallery = (slug) => SETS[`services/${SERVICE_ALIAS[slug] || slug}`]?.filter(Boolean) || null;
+const challengeGallery = (kind) => SETS[`challenges/${kind}`]?.filter(Boolean) || null;
+const STEP = 1500;
+function CardGallery({ images, alt = "", host = "li", className = "" }) {
+  const ref = useRef(null);
+  const [at, setAt] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const card = ref.current?.closest(host);
+    if (!card || images.length < 2) return void 0;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
+    const on = () => setPlaying(true);
+    const off = () => {
+      setPlaying(false);
+      setAt(0);
+    };
+    const touch = window.matchMedia?.("(hover: none)").matches;
+    let io;
+    if (touch && typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(([e]) => e.isIntersecting ? on() : off(), { rootMargin: "-30% 0px -30% 0px" });
+      io.observe(card);
+    } else {
+      card.addEventListener("pointerenter", on);
+      card.addEventListener("pointerleave", off);
+      card.addEventListener("focusin", on);
+      card.addEventListener("focusout", off);
+    }
+    return () => {
+      io?.disconnect();
+      card.removeEventListener("pointerenter", on);
+      card.removeEventListener("pointerleave", off);
+      card.removeEventListener("focusin", on);
+      card.removeEventListener("focusout", off);
+    };
+  }, [host, images.length]);
+  useEffect(() => {
+    if (!playing) return void 0;
+    const first = window.setTimeout(() => setAt((i) => (i + 1) % images.length), 450);
+    const timer = window.setInterval(() => setAt((i) => (i + 1) % images.length), STEP);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(timer);
+    };
+  }, [playing, images.length]);
+  return /* @__PURE__ */ jsxs("span", { ref, className: `cgl${playing ? " is-playing" : ""} ${className}`, style: { "--step": `${STEP}ms` }, children: [
+    images.map((src, i) => /* @__PURE__ */ jsx(
+      "img",
+      {
+        src,
+        alt: i === 0 ? alt : "",
+        "aria-hidden": i === 0 ? void 0 : "true",
+        className: i === at ? "is-on" : "",
+        width: "800",
+        height: "800",
+        loading: "lazy",
+        decoding: "async"
+      },
+      src
+    )),
+    images.length > 1 ? /* @__PURE__ */ jsx("span", { className: "cgl-bars", "aria-hidden": "true", children: images.map((src, i) => /* @__PURE__ */ jsx("i", { className: i < at ? "is-done" : i === at ? "is-now" : "" }, src)) }) : null
+  ] });
+}
 function MorphPhoto({ media, alt, layerKey }) {
   const layer = imageLayer(layerKey, media);
   return /* @__PURE__ */ jsx("span", { className: `tsm-photo${layer ? " is-layered" : ""}`, children: /* @__PURE__ */ jsx("span", { className: "tsm-media", children: /* @__PURE__ */ jsxs("span", { className: "tsm-fit", style: layer ? { "--ar": `${media.width} / ${media.height}` } : void 0, children: [
@@ -1863,7 +1997,27 @@ function MorphShell({ to, tone: tone2, className = "", children }) {
   const active = useTouchOpen(ref);
   return /* @__PURE__ */ jsx("li", { ref, className: "tsm-item", children: /* @__PURE__ */ jsx(SmartLink, { to, className: `tsm-card tsm-${tone2}${tone2 === "navy" ? " is-open" : ""}${active ? " is-active" : ""} ${className}`, children }) });
 }
+function ServicePhotoCard({ service, images }) {
+  return /* @__PURE__ */ jsx("li", { className: "tsm-item", children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${service.slug}`, className: "tgc", children: [
+    /* @__PURE__ */ jsx("span", { className: "tgc-media", children: /* @__PURE__ */ jsx(CardGallery, { images, alt: service.imageAlt || `${service.title} by TopTechSolutions`, host: ".tgc" }) }),
+    /* @__PURE__ */ jsxs("span", { className: "tgc-body", children: [
+      /* @__PURE__ */ jsx("span", { className: "tgc-tag", children: serviceGroup(service) }),
+      /* @__PURE__ */ jsx("h3", { className: "tgc-title", children: service.title }),
+      service.summary && /* @__PURE__ */ jsx("span", { className: "tgc-sum", children: service.summary }),
+      /* @__PURE__ */ jsxs("span", { className: "tgc-btn", children: [
+        priceLabel(service),
+        " ",
+        /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+      ] })
+    ] })
+  ] }) });
+}
 function ServiceMorphCard({ service, index = 0, tone: tone2 }) {
+  const images = serviceGallery(service.slug);
+  if (images?.length) return /* @__PURE__ */ jsx(ServicePhotoCard, { service, images });
+  return /* @__PURE__ */ jsx(ServiceMorphCardPlain, { service, index, tone: tone2 });
+}
+function ServiceMorphCardPlain({ service, index = 0, tone: tone2 }) {
   const slotImage = useCardImage(service.image ? null : cardSlotKey("services", service.title));
   const image2 = service.image || slotImage;
   return /* @__PURE__ */ jsxs(MorphShell, { to: `/services/${service.slug}`, tone: tone2 || (index % 3 === 1 ? "blue" : "navy"), className: image2 ? "has-image" : "", children: [
@@ -1884,8 +2038,20 @@ function ServiceMorphCard({ service, index = 0, tone: tone2 }) {
   ] });
 }
 const HELP_CARD_SLOT = "services-find-the-right-service";
-function ServiceHelpCard({ index = 0, tone: tone2 }) {
+function ServiceHelpCard({ index = 0, tone: tone2, photo = true }) {
   const image2 = useCardImage(HELP_CARD_SLOT);
+  if (photo) return /* @__PURE__ */ jsx("li", { className: "tsm-item", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/contact", className: "tgc tgc-help", children: [
+    /* @__PURE__ */ jsx("span", { className: "tgc-media", children: image2 ? /* @__PURE__ */ jsx(Picture, { media: image2, alt: "", sizes: "400px" }) : /* @__PURE__ */ jsx("span", { className: "tgc-help-art", "aria-hidden": "true", children: /* @__PURE__ */ jsx(MessageCircle, { size: 56, strokeWidth: 1.5 }) }) }),
+    /* @__PURE__ */ jsxs("span", { className: "tgc-body", children: [
+      /* @__PURE__ */ jsx("span", { className: "tgc-tag", children: "Not sure?" }),
+      /* @__PURE__ */ jsx("h3", { className: "tgc-title", children: "Not sure which service you need?" }),
+      /* @__PURE__ */ jsx("span", { className: "tgc-sum", children: "Tell us about the problem and we’ll suggest where to start." }),
+      /* @__PURE__ */ jsxs("span", { className: "tgc-btn", children: [
+        "Talk to us ",
+        /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+      ] })
+    ] })
+  ] }) });
   return /* @__PURE__ */ jsxs(MorphShell, { to: "/contact", tone: tone2 || (index % 3 === 1 ? "blue" : "navy"), className: `tsm-help${image2 ? " has-image" : ""}`, children: [
     /* @__PURE__ */ jsxs("span", { className: "tsm-frame", children: [
       /* @__PURE__ */ jsx(MessageCircle, { className: "tsm-icon tsm-icon-lucide", strokeWidth: 1.6, "aria-hidden": "true" }),
@@ -2023,6 +2189,7 @@ function groupsOf(services) {
   return groups2.map((g) => ({ ...g, count: services.filter(g.test).length }));
 }
 function ServiceCard({ service, number, parent, index, reduce, ref }) {
+  const photos = serviceGallery(service.slug);
   return /* @__PURE__ */ jsxs(
     m.li,
     {
@@ -2034,8 +2201,8 @@ function ServiceCard({ service, number, parent, index, reduce, ref }) {
       exit: { opacity: 0, scale: 0.97, transition: { duration: 0.2 } },
       transition: { duration: 0.5, ease: EASE$3, delay: reduce ? 0 : Math.min(index, 8) * 0.05, layout: { duration: 0.45, ease: EASE$3 } },
       children: [
-        /* @__PURE__ */ jsxs("div", { className: "spc-media", children: [
-          service.image ? /* @__PURE__ */ jsx(Picture, { media: service.image, alt: service.imageAlt || "", sizes: "(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 92vw", imgClassName: "spc-img" }) : /* @__PURE__ */ jsx("div", { className: "spc-fallback", children: /* @__PURE__ */ jsx(Icon, { name: service.icon, size: 40 }) }),
+        /* @__PURE__ */ jsxs("div", { className: `spc-media${photos ? " is-square" : ""}`, children: [
+          photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: service.title, host: ".spc" }) : service.image ? /* @__PURE__ */ jsx(Picture, { media: service.image, alt: service.imageAlt || "", sizes: "(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 92vw", imgClassName: "spc-img" }) : /* @__PURE__ */ jsx("div", { className: "spc-fallback", children: /* @__PURE__ */ jsx(Icon, { name: service.icon, size: 40 }) }),
           /* @__PURE__ */ jsx("span", { className: "spc-num", children: pad$2(number) })
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "spc-body", children: [
@@ -3931,6 +4098,7 @@ const challenges = [
   [/customized|customised|custom software/i, "tailored"],
   [/\bAI\b|artificial intelligence/i, "ai-opportunity"]
 ];
+const challengeKind = (item) => challenges.find(([pattern]) => pattern.test(item.title || ""))?.[1] || null;
 function challengeSymbol(item) {
   return challenges.find(([pattern]) => pattern.test(item.title))?.[1] || artFor(item.icon);
 }
@@ -4065,6 +4233,21 @@ function ChallengeCards({ items }) {
   return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tch-grid tcc-${anim}`, children: items.map((item, i) => {
     const kind = challengeSymbol(item);
     const Mock = MOCKS$1[kind] || TailoredMock;
+    const photos = challengeGallery(kind);
+    if (photos?.length) return /* @__PURE__ */ jsx("li", { className: "tcc-card tch-card tch-photo-card", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tch-link", children: [
+      /* @__PURE__ */ jsx("span", { className: "tch-photo", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: item.title }) }),
+      /* @__PURE__ */ jsxs("div", { className: "tcc-card-head", children: [
+        LABELS[kind] && /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: LABELS[kind] }) }),
+        /* @__PURE__ */ jsx("h3", { children: item.title })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "tch-foot", children: [
+        item.text && /* @__PURE__ */ jsx("p", { className: "tcc-text", children: item.text }),
+        /* @__PURE__ */ jsxs("span", { className: "tch-more", children: [
+          "See how we help ",
+          /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+        ] })
+      ] })
+    ] }) }, item.title + item.url);
     return /* @__PURE__ */ jsx("li", { className: "tcc-card tch-card", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tch-link", children: [
       /* @__PURE__ */ jsxs("div", { className: "tcc-card-head", children: [
         LABELS[kind] && /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: LABELS[kind] }) }),
@@ -4422,6 +4605,14 @@ function LinkGrid({ id, data }) {
     /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro }),
     /* @__PURE__ */ jsx(ChallengeCards, { items }),
     data.cta?.label && /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "btn btn-outline mt-7", children: [
+      data.cta.label,
+      /* @__PURE__ */ jsx(ArrowRight, { size: 18 })
+    ] })
+  ] });
+  if (items.length > 1 && items.every(challengeKind) && new Set(items.map(challengeKind)).size === items.length) return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "tts-preview-band tts-link-section", children: [
+    /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro }),
+    /* @__PURE__ */ jsx(ChallengeCards, { items }),
+    data.cta?.label && data.cta?.url && /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "btn btn-outline mt-7", children: [
       data.cta.label,
       /* @__PURE__ */ jsx(ArrowRight, { size: 18 })
     ] })

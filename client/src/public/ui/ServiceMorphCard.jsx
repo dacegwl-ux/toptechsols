@@ -7,7 +7,9 @@ import { SmartLink } from './SmartLink.jsx';
 import { Picture } from './Picture.jsx';
 import { SERVICE_ICONS } from './serviceIcons.js';
 import { imageLayer } from './serviceImageLayers.js';
+import { CardGallery, serviceGallery } from './CardGallery.jsx';
 import '../sections/service-morph.css';
+import './service-photo-card.css';
 
 // Service photo. Sizes ask for about twice the shown width so the small UI text stays sharp.
 // For the owner's 1600 × 960 illustrations, the floating card is also lifted off the picture.
@@ -68,7 +70,30 @@ function MorphShell({ to, tone, className = '', children }) {
   );
 }
 
+// Service with its own photo set: square photos on top that play on hover, text below.
+function ServicePhotoCard({ service, images }) {
+  return (
+    <li className="tsm-item">
+      <SmartLink to={`/services/${service.slug}`} className="tgc">
+        <span className="tgc-media"><CardGallery images={images} alt={service.imageAlt || `${service.title} by TopTechSolutions`} host=".tgc" /></span>
+        <span className="tgc-body">
+          <span className="tgc-tag">{serviceGroup(service)}</span>
+          <h3 className="tgc-title">{service.title}</h3>
+          {service.summary && <span className="tgc-sum">{service.summary}</span>}
+          <span className="tgc-btn">{priceLabel(service)} <ArrowRight size={16} aria-hidden="true" /></span>
+        </span>
+      </SmartLink>
+    </li>
+  );
+}
+
 export function ServiceMorphCard({ service, index = 0, tone }) {
+  const images = serviceGallery(service.slug);
+  if (images?.length) return <ServicePhotoCard service={service} images={images} />;
+  return <ServiceMorphCardPlain service={service} index={index} tone={tone} />;
+}
+
+function ServiceMorphCardPlain({ service, index = 0, tone }) {
   const slotImage = useCardImage(service.image ? null : cardSlotKey('services', service.title));
   const image = service.image || slotImage;
   return (
@@ -91,8 +116,23 @@ export function ServiceMorphCard({ service, index = 0, tone }) {
 // Its image is uploaded as "services-find-the-right-service" (Admin → Bulk image upload).
 export const HELP_CARD_SLOT = 'services-find-the-right-service';
 
-export function ServiceHelpCard({ index = 0, tone }) {
+export function ServiceHelpCard({ index = 0, tone, photo = true }) {
   const image = useCardImage(HELP_CARD_SLOT);
+  if (photo) return (
+    <li className="tsm-item">
+      <SmartLink to="/contact" className="tgc tgc-help">
+        <span className="tgc-media">
+          {image ? <Picture media={image} alt="" sizes="400px" /> : <span className="tgc-help-art" aria-hidden="true"><MessageCircle size={56} strokeWidth={1.5} /></span>}
+        </span>
+        <span className="tgc-body">
+          <span className="tgc-tag">Not sure?</span>
+          <h3 className="tgc-title">Not sure which service you need?</h3>
+          <span className="tgc-sum">Tell us about the problem and we’ll suggest where to start.</span>
+          <span className="tgc-btn">Talk to us <ArrowRight size={16} aria-hidden="true" /></span>
+        </span>
+      </SmartLink>
+    </li>
+  );
   return (
     <MorphShell to="/contact" tone={tone || (index % 3 === 1 ? 'blue' : 'navy')} className={`tsm-help${image ? ' has-image' : ''}`}>
       <span className="tsm-frame">

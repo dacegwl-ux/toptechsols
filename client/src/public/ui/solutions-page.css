@@ -42,6 +42,8 @@
 .spc:hover, .spc:focus-within { border-color:#bccde2; box-shadow:inset 0 0 0 1px rgb(255 255 255/80%), 0 0 0 12px #e4edf8; }
 .spc-media { position:relative; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid #d6e1ee; background:#eef4fb; }
 .spc-media picture { display:block; height:100%; }
+.spc-media.is-square { aspect-ratio:auto; margin:8px 8px 0; border:1px solid #e3ebf5; border-radius:1rem; }
+.spc-media.is-square .spc-num { z-index:3; top:auto; bottom:.7rem; }
 .spc-media .spc-img { width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.22,1,.36,1); }
 .spc:hover .spc-img { transform:scale(1.04); }
 .spc-fallback { display:grid; place-items:center; height:100%; color:#1565c0; }

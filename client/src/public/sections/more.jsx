@@ -1,4 +1,5 @@
 import { ChallengeCards } from './ChallengeCards.jsx';
+import { challengeKind } from '../ui/CardSymbol.jsx';
 import { CardThumbnail } from '../ui/CardThumbnail.jsx';
 import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
@@ -235,6 +236,12 @@ export function LinkGrid({ id, data }) {
     <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro}/>
     <ChallengeCards items={items}/>
     {data.cta?.label && <SmartLink to={data.cta.url} className="btn btn-outline mt-7">{data.cta.label}<ArrowRight size={18}/></SmartLink>}
+  </Band>;
+  // The full "business challenges" page uses the same photo cards as the homepage section.
+  if (items.length > 1 && items.every(challengeKind) && new Set(items.map(challengeKind)).size === items.length) return <Band id={id} tone={data.tone} className="tts-preview-band tts-link-section">
+    <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro}/>
+    <ChallengeCards items={items}/>
+    {data.cta?.label && data.cta?.url && <SmartLink to={data.cta.url} className="btn btn-outline mt-7">{data.cta.label}<ArrowRight size={18}/></SmartLink>}
   </Band>;
   const visual = true;
   return <Band id={id} tone={data.tone} className="tts-preview-band tts-link-section">

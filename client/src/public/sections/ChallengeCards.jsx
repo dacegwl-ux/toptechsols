@@ -3,6 +3,7 @@ import { ArrowRight, Bell, Check, ClipboardList, FileInput, Search, Sparkles, Us
 import { SmartLink } from '../ui/SmartLink.jsx';
 import { useInView } from './CompanyCards.jsx';
 import { challengeSymbol } from '../ui/CardSymbol.jsx';
+import { CardGallery, challengeGallery } from '../ui/CardGallery.jsx';
 import './company-cards.css';
 
 // "What's holding your business back?" in the same card style as the company cards
@@ -121,6 +122,22 @@ export function ChallengeCards({ items }) {
       {items.map((item, i) => {
         const kind = challengeSymbol(item);
         const Mock = MOCKS[kind] || TailoredMock;
+        const photos = challengeGallery(kind);
+        if (photos?.length) return (
+          <li key={item.title + item.url} className="tcc-card tch-card tch-photo-card" style={{ '--card': i % 3 }}>
+            <SmartLink to={item.url} className="tch-link">
+              <span className="tch-photo"><CardGallery images={photos} alt={item.title} /></span>
+              <div className="tcc-card-head">
+                {LABELS[kind] && <div className="tcc-label"><span>{LABELS[kind]}</span></div>}
+                <h3>{item.title}</h3>
+              </div>
+              <div className="tch-foot">
+                {item.text && <p className="tcc-text">{item.text}</p>}
+                <span className="tch-more">See how we help <ArrowRight size={16} aria-hidden="true" /></span>
+              </div>
+            </SmartLink>
+          </li>
+        );
         return (
           <li key={item.title + item.url} className="tcc-card tch-card" style={{ '--card': i % 3 }}>
             <SmartLink to={item.url} className="tch-link">

@@ -4,6 +4,7 @@ import { ArrowRight, LayoutGrid } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from './Icon.jsx';
 import { Picture } from './Picture.jsx';
+import { CardGallery, serviceGallery } from './CardGallery.jsx';
 import { SmartLink } from './SmartLink.jsx';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
 import './portfolio.css';
@@ -100,6 +101,7 @@ function groupsOf(services) {
 }
 
 function ServiceCard({ service, number, parent, index, reduce, ref }) {
+  const photos = serviceGallery(service.slug);
   return (
     <m.li
       ref={ref}
@@ -110,8 +112,8 @@ function ServiceCard({ service, number, parent, index, reduce, ref }) {
       exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.2 } }}
       transition={{ duration: 0.5, ease: EASE, delay: reduce ? 0 : Math.min(index, 8) * 0.05, layout: { duration: 0.45, ease: EASE } }}
     >
-      <div className="spc-media">
-        {service.image ? <Picture media={service.image} alt={service.imageAlt || ''} sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 92vw" imgClassName="spc-img" /> : <div className="spc-fallback"><Icon name={service.icon} size={40} /></div>}
+      <div className={`spc-media${photos ? ' is-square' : ''}`}>
+        {photos ? <CardGallery images={photos} alt={service.title} host=".spc" /> : service.image ? <Picture media={service.image} alt={service.imageAlt || ''} sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 92vw" imgClassName="spc-img" /> : <div className="spc-fallback"><Icon name={service.icon} size={40} /></div>}
         <span className="spc-num">{pad(number)}</span>
       </div>
       <div className="spc-body">
