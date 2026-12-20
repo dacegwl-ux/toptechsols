@@ -42,6 +42,23 @@ export const industryGallery = (title = '') => {
   return key ? set(`industries/${key}`) : null;
 };
 
+// Customized business software (the /custom-solutions cards), matched by card title.
+const SOFTWARE = [
+  [/\berp\b/i, 'erp'],
+  [/\bcrm\b/i, 'crm'],
+  [/inventory|stock/i, 'inventory'],
+  [/booking|appointment/i, 'booking'],
+  [/administration portal|admin portal/i, 'admin-portals'],
+  [/customer management/i, 'customer-management'],
+  [/learning management|\blms\b/i, 'lms'],
+  [/saas/i, 'saas'],
+  [/\bai\b.*assistant|assistant/i, 'ai-assistants'],
+];
+export const softwareGallery = (title = '') => {
+  const key = SOFTWARE.find(([re]) => re.test(title))?.[1];
+  return key ? set(`software/${key}`) : null;
+};
+
 const STEP = 1500;
 
 /*

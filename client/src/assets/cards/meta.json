@@ -781,5 +781,248 @@
   "question": "How can agile software development help startups launch and scale?",
   "keyword": "scalable startup software development",
   "keywords": "agile software development; rapid product launch; scalable web and mobile applications"
+ },
+ "software/erp/1": {
+  "alt": "Pakistani operations manager beside an ERP dashboard, with icons for finance, inventory and operations.",
+  "title": "One Business. One ERP.",
+  "caption": "Unify finance, inventory and operations in one custom ERP system.",
+  "description": "Enterprise resource planning (ERP) software brings core business processes into a shared system. TopTechSolutions illustrates a tailored approach to connecting finance, inventory and operations, with a conceptual dashboard.",
+  "question": "What is custom ERP software for businesses?",
+  "keyword": "custom ERP software development",
+  "keywords": "enterprise resource planning; ERP for businesses; finance and inventory management; Pakistani business professional"
+ },
+ "software/erp/2": {
+  "alt": "Diagram linking finance, inventory, sales and operations to a central ERP dashboard.",
+  "title": "Connect Every Department",
+  "caption": "Connect key departments through one integrated ERP system.",
+  "description": "An integrated ERP system can make finance, inventory, sales and operations work from shared information. Linking these modules helps teams coordinate activities and reduce duplicate data entry.",
+  "question": "Which departments can an ERP system integrate?",
+  "keyword": "ERP system integration",
+  "keywords": "integrated finance; inventory tracking; sales management; operations management"
+ },
+ "software/erp/3": {
+  "alt": "Three ERP benefit icons labeled unified data, faster workflows and clear reporting.",
+  "title": "Built for Better Control",
+  "caption": "Improve business visibility with unified data, efficient workflows and clearer reporting.",
+  "description": "ERP benefits include shared records, more coordinated workflows and consolidated reporting. A tailored system can help business teams make decisions from consistent operational information.",
+  "question": "What are the benefits of an ERP system?",
+  "keyword": "ERP software benefits",
+  "keywords": "unified business data; workflow automation; enterprise reporting; operational visibility"
+ },
+ "software/crm/1": {
+  "alt": "Pakistani female professional beside an illustrative CRM dashboard and icons for leads, follow-ups and customers.",
+  "title": "Relationships That Grow",
+  "caption": "Strengthen customer relationships by organizing leads, follow-ups and customer details.",
+  "description": "A customer relationship management (CRM) platform organizes leads, contact details, interactions and follow-up activities. TopTechSolutions illustrates a custom CRM with a Pakistani professional and an example dashboard; its figures are illustrative, not actual business results.",
+  "question": "What does a custom CRM platform do?",
+  "keyword": "custom CRM software development",
+  "keywords": "customer relationship management; lead management; sales follow-ups; Pakistani CRM professional"
+ },
+ "software/crm/2": {
+  "alt": "Four-step CRM infographic showing capture leads, track contacts, follow up and manage deals.",
+  "title": "Every Lead. Every Follow-up.",
+  "caption": "Track leads and contacts through follow-ups and deal management.",
+  "description": "A CRM sales workflow captures incoming leads, records their contact information, schedules follow-ups and tracks deals through the sales pipeline. Centralizing these stages helps teams keep opportunities organized.",
+  "question": "How does a CRM manage the sales process?",
+  "keyword": "CRM sales workflow",
+  "keywords": "lead capture; contact tracking; sales follow-up; deal management"
+ },
+ "software/crm/3": {
+  "alt": "CRM benefits infographic showing centralized records, timely follow-ups and a clear sales pipeline.",
+  "title": "Better Customer Management",
+  "caption": "Keep records organized, follow up on time and see your sales pipeline clearly.",
+  "description": "CRM platforms can centralize customer records, coordinate follow-up reminders and provide visibility into the sales pipeline. These capabilities support consistent customer communication and opportunity management.",
+  "question": "What are the benefits of a CRM platform?",
+  "keyword": "CRM platform benefits",
+  "keywords": "centralized customer records; follow-up reminders; sales pipeline visibility; customer relationship management"
+ },
+ "software/inventory/1": {
+  "alt": "Pakistani warehouse manager holding a tablet with a stock check icon in front of organized shelves.",
+  "title": "Stock in Control",
+  "caption": "Track, manage and reorder stock with a tailored inventory system.",
+  "description": "Custom inventory management software helps businesses record stock movements, monitor available quantities and manage replenishment. TopTechSolutions presents a warehouse-use scenario with a Pakistani operations professional.",
+  "question": "What is custom inventory management software?",
+  "keyword": "custom inventory management software",
+  "keywords": "stock control; warehouse management; inventory tracking; Pakistani warehouse professional"
+ },
+ "software/inventory/2": {
+  "alt": "Inventory infographic showing receive stock, track inventory, monitor levels and reorder on time.",
+  "title": "From Stock to Sale",
+  "caption": "Follow stock from receiving through tracking, monitoring and timely reordering.",
+  "description": "An inventory management workflow begins when stock is received, then records items and movements, monitors available inventory and triggers replenishment when needed. Barcode-based tracking can support accurate identification.",
+  "question": "What are the main steps in inventory management?",
+  "keyword": "inventory management workflow",
+  "keywords": "stock receiving; barcode inventory tracking; inventory levels; stock replenishment"
+ },
+ "software/inventory/3": {
+  "alt": "Three inventory benefit icons for real-time stock, fewer stockouts and better cost control.",
+  "title": "Smarter Stock Management",
+  "caption": "Gain stock visibility, plan replenishment and manage inventory costs.",
+  "description": "Inventory tools can give businesses timely stock information, support replenishment decisions and improve oversight of inventory costs. These capabilities can reduce avoidable stockouts when records and reorder settings are kept accurate.",
+  "question": "How can inventory software improve stock control?",
+  "keyword": "inventory management software benefits",
+  "keywords": "real-time stock visibility; stockout prevention; inventory cost control; warehouse efficiency"
+ },
+ "software/booking/1": {
+  "alt": "Pakistani female service professional holding a tablet with an appointment calendar and confirmation check.",
+  "title": "Appointments Made Easy",
+  "caption": "Simplify booking, scheduling and appointment confirmation for service businesses.",
+  "description": "A custom booking and appointment system lets customers select services and available times and receive confirmations. TopTechSolutions illustrates this use case in a service reception setting with a Pakistani professional.",
+  "question": "What is an online booking and appointment system?",
+  "keyword": "online booking and appointment system development",
+  "keywords": "booking software; appointment scheduling; service reservations; Pakistani service professional"
+ },
+ "software/booking/2": {
+  "alt": "Four-step appointment infographic showing choose a service, pick a time, confirm booking and get reminders.",
+  "title": "Seamless Appointment Flow",
+  "caption": "Guide customers from service selection to booking confirmation and reminders.",
+  "description": "An online appointment workflow lets a customer choose a service, select an available time, confirm the booking and receive reminders. The system can use these stages to manage appointments consistently.",
+  "question": "How does an online appointment booking system work?",
+  "keyword": "online appointment booking workflow",
+  "keywords": "service selection; time slot scheduling; booking confirmation; appointment reminders"
+ },
+ "software/booking/3": {
+  "alt": "Booking benefits graphic with calendar and notification icons for 24/7 booking, fewer no-shows and easier scheduling.",
+  "title": "Better Booking. Better Business.",
+  "caption": "Offer round-the-clock online booking, appointment reminders and easier scheduling.",
+  "description": "Online booking systems can make reservations available outside business hours and simplify time-slot management. Automated reminders may help reduce missed appointments, depending on configuration and customer behavior.",
+  "question": "What are the benefits of an online booking system?",
+  "keyword": "online booking system benefits",
+  "keywords": "24/7 online booking; no-show reminders; appointment scheduling; service business software"
+ },
+ "software/admin-portals/1": {
+  "alt": "Pakistani business administrator at a desk beside a laptop with document, approval and reporting icons.",
+  "title": "One Portal. Full Control.",
+  "caption": "Manage documents, approvals and operational information in one administration portal.",
+  "description": "A business administration portal is a centralized workspace for managing internal records, tasks, approvals and reports. TopTechSolutions illustrates a custom administrative portal concept with a Pakistani business professional.",
+  "question": "What is a business administration portal?",
+  "keyword": "custom business administration portal development",
+  "keywords": "business operations portal; approval management; document management; Pakistani business administrator"
+ },
+ "software/admin-portals/2": {
+  "alt": "Central administration portal diagram connected to documents, approvals, tasks and reports.",
+  "title": "Your Operations, Connected",
+  "caption": "Connect documents, approvals, tasks and reports through a single portal.",
+  "description": "A custom administration portal can bring document storage, approval workflows, task management and reporting into a shared interface. These modules help staff find information and coordinate internal processes.",
+  "question": "What features should a business administration portal include?",
+  "keyword": "business administration portal features",
+  "keywords": "document management; approval workflows; task management; business reporting"
+ },
+ "software/admin-portals/3": {
+  "alt": "Administration portal benefits infographic showing centralized records, faster approvals and clear reporting.",
+  "title": "Work Smarter, Stay Organized",
+  "caption": "Organize records, streamline approvals and improve access to reports.",
+  "description": "Business administration portals can consolidate records, make approval status easier to track and present reports in one place. These features support more organized operations without relying on disconnected manual processes.",
+  "question": "How can a business administration portal improve operations?",
+  "keyword": "business administration portal benefits",
+  "keywords": "centralized records; digital approvals; business reporting; operational efficiency"
+ },
+ "software/customer-management/1": {
+  "alt": "Pakistani female customer care professional wearing a headset beside a laptop showing chat and checkmark icons.",
+  "title": "Put Customers First",
+  "caption": "Connect customer support, service information and retention activities in one platform.",
+  "description": "A customer management platform for service teams organizes customer records, support requests, service history and feedback. TopTechSolutions illustrates this customer care use case with a Pakistani support professional.",
+  "question": "What is a customer management platform for service teams?",
+  "keyword": "custom customer management platform development",
+  "keywords": "customer care software; customer support platform; service management; Pakistani customer care professional"
+ },
+ "software/customer-management/2": {
+  "alt": "Four-stage customer interaction diagram showing customer records, support requests, service history and feedback.",
+  "title": "Every Interaction, Connected",
+  "caption": "Connect customer records, support requests, service history and feedback.",
+  "description": "A customer service management workflow records customer information, captures support requests, documents service interactions and collects feedback. Keeping these records connected provides context for future support.",
+  "question": "How does a customer service management platform organize interactions?",
+  "keyword": "customer service management workflow",
+  "keywords": "customer records; support ticket management; service history; customer feedback"
+ },
+ "software/customer-management/3": {
+  "alt": "Customer care benefits infographic with icons for faster responses, personalized service and stronger loyalty.",
+  "title": "Care That Builds Loyalty",
+  "caption": "Use connected service information to support timely, personalized customer care.",
+  "description": "A customer service platform can help teams access prior interactions, prioritize requests and tailor responses to customer needs. Consistent service and follow-up can support customer loyalty, without guaranteeing retention outcomes.",
+  "question": "How can a customer service platform support customer loyalty?",
+  "keyword": "customer service platform benefits",
+  "keywords": "customer response management; personalized service; customer loyalty; service history"
+ },
+ "software/lms/1": {
+  "alt": "Pakistani female educator wearing a teal headscarf beside a laptop with a digital learning book and check icon.",
+  "title": "Learning Without Limits",
+  "caption": "Empower educators and learners with a tailored digital learning platform.",
+  "description": "A learning management system (LMS) helps educators and organizations deliver learning content, organize courses and track learner progress. TopTechSolutions illustrates an LMS scenario with a Pakistani educator in a learning environment.",
+  "question": "What is a learning management system (LMS)?",
+  "keyword": "custom learning management system development",
+  "keywords": "LMS software; digital learning platform; online education; Pakistani educator"
+ },
+ "software/lms/2": {
+  "alt": "Four-step LMS infographic showing create courses, deliver lessons, assess learning and track progress.",
+  "title": "Your Digital Learning Journey",
+  "caption": "Create courses, deliver lessons, assess learning and track progress in one LMS.",
+  "description": "An LMS workflow supports course creation, digital lesson delivery, assessments and progress tracking. These tools give instructors a structured way to organize educational or employee training content and monitor completion.",
+  "question": "How does a learning management system work?",
+  "keyword": "learning management system workflow",
+  "keywords": "course creation; online lesson delivery; learner assessment; progress tracking"
+ },
+ "software/lms/3": {
+  "alt": "LMS benefits graphic showing flexible access, centralized content and progress tracking.",
+  "title": "Smarter Learning. Better Results.",
+  "caption": "Provide flexible access to learning content and track progress in one place.",
+  "description": "A learning management system can provide flexible access to training materials, centralize course resources and record learner progress. These features support organized education and training rather than guaranteeing specific learning outcomes.",
+  "question": "What are the benefits of a learning management system?",
+  "keyword": "learning management system benefits",
+  "keywords": "flexible learning access; centralized learning content; learner progress tracking; online training"
+ },
+ "software/saas/1": {
+  "alt": "Pakistani SaaS product founder beside a laptop showing cloud, application and confirmation icons.",
+  "title": "Your SaaS. Your Vision.",
+  "caption": "Build a cloud-based SaaS product tailored to your business model.",
+  "description": "Custom software-as-a-service (SaaS) development creates a cloud-delivered application around a specific business need or product vision. TopTechSolutions illustrates a tailored SaaS concept with a Pakistani product founder and a conceptual interface.",
+  "question": "What is custom SaaS product development?",
+  "keyword": "custom SaaS product development",
+  "keywords": "software as a service; cloud-based application; scalable SaaS product; Pakistani product founder"
+ },
+ "software/saas/2": {
+  "alt": "Central cloud application diagram connected to custom features, subscriptions, cloud access and integrations.",
+  "title": "Your SaaS, Built to Fit",
+  "caption": "Plan tailored features, subscriptions, cloud access and integrations for your SaaS platform.",
+  "description": "A custom SaaS platform may combine specialized features, subscription management, cloud delivery and integrations with other applications. The right module selection depends on the product’s users and business model.",
+  "question": "What features can a custom SaaS product include?",
+  "keyword": "custom SaaS platform features",
+  "keywords": "subscription management; cloud access; custom features; application integrations"
+ },
+ "software/saas/3": {
+  "alt": "SaaS benefits graphic showing a scalable platform, recurring revenue and seamless updates.",
+  "title": "Built to Grow With You",
+  "caption": "Plan a scalable product with subscription options and centrally managed updates.",
+  "description": "SaaS products can support recurring billing models, centralized software updates and scalable cloud infrastructure. Revenue, update performance and scalability depend on the product’s design, market and operating conditions.",
+  "question": "What are the business benefits of developing a SaaS product?",
+  "keyword": "custom SaaS product benefits",
+  "keywords": "scalable SaaS platform; recurring subscription revenue; software updates; cloud delivery"
+ },
+ "software/ai-assistants/1": {
+  "alt": "Pakistani technology professional beside a laptop showing conversation bubbles, sparkle and confirmation icons.",
+  "title": "Intelligent Help, Every Day",
+  "caption": "Build an AI assistant tailored to business questions and everyday tasks.",
+  "description": "A custom AI-powered assistant can help users ask questions, retrieve relevant business information and work through routine tasks. TopTechSolutions illustrates the concept with a Pakistani business professional and an example chat interface.",
+  "question": "What is a custom AI-powered business assistant?",
+  "keyword": "custom AI-powered assistant development",
+  "keywords": "business AI assistant; intelligent chat assistant; task assistance; Pakistani technology professional"
+ },
+ "software/ai-assistants/2": {
+  "alt": "Four-step AI assistant infographic showing understand request, find knowledge, suggest action, and assist and respond.",
+  "title": "From Question to Action",
+  "caption": "Guide a request from understanding and knowledge retrieval to a suggested action or response.",
+  "description": "An AI assistant workflow interprets a request, retrieves relevant information, suggests a suitable action and responds to the user. Business actions can be restricted by permissions, verification and approval rules as needed.",
+  "question": "How does an AI-powered assistant process a request?",
+  "keyword": "AI assistant workflow",
+  "keywords": "request understanding; knowledge retrieval; action suggestions; AI response generation"
+ },
+ "software/ai-assistants/3": {
+  "alt": "AI assistant benefits graphic showing instant assistance, task automation and knowledge access.",
+  "title": "Smarter Support, Less Routine",
+  "caption": "Support daily work with AI assistance, routine task automation and knowledge access.",
+  "description": "AI-powered assistants can help users access internal knowledge, draft responses and handle selected routine activities. Their accuracy and suitability depend on the connected data, instructions and oversight.",
+  "question": "How can AI-powered assistants help businesses?",
+  "keyword": "AI-powered assistant benefits",
+  "keywords": "instant assistance; task automation; business knowledge access; AI support"
  }
 }
