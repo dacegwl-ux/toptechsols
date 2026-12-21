@@ -6,7 +6,7 @@ import { RecentProjects } from '../sections/RecentProjects.jsx';
 import { ArrowRight } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
-import { MockupHero } from '../sections/MockupHero.jsx';
+import { StickerHero } from '../sections/StickerHero.jsx';
 import { SolutionGrid } from '../ui/SolutionGrid.jsx';
 import { ArticleList, LeadChoices } from '../sections/leads.jsx';
 import { CompanyHighlights, TechnologyHighlights } from './HomeHighlights.jsx';
@@ -49,7 +49,7 @@ export function HomePreview({page,preview=false}) {
  // Phones: the hero stays, then a compact mobile layout (MobileHome) replaces the other sections.
  const render=(s)=>{
   const {id,type,data}=s;
-  if(type==='hero') return <MockupHero key={id} id={id} data={data} trust={trust}/>;
+  if(type==='hero') return <StickerHero key={id} id={id} data={data} trust={trust}/>;
   if(type==='capabilities' && hasHero) return null;
   if(type==='solution_grid'||type==='services'||type==='services_detail') return isPublicLink(site,'/solutions') ? <SolutionGrid key={id} id={id} data={data}/> : null;
   if(type==='about') return <CompanyHighlights key={id} id={id} data={data}/>;

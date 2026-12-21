@@ -1,9 +1,9 @@
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-import { createContext, useContext, Children, isValidElement, useState, useRef, useEffect, Fragment as Fragment$1, useMemo, useId, useLayoutEffect, useCallback, StrictMode } from "react";
+import { createContext, useContext, Children, isValidElement, useState, useRef, useEffect, Fragment as Fragment$1, useMemo, useId, useCallback, useLayoutEffect, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, CalendarCheck, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
+import { Globe as Globe$1, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail as Mail$1, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search as Search$1, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket as Rocket$1, PenTool, Headset as Headset$1, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, CalendarCheck, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const loadMotionFeatures = () => import("./assets/motionFeatures-DKSU6QXY.js").then((mod) => mod.default);
 const SiteContext = createContext(null);
 function useCardImage(key) {
@@ -152,7 +152,7 @@ function SocialLogo({ platform, size = 22 }) {
   if (platform === "linkedin") {
     return /* @__PURE__ */ jsx("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: size, height: size, fill: "currentColor", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx("text", { x: "12", y: "18", textAnchor: "middle", fontSize: "16", fontWeight: "800", fontFamily: "var(--font-heading)", children: "in" }) });
   }
-  return /* @__PURE__ */ jsx(Globe, { size, "aria-hidden": "true", focusable: "false" });
+  return /* @__PURE__ */ jsx(Globe$1, { size, "aria-hidden": "true", focusable: "false" });
 }
 const SOLUTION_SERVICE_SLUGS = Object.freeze({
   "custom-software": "custom-software-development",
@@ -1146,7 +1146,7 @@ function Footer() {
   const { navigation, layout, social, contact, brand } = site;
   const year = (/* @__PURE__ */ new Date()).getFullYear();
   const contactItems2 = [
-    contact.email ? { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` } : null,
+    contact.email ? { icon: Mail$1, label: "Email", value: contact.email, href: `mailto:${contact.email}` } : null,
     contact.phone ? { icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` } : null,
     contact.whatsapp ? { icon: MessageCircle, label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true } : null,
     contact.location ? { icon: MapPin, label: "Location", value: contact.location } : null
@@ -1247,9 +1247,9 @@ const ICONS = {
   "monitor-code": MonitorCode,
   layers: Layers,
   "shopping-cart": ShoppingCart,
-  headset: Headset,
+  headset: Headset$1,
   "pen-tool": PenTool,
-  rocket: Rocket,
+  rocket: Rocket$1,
   handshake: Handshake,
   star: Star,
   messages: MessagesSquare,
@@ -1261,10 +1261,10 @@ const ICONS = {
   "badge-dollar": BadgeDollarSign,
   refresh: RefreshCw,
   wrench: Wrench,
-  globe: Globe,
+  globe: Globe$1,
   smartphone: Smartphone,
-  search: Search,
-  mail: Mail,
+  search: Search$1,
+  mail: Mail$1,
   phone: Phone,
   "map-pin": MapPin,
   user: User,
@@ -1997,7 +1997,7 @@ function SystemsMock() {
   return /* @__PURE__ */ jsxs("div", { className: "tcc-visual tcc-stack", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsxs("div", { className: "tcc-pills", children: [
       /* @__PURE__ */ jsxs("span", { children: [
-        /* @__PURE__ */ jsx(Globe, { size: 12 }),
+        /* @__PURE__ */ jsx(Globe$1, { size: 12 }),
         "Website"
       ] }),
       /* @__PURE__ */ jsxs("span", { children: [
@@ -2719,7 +2719,7 @@ function LaptopFrame({ media, alt, title, sizes = "(min-width: 64rem) 26rem, (mi
 }
 const EASE$2 = [0.22, 1, 0.36, 1];
 const pad = (n) => String(n).padStart(2, "0");
-const hostOf$2 = (url) => {
+const hostOf$1 = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
   } catch {
@@ -2802,7 +2802,7 @@ function Tags({ tags = [], max = 5 }) {
 function LiveLink({ project }) {
   if (!project.liveUrl) return null;
   return /* @__PURE__ */ jsxs("a", { href: project.liveUrl, target: "_blank", rel: "noopener noreferrer", className: "pw-livelink", "aria-label": `Visit the live ${project.name} website (opens in a new tab)`, children: [
-    hostOf$2(project.liveUrl),
+    hostOf$1(project.liveUrl),
     /* @__PURE__ */ jsx(ArrowUpRight, { size: 15, "aria-hidden": "true" })
   ] });
 }
@@ -3446,7 +3446,7 @@ function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
         ...describe2("fullName")
       }
     ) }),
-    /* @__PURE__ */ jsx(FieldBox, { id: id("email"), icon: Mail, label: "Email Address", required: true, error: errors.email, children: /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsx(FieldBox, { id: id("email"), icon: Mail$1, label: "Email Address", required: true, error: errors.email, children: /* @__PURE__ */ jsx(
       "input",
       {
         id: id("email"),
@@ -3673,7 +3673,7 @@ function ContactFields({ id, f, d }) {
         ...d("fullName")
       }
     ) }),
-    /* @__PURE__ */ jsx(FieldBox, { id: id("email"), icon: Mail, label: "Email Address", required: true, error: f.errors.email, children: /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsx(FieldBox, { id: id("email"), icon: Mail$1, label: "Email Address", required: true, error: f.errors.email, children: /* @__PURE__ */ jsx(
       "input",
       {
         id: id("email"),
@@ -3731,7 +3731,7 @@ function AuditRequestForm({ prefillUrl = "", check = null, preview = false, subm
       }
     ),
     /* @__PURE__ */ jsx(ContactFields, { id, f, d }),
-    /* @__PURE__ */ jsx(FieldBox, { id: id("websiteUrl"), icon: Globe, label: "Website Address", required: true, error: f.errors.websiteUrl, children: /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsx(FieldBox, { id: id("websiteUrl"), icon: Globe$1, label: "Website Address", required: true, error: f.errors.websiteUrl, children: /* @__PURE__ */ jsx(
       "input",
       {
         id: id("websiteUrl"),
@@ -3838,7 +3838,7 @@ function WebsiteAudit({ preview = false }) {
   return /* @__PURE__ */ jsxs("div", { className: "grid gap-8", children: [
     /* @__PURE__ */ jsxs("div", { className: "panel p-5 sm:p-7", children: [
       /* @__PURE__ */ jsxs("div", { className: "flex items-start gap-3", children: [
-        /* @__PURE__ */ jsx("span", { className: "icon-chip !h-11 !w-11", children: /* @__PURE__ */ jsx(Search, { size: 20, "aria-hidden": "true" }) }),
+        /* @__PURE__ */ jsx("span", { className: "icon-chip !h-11 !w-11", children: /* @__PURE__ */ jsx(Search$1, { size: 20, "aria-hidden": "true" }) }),
         /* @__PURE__ */ jsxs("div", { children: [
           /* @__PURE__ */ jsx("h2", { className: "text-xl font-extrabold sm:text-2xl", children: "1. Instant check — free, in about 10 seconds" }),
           /* @__PURE__ */ jsx("p", { className: "mt-1 text-slate", children: "We scan your homepage for speed, Google basics, mobile setup and security. Nothing is stored." })
@@ -3860,7 +3860,7 @@ function WebsiteAudit({ preview = false }) {
           }
         ),
         /* @__PURE__ */ jsxs("button", { type: "submit", className: "btn btn-primary", disabled: state.status === "checking", children: [
-          state.status === "checking" ? /* @__PURE__ */ jsx(LoaderCircle, { size: 20, className: "animate-spin", "aria-hidden": "true" }) : /* @__PURE__ */ jsx(Search, { size: 20, "aria-hidden": "true" }),
+          state.status === "checking" ? /* @__PURE__ */ jsx(LoaderCircle, { size: 20, className: "animate-spin", "aria-hidden": "true" }) : /* @__PURE__ */ jsx(Search$1, { size: 20, "aria-hidden": "true" }),
           state.status === "checking" ? "Checking…" : "Check My Website"
         ] })
       ] }),
@@ -4096,7 +4096,7 @@ function ConsultationForm({ preview = false, submitLabel = "Book My Free Consult
               ...d("preferredDate")
             }
           ) }),
-          /* @__PURE__ */ jsx(FieldBox, { id: id("timeZone"), icon: Globe, label: "Your Time Zone", optional: true, error: f.errors.timeZone, children: /* @__PURE__ */ jsx("input", { id: id("timeZone"), name: "timeZone", maxLength: 64, placeholder: "e.g. Asia/Karachi", value: f.values.timeZone, onChange: f.set("timeZone"), ...d("timeZone") }) })
+          /* @__PURE__ */ jsx(FieldBox, { id: id("timeZone"), icon: Globe$1, label: "Your Time Zone", optional: true, error: f.errors.timeZone, children: /* @__PURE__ */ jsx("input", { id: id("timeZone"), name: "timeZone", maxLength: 64, placeholder: "e.g. Asia/Karachi", value: f.values.timeZone, onChange: f.set("timeZone"), ...d("timeZone") }) })
         ] })
       ] }),
       /* @__PURE__ */ jsx(Honeypot, { id: id("website"), value: f.values.website, onChange: f.set("website") }),
@@ -4250,7 +4250,7 @@ function BlogIndex({ id, data = {} }) {
     /* @__PURE__ */ jsxs("div", { className: "bix-tools", children: [
       /* @__PURE__ */ jsxs("div", { className: "bix-search", children: [
         /* @__PURE__ */ jsx("label", { htmlFor: `${uid}-q`, className: "sr-only", children: "Search articles" }),
-        /* @__PURE__ */ jsx(Search, { size: 19, "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx(Search$1, { size: 19, "aria-hidden": "true" }),
         /* @__PURE__ */ jsx("input", { id: `${uid}-q`, type: "search", value: q, onChange: (e) => {
           setQ(e.target.value);
           setPage(0);
@@ -4295,7 +4295,7 @@ function BlogIndex({ id, data = {} }) {
         ] })
       ] })
     ] }, a2.slug)) }, `${current}-${cat}-${needle}`) : spot ? null : /* @__PURE__ */ jsxs("div", { className: "bix-empty", children: [
-      /* @__PURE__ */ jsx(Search, { size: 22, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx(Search$1, { size: 22, "aria-hidden": "true" }),
       /* @__PURE__ */ jsx("p", { children: "No articles match your search. Try another word or topic." })
     ] }),
     pages > 1 ? /* @__PURE__ */ jsxs("nav", { className: "ar-pager", "aria-label": "Article pages", children: [
@@ -4370,7 +4370,7 @@ function ArticleList({ id, data }) {
     searchable ? /* @__PURE__ */ jsxs("div", { className: "tts-article-controls", children: [
       /* @__PURE__ */ jsxs("div", { className: "relative", children: [
         /* @__PURE__ */ jsx("label", { htmlFor: `${uid}-q`, className: "sr-only", children: "Search articles" }),
-        /* @__PURE__ */ jsx(Search, { size: 20, className: "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx(Search$1, { size: 20, className: "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate", "aria-hidden": "true" }),
         /* @__PURE__ */ jsx(
           "input",
           {
@@ -4474,7 +4474,7 @@ function ConversionMock() {
 function VisibilityMock() {
   return /* @__PURE__ */ jsxs("div", { className: "tcc-visual tcc-stack", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsxs("div", { className: "tch-search", children: [
-      /* @__PURE__ */ jsx(Search, { size: 14 }),
+      /* @__PURE__ */ jsx(Search$1, { size: 14 }),
       /* @__PURE__ */ jsx("span", { children: "web design near me" })
     ] }),
     /* @__PURE__ */ jsxs("ol", { className: "tch-results", children: [
@@ -4662,7 +4662,7 @@ const EASE = [0.22, 1, 0.36, 1];
 const reveal = (reduce, d = 0) => reduce ? {} : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: EASE, delay: d } };
 function contactItems(contact) {
   const items = [];
-  if (contact.email) items.push({ key: "email", icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, action: "Send an email" });
+  if (contact.email) items.push({ key: "email", icon: Mail$1, label: "Email", value: contact.email, href: `mailto:${contact.email}`, action: "Send an email" });
   if (contact.whatsapp) items.push({ key: "wa", icon: MessageCircle, label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true, action: "Start a chat" });
   if (contact.phone) items.push({ key: "phone", icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}`, action: "Call us" });
   if (contact.location) items.push({ key: "loc", icon: MapPin, label: "Location", value: contact.location });
@@ -5582,7 +5582,7 @@ function ReadyCta({ data }) {
 function ContactBlock() {
   const { brand, contact, social, layout } = useSite();
   const items = [
-    contact.email ? { icon: Mail, value: contact.email, href: `mailto:${contact.email}` } : null,
+    contact.email ? { icon: Mail$1, value: contact.email, href: `mailto:${contact.email}` } : null,
     contact.phone ? { icon: Phone, value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` } : null,
     contact.whatsapp ? { icon: MessageCircle, value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true } : null,
     contact.location ? { icon: MapPin, value: contact.location } : null
@@ -5618,7 +5618,7 @@ function MobileHome({ sections = [] }) {
     /* @__PURE__ */ jsx(ContactBlock, {})
   ] });
 }
-const SLIDE_MS$1 = 3800;
+const SLIDE_MS = 3800;
 function ProjectSlides({ project, playing, offset }) {
   const slides = project.slides?.length ? project.slides : project.cover ? [{ media: project.cover, alt: project.coverAlt }] : [];
   const [idx, setIdx] = useState(0);
@@ -5630,7 +5630,7 @@ function ProjectSlides({ project, playing, offset }) {
     if (!run) return void 0;
     const first = setTimeout(() => {
       setIdx((i) => (i + 1) % count);
-    }, SLIDE_MS$1 + offset);
+    }, SLIDE_MS + offset);
     return () => clearTimeout(first);
   }, [run, idx, count, offset]);
   useEffect(() => {
@@ -5643,14 +5643,14 @@ function ProjectSlides({ project, playing, offset }) {
         /* @__PURE__ */ jsx("i", {}),
         /* @__PURE__ */ jsx("i", {}),
         /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("span", { children: hostOf$1(project.liveUrl) || project.name })
+        /* @__PURE__ */ jsx("span", { children: hostOf(project.liveUrl) || project.name })
       ] }),
       /* @__PURE__ */ jsx("span", { className: "rp2-shot", children: slides.map((s, i) => i <= seen + 1 || i === idx ? /* @__PURE__ */ jsx(Picture, { media: s.media, alt: i === idx ? alt(s, i) : "", className: `rp2-slide${i === idx ? " is-on" : ""}`, sizes: "(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" }, i) : null) })
     ] }),
-    count > 1 ? /* @__PURE__ */ jsx("div", { className: "rp2-dots", role: "group", "aria-label": `${project.name} screenshots`, children: slides.map((s, i) => /* @__PURE__ */ jsx("button", { type: "button", className: i === idx ? "is-on" : void 0, "aria-label": `Show screenshot ${i + 1} of ${count}`, "aria-pressed": i === idx, onClick: () => setIdx(i), style: i === idx && run ? { "--ms": `${SLIDE_MS$1 + offset}ms` } : void 0 }, i)) }) : null
+    count > 1 ? /* @__PURE__ */ jsx("div", { className: "rp2-dots", role: "group", "aria-label": `${project.name} screenshots`, children: slides.map((s, i) => /* @__PURE__ */ jsx("button", { type: "button", className: i === idx ? "is-on" : void 0, "aria-label": `Show screenshot ${i + 1} of ${count}`, "aria-pressed": i === idx, onClick: () => setIdx(i), style: i === idx && run ? { "--ms": `${SLIDE_MS + offset}ms` } : void 0 }, i)) }) : null
   ] });
 }
-const hostOf$1 = (url) => {
+const hostOf = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
   } catch {
@@ -5695,23 +5695,161 @@ function RecentProjects({ id, data = {}, projects = [] }) {
     }) })
   ] }) });
 }
-const uzenguPhone = "/assets/uzengu-DBgfKQtS.webp";
-const lernedePhone = "/assets/lernede-DKuhViJe.webp";
-const vekzorsPhone = "/assets/vekzors--TGcCyl6.webp";
-const PHONES = [
-  [/uzengu/i, uzenguPhone],
-  [/lernede/i, lernedePhone],
-  [/vekzor/i, vekzorsPhone]
-];
-const phoneFor = (p) => PHONES.find(([re]) => re.test(p.slug) || re.test(p.name))?.[1] || null;
-const hostOf = (url) => {
-  try {
-    return new URL(url).host.replace(/^www\./, "");
-  } catch {
-    return "";
-  }
+const svgProps = {
+  viewBox: "0 0 200 140",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 4,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": "true",
+  focusable: "false"
 };
-const SLIDE_MS = 5200;
+const Bulb = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("path", { d: "M30 50H14M40 20 28 8M160 20l12-12M170 50h16M36 84l-12 8M164 84l12 8", strokeWidth: 3.5 }),
+  /* @__PURE__ */ jsx("path", { d: "M100 14c-24 0-40 18-40 38 0 14 8 22 14 30 4 6 6 10 6 16h40c0-6 2-10 6-16 6-8 14-16 14-30 0-20-16-38-40-38Z", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("path", { d: "M78 46q2-12 14-18", stroke: "#fff", strokeWidth: 5 }),
+  /* @__PURE__ */ jsx("rect", { x: "82", y: "98", width: "36", height: "11", rx: "3", fill: "#fff" }),
+  /* @__PURE__ */ jsx("rect", { x: "86", y: "109", width: "28", height: "11", rx: "3", fill: "#fff" }),
+  /* @__PURE__ */ jsx("path", { d: "M93 130h14" })
+] });
+const Globe = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("ellipse", { cx: "100", cy: "70", rx: "92", ry: "24", transform: "rotate(-14 100 70)", strokeWidth: 3, strokeDasharray: "2 9" }),
+  /* @__PURE__ */ jsx("circle", { cx: "100", cy: "70", r: "54", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("ellipse", { cx: "100", cy: "70", rx: "24", ry: "54", stroke: "#fff", strokeWidth: 3.5 }),
+  /* @__PURE__ */ jsx("path", { d: "M46 70h108M54 44h92M54 96h92", stroke: "#fff", strokeWidth: 3.5 }),
+  /* @__PURE__ */ jsx("circle", { cx: "100", cy: "70", r: "54" }),
+  /* @__PURE__ */ jsx("circle", { cx: "178", cy: "40", r: "9", fill: "#fff" }),
+  /* @__PURE__ */ jsx("circle", { cx: "22", cy: "100", r: "6", className: "fill-current" })
+] });
+const Browser = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("rect", { x: "24", y: "16", width: "152", height: "106", rx: "10", fill: "#fff" }),
+  /* @__PURE__ */ jsx("path", { d: "M24 38h152" }),
+  /* @__PURE__ */ jsx("circle", { cx: "38", cy: "27", r: "3.5", className: "fill-current", stroke: "none" }),
+  /* @__PURE__ */ jsx("circle", { cx: "50", cy: "27", r: "3.5", className: "fill-current", stroke: "none" }),
+  /* @__PURE__ */ jsx("circle", { cx: "62", cy: "27", r: "3.5", className: "fill-current", stroke: "none" }),
+  /* @__PURE__ */ jsx("rect", { x: "38", y: "50", width: "56", height: "10", rx: "2", className: "fill-current" }),
+  /* @__PURE__ */ jsx("path", { d: "M38 72h50M38 84h40", strokeWidth: 3 }),
+  /* @__PURE__ */ jsx("rect", { x: "38", y: "96", width: "40", height: "14", rx: "7", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("rect", { x: "106", y: "50", width: "56", height: "58", rx: "4", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("circle", { cx: "121", cy: "64", r: "5", fill: "#fff", stroke: "none" }),
+  /* @__PURE__ */ jsx("path", { d: "m108 104 18-18 12 12 8-8 14 14", stroke: "#fff", strokeWidth: 3 }),
+  /* @__PURE__ */ jsx("path", { d: "M152 90v40l10-10 8 15 8-4-8-15h14Z", fill: "#fff" })
+] });
+const Devices = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("rect", { x: "30", y: "18", width: "114", height: "76", rx: "6", fill: "#fff" }),
+  /* @__PURE__ */ jsx("rect", { x: "40", y: "28", width: "94", height: "56", rx: "2", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("path", { d: "M54 44h40M54 56h60M54 68h30", stroke: "#fff", strokeWidth: 4 }),
+  /* @__PURE__ */ jsx("path", { d: "M16 94h144l-10 16H26Z", className: "fill-current" }),
+  /* @__PURE__ */ jsx("rect", { x: "144", y: "44", width: "42", height: "82", rx: "8", fill: "#fff" }),
+  /* @__PURE__ */ jsx("rect", { x: "151", y: "55", width: "28", height: "40", rx: "2", className: "tsh-s" }),
+  /* @__PURE__ */ jsx("path", { d: "M158 108h16", strokeWidth: 3 }),
+  /* @__PURE__ */ jsx("path", { d: "M178 22l8-8M184 36h10", strokeWidth: 3 })
+] });
+const Code = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("rect", { x: "26", y: "18", width: "148", height: "104", rx: "12", className: "fill-current" }),
+  /* @__PURE__ */ jsx("path", { d: "m72 48-24 22 24 22M128 48l24 22-24 22", stroke: "#fff", strokeWidth: 7 }),
+  /* @__PURE__ */ jsx("path", { d: "m110 40-20 60", className: "tsh-sl", strokeWidth: 7 }),
+  /* @__PURE__ */ jsx("path", { d: "M182 6v16M174 14h16M14 112v12M8 118h12", strokeWidth: 3 })
+] });
+const Headset = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("path", { d: "M52 82V70a48 48 0 0 1 96 0v12", strokeWidth: 8 }),
+  /* @__PURE__ */ jsx("rect", { x: "36", y: "72", width: "28", height: "44", rx: "10", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("rect", { x: "136", y: "72", width: "28", height: "44", rx: "10", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("path", { d: "M150 116q0 14-28 14h-8" }),
+  /* @__PURE__ */ jsx("rect", { x: "92", y: "122", width: "22", height: "14", rx: "6", className: "fill-current" }),
+  /* @__PURE__ */ jsx("path", { d: "M160 12h32v24h-16l-9 9v-9h-7Z", fill: "#fff" }),
+  /* @__PURE__ */ jsx("circle", { cx: "169", cy: "24", r: "2.5", className: "fill-current", stroke: "none" }),
+  /* @__PURE__ */ jsx("circle", { cx: "177", cy: "24", r: "2.5", className: "fill-current", stroke: "none" }),
+  /* @__PURE__ */ jsx("circle", { cx: "185", cy: "24", r: "2.5", className: "fill-current", stroke: "none" })
+] });
+const Robot = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("path", { d: "M100 18v12" }),
+  /* @__PURE__ */ jsx("circle", { cx: "100", cy: "14", r: "7", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("rect", { x: "40", y: "56", width: "14", height: "26", rx: "4", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("rect", { x: "146", y: "56", width: "14", height: "26", rx: "4", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("path", { d: "M70 104v22h60v-22", fill: "#fff" }),
+  /* @__PURE__ */ jsx("rect", { x: "52", y: "30", width: "96", height: "76", rx: "18", fill: "#fff" }),
+  /* @__PURE__ */ jsx("rect", { x: "64", y: "44", width: "72", height: "38", rx: "10", className: "fill-current" }),
+  /* @__PURE__ */ jsx("circle", { cx: "86", cy: "63", r: "7", className: "tsh-s", stroke: "none" }),
+  /* @__PURE__ */ jsx("circle", { cx: "114", cy: "63", r: "7", className: "tsh-s", stroke: "none" }),
+  /* @__PURE__ */ jsx("path", { d: "M88 94h24" }),
+  /* @__PURE__ */ jsx("path", { d: "M176 16l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z", className: "tsh-a", strokeWidth: 2.5 }),
+  /* @__PURE__ */ jsx("path", { d: "M24 104l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z", className: "fill-current", strokeWidth: 2 })
+] });
+const Rocket = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("circle", { cx: "38", cy: "122", r: "14", fill: "#fff" }),
+  /* @__PURE__ */ jsx("circle", { cx: "60", cy: "128", r: "10", fill: "#fff" }),
+  /* @__PURE__ */ jsx("circle", { cx: "22", cy: "106", r: "9", fill: "#fff" }),
+  /* @__PURE__ */ jsxs("g", { transform: "rotate(35 100 70)", children: [
+    /* @__PURE__ */ jsx("path", { d: "M90 96q10 34 10 34t10-34Z", className: "tsh-s" }),
+    /* @__PURE__ */ jsx("path", { d: "M82 72 62 100l22-2ZM118 72l20 28-22-2Z", className: "tsh-a" }),
+    /* @__PURE__ */ jsx("path", { d: "M100 6c22 16 28 54 20 90H80c-8-36-2-74 20-90Z", fill: "#fff" }),
+    /* @__PURE__ */ jsx("circle", { cx: "100", cy: "50", r: "12", className: "tsh-a" }),
+    /* @__PURE__ */ jsx("path", { d: "M86 80h28", strokeWidth: 3 })
+  ] }),
+  /* @__PURE__ */ jsx("path", { d: "M172 16l8-8M178 34h12", strokeWidth: 3 })
+] });
+const Cart = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("rect", { x: "94", y: "12", width: "40", height: "38", rx: "4", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("path", { d: "M104 20v-5a10 10 0 0 1 20 0v5" }),
+  /* @__PURE__ */ jsx("path", { d: "M48 44h118l-14 50H60Z", fill: "#fff" }),
+  /* @__PURE__ */ jsx("path", { d: "M84 44v50M118 44v50M54 68h106", strokeWidth: 3 }),
+  /* @__PURE__ */ jsx("path", { d: "M16 26h24l20 68h92" }),
+  /* @__PURE__ */ jsx("circle", { cx: "72", cy: "114", r: "9", className: "fill-current" }),
+  /* @__PURE__ */ jsx("circle", { cx: "140", cy: "114", r: "9", className: "fill-current" })
+] });
+const Mail = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("path", { d: "M6 70h18M2 88h22M10 106h14", strokeWidth: 3.5 }),
+  /* @__PURE__ */ jsx("path", { d: "M34 40h130v84H34Z", fill: "#fff" }),
+  /* @__PURE__ */ jsx("path", { d: "m34 40 65 48 65-48" }),
+  /* @__PURE__ */ jsx("path", { d: "m34 124 48-40M164 124l-48-40", strokeWidth: 3 }),
+  /* @__PURE__ */ jsx("circle", { cx: "164", cy: "40", r: "20", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("text", { x: "164", y: "47", textAnchor: "middle", stroke: "none", fill: "#fff", fontFamily: "'Archivo Variable', Archivo, sans-serif", fontWeight: 900, fontSize: 19, children: "+1" })
+] });
+const Search = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("rect", { x: "24", y: "96", width: "20", height: "32", rx: "3", fill: "#fff" }),
+  /* @__PURE__ */ jsx("rect", { x: "52", y: "78", width: "20", height: "50", rx: "3", className: "fill-current" }),
+  /* @__PURE__ */ jsx("rect", { x: "80", y: "58", width: "20", height: "70", rx: "3", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("path", { d: "M14 128h104" }),
+  /* @__PURE__ */ jsx("path", { d: "m160 82 26 26", strokeWidth: 13 }),
+  /* @__PURE__ */ jsx("circle", { cx: "138", cy: "58", r: "34", fill: "#fff", strokeWidth: 7 }),
+  /* @__PURE__ */ jsx("path", { d: "m120 70 12-12 10 8 14-16", className: "tsh-sl", strokeWidth: 5 }),
+  /* @__PURE__ */ jsx("path", { d: "m148 50 8 0 0 8", className: "tsh-sl", strokeWidth: 5 })
+] });
+const Shield = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("path", { d: "M100 8 156 28v38c0 34-24 56-56 66-32-10-56-32-56-66V28Z", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("path", { d: "M100 26l38 14v26c0 24-16 40-38 48-22-8-38-24-38-48V40Z", fill: "#fff" }),
+  /* @__PURE__ */ jsx("path", { d: "m80 68 14 14 28-28", strokeWidth: 8 }),
+  /* @__PURE__ */ jsx("path", { d: "M24 30l-10-6M20 52H8M176 30l10-6M180 52h12", strokeWidth: 3 })
+] });
+const Stopwatch = /* @__PURE__ */ jsxs("svg", { ...svgProps, children: [
+  /* @__PURE__ */ jsx("path", { d: "M10 62h26M4 82h28M14 102h22", strokeWidth: 3.5 }),
+  /* @__PURE__ */ jsx("rect", { x: "88", y: "8", width: "24", height: "12", rx: "3", className: "fill-current" }),
+  /* @__PURE__ */ jsx("path", { d: "M100 20v6M146 36l10-10", strokeWidth: 6 }),
+  /* @__PURE__ */ jsx("circle", { cx: "100", cy: "80", r: "52", fill: "#fff" }),
+  /* @__PURE__ */ jsx("path", { d: "M100 80V38a42 42 0 0 1 40 30Z", className: "tsh-a" }),
+  /* @__PURE__ */ jsx("path", { d: "m100 80 26-24", strokeWidth: 6 }),
+  /* @__PURE__ */ jsx("circle", { cx: "100", cy: "80", r: "7", className: "fill-current" }),
+  /* @__PURE__ */ jsx("path", { d: "M100 124v-6M58 80h6M142 80h-6", strokeWidth: 3 })
+] });
+const STICKERS = {
+  Y: { art: Bulb, caption: "Your idea, built.", style: "ink" },
+  O: { art: Globe, caption: "Online worldwide.", style: "accent" },
+  U: { art: Browser, caption: "UI people enjoy.", style: "plain" },
+  R: { art: Devices, caption: "Responsive everywhere.", style: "ink" },
+  C: { art: Code, caption: "Clean, solid code.", style: "accent" },
+  H: { art: Headset, caption: "Help when you need it.", style: "plain" },
+  A: { art: Robot, caption: "AI & automation.", style: "ink" },
+  L: { art: Rocket, caption: "Launch day.", style: "accent" },
+  E: { art: Cart, caption: "E-commerce ready.", style: "plain" },
+  N: { art: Mail, caption: "New enquiries in.", style: "ink" },
+  G: { art: Search, caption: "Get found in search.", style: "accent" },
+  T: { art: Shield, caption: "Tested & secure.", style: "plain" },
+  S: { art: Stopwatch, caption: "Speedy pages.", style: "ink" }
+};
+const DEMO_START = 1100;
+const DEMO_EACH = 1500;
 function headlineLines(data) {
   const lines = String(data.titleLine || "").split(" / ").map((s) => s.trim()).filter(Boolean);
   const accent = String(data.titleAccent || "").trim();
@@ -5719,126 +5857,128 @@ function headlineLines(data) {
   if (accent && !lines.includes(accent)) out.push({ text: accent, accent: true });
   return out;
 }
-function useHeroProjects() {
+const stickerFor = (ch) => STICKERS[String(ch).toUpperCase()] || null;
+function Line({ text: text2, accent, li }) {
+  return /* @__PURE__ */ jsx("span", { className: `tsh-line${accent ? " tsh-line--accent" : ""}`, style: { "--i": li }, children: /* @__PURE__ */ jsx("span", { className: "tsh-line-in", children: text2.split(" ").map((word, wi, words) => /* @__PURE__ */ jsxs("span", { className: "tsh-word", children: [
+    [...word].map((ch, ci) => /* @__PURE__ */ jsx("span", { className: `tsh-l${stickerFor(ch) ? " has-sticker" : ""}`, "data-l": stickerFor(ch) ? ch.toUpperCase() : void 0, children: ch }, ci)),
+    wi < words.length - 1 ? " " : null
+  ] }, wi)) }) });
+}
+function useStats() {
   const site = useSite();
-  const list = (site.projects || []).map((p) => ({ ...p, shot: p.slides?.[0] || (p.cover ? { media: p.cover, alt: p.coverAlt } : null), phone: phoneFor(p) })).filter((p) => p.shot);
-  return [...list.filter((p) => p.featured), ...list.filter((p) => !p.featured)].slice(0, 4);
+  const out = [];
+  const projects = site.projects?.length || 0;
+  const services = site.services?.length || 0;
+  const tools = site.tools?.length || 0;
+  if (services) out.push({ value: services, label: "Services", sub: "we offer" });
+  if (tools) out.push({ value: tools, label: "Technologies", sub: "in our stack" });
+  if (projects) out.push({ value: projects, label: "Projects", sub: "in our portfolio" });
+  return out;
 }
-function ProjectStage({ projects }) {
-  const [at, setAt] = useState(0);
-  const [held, setHeld] = useState(false);
-  const [visible, setVisible] = useState(true);
-  const [motion, setMotion] = useState(false);
-  const ref = useRef(null);
-  const count = projects.length;
-  useEffect(() => {
-    setMotion(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return void 0;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.15 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  const playing = motion && visible && !held && count > 1;
-  useEffect(() => {
-    if (!playing) return void 0;
-    const t2 = setTimeout(() => setAt((i) => (i + 1) % count), SLIDE_MS);
-    return () => clearTimeout(t2);
-  }, [playing, at, count]);
-  const p = projects[at];
-  const host = hostOf(p.liveUrl);
-  const hold = { onMouseEnter: () => setHeld(true), onMouseLeave: () => setHeld(false), onFocus: () => setHeld(true), onBlur: () => setHeld(false) };
-  return /* @__PURE__ */ jsxs("div", { className: "pmh-stage", ref, ...hold, children: [
-    /* @__PURE__ */ jsx("div", { className: "pmh-glow", "aria-hidden": "true" }),
-    /* @__PURE__ */ jsxs("div", { className: "pmh-browser", children: [
-      /* @__PURE__ */ jsxs("div", { className: "pmh-chrome", "aria-hidden": "true", children: [
-        /* @__PURE__ */ jsxs("span", { className: "pmh-lights", children: [
-          /* @__PURE__ */ jsx("i", {}),
-          /* @__PURE__ */ jsx("i", {}),
-          /* @__PURE__ */ jsx("i", {})
-        ] }),
-        /* @__PURE__ */ jsxs("span", { className: "pmh-url", children: [
-          /* @__PURE__ */ jsx(Lock, { size: 11, strokeWidth: 2.4 }),
-          /* @__PURE__ */ jsx("span", { children: host || p.slug }, p.id)
-        ] }),
-        /* @__PURE__ */ jsxs("span", { className: "pmh-live", children: [
-          /* @__PURE__ */ jsx("i", {}),
-          "Live"
-        ] })
-      ] }),
-      /* @__PURE__ */ jsx(SmartLink, { to: `/portfolio/${p.slug}`, className: "pmh-screen", "aria-label": `${p.name} case study`, children: projects.map((q, i) => /* @__PURE__ */ jsx(
-        Picture,
-        {
-          media: q.shot.media,
-          alt: i === at ? q.shot.alt || `${q.name} website` : "",
-          className: `pmh-shot${i === at ? " is-on" : ""}`,
-          sizes: "(min-width: 69rem) 46vw, 94vw"
-        },
-        q.id
-      )) })
-    ] }),
-    p.phone ? /* @__PURE__ */ jsxs("div", { className: "pmh-phone", "aria-hidden": "true", children: [
-      /* @__PURE__ */ jsx("span", { className: "pmh-notch" }),
-      projects.map((q, i) => q.phone ? /* @__PURE__ */ jsx("img", { src: q.phone, alt: "", width: "420", height: "909", loading: "lazy", decoding: "async", className: i === at ? "is-on" : void 0 }, q.id) : null)
-    ] }) : null,
-    /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${p.slug}`, className: "pmh-card pmh-card--project", children: [
-      p.category ? /* @__PURE__ */ jsx("span", { className: "pmh-card-label", children: p.category }) : null,
-      /* @__PURE__ */ jsx("b", { children: p.name }),
-      /* @__PURE__ */ jsxs("span", { className: "pmh-card-link", children: [
-        "View case study ",
-        /* @__PURE__ */ jsx(ArrowRight, { size: 14, "aria-hidden": "true" })
-      ] })
-    ] }, `c${p.id}`),
-    p.tags?.length ? /* @__PURE__ */ jsxs("div", { className: "pmh-card pmh-card--stack", children: [
-      /* @__PURE__ */ jsx("span", { className: "pmh-card-label", children: "Built with" }),
-      /* @__PURE__ */ jsx("ul", { children: p.tags.slice(0, 4).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
-    ] }, `s${p.id}`) : null,
-    count > 1 ? /* @__PURE__ */ jsxs("div", { className: "pmh-tabs", role: "group", "aria-label": "Choose a project to preview", children: [
-      projects.map((q, i) => /* @__PURE__ */ jsxs("button", { type: "button", className: i === at ? "is-on" : void 0, "aria-pressed": i === at, onClick: () => setAt(i), children: [
-        /* @__PURE__ */ jsx("span", { children: q.name.replace(/\s+[-–—|·]\s+.*$/, "") }),
-        i === at && playing ? /* @__PURE__ */ jsx("i", { style: { "--ms": `${SLIDE_MS}ms` } }, `bar${at}`) : null
-      ] }, q.id)),
-      host ? /* @__PURE__ */ jsxs("a", { className: "pmh-visit", href: p.liveUrl, target: "_blank", rel: "noopener noreferrer", "aria-label": `Visit ${p.name} (opens in a new tab)`, children: [
-        "Visit site",
-        /* @__PURE__ */ jsx(ArrowUpRight, { size: 14, "aria-hidden": "true" })
-      ] }) : null
-    ] }) : null
-  ] });
-}
-function MockupHero({ id, data = {}, trust = [] }) {
-  const projects = useHeroProjects();
+function StickerHero({ id, data = {}, trust = [] }) {
   const lines = headlineLines(data);
+  const stats = useStats();
   const primary = data.primaryCta?.label ? data.primaryCta : null;
   const secondary = data.secondaryCta?.label ? data.secondaryCta : null;
   const titleId = `${id || "hero"}-title`;
-  return /* @__PURE__ */ jsxs("section", { id, className: `pmh${projects.length ? "" : " is-solo"}`, "aria-labelledby": titleId, children: [
-    /* @__PURE__ */ jsx("div", { className: "pmh-grid", "aria-hidden": "true" }),
-    /* @__PURE__ */ jsxs("div", { className: "pmh-inner", children: [
-      /* @__PURE__ */ jsxs("div", { className: "pmh-copy", children: [
-        data.eyebrow && /* @__PURE__ */ jsxs("p", { className: "pmh-eyebrow", children: [
-          /* @__PURE__ */ jsx("span", { "aria-hidden": "true" }),
-          data.eyebrow
-        ] }),
-        /* @__PURE__ */ jsx("h1", { className: "pmh-title", id: titleId, children: lines.map((l, i) => /* @__PURE__ */ jsx("span", { className: l.accent ? "pmh-accent" : void 0, children: l.text }, i)) }),
-        data.paragraph && /* @__PURE__ */ jsx("p", { className: "pmh-lead", children: data.paragraph }),
-        (primary || secondary) && /* @__PURE__ */ jsxs("div", { className: "pmh-actions", children: [
-          primary && /* @__PURE__ */ jsxs(SmartLink, { className: "pmh-btn pmh-btn--primary", to: primary.url, children: [
-            primary.label,
-            /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" })
-          ] }),
-          secondary && /* @__PURE__ */ jsx(SmartLink, { className: "pmh-btn pmh-btn--ghost", to: secondary.url, children: secondary.label })
-        ] }),
-        data.note && /* @__PURE__ */ jsx("p", { className: "pmh-note", children: data.note }),
-        trust.length > 0 && /* @__PURE__ */ jsx("ul", { className: "pmh-trust", children: trust.slice(0, 4).map((t2, i) => /* @__PURE__ */ jsxs("li", { children: [
-          /* @__PURE__ */ jsx(Icon, { name: t2.icon, size: 20 }),
-          t2.title
-        ] }, i)) })
+  const sectionRef = useRef(null);
+  const titleRef = useRef(null);
+  const touched = useRef(false);
+  const [sticker, setSticker] = useState(null);
+  const counter = useRef(0);
+  const popAt = useCallback((el) => {
+    const host = sectionRef.current;
+    const key = el?.dataset?.l;
+    if (!host || !key || !STICKERS[key]) return;
+    const h = host.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const w = Math.min(180, Math.max(128, h.width * 0.13));
+    const tall = w * 0.7 + 46;
+    const half = w / 2 + 8;
+    const x = Math.min(h.width - half, Math.max(half, r.left - h.left + r.width / 2));
+    const above = r.top - h.top - tall + r.height * 0.18;
+    const below = above < 8;
+    const y = below ? r.bottom - h.top - r.height * 0.15 : above;
+    counter.current += 1;
+    const tilt = counter.current * 37 % 17 - 8;
+    setSticker({ key, x, y, w, tilt, n: counter.current });
+  }, []);
+  const onOver = (e) => {
+    const el = e.target.closest?.("[data-l]");
+    if (!el) return;
+    touched.current = true;
+    if (el.dataset.l !== sticker?.key || e.pointerType === "touch") popAt(el);
+  };
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
+    const title = titleRef.current;
+    if (!title) return void 0;
+    const picks = [...title.querySelectorAll(".tsh-line")].map((line) => {
+      const words = line.querySelectorAll(".tsh-word");
+      return words[words.length - 1]?.querySelector("[data-l]");
+    }).filter(Boolean).slice(0, 3);
+    const timers = picks.map((el, i) => setTimeout(() => {
+      if (!touched.current) popAt(el);
+    }, DEMO_START + i * DEMO_EACH));
+    timers.push(setTimeout(() => {
+      if (!touched.current) setSticker(null);
+    }, DEMO_START + picks.length * DEMO_EACH));
+    return () => timers.forEach(clearTimeout);
+  }, [popAt]);
+  useEffect(() => {
+    if (!sticker) return void 0;
+    const off = (e) => {
+      if (!titleRef.current?.contains(e.target)) setSticker(null);
+    };
+    document.addEventListener("pointerdown", off);
+    return () => document.removeEventListener("pointerdown", off);
+  }, [sticker]);
+  const s = sticker ? STICKERS[sticker.key] : null;
+  return /* @__PURE__ */ jsxs("section", { id, className: "tsh", ref: sectionRef, "aria-labelledby": titleId, children: [
+    /* @__PURE__ */ jsx("div", { className: "tsh-rails", "aria-hidden": "true" }),
+    /* @__PURE__ */ jsxs("div", { className: "tsh-inner", children: [
+      data.eyebrow && /* @__PURE__ */ jsxs("p", { className: "tsh-eyebrow", children: [
+        /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx("path", { d: "M12 1l2.6 5.2 5.6-1.6-1.6 5.6L23 12l-4.4 1.8 1.6 5.6-5.6-1.6L12 23l-2.6-5.2-5.6 1.6 1.6-5.6L1 12l4.4-1.8-1.6-5.6 5.6 1.6Z" }) }),
+        data.eyebrow
       ] }),
-      projects.length ? /* @__PURE__ */ jsx(ProjectStage, { projects }) : null
-    ] })
+      /* @__PURE__ */ jsx("h1", { className: "tsh-title", id: titleId, ref: titleRef, onPointerOver: onOver, onPointerLeave: (e) => {
+        if (e.pointerType !== "touch") setSticker(null);
+      }, children: lines.map((l, i) => /* @__PURE__ */ jsx(Line, { li: i, text: l.text, accent: l.accent }, i)) }),
+      data.paragraph && /* @__PURE__ */ jsx("p", { className: "tsh-lead", children: data.paragraph }),
+      (primary || secondary) && /* @__PURE__ */ jsxs("div", { className: "tsh-actions", children: [
+        primary && /* @__PURE__ */ jsxs(SmartLink, { className: "tsh-btn", to: primary.url, children: [
+          primary.label,
+          /* @__PURE__ */ jsx(ArrowUpRight, { size: 18, "aria-hidden": "true" })
+        ] }),
+        secondary && /* @__PURE__ */ jsx(SmartLink, { className: "tsh-link", to: secondary.url, children: secondary.label })
+      ] }),
+      data.note && /* @__PURE__ */ jsx("p", { className: "tsh-note", children: data.note }),
+      stats.length > 0 && /* @__PURE__ */ jsx("dl", { className: "tsh-stats", children: stats.map((st) => /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsxs("dt", { children: [
+          /* @__PURE__ */ jsx("span", { children: st.label }),
+          " ",
+          /* @__PURE__ */ jsx("span", { children: st.sub })
+        ] }),
+        /* @__PURE__ */ jsx("dd", { children: st.value })
+      ] }, st.label)) }),
+      trust.length > 0 && /* @__PURE__ */ jsx("ul", { className: "tsh-trust", children: trust.slice(0, 4).map((t2, i) => /* @__PURE__ */ jsx("li", { children: t2.title }, i)) })
+    ] }),
+    s ? /* @__PURE__ */ jsxs(
+      "div",
+      {
+        className: `tsh-sticker tsh-sticker--${s.style}`,
+        style: { left: sticker.x, top: sticker.y, width: sticker.w, "--tilt": `${sticker.tilt}deg` },
+        "aria-hidden": "true",
+        children: [
+          /* @__PURE__ */ jsx("div", { className: "tsh-art", children: s.art }),
+          /* @__PURE__ */ jsx("span", { className: "tsh-cap", children: s.caption })
+        ]
+      },
+      sticker.n
+    ) : null
   ] });
 }
-const MARKS = { languages: Code2, frontend: LayoutTemplate, backend: Server, delivery: Rocket };
+const MARKS = { languages: Code2, frontend: LayoutTemplate, backend: Server, delivery: Rocket$1 };
 function StackCards({ buckets }) {
   const ref = useRef(null);
   const anim = useInView(ref);
@@ -5963,9 +6103,9 @@ const icons = {
   target: Target,
   clipboard: ClipboardList,
   code: Code2,
-  rocket: Rocket,
+  rocket: Rocket$1,
   wrench: Wrench,
-  search: Search,
+  search: Search$1,
   layers: Layers,
   server: Server,
   lifebuoy: LifeBuoy,
@@ -6858,7 +6998,7 @@ function HomePreview({ page, preview = false }) {
   const trust = (page.sections || []).find((s) => s.type === "capabilities")?.data?.items || [];
   const render2 = (s) => {
     const { id, type, data } = s;
-    if (type === "hero") return /* @__PURE__ */ jsx(MockupHero, { id, data, trust }, id);
+    if (type === "hero") return /* @__PURE__ */ jsx(StickerHero, { id, data, trust }, id);
     if (type === "capabilities" && hasHero) return null;
     if (type === "solution_grid" || type === "services" || type === "services_detail") return isPublicLink(site, "/solutions") ? /* @__PURE__ */ jsx(SolutionGrid, { id, data }, id) : null;
     if (type === "about") return /* @__PURE__ */ jsx(CompanyHighlights, { id, data }, id);
