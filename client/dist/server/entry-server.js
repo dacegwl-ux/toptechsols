@@ -5554,7 +5554,6 @@ function MobileHome({ sections = [] }) {
     /* @__PURE__ */ jsx(ContactBlock, {})
   ] });
 }
-const CYCLE_MS$1 = 6500;
 const hostOf = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
@@ -5565,21 +5564,7 @@ const hostOf = (url) => {
 function RecentProjects({ id, data = {}, projects = [] }) {
   const ref = useRef(null);
   const view = useInView(ref);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [calm, setCalm] = useState(false);
-  useEffect(() => {
-    setCalm(Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
-  }, []);
-  const running = view === "play" && !paused && !calm && projects.length > 1;
-  useEffect(() => {
-    if (!running) return void 0;
-    const t2 = setTimeout(() => setActive((a2) => (a2 + 1) % projects.length), CYCLE_MS$1);
-    return () => clearTimeout(t2);
-  }, [running, active, projects.length]);
   if (!projects.length) return null;
-  const current = projects[Math.min(active, projects.length - 1)];
-  const host = hostOf(current.liveUrl);
   const heading = data.heading || "Our Recent Projects";
   return /* @__PURE__ */ jsx("section", { id, ref, className: `rp2 is-${view}`, "aria-label": heading, children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
     /* @__PURE__ */ jsxs("div", { className: "rp2-head", children: [
@@ -5592,38 +5577,34 @@ function RecentProjects({ id, data = {}, projects = [] }) {
         /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
       ] }) : null
     ] }),
-    /* @__PURE__ */ jsxs("div", { className: "rp2-body", onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false), children: [
-      projects.length > 1 ? /* @__PURE__ */ jsx("div", { className: "rp2-tabs", role: "tablist", "aria-label": "Projects", children: projects.map((p, i) => /* @__PURE__ */ jsxs("button", { type: "button", role: "tab", "aria-selected": i === active, "aria-controls": `${id}-panel`, className: `rp2-tab${i === active ? " is-on" : ""}`, onClick: () => setActive(i), children: [
-        /* @__PURE__ */ jsx("span", { children: p.name }),
-        /* @__PURE__ */ jsx("i", { className: "rp2-tab-line", "aria-hidden": "true", children: i === active && running ? /* @__PURE__ */ jsx("b", { style: { "--ms": `${CYCLE_MS$1}ms` } }, `p-${active}`) : null })
-      ] }, p.id)) }) : null,
-      /* @__PURE__ */ jsxs("div", { className: "rp2-show", id: `${id}-panel`, role: "tabpanel", children: [
-        /* @__PURE__ */ jsxs("div", { className: "rp2-story", children: [
-          current.category ? /* @__PURE__ */ jsx("span", { className: "rp2-cat", children: current.category }) : null,
-          /* @__PURE__ */ jsx("h3", { children: current.name }),
-          current.summary ? /* @__PURE__ */ jsx("p", { children: current.summary }) : null,
+    /* @__PURE__ */ jsx("ul", { className: "rp2-grid", style: { "--n": Math.min(projects.length, 3) }, children: projects.map((p, i) => {
+      const host = hostOf(p.liveUrl);
+      return /* @__PURE__ */ jsxs("li", { className: "rp2-card", style: { "--i": i }, children: [
+        /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${p.slug}`, className: "rp2-frame", "aria-label": `${p.name} case study`, children: [
+          /* @__PURE__ */ jsxs("span", { className: "rp2-chrome", "aria-hidden": "true", children: [
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("i", {}),
+            /* @__PURE__ */ jsx("span", { children: host || p.name })
+          ] }),
+          /* @__PURE__ */ jsx("span", { className: "rp2-shot", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" }) : null })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { className: "rp2-meta", children: [
+          p.category ? /* @__PURE__ */ jsx("span", { className: "rp2-cat", children: p.category }) : null,
+          /* @__PURE__ */ jsx("h3", { children: p.name }),
           /* @__PURE__ */ jsxs("div", { className: "rp2-actions", children: [
-            /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${current.slug}`, className: "rp2-btn", children: [
-              "View case study",
-              /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+            /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${p.slug}`, className: "rp2-link", children: [
+              "Case study",
+              /* @__PURE__ */ jsx(ArrowRight, { size: 15, "aria-hidden": "true" })
             ] }),
-            current.liveUrl ? /* @__PURE__ */ jsxs("a", { className: "rp2-btn rp2-btn-ghost", href: current.liveUrl, target: "_blank", rel: "noopener noreferrer", "aria-label": `Visit the live ${current.name} website (opens in a new tab)`, children: [
-              /* @__PURE__ */ jsx(ExternalLink, { size: 15, "aria-hidden": "true" }),
-              "Live site"
+            p.liveUrl ? /* @__PURE__ */ jsxs("a", { className: "rp2-link rp2-link-live", href: p.liveUrl, target: "_blank", rel: "noopener noreferrer", "aria-label": `Visit the live ${p.name} website (opens in a new tab)`, children: [
+              "Live site",
+              /* @__PURE__ */ jsx(ExternalLink, { size: 14, "aria-hidden": "true" })
             ] }) : null
           ] })
-        ] }, `s-${active}`),
-        /* @__PURE__ */ jsxs("figure", { className: "rp2-frame", children: [
-          /* @__PURE__ */ jsxs("div", { className: "rp2-chrome", "aria-hidden": "true", children: [
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsx("span", { children: host || current.name })
-          ] }),
-          /* @__PURE__ */ jsx("div", { className: "rp2-shots", children: projects.map((p, i) => /* @__PURE__ */ jsx("div", { className: `rp2-shot${i === active ? " is-on" : ""}`, "aria-hidden": i !== active, children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: i === active ? p.coverAlt || `Preview of the ${p.name} website` : "", sizes: "(min-width: 64rem) 58vw, 92vw" }) : null }, p.id)) })
         ] })
-      ] })
-    ] })
+      ] }, p.id);
+    }) })
   ] }) });
 }
 const __vite_glob_0_0 = "/assets/logo-CVbASbkQ.webp";

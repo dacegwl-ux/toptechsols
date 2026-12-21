@@ -1963,7 +1963,7 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red{ color:#ff6b73; }
 .tts-public .tts-whatsapp::after{ display:none; animation:none; }
 .tts-public .tts-whatsapp, .tts-public .tts-whatsapp:is(:hover,:focus-visible){ box-shadow:0 4px 12px rgb(0 0 0/16%); }
 .tsm-pager .tsm-pager-num.is-current{ box-shadow:none; }
-.sth::after, .rp2-story::after, .ctb-card::after, .ctb-glow{ display:none !important; }
+.sth::after, .ctb-card::after, .ctb-glow{ display:none !important; }
 .tts-public .mh-btn.is-primary{ box-shadow:none; }
 .tts-public :is(.spg-eyebrow, .pw-eyebrow, .mh-eyebrow, .bix-eyebrow, .rp2-eyebrow){ display:none; }
 .tts-public .mh-head h2, .tts-public .mh-head h3{ margin-top:0; }

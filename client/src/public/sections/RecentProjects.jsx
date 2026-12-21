@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Picture } from '../ui/Picture.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
@@ -6,31 +6,16 @@ import { useInView } from './CompanyCards.jsx';
 import './recent-projects.css';
 
 /*
-  "Our Recent Projects" — a case-study switcher, after Statsig's customer-stories section on
-  21st.dev: project tabs with a progress line, the story in a navy panel on the left and the
-  site screenshot in a browser frame on the right. Tabs advance on their own while the section
-  is on screen (paused on hover or focus, and off for reduced motion).
+  "Our Recent Projects": every project side by side, one row on desktop. Each card is the site
+  screenshot in a browser frame, with the project name, category and two links underneath.
 */
 
-const CYCLE_MS = 6500;
 const hostOf = (url) => { try { return new URL(url).host.replace(/^www\./, ''); } catch { return ''; } };
 
 export function RecentProjects({ id, data = {}, projects = [] }) {
   const ref = useRef(null);
   const view = useInView(ref);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [calm, setCalm] = useState(false);
-  useEffect(() => { setCalm(Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)); }, []);
-  const running = view === 'play' && !paused && !calm && projects.length > 1;
-  useEffect(() => {
-    if (!running) return undefined;
-    const t = setTimeout(() => setActive((a) => (a + 1) % projects.length), CYCLE_MS);
-    return () => clearTimeout(t);
-  }, [running, active, projects.length]);
   if (!projects.length) return null;
-  const current = projects[Math.min(active, projects.length - 1)];
-  const host = hostOf(current.liveUrl);
   const heading = data.heading || 'Our Recent Projects';
 
   return (
@@ -46,44 +31,33 @@ export function RecentProjects({ id, data = {}, projects = [] }) {
           ) : null}
         </div>
 
-        <div className="rp2-body" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-          {projects.length > 1 ? (
-            <div className="rp2-tabs" role="tablist" aria-label="Projects">
-              {projects.map((p, i) => (
-                <button key={p.id} type="button" role="tab" aria-selected={i === active} aria-controls={`${id}-panel`} className={`rp2-tab${i === active ? ' is-on' : ''}`} onClick={() => setActive(i)}>
-                  <span>{p.name}</span>
-                  <i className="rp2-tab-line" aria-hidden="true">{i === active && running ? <b key={`p-${active}`} style={{ '--ms': `${CYCLE_MS}ms` }} /> : null}</i>
-                </button>
-              ))}
-            </div>
-          ) : null}
-
-          <div className="rp2-show" id={`${id}-panel`} role="tabpanel">
-            <div className="rp2-story" key={`s-${active}`}>
-              {current.category ? <span className="rp2-cat">{current.category}</span> : null}
-              <h3>{current.name}</h3>
-              {current.summary ? <p>{current.summary}</p> : null}
-              <div className="rp2-actions">
-                <SmartLink to={`/portfolio/${current.slug}`} className="rp2-btn">View case study<ArrowRight size={16} aria-hidden="true" /></SmartLink>
-                {current.liveUrl ? (
-                  <a className="rp2-btn rp2-btn-ghost" href={current.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit the live ${current.name} website (opens in a new tab)`}>
-                    <ExternalLink size={15} aria-hidden="true" />Live site
-                  </a>
-                ) : null}
-              </div>
-            </div>
-            <figure className="rp2-frame">
-              <div className="rp2-chrome" aria-hidden="true"><i /><i /><i /><span>{host || current.name}</span></div>
-              <div className="rp2-shots">
-                {projects.map((p, i) => (
-                  <div key={p.id} className={`rp2-shot${i === active ? ' is-on' : ''}`} aria-hidden={i !== active}>
-                    {p.cover ? <Picture media={p.cover} alt={i === active ? (p.coverAlt || `Preview of the ${p.name} website`) : ''} sizes="(min-width: 64rem) 58vw, 92vw" /> : null}
+        <ul className="rp2-grid" style={{ '--n': Math.min(projects.length, 3) }}>
+          {projects.map((p, i) => {
+            const host = hostOf(p.liveUrl);
+            return (
+              <li key={p.id} className="rp2-card" style={{ '--i': i }}>
+                <SmartLink to={`/portfolio/${p.slug}`} className="rp2-frame" aria-label={`${p.name} case study`}>
+                  <span className="rp2-chrome" aria-hidden="true"><i /><i /><i /><span>{host || p.name}</span></span>
+                  <span className="rp2-shot">
+                    {p.cover ? <Picture media={p.cover} alt={p.coverAlt || `Preview of the ${p.name} website`} sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" /> : null}
+                  </span>
+                </SmartLink>
+                <div className="rp2-meta">
+                  {p.category ? <span className="rp2-cat">{p.category}</span> : null}
+                  <h3>{p.name}</h3>
+                  <div className="rp2-actions">
+                    <SmartLink to={`/portfolio/${p.slug}`} className="rp2-link">Case study<ArrowRight size={15} aria-hidden="true" /></SmartLink>
+                    {p.liveUrl ? (
+                      <a className="rp2-link rp2-link-live" href={p.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit the live ${p.name} website (opens in a new tab)`}>
+                        Live site<ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </div>
-                ))}
-              </div>
-            </figure>
-          </div>
-        </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
