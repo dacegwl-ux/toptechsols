@@ -2329,3 +2329,21 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 /* Industry photo sets on link cards: square media so the photos (with text) are not cropped. */
 .tts-public .has-galleries .img-card-media { aspect-ratio:1/1; }
 .tts-public .img-card-media.is-gallery { aspect-ratio:auto; }
+
+/* v93 — fewer AI-template tells, second pass (AI slop checker: "colored glows").
+   Hover is shown by a darker border only: no tinted halo rings, no blue-tinted shadows,
+   no pulsing dots. Shadows that remain are neutral and small. */
+.tts-public { --ring-show:0 0 0 0 transparent; --ring-hide:0 0 0 0 transparent; --card-lift:0 1px 2px rgb(0 0 0 / 5%); }
+.tts-public .tgc:hover, .tts-public .tgc:focus-visible,
+.tts-public .bhl-link:hover, .tts-public .bhl-link:focus-visible,
+.tts-public .ctc-pill:hover, .tts-public .ctc-pill:focus-visible,
+.tts-public .sph-link:hover, .tts-public .sph-link:focus-visible,
+.tts-public .mh-tile:active, .tts-public .mh-tile:focus-visible,
+.tts-public .cst-chip.is-on span { box-shadow:none !important; }
+.tts-public .tcc-card:hover, .tts-public .ar-card:hover, .tts-public .tcc-co .tcc-card:hover { box-shadow:var(--card-edge), var(--card-lift) !important; }
+.tts-public .tsm-card:hover, .tts-public .tsm-card:focus-visible { box-shadow:0 0 0 1px var(--card-line-hover), var(--card-edge), var(--card-lift) !important; }
+.tts-public .tsk-editor, .tts-public .tsk-req, .tts-public .tcc-co .tcc-main { box-shadow:0 2px 6px rgb(0 0 0 / 12%) !important; }
+.tts-public .tsk-editor, .tts-public .tsk-ui, .tts-public .tsk-req, .tts-public .tsk-table, .tts-public .tsk-pipe, .tts-public .tsk-ui-devices { box-shadow:0 1px 3px rgb(0 0 0 / 8%) !important; }
+.tts-public .tsk-editor .tsk-caret, .tts-public .cst-eyebrow i { box-shadow:none !important; }
+.tts-public .tcc-co .tcc-main::before { animation:none !important; box-shadow:none !important; }
+.tts-public .tsm-pager .tsm-pager-num.is-current { box-shadow:none !important; }

@@ -79,7 +79,7 @@ function ServicePhotoCard({ service, images }) {
         <span className="tgc-body">
           <h3 className="tgc-title">{service.title}</h3>
           {service.summary && <span className="tgc-sum">{service.summary}</span>}
-          <span className="tgc-btn">{priceLabel(service)} <ArrowRight size={16} aria-hidden="true" /></span>
+          <span className="tgc-foot"><span className="tgc-price">{priceLabel(service)}</span><ArrowRight size={18} aria-hidden="true" /></span>
         </span>
       </SmartLink>
     </li>

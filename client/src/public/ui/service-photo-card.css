@@ -14,3 +14,10 @@
 .tgc:hover .tgc-btn { background:#0d2946; }
 .tgc-help-art { display:grid; place-items:center; aspect-ratio:1/1; background:radial-gradient(120% 80% at 80% 0%, #1d4f86 0%, #0d2946 60%, #0a1f36 100%); color:#fff; }
 @media (prefers-reduced-motion: reduce) { .tgc { transition:none; } }
+/* v93: quieter card footer (price as text, arrow at the end) and the full summary, not cut off. */
+.tgc-sum { display:block; overflow:visible; -webkit-line-clamp:unset; }
+.tgc-foot { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-top:auto; padding-top:.8rem; border-top:1px solid #e3ebf5; color:#0d2946; }
+.tgc-price { color:#52657c; font-size:.86rem; font-weight:700; }
+.tgc-foot svg { color:#1565c0; transition:transform .25s ease; }
+.tgc:hover .tgc-foot svg, .tgc:focus-visible .tgc-foot svg { transform:translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .tgc-foot svg { transition:none; } }

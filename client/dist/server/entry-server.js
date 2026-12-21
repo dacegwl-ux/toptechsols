@@ -2239,10 +2239,9 @@ function ServicePhotoCard({ service, images }) {
     /* @__PURE__ */ jsxs("span", { className: "tgc-body", children: [
       /* @__PURE__ */ jsx("h3", { className: "tgc-title", children: service.title }),
       service.summary && /* @__PURE__ */ jsx("span", { className: "tgc-sum", children: service.summary }),
-      /* @__PURE__ */ jsxs("span", { className: "tgc-btn", children: [
-        priceLabel(service),
-        " ",
-        /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+      /* @__PURE__ */ jsxs("span", { className: "tgc-foot", children: [
+        /* @__PURE__ */ jsx("span", { className: "tgc-price", children: priceLabel(service) }),
+        /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" })
       ] })
     ] })
   ] }) });
@@ -2358,7 +2357,7 @@ function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEAT
   ] });
 }
 const EASE$3 = [0.22, 1, 0.36, 1];
-const pad$2 = (n) => String(n).padStart(2, "0");
+const pad$1 = (n) => String(n).padStart(2, "0");
 function usePublicServices() {
   const site = useSite();
   return (site.services || []).filter((s) => isPublicLink(site, `/services/${s.slug}`));
@@ -2437,7 +2436,7 @@ function ServiceCard({ service, number, parent, index, reduce, ref }) {
       children: [
         /* @__PURE__ */ jsxs("div", { className: `spc-media${photos ? " is-square" : ""}`, children: [
           photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: service.title, host: ".spc" }) : service.image ? /* @__PURE__ */ jsx(Picture, { media: service.image, alt: service.imageAlt || "", sizes: "(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 92vw", imgClassName: "spc-img" }) : /* @__PURE__ */ jsx("div", { className: "spc-fallback", children: /* @__PURE__ */ jsx(Icon, { name: service.icon, size: 40 }) }),
-          /* @__PURE__ */ jsx("span", { className: "spc-num", children: pad$2(number) })
+          /* @__PURE__ */ jsx("span", { className: "spc-num", children: pad$1(number) })
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "spc-body", children: [
           /* @__PURE__ */ jsxs("div", { className: "spc-top", children: [
@@ -2602,7 +2601,7 @@ function LaptopFrame({ media, alt, title, sizes = "(min-width: 64rem) 26rem, (mi
   ] });
 }
 const EASE$2 = [0.22, 1, 0.36, 1];
-const pad$1 = (n) => String(n).padStart(2, "0");
+const pad = (n) => String(n).padStart(2, "0");
 const hostOf$1 = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
@@ -2704,7 +2703,7 @@ function Spotlight$1({ project, number }) {
         /* @__PURE__ */ jsxs("div", { className: "pw-spot-body", children: [
           /* @__PURE__ */ jsxs("p", { className: "pw-kicker", children: [
             /* @__PURE__ */ jsx("span", { children: "Featured project" }),
-            /* @__PURE__ */ jsx("b", { children: pad$1(number) })
+            /* @__PURE__ */ jsx("b", { children: pad(number) })
           ] }),
           project.category ? /* @__PURE__ */ jsx("p", { className: "pw-cat", children: project.category }) : null,
           /* @__PURE__ */ jsx("h2", { className: "pw-spot-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/portfolio/${project.slug}`, className: "pw-cover-link", children: project.name }) }),
@@ -2738,7 +2737,7 @@ function ProjectCard({ project, number, index, reduce, ref }) {
         /* @__PURE__ */ jsxs("div", { className: "pw-card-body", children: [
           /* @__PURE__ */ jsxs("p", { className: "pw-kicker", children: [
             /* @__PURE__ */ jsx("span", { children: project.category || "Project" }),
-            /* @__PURE__ */ jsx("b", { children: pad$1(number) })
+            /* @__PURE__ */ jsx("b", { children: pad(number) })
           ] }),
           /* @__PURE__ */ jsx("h3", { className: "pw-card-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/portfolio/${project.slug}`, className: "pw-cover-link", children: project.name }) }),
           project.summary ? /* @__PURE__ */ jsx("p", { className: "pw-card-text", children: project.summary }) : null,
@@ -5547,7 +5546,6 @@ function MobileHome({ sections = [] }) {
   ] });
 }
 const CYCLE_MS$1 = 6500;
-const pad = (n) => String(n).padStart(2, "0");
 const hostOf = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
@@ -5587,16 +5585,12 @@ function RecentProjects({ id, data = {}, projects = [] }) {
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "rp2-body", onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false), children: [
       projects.length > 1 ? /* @__PURE__ */ jsx("div", { className: "rp2-tabs", role: "tablist", "aria-label": "Projects", children: projects.map((p, i) => /* @__PURE__ */ jsxs("button", { type: "button", role: "tab", "aria-selected": i === active, "aria-controls": `${id}-panel`, className: `rp2-tab${i === active ? " is-on" : ""}`, onClick: () => setActive(i), children: [
-        /* @__PURE__ */ jsx("small", { children: pad(i + 1) }),
         /* @__PURE__ */ jsx("span", { children: p.name }),
         /* @__PURE__ */ jsx("i", { className: "rp2-tab-line", "aria-hidden": "true", children: i === active && running ? /* @__PURE__ */ jsx("b", { style: { "--ms": `${CYCLE_MS$1}ms` } }, `p-${active}`) : null })
       ] }, p.id)) }) : null,
       /* @__PURE__ */ jsxs("div", { className: "rp2-show", id: `${id}-panel`, role: "tabpanel", children: [
         /* @__PURE__ */ jsxs("div", { className: "rp2-story", children: [
-          current.category ? /* @__PURE__ */ jsxs("span", { className: "rp2-cat", children: [
-            /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
-            current.category
-          ] }) : null,
+          current.category ? /* @__PURE__ */ jsx("span", { className: "rp2-cat", children: current.category }) : null,
           /* @__PURE__ */ jsx("h3", { children: current.name }),
           current.summary ? /* @__PURE__ */ jsx("p", { children: current.summary }) : null,
           /* @__PURE__ */ jsxs("div", { className: "rp2-actions", children: [
@@ -5608,11 +5602,6 @@ function RecentProjects({ id, data = {}, projects = [] }) {
               /* @__PURE__ */ jsx(ExternalLink, { size: 15, "aria-hidden": "true" }),
               "Live site"
             ] }) : null
-          ] }),
-          /* @__PURE__ */ jsxs("span", { className: "rp2-count", "aria-hidden": "true", children: [
-            /* @__PURE__ */ jsx("b", { children: pad(active + 1) }),
-            " / ",
-            pad(projects.length)
           ] })
         ] }, `s-${active}`),
         /* @__PURE__ */ jsxs("figure", { className: "rp2-frame", children: [

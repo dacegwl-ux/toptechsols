@@ -13,7 +13,6 @@ import './recent-projects.css';
 */
 
 const CYCLE_MS = 6500;
-const pad = (n) => String(n).padStart(2, '0');
 const hostOf = (url) => { try { return new URL(url).host.replace(/^www\./, ''); } catch { return ''; } };
 
 export function RecentProjects({ id, data = {}, projects = [] }) {
@@ -52,7 +51,6 @@ export function RecentProjects({ id, data = {}, projects = [] }) {
             <div className="rp2-tabs" role="tablist" aria-label="Projects">
               {projects.map((p, i) => (
                 <button key={p.id} type="button" role="tab" aria-selected={i === active} aria-controls={`${id}-panel`} className={`rp2-tab${i === active ? ' is-on' : ''}`} onClick={() => setActive(i)}>
-                  <small>{pad(i + 1)}</small>
                   <span>{p.name}</span>
                   <i className="rp2-tab-line" aria-hidden="true">{i === active && running ? <b key={`p-${active}`} style={{ '--ms': `${CYCLE_MS}ms` }} /> : null}</i>
                 </button>
@@ -62,7 +60,7 @@ export function RecentProjects({ id, data = {}, projects = [] }) {
 
           <div className="rp2-show" id={`${id}-panel`} role="tabpanel">
             <div className="rp2-story" key={`s-${active}`}>
-              {current.category ? <span className="rp2-cat"><i aria-hidden="true" />{current.category}</span> : null}
+              {current.category ? <span className="rp2-cat">{current.category}</span> : null}
               <h3>{current.name}</h3>
               {current.summary ? <p>{current.summary}</p> : null}
               <div className="rp2-actions">
@@ -73,7 +71,6 @@ export function RecentProjects({ id, data = {}, projects = [] }) {
                   </a>
                 ) : null}
               </div>
-              <span className="rp2-count" aria-hidden="true"><b>{pad(active + 1)}</b> / {pad(projects.length)}</span>
             </div>
             <figure className="rp2-frame">
               <div className="rp2-chrome" aria-hidden="true"><i /><i /><i /><span>{host || current.name}</span></div>
