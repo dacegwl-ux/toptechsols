@@ -1373,95 +1373,95 @@ function DetailNextSteps({ title = "Discuss your requirements" }) {
     ] })
   ] });
 }
-const __vite_glob_0_0$1 = "/assets/1-how-to-use-ai-in-business-ai-adoption-toptechsolutions-DQMzPeta.webp";
-const __vite_glob_0_1$1 = "/assets/2-manual-work-to-ai-powered-workflow-automation-toptechsolutions-C61Hbqe3.webp";
-const __vite_glob_0_2$1 = "/assets/3-business-ai-use-cases-automation-customer-support-insights-toptechsolutions-ZGkZSw3I.webp";
-const __vite_glob_0_3$1 = "/assets/1-website-not-generating-customers-conversion-optimization-toptechsolutions-DjYEi5_v.webp";
-const __vite_glob_0_4$1 = "/assets/2-how-to-turn-website-visitors-into-enquiries-toptechsolutions-CDrC9Gkw.webp";
-const __vite_glob_0_5$1 = "/assets/3-website-traffic-to-customers-conversion-audit-toptechsolutions-8-z1USYU.webp";
-const __vite_glob_0_6$1 = "/assets/1-slow-outdated-website-redesign-performance-optimization-toptechsolutions-Dx4uG34v.webp";
-const __vite_glob_0_7$1 = "/assets/2-how-to-speed-up-an-outdated-website-toptechsolutions-BY70n4g9.webp";
-const __vite_glob_0_8$1 = "/assets/3-modern-responsive-website-fast-loading-mobile-friendly-toptechsolutions-DAwg1Vv5.webp";
-const __vite_glob_0_9$1 = "/assets/1-customized-business-software-for-business-operations-toptechsolutions-DImOfrQ6.webp";
-const __vite_glob_0_10$1 = "/assets/2-how-to-connect-disconnected-tools-custom-software-toptechsolutions-vseAkbIU.webp";
-const __vite_glob_0_11$1 = "/assets/3-custom-business-software-tailored-features-integration-scalability-toptechsolutions-bjnmzUdY.webp";
-const __vite_glob_0_12$1 = "/assets/1-business-not-ranking-on-google-seo-search-visibility-toptechsolutions-DjyKSSn6.webp";
-const __vite_glob_0_13$1 = "/assets/2-how-to-improve-google-search-visibility-toptechsolutions-XTJ-lBfV.webp";
-const __vite_glob_0_14$1 = "/assets/3-seo-website-audit-technical-seo-content-discoverability-toptechsolutions-DE9kPN6l.webp";
-const __vite_glob_0_15$1 = "/assets/1-inefficient-business-processes-workflow-automation-toptechsolutions-BR-EZhNM.webp";
-const __vite_glob_0_16$1 = "/assets/2-how-to-replace-manual-tasks-with-automated-workflows-toptechsolutions-CVYunWdg.webp";
-const __vite_glob_0_17$1 = "/assets/3-business-process-automation-save-time-reduce-errors-toptechsolutions-C2xt2EsS.webp";
-const __vite_glob_0_18$1 = "/assets/1-ecommerce-solutions-pakistani-online-store-owner-toptechsolutions-CuV3lKLJ.webp";
-const __vite_glob_0_19$1 = "/assets/2-ecommerce-store-optimization-secure-checkout-scalable-sales-toptechsolutions-C3zWN28y.webp";
-const __vite_glob_0_20$1 = "/assets/3-ecommerce-systems-payment-inventory-order-management-toptechsolutions-r19w3dU8.webp";
-const __vite_glob_0_21$1 = "/assets/1-education-technology-software-pakistani-educator-toptechsolutions-Qyp-rltN.webp";
-const __vite_glob_0_22$1 = "/assets/2-digital-learning-education-automation-progress-tracking-benefits-toptechsolutions-DfLlWlzQ.webp";
-const __vite_glob_0_23$1 = "/assets/3-school-management-system-learning-attendance-student-records-toptechsolutions-D_ApG3Pe.webp";
-const __vite_glob_0_24$1 = "/assets/1-financial-technology-software-pakistani-finance-professional-toptechsolutions-BvLCcaEn.webp";
-const __vite_glob_0_25$1 = "/assets/2-finance-workflow-automation-financial-visibility-data-protection-toptechsolutions-BJ-Fe_54.webp";
-const __vite_glob_0_26$1 = "/assets/3-financial-management-systems-accounting-payments-reporting-toptechsolutions-BvzFACYg.webp";
-const __vite_glob_0_27$1 = "/assets/1-healthcare-software-development-pakistani-doctor-toptechsolutions-D2HE8SZi.webp";
-const __vite_glob_0_28$1 = "/assets/2-healthcare-workflow-automation-data-security-benefits-toptechsolutions-DljioJQS.webp";
-const __vite_glob_0_29$1 = "/assets/3-hospital-management-system-patient-records-appointments-toptechsolutions-BMNZc4cQ.webp";
-const __vite_glob_0_30$1 = "/assets/1-logistics-software-pakistani-operations-manager-toptechsolutions-BwvbyHmU.webp";
-const __vite_glob_0_31$1 = "/assets/2-logistics-delivery-optimization-route-planning-tracking-toptechsolutions-DItGY5eJ.webp";
-const __vite_glob_0_32$1 = "/assets/3-logistics-management-systems-shipment-tracking-fleet-warehousing-toptechsolutions-Bjky1PJy.webp";
-const __vite_glob_0_33$1 = "/assets/1-manufacturing-software-pakistani-factory-engineer-toptechsolutions-BBIWG0At.webp";
-const __vite_glob_0_34$1 = "/assets/2-manufacturing-management-systems-inventory-production-quality-control-toptechsolutions-FQhJzeIE.webp";
-const __vite_glob_0_35$1 = "/assets/3-production-optimization-workflow-automation-quality-management-toptechsolutions-xJ8lsNhT.webp";
-const __vite_glob_0_36$1 = "/assets/1-real-estate-software-pakistani-property-consultant-toptechsolutions-D3XFKLL9.webp";
-const __vite_glob_0_37$1 = "/assets/2-property-management-systems-listings-leads-site-visits-toptechsolutions-B__-81nr.webp";
-const __vite_glob_0_38$1 = "/assets/3-real-estate-workflow-automation-property-listings-lead-tracking-toptechsolutions-26vfY1A_.webp";
-const __vite_glob_0_39$1 = "/assets/1-startup-technology-solutions-pakistani-founder-toptechsolutions-Dv1szxdu.webp";
-const __vite_glob_0_40$1 = "/assets/2-startup-product-development-roadmap-idea-validation-mvp-launch-toptechsolutions-BJn14PmQ.webp";
-const __vite_glob_0_41$1 = "/assets/3-startup-software-development-agile-launch-scalable-growth-toptechsolutions-BKXimQvX.webp";
-const __vite_glob_0_42$1 = "/assets/1-connected-automated-business-systems-crm-integration-pakistan-toptechsolutions-Clr4kfhN.webp";
-const __vite_glob_0_43$1 = "/assets/2-business-workflow-automation-order-inventory-invoice-toptechsolutions-h1B8rkMV.webp";
-const __vite_glob_0_44$1 = "/assets/3-integrated-software-automated-tasks-business-efficiency-toptechsolutions-W7KqGO34.webp";
-const __vite_glob_0_45$1 = "/assets/1-scalable-secure-business-software-solutions-pakistan-toptechsolutions-jqrY6dei.webp";
-const __vite_glob_0_46$1 = "/assets/2-business-admin-dashboard-access-roles-live-reporting-secure-backups-toptechsolutions-DRXR-9_w.webp";
-const __vite_glob_0_47$1 = "/assets/3-flexible-business-software-scalable-architecture-operational-visibility-toptechsolutions-bAGRQVPh.webp";
-const __vite_glob_0_48$1 = "/assets/1-responsive-web-development-digital-experiences-pakistan-toptechsolutions-Ca9N55mw.webp";
-const __vite_glob_0_49$1 = "/assets/2-mobile-friendly-responsive-website-design-fast-loading-toptechsolutions-jA35wwyU.webp";
-const __vite_glob_0_50$1 = "/assets/3-customer-engagement-web-design-lead-generation-toptechsolutions-BC8uTpUr.webp";
-const __vite_glob_0_51$1 = "/assets/1-ai-business-automation-intelligent-workflows-toptechsolutions-CIuBcG4f.webp";
-const __vite_glob_0_52$1 = "/assets/2-ai-workflow-automation-reduce-manual-tasks-toptechsolutions-CfDFkjQu.webp";
-const __vite_glob_0_53$1 = "/assets/3-ai-assistants-business-data-insights-toptechsolutions-ClpeAHp-.webp";
-const __vite_glob_0_54$1 = "/assets/1-cloud-devops-consulting-cicd-scalable-infrastructure-toptechsolutions-jUJU2Z8o.webp";
-const __vite_glob_0_55$1 = "/assets/2-cloud-infrastructure-reliable-scalable-hosting-toptechsolutions-BlblrKWJ.webp";
-const __vite_glob_0_56$1 = "/assets/3-devops-cicd-automation-deployment-pipeline-toptechsolutions-BV7o0DHf.webp";
-const __vite_glob_0_57$1 = "/assets/1-custom-software-development-tailored-business-workflows-toptechsolutions-C3JR0GWT.webp";
-const __vite_glob_0_58$1 = "/assets/2-custom-software-crm-erp-business-automation-toptechsolutions-Cs8C8gdB.webp";
-const __vite_glob_0_59$1 = "/assets/3-custom-software-development-scalable-secure-solutions-toptechsolutions-BXJVARd3.webp";
-const __vite_glob_0_60$1 = "/assets/1-digital-marketing-services-audience-reach-lead-generation-toptechsolutions-BsTGtR3k.webp";
-const __vite_glob_0_61$1 = "/assets/2-digital-marketing-campaign-strategy-customer-engagement-toptechsolutions-Blkgt78P.webp";
-const __vite_glob_0_62$1 = "/assets/3-digital-marketing-lead-generation-conversion-funnel-toptechsolutions-B9ub9yMo.webp";
-const __vite_glob_0_63$1 = "/assets/1-ecommerce-website-development-online-store-solutions-toptechsolutions-CexyknSZ.webp";
-const __vite_glob_0_64$1 = "/assets/2-responsive-ecommerce-storefront-shopping-experience-toptechsolutions-C0Xu81xa.webp";
-const __vite_glob_0_65$1 = "/assets/3-ecommerce-checkout-secure-payments-order-fulfillment-toptechsolutions-CzxrrSqT.webp";
-const __vite_glob_0_66$1 = "/assets/1-facebook-ads-management-targeted-campaigns-lead-generation-toptechsolutions-wFkqQjTQ.webp";
-const __vite_glob_0_67$1 = "/assets/2-facebook-advertising-audience-targeting-campaign-reach-toptechsolutions-DTESt8rS.webp";
-const __vite_glob_0_68$1 = "/assets/3-facebook-ads-campaign-performance-conversion-optimization-toptechsolutions-XOoF1E3a.webp";
-const __vite_glob_0_69$1 = "/assets/1-instagram-ads-management-feed-stories-reels-toptechsolutions-iToxoqqB.webp";
-const __vite_glob_0_70$1 = "/assets/2-instagram-advertising-creative-product-showcase-toptechsolutions-DBvUsWRt.webp";
-const __vite_glob_0_71$1 = "/assets/3-instagram-ads-engagement-conversion-campaigns-toptechsolutions-BSCgx6X5.webp";
-const __vite_glob_0_72$1 = "/assets/1-it-consulting-technical-support-business-strategy-toptechsolutions-q3yufMr_.webp";
-const __vite_glob_0_73$1 = "/assets/2-it-infrastructure-maintenance-security-monitoring-toptechsolutions-t9cPQl10.webp";
-const __vite_glob_0_74$1 = "/assets/3-it-help-desk-technical-support-issue-resolution-toptechsolutions-9S5xUx8F.webp";
-const __vite_glob_0_75$1 = "/assets/1-mobile-app-development-ios-android-cross-platform-toptechsolutions-DCJkS-gt.webp";
-const __vite_glob_0_76$1 = "/assets/2-cross-platform-mobile-app-development-ios-android-toptechsolutions-BGWhlO8O.webp";
-const __vite_glob_0_77$1 = "/assets/3-mobile-app-development-user-experience-performance-security-toptechsolutions-DchoNGfj.webp";
-const __vite_glob_0_78$1 = "/assets/1-mvp-development-for-startups-prototype-validation-launch-toptechsolutions-Bpt0HSmD.webp";
-const __vite_glob_0_79$1 = "/assets/2-minimum-viable-product-validation-startup-idea-testing-toptechsolutions-CW9FpdOU.webp";
-const __vite_glob_0_80$1 = "/assets/3-startup-mvp-development-first-product-launch-toptechsolutions-C2zPxMfR.webp";
-const __vite_glob_0_81$1 = "/assets/1-reels-short-video-content-production-videographer-toptechsolutions-B-KUo7T_.webp";
-const __vite_glob_0_82$1 = "/assets/2-reels-short-form-video-engaging-social-media-content-toptechsolutions-DwUJe5_s.webp";
-const __vite_glob_0_83$1 = "/assets/3-short-video-production-workflow-filming-editing-publishing-toptechsolutions-Cj3iTfDO.webp";
-const __vite_glob_0_84$1 = "/assets/1-saas-development-cloud-subscription-software-platform-toptechsolutions-tT07KydV.webp";
-const __vite_glob_0_85$1 = "/assets/2-saas-development-recurring-subscriptions-scalable-software-toptechsolutions-V1bSW7cg.webp";
-const __vite_glob_0_86$1 = "/assets/3-saas-product-development-cloud-platform-launch-toptechsolutions-hS13JiYJ.webp";
-const __vite_glob_0_87$1 = "/assets/1-seo-website-performance-search-visibility-specialist-toptechsolutions-u-vuDjRs.webp";
-const __vite_glob_0_88$1 = "/assets/2-seo-search-engine-optimization-attract-website-visitors-toptechsolutions-BSDpCquW.webp";
+const __vite_glob_0_0 = "/assets/1-how-to-use-ai-in-business-ai-adoption-toptechsolutions-DQMzPeta.webp";
+const __vite_glob_0_1 = "/assets/2-manual-work-to-ai-powered-workflow-automation-toptechsolutions-C61Hbqe3.webp";
+const __vite_glob_0_2 = "/assets/3-business-ai-use-cases-automation-customer-support-insights-toptechsolutions-ZGkZSw3I.webp";
+const __vite_glob_0_3 = "/assets/1-website-not-generating-customers-conversion-optimization-toptechsolutions-DjYEi5_v.webp";
+const __vite_glob_0_4 = "/assets/2-how-to-turn-website-visitors-into-enquiries-toptechsolutions-CDrC9Gkw.webp";
+const __vite_glob_0_5 = "/assets/3-website-traffic-to-customers-conversion-audit-toptechsolutions-8-z1USYU.webp";
+const __vite_glob_0_6 = "/assets/1-slow-outdated-website-redesign-performance-optimization-toptechsolutions-Dx4uG34v.webp";
+const __vite_glob_0_7 = "/assets/2-how-to-speed-up-an-outdated-website-toptechsolutions-BY70n4g9.webp";
+const __vite_glob_0_8 = "/assets/3-modern-responsive-website-fast-loading-mobile-friendly-toptechsolutions-DAwg1Vv5.webp";
+const __vite_glob_0_9 = "/assets/1-customized-business-software-for-business-operations-toptechsolutions-DImOfrQ6.webp";
+const __vite_glob_0_10 = "/assets/2-how-to-connect-disconnected-tools-custom-software-toptechsolutions-vseAkbIU.webp";
+const __vite_glob_0_11 = "/assets/3-custom-business-software-tailored-features-integration-scalability-toptechsolutions-bjnmzUdY.webp";
+const __vite_glob_0_12 = "/assets/1-business-not-ranking-on-google-seo-search-visibility-toptechsolutions-DjyKSSn6.webp";
+const __vite_glob_0_13 = "/assets/2-how-to-improve-google-search-visibility-toptechsolutions-XTJ-lBfV.webp";
+const __vite_glob_0_14 = "/assets/3-seo-website-audit-technical-seo-content-discoverability-toptechsolutions-DE9kPN6l.webp";
+const __vite_glob_0_15 = "/assets/1-inefficient-business-processes-workflow-automation-toptechsolutions-BR-EZhNM.webp";
+const __vite_glob_0_16 = "/assets/2-how-to-replace-manual-tasks-with-automated-workflows-toptechsolutions-CVYunWdg.webp";
+const __vite_glob_0_17 = "/assets/3-business-process-automation-save-time-reduce-errors-toptechsolutions-C2xt2EsS.webp";
+const __vite_glob_0_18 = "/assets/1-ecommerce-solutions-pakistani-online-store-owner-toptechsolutions-CuV3lKLJ.webp";
+const __vite_glob_0_19 = "/assets/2-ecommerce-store-optimization-secure-checkout-scalable-sales-toptechsolutions-C3zWN28y.webp";
+const __vite_glob_0_20 = "/assets/3-ecommerce-systems-payment-inventory-order-management-toptechsolutions-r19w3dU8.webp";
+const __vite_glob_0_21 = "/assets/1-education-technology-software-pakistani-educator-toptechsolutions-Qyp-rltN.webp";
+const __vite_glob_0_22 = "/assets/2-digital-learning-education-automation-progress-tracking-benefits-toptechsolutions-DfLlWlzQ.webp";
+const __vite_glob_0_23 = "/assets/3-school-management-system-learning-attendance-student-records-toptechsolutions-D_ApG3Pe.webp";
+const __vite_glob_0_24 = "/assets/1-financial-technology-software-pakistani-finance-professional-toptechsolutions-BvLCcaEn.webp";
+const __vite_glob_0_25 = "/assets/2-finance-workflow-automation-financial-visibility-data-protection-toptechsolutions-BJ-Fe_54.webp";
+const __vite_glob_0_26 = "/assets/3-financial-management-systems-accounting-payments-reporting-toptechsolutions-BvzFACYg.webp";
+const __vite_glob_0_27 = "/assets/1-healthcare-software-development-pakistani-doctor-toptechsolutions-D2HE8SZi.webp";
+const __vite_glob_0_28 = "/assets/2-healthcare-workflow-automation-data-security-benefits-toptechsolutions-DljioJQS.webp";
+const __vite_glob_0_29 = "/assets/3-hospital-management-system-patient-records-appointments-toptechsolutions-BMNZc4cQ.webp";
+const __vite_glob_0_30 = "/assets/1-logistics-software-pakistani-operations-manager-toptechsolutions-BwvbyHmU.webp";
+const __vite_glob_0_31 = "/assets/2-logistics-delivery-optimization-route-planning-tracking-toptechsolutions-DItGY5eJ.webp";
+const __vite_glob_0_32 = "/assets/3-logistics-management-systems-shipment-tracking-fleet-warehousing-toptechsolutions-Bjky1PJy.webp";
+const __vite_glob_0_33 = "/assets/1-manufacturing-software-pakistani-factory-engineer-toptechsolutions-BBIWG0At.webp";
+const __vite_glob_0_34 = "/assets/2-manufacturing-management-systems-inventory-production-quality-control-toptechsolutions-FQhJzeIE.webp";
+const __vite_glob_0_35 = "/assets/3-production-optimization-workflow-automation-quality-management-toptechsolutions-xJ8lsNhT.webp";
+const __vite_glob_0_36 = "/assets/1-real-estate-software-pakistani-property-consultant-toptechsolutions-D3XFKLL9.webp";
+const __vite_glob_0_37 = "/assets/2-property-management-systems-listings-leads-site-visits-toptechsolutions-B__-81nr.webp";
+const __vite_glob_0_38 = "/assets/3-real-estate-workflow-automation-property-listings-lead-tracking-toptechsolutions-26vfY1A_.webp";
+const __vite_glob_0_39 = "/assets/1-startup-technology-solutions-pakistani-founder-toptechsolutions-Dv1szxdu.webp";
+const __vite_glob_0_40 = "/assets/2-startup-product-development-roadmap-idea-validation-mvp-launch-toptechsolutions-BJn14PmQ.webp";
+const __vite_glob_0_41 = "/assets/3-startup-software-development-agile-launch-scalable-growth-toptechsolutions-BKXimQvX.webp";
+const __vite_glob_0_42 = "/assets/1-connected-automated-business-systems-crm-integration-pakistan-toptechsolutions-Clr4kfhN.webp";
+const __vite_glob_0_43 = "/assets/2-business-workflow-automation-order-inventory-invoice-toptechsolutions-h1B8rkMV.webp";
+const __vite_glob_0_44 = "/assets/3-integrated-software-automated-tasks-business-efficiency-toptechsolutions-W7KqGO34.webp";
+const __vite_glob_0_45 = "/assets/1-scalable-secure-business-software-solutions-pakistan-toptechsolutions-jqrY6dei.webp";
+const __vite_glob_0_46 = "/assets/2-business-admin-dashboard-access-roles-live-reporting-secure-backups-toptechsolutions-DRXR-9_w.webp";
+const __vite_glob_0_47 = "/assets/3-flexible-business-software-scalable-architecture-operational-visibility-toptechsolutions-bAGRQVPh.webp";
+const __vite_glob_0_48 = "/assets/1-responsive-web-development-digital-experiences-pakistan-toptechsolutions-Ca9N55mw.webp";
+const __vite_glob_0_49 = "/assets/2-mobile-friendly-responsive-website-design-fast-loading-toptechsolutions-jA35wwyU.webp";
+const __vite_glob_0_50 = "/assets/3-customer-engagement-web-design-lead-generation-toptechsolutions-BC8uTpUr.webp";
+const __vite_glob_0_51 = "/assets/1-ai-business-automation-intelligent-workflows-toptechsolutions-CIuBcG4f.webp";
+const __vite_glob_0_52 = "/assets/2-ai-workflow-automation-reduce-manual-tasks-toptechsolutions-CfDFkjQu.webp";
+const __vite_glob_0_53 = "/assets/3-ai-assistants-business-data-insights-toptechsolutions-ClpeAHp-.webp";
+const __vite_glob_0_54 = "/assets/1-cloud-devops-consulting-cicd-scalable-infrastructure-toptechsolutions-jUJU2Z8o.webp";
+const __vite_glob_0_55 = "/assets/2-cloud-infrastructure-reliable-scalable-hosting-toptechsolutions-BlblrKWJ.webp";
+const __vite_glob_0_56 = "/assets/3-devops-cicd-automation-deployment-pipeline-toptechsolutions-BV7o0DHf.webp";
+const __vite_glob_0_57 = "/assets/1-custom-software-development-tailored-business-workflows-toptechsolutions-C3JR0GWT.webp";
+const __vite_glob_0_58 = "/assets/2-custom-software-crm-erp-business-automation-toptechsolutions-Cs8C8gdB.webp";
+const __vite_glob_0_59 = "/assets/3-custom-software-development-scalable-secure-solutions-toptechsolutions-BXJVARd3.webp";
+const __vite_glob_0_60 = "/assets/1-digital-marketing-services-audience-reach-lead-generation-toptechsolutions-BsTGtR3k.webp";
+const __vite_glob_0_61 = "/assets/2-digital-marketing-campaign-strategy-customer-engagement-toptechsolutions-Blkgt78P.webp";
+const __vite_glob_0_62 = "/assets/3-digital-marketing-lead-generation-conversion-funnel-toptechsolutions-B9ub9yMo.webp";
+const __vite_glob_0_63 = "/assets/1-ecommerce-website-development-online-store-solutions-toptechsolutions-CexyknSZ.webp";
+const __vite_glob_0_64 = "/assets/2-responsive-ecommerce-storefront-shopping-experience-toptechsolutions-C0Xu81xa.webp";
+const __vite_glob_0_65 = "/assets/3-ecommerce-checkout-secure-payments-order-fulfillment-toptechsolutions-CzxrrSqT.webp";
+const __vite_glob_0_66 = "/assets/1-facebook-ads-management-targeted-campaigns-lead-generation-toptechsolutions-wFkqQjTQ.webp";
+const __vite_glob_0_67 = "/assets/2-facebook-advertising-audience-targeting-campaign-reach-toptechsolutions-DTESt8rS.webp";
+const __vite_glob_0_68 = "/assets/3-facebook-ads-campaign-performance-conversion-optimization-toptechsolutions-XOoF1E3a.webp";
+const __vite_glob_0_69 = "/assets/1-instagram-ads-management-feed-stories-reels-toptechsolutions-iToxoqqB.webp";
+const __vite_glob_0_70 = "/assets/2-instagram-advertising-creative-product-showcase-toptechsolutions-DBvUsWRt.webp";
+const __vite_glob_0_71 = "/assets/3-instagram-ads-engagement-conversion-campaigns-toptechsolutions-BSCgx6X5.webp";
+const __vite_glob_0_72 = "/assets/1-it-consulting-technical-support-business-strategy-toptechsolutions-q3yufMr_.webp";
+const __vite_glob_0_73 = "/assets/2-it-infrastructure-maintenance-security-monitoring-toptechsolutions-t9cPQl10.webp";
+const __vite_glob_0_74 = "/assets/3-it-help-desk-technical-support-issue-resolution-toptechsolutions-9S5xUx8F.webp";
+const __vite_glob_0_75 = "/assets/1-mobile-app-development-ios-android-cross-platform-toptechsolutions-DCJkS-gt.webp";
+const __vite_glob_0_76 = "/assets/2-cross-platform-mobile-app-development-ios-android-toptechsolutions-BGWhlO8O.webp";
+const __vite_glob_0_77 = "/assets/3-mobile-app-development-user-experience-performance-security-toptechsolutions-DchoNGfj.webp";
+const __vite_glob_0_78 = "/assets/1-mvp-development-for-startups-prototype-validation-launch-toptechsolutions-Bpt0HSmD.webp";
+const __vite_glob_0_79 = "/assets/2-minimum-viable-product-validation-startup-idea-testing-toptechsolutions-CW9FpdOU.webp";
+const __vite_glob_0_80 = "/assets/3-startup-mvp-development-first-product-launch-toptechsolutions-C2zPxMfR.webp";
+const __vite_glob_0_81 = "/assets/1-reels-short-video-content-production-videographer-toptechsolutions-B-KUo7T_.webp";
+const __vite_glob_0_82 = "/assets/2-reels-short-form-video-engaging-social-media-content-toptechsolutions-DwUJe5_s.webp";
+const __vite_glob_0_83 = "/assets/3-short-video-production-workflow-filming-editing-publishing-toptechsolutions-Cj3iTfDO.webp";
+const __vite_glob_0_84 = "/assets/1-saas-development-cloud-subscription-software-platform-toptechsolutions-tT07KydV.webp";
+const __vite_glob_0_85 = "/assets/2-saas-development-recurring-subscriptions-scalable-software-toptechsolutions-V1bSW7cg.webp";
+const __vite_glob_0_86 = "/assets/3-saas-product-development-cloud-platform-launch-toptechsolutions-hS13JiYJ.webp";
+const __vite_glob_0_87 = "/assets/1-seo-website-performance-search-visibility-specialist-toptechsolutions-u-vuDjRs.webp";
+const __vite_glob_0_88 = "/assets/2-seo-search-engine-optimization-attract-website-visitors-toptechsolutions-BSDpCquW.webp";
 const __vite_glob_0_89 = "/assets/3-website-speed-optimization-page-performance-toptechsolutions-NsUo1iKF.webp";
 const __vite_glob_0_90 = "/assets/1-social-media-management-content-planning-publishing-toptechsolutions-D1GJP_i1.webp";
 const __vite_glob_0_91 = "/assets/2-social-media-content-strategy-calendar-scheduling-toptechsolutions-CVCHkarm.webp";
@@ -1744,7 +1744,7 @@ const META = {
   "sections/control/2": { "alt": "Laptop infographic shows three modules for access roles, live dashboard reporting and secure backups, with red icons.", "title": "Control at Your Fingertips", "caption": "Manage user access, view business activity and safeguard data with backups.", "description": "A business administration dashboard can centralize role-based permissions, reporting and backup status. The TopTechSolutions conceptual dashboard illustrates three capabilities that can be designed into custom management software, rather than showing a live production system.", "question": "What features should a business administration dashboard include?", "keyword": "business administration dashboard", "keywords": "role-based access control; live reporting dashboard; secure data backups; business management software" },
   "sections/control/3": { "alt": "Blue and red infographic tiles illustrate flexible software, scalable architecture and operational visibility with puzzle, expansion and dashboard icons.", "title": "Built to Grow With You", "caption": "Scale business operations with adaptable software and clearer visibility.", "description": "Scalable software architecture can support growing business needs through adaptable components and capacity that can be expanded as required. This TopTechSolutions infographic links flexible software, scalable architecture and visibility into business operations.", "question": "Why is scalable software architecture important for growing businesses?", "keyword": "scalable software architecture", "keywords": "flexible business software; modular software design; operational visibility; business analytics dashboard" }
 };
-const FILES = /* @__PURE__ */ Object.assign({ "../../assets/cards/challenges/ai-opportunity/1-how-to-use-ai-in-business-ai-adoption-toptechsolutions.webp": __vite_glob_0_0$1, "../../assets/cards/challenges/ai-opportunity/2-manual-work-to-ai-powered-workflow-automation-toptechsolutions.webp": __vite_glob_0_1$1, "../../assets/cards/challenges/ai-opportunity/3-business-ai-use-cases-automation-customer-support-insights-toptechsolutions.webp": __vite_glob_0_2$1, "../../assets/cards/challenges/conversion/1-website-not-generating-customers-conversion-optimization-toptechsolutions.webp": __vite_glob_0_3$1, "../../assets/cards/challenges/conversion/2-how-to-turn-website-visitors-into-enquiries-toptechsolutions.webp": __vite_glob_0_4$1, "../../assets/cards/challenges/conversion/3-website-traffic-to-customers-conversion-audit-toptechsolutions.webp": __vite_glob_0_5$1, "../../assets/cards/challenges/speed/1-slow-outdated-website-redesign-performance-optimization-toptechsolutions.webp": __vite_glob_0_6$1, "../../assets/cards/challenges/speed/2-how-to-speed-up-an-outdated-website-toptechsolutions.webp": __vite_glob_0_7$1, "../../assets/cards/challenges/speed/3-modern-responsive-website-fast-loading-mobile-friendly-toptechsolutions.webp": __vite_glob_0_8$1, "../../assets/cards/challenges/tailored/1-customized-business-software-for-business-operations-toptechsolutions.webp": __vite_glob_0_9$1, "../../assets/cards/challenges/tailored/2-how-to-connect-disconnected-tools-custom-software-toptechsolutions.webp": __vite_glob_0_10$1, "../../assets/cards/challenges/tailored/3-custom-business-software-tailored-features-integration-scalability-toptechsolutions.webp": __vite_glob_0_11$1, "../../assets/cards/challenges/visibility/1-business-not-ranking-on-google-seo-search-visibility-toptechsolutions.webp": __vite_glob_0_12$1, "../../assets/cards/challenges/visibility/2-how-to-improve-google-search-visibility-toptechsolutions.webp": __vite_glob_0_13$1, "../../assets/cards/challenges/visibility/3-seo-website-audit-technical-seo-content-discoverability-toptechsolutions.webp": __vite_glob_0_14$1, "../../assets/cards/challenges/workflow/1-inefficient-business-processes-workflow-automation-toptechsolutions.webp": __vite_glob_0_15$1, "../../assets/cards/challenges/workflow/2-how-to-replace-manual-tasks-with-automated-workflows-toptechsolutions.webp": __vite_glob_0_16$1, "../../assets/cards/challenges/workflow/3-business-process-automation-save-time-reduce-errors-toptechsolutions.webp": __vite_glob_0_17$1, "../../assets/cards/industries/ecommerce/1-ecommerce-solutions-pakistani-online-store-owner-toptechsolutions.webp": __vite_glob_0_18$1, "../../assets/cards/industries/ecommerce/2-ecommerce-store-optimization-secure-checkout-scalable-sales-toptechsolutions.webp": __vite_glob_0_19$1, "../../assets/cards/industries/ecommerce/3-ecommerce-systems-payment-inventory-order-management-toptechsolutions.webp": __vite_glob_0_20$1, "../../assets/cards/industries/education/1-education-technology-software-pakistani-educator-toptechsolutions.webp": __vite_glob_0_21$1, "../../assets/cards/industries/education/2-digital-learning-education-automation-progress-tracking-benefits-toptechsolutions.webp": __vite_glob_0_22$1, "../../assets/cards/industries/education/3-school-management-system-learning-attendance-student-records-toptechsolutions.webp": __vite_glob_0_23$1, "../../assets/cards/industries/finance/1-financial-technology-software-pakistani-finance-professional-toptechsolutions.webp": __vite_glob_0_24$1, "../../assets/cards/industries/finance/2-finance-workflow-automation-financial-visibility-data-protection-toptechsolutions.webp": __vite_glob_0_25$1, "../../assets/cards/industries/finance/3-financial-management-systems-accounting-payments-reporting-toptechsolutions.webp": __vite_glob_0_26$1, "../../assets/cards/industries/healthcare/1-healthcare-software-development-pakistani-doctor-toptechsolutions.webp": __vite_glob_0_27$1, "../../assets/cards/industries/healthcare/2-healthcare-workflow-automation-data-security-benefits-toptechsolutions.webp": __vite_glob_0_28$1, "../../assets/cards/industries/healthcare/3-hospital-management-system-patient-records-appointments-toptechsolutions.webp": __vite_glob_0_29$1, "../../assets/cards/industries/logistics/1-logistics-software-pakistani-operations-manager-toptechsolutions.webp": __vite_glob_0_30$1, "../../assets/cards/industries/logistics/2-logistics-delivery-optimization-route-planning-tracking-toptechsolutions.webp": __vite_glob_0_31$1, "../../assets/cards/industries/logistics/3-logistics-management-systems-shipment-tracking-fleet-warehousing-toptechsolutions.webp": __vite_glob_0_32$1, "../../assets/cards/industries/manufacturing/1-manufacturing-software-pakistani-factory-engineer-toptechsolutions.webp": __vite_glob_0_33$1, "../../assets/cards/industries/manufacturing/2-manufacturing-management-systems-inventory-production-quality-control-toptechsolutions.webp": __vite_glob_0_34$1, "../../assets/cards/industries/manufacturing/3-production-optimization-workflow-automation-quality-management-toptechsolutions.webp": __vite_glob_0_35$1, "../../assets/cards/industries/real-estate/1-real-estate-software-pakistani-property-consultant-toptechsolutions.webp": __vite_glob_0_36$1, "../../assets/cards/industries/real-estate/2-property-management-systems-listings-leads-site-visits-toptechsolutions.webp": __vite_glob_0_37$1, "../../assets/cards/industries/real-estate/3-real-estate-workflow-automation-property-listings-lead-tracking-toptechsolutions.webp": __vite_glob_0_38$1, "../../assets/cards/industries/startups/1-startup-technology-solutions-pakistani-founder-toptechsolutions.webp": __vite_glob_0_39$1, "../../assets/cards/industries/startups/2-startup-product-development-roadmap-idea-validation-mvp-launch-toptechsolutions.webp": __vite_glob_0_40$1, "../../assets/cards/industries/startups/3-startup-software-development-agile-launch-scalable-growth-toptechsolutions.webp": __vite_glob_0_41$1, "../../assets/cards/sections/connected/1-connected-automated-business-systems-crm-integration-pakistan-toptechsolutions.webp": __vite_glob_0_42$1, "../../assets/cards/sections/connected/2-business-workflow-automation-order-inventory-invoice-toptechsolutions.webp": __vite_glob_0_43$1, "../../assets/cards/sections/connected/3-integrated-software-automated-tasks-business-efficiency-toptechsolutions.webp": __vite_glob_0_44$1, "../../assets/cards/sections/control/1-scalable-secure-business-software-solutions-pakistan-toptechsolutions.webp": __vite_glob_0_45$1, "../../assets/cards/sections/control/2-business-admin-dashboard-access-roles-live-reporting-secure-backups-toptechsolutions.webp": __vite_glob_0_46$1, "../../assets/cards/sections/control/3-flexible-business-software-scalable-architecture-operational-visibility-toptechsolutions.webp": __vite_glob_0_47$1, "../../assets/cards/sections/digital/1-responsive-web-development-digital-experiences-pakistan-toptechsolutions.webp": __vite_glob_0_48$1, "../../assets/cards/sections/digital/2-mobile-friendly-responsive-website-design-fast-loading-toptechsolutions.webp": __vite_glob_0_49$1, "../../assets/cards/sections/digital/3-customer-engagement-web-design-lead-generation-toptechsolutions.webp": __vite_glob_0_50$1, "../../assets/cards/services/ai-automation/1-ai-business-automation-intelligent-workflows-toptechsolutions.webp": __vite_glob_0_51$1, "../../assets/cards/services/ai-automation/2-ai-workflow-automation-reduce-manual-tasks-toptechsolutions.webp": __vite_glob_0_52$1, "../../assets/cards/services/ai-automation/3-ai-assistants-business-data-insights-toptechsolutions.webp": __vite_glob_0_53$1, "../../assets/cards/services/cloud-devops/1-cloud-devops-consulting-cicd-scalable-infrastructure-toptechsolutions.webp": __vite_glob_0_54$1, "../../assets/cards/services/cloud-devops/2-cloud-infrastructure-reliable-scalable-hosting-toptechsolutions.webp": __vite_glob_0_55$1, "../../assets/cards/services/cloud-devops/3-devops-cicd-automation-deployment-pipeline-toptechsolutions.webp": __vite_glob_0_56$1, "../../assets/cards/services/custom-software-development/1-custom-software-development-tailored-business-workflows-toptechsolutions.webp": __vite_glob_0_57$1, "../../assets/cards/services/custom-software-development/2-custom-software-crm-erp-business-automation-toptechsolutions.webp": __vite_glob_0_58$1, "../../assets/cards/services/custom-software-development/3-custom-software-development-scalable-secure-solutions-toptechsolutions.webp": __vite_glob_0_59$1, "../../assets/cards/services/digital-marketing/1-digital-marketing-services-audience-reach-lead-generation-toptechsolutions.webp": __vite_glob_0_60$1, "../../assets/cards/services/digital-marketing/2-digital-marketing-campaign-strategy-customer-engagement-toptechsolutions.webp": __vite_glob_0_61$1, "../../assets/cards/services/digital-marketing/3-digital-marketing-lead-generation-conversion-funnel-toptechsolutions.webp": __vite_glob_0_62$1, "../../assets/cards/services/e-commerce/1-ecommerce-website-development-online-store-solutions-toptechsolutions.webp": __vite_glob_0_63$1, "../../assets/cards/services/e-commerce/2-responsive-ecommerce-storefront-shopping-experience-toptechsolutions.webp": __vite_glob_0_64$1, "../../assets/cards/services/e-commerce/3-ecommerce-checkout-secure-payments-order-fulfillment-toptechsolutions.webp": __vite_glob_0_65$1, "../../assets/cards/services/facebook-ads/1-facebook-ads-management-targeted-campaigns-lead-generation-toptechsolutions.webp": __vite_glob_0_66$1, "../../assets/cards/services/facebook-ads/2-facebook-advertising-audience-targeting-campaign-reach-toptechsolutions.webp": __vite_glob_0_67$1, "../../assets/cards/services/facebook-ads/3-facebook-ads-campaign-performance-conversion-optimization-toptechsolutions.webp": __vite_glob_0_68$1, "../../assets/cards/services/instagram-ads/1-instagram-ads-management-feed-stories-reels-toptechsolutions.webp": __vite_glob_0_69$1, "../../assets/cards/services/instagram-ads/2-instagram-advertising-creative-product-showcase-toptechsolutions.webp": __vite_glob_0_70$1, "../../assets/cards/services/instagram-ads/3-instagram-ads-engagement-conversion-campaigns-toptechsolutions.webp": __vite_glob_0_71$1, "../../assets/cards/services/it-consulting-support/1-it-consulting-technical-support-business-strategy-toptechsolutions.webp": __vite_glob_0_72$1, "../../assets/cards/services/it-consulting-support/2-it-infrastructure-maintenance-security-monitoring-toptechsolutions.webp": __vite_glob_0_73$1, "../../assets/cards/services/it-consulting-support/3-it-help-desk-technical-support-issue-resolution-toptechsolutions.webp": __vite_glob_0_74$1, "../../assets/cards/services/mobile-app-development/1-mobile-app-development-ios-android-cross-platform-toptechsolutions.webp": __vite_glob_0_75$1, "../../assets/cards/services/mobile-app-development/2-cross-platform-mobile-app-development-ios-android-toptechsolutions.webp": __vite_glob_0_76$1, "../../assets/cards/services/mobile-app-development/3-mobile-app-development-user-experience-performance-security-toptechsolutions.webp": __vite_glob_0_77$1, "../../assets/cards/services/mvp-development/1-mvp-development-for-startups-prototype-validation-launch-toptechsolutions.webp": __vite_glob_0_78$1, "../../assets/cards/services/mvp-development/2-minimum-viable-product-validation-startup-idea-testing-toptechsolutions.webp": __vite_glob_0_79$1, "../../assets/cards/services/mvp-development/3-startup-mvp-development-first-product-launch-toptechsolutions.webp": __vite_glob_0_80$1, "../../assets/cards/services/reels-production/1-reels-short-video-content-production-videographer-toptechsolutions.webp": __vite_glob_0_81$1, "../../assets/cards/services/reels-production/2-reels-short-form-video-engaging-social-media-content-toptechsolutions.webp": __vite_glob_0_82$1, "../../assets/cards/services/reels-production/3-short-video-production-workflow-filming-editing-publishing-toptechsolutions.webp": __vite_glob_0_83$1, "../../assets/cards/services/saas-development/1-saas-development-cloud-subscription-software-platform-toptechsolutions.webp": __vite_glob_0_84$1, "../../assets/cards/services/saas-development/2-saas-development-recurring-subscriptions-scalable-software-toptechsolutions.webp": __vite_glob_0_85$1, "../../assets/cards/services/saas-development/3-saas-product-development-cloud-platform-launch-toptechsolutions.webp": __vite_glob_0_86$1, "../../assets/cards/services/seo-services/1-seo-website-performance-search-visibility-specialist-toptechsolutions.webp": __vite_glob_0_87$1, "../../assets/cards/services/seo-services/2-seo-search-engine-optimization-attract-website-visitors-toptechsolutions.webp": __vite_glob_0_88$1, "../../assets/cards/services/seo-services/3-website-speed-optimization-page-performance-toptechsolutions.webp": __vite_glob_0_89, "../../assets/cards/services/social-media-management/1-social-media-management-content-planning-publishing-toptechsolutions.webp": __vite_glob_0_90, "../../assets/cards/services/social-media-management/2-social-media-content-strategy-calendar-scheduling-toptechsolutions.webp": __vite_glob_0_91, "../../assets/cards/services/social-media-management/3-social-media-management-audience-engagement-growth-toptechsolutions.webp": __vite_glob_0_92, "../../assets/cards/services/web-application-development/1-web-application-development-responsive-business-apps-toptechsolutions.webp": __vite_glob_0_93, "../../assets/cards/services/web-application-development/2-fast-responsive-web-app-development-cross-device-toptechsolutions.webp": __vite_glob_0_94, "../../assets/cards/services/web-application-development/3-secure-web-application-development-cloud-database-integration-toptechsolutions.webp": __vite_glob_0_95, "../../assets/cards/software/admin-portals/1-business-administration-portal-pakistani-professional-operations-management-toptechsolutions.webp": __vite_glob_0_96, "../../assets/cards/software/admin-portals/2-custom-admin-portal-document-approval-task-report-management-toptechsolutions.webp": __vite_glob_0_97, "../../assets/cards/software/admin-portals/3-business-admin-portal-benefits-centralized-records-approvals-reporting-toptechsolutions.webp": __vite_glob_0_98, "../../assets/cards/software/ai-assistants/1-custom-ai-powered-assistant-pakistani-business-professional-toptechsolutions.webp": __vite_glob_0_99, "../../assets/cards/software/ai-assistants/2-ai-assistant-workflow-request-knowledge-retrieval-action-response-toptechsolutions.webp": __vite_glob_0_100, "../../assets/cards/software/ai-assistants/3-ai-assistant-benefits-instant-support-task-automation-knowledge-access-toptechsolutions.webp": __vite_glob_0_101, "../../assets/cards/software/booking/1-online-booking-appointment-system-pakistani-professional-toptechsolutions.webp": __vite_glob_0_102, "../../assets/cards/software/booking/2-appointment-booking-workflow-service-time-confirmation-reminders-toptechsolutions.webp": __vite_glob_0_103, "../../assets/cards/software/booking/3-booking-system-benefits-online-scheduling-fewer-no-shows-toptechsolutions.webp": __vite_glob_0_104, "../../assets/cards/software/crm/1-crm-software-development-pakistani-customer-relationship-professional-toptechsolutions.webp": __vite_glob_0_105, "../../assets/cards/software/crm/2-crm-sales-workflow-lead-capture-contact-tracking-follow-up-deal-management-toptechsolutions.webp": __vite_glob_0_106, "../../assets/cards/software/crm/3-crm-platform-benefits-centralized-records-sales-pipeline-follow-ups-toptechsolutions.webp": __vite_glob_0_107, "../../assets/cards/software/customer-management/1-customer-management-platform-pakistani-customer-care-professional-toptechsolutions.webp": __vite_glob_0_108, "../../assets/cards/software/customer-management/2-customer-management-workflow-records-support-requests-service-history-feedback-toptechsolutions.webp": __vite_glob_0_109, "../../assets/cards/software/customer-management/3-customer-service-platform-benefits-personalized-service-customer-loyalty-toptechsolutions.webp": __vite_glob_0_110, "../../assets/cards/software/erp/1-erp-software-development-pakistani-business-operations-manager-toptechsolutions.webp": __vite_glob_0_111, "../../assets/cards/software/erp/2-erp-system-integration-finance-inventory-sales-operations-toptechsolutions.webp": __vite_glob_0_112, "../../assets/cards/software/erp/3-erp-software-benefits-unified-data-workflows-reporting-toptechsolutions.webp": __vite_glob_0_113, "../../assets/cards/software/inventory/1-inventory-management-software-pakistani-warehouse-professional-stock-control-toptechsolutions.webp": __vite_glob_0_114, "../../assets/cards/software/inventory/2-inventory-management-workflow-stock-receiving-tracking-reorder-toptechsolutions.webp": __vite_glob_0_115, "../../assets/cards/software/inventory/3-inventory-software-benefits-real-time-stock-fewer-stockouts-cost-control-toptechsolutions.webp": __vite_glob_0_116, "../../assets/cards/software/lms/1-learning-management-system-lms-pakistani-educator-digital-learning-toptechsolutions.webp": __vite_glob_0_117, "../../assets/cards/software/lms/2-lms-workflow-course-creation-lesson-delivery-assessments-progress-toptechsolutions.webp": __vite_glob_0_118, "../../assets/cards/software/lms/3-lms-benefits-flexible-access-centralized-content-progress-tracking-toptechsolutions.webp": __vite_glob_0_119, "../../assets/cards/software/saas/1-custom-saas-product-development-pakistani-product-founder-toptechsolutions.webp": __vite_glob_0_120, "../../assets/cards/software/saas/2-custom-saas-platform-features-subscriptions-cloud-access-integrations-toptechsolutions.webp": __vite_glob_0_121, "../../assets/cards/software/saas/3-saas-product-benefits-scalability-recurring-revenue-software-updates-toptechsolutions.webp": __vite_glob_0_122 });
+const FILES = /* @__PURE__ */ Object.assign({ "../../assets/cards/challenges/ai-opportunity/1-how-to-use-ai-in-business-ai-adoption-toptechsolutions.webp": __vite_glob_0_0, "../../assets/cards/challenges/ai-opportunity/2-manual-work-to-ai-powered-workflow-automation-toptechsolutions.webp": __vite_glob_0_1, "../../assets/cards/challenges/ai-opportunity/3-business-ai-use-cases-automation-customer-support-insights-toptechsolutions.webp": __vite_glob_0_2, "../../assets/cards/challenges/conversion/1-website-not-generating-customers-conversion-optimization-toptechsolutions.webp": __vite_glob_0_3, "../../assets/cards/challenges/conversion/2-how-to-turn-website-visitors-into-enquiries-toptechsolutions.webp": __vite_glob_0_4, "../../assets/cards/challenges/conversion/3-website-traffic-to-customers-conversion-audit-toptechsolutions.webp": __vite_glob_0_5, "../../assets/cards/challenges/speed/1-slow-outdated-website-redesign-performance-optimization-toptechsolutions.webp": __vite_glob_0_6, "../../assets/cards/challenges/speed/2-how-to-speed-up-an-outdated-website-toptechsolutions.webp": __vite_glob_0_7, "../../assets/cards/challenges/speed/3-modern-responsive-website-fast-loading-mobile-friendly-toptechsolutions.webp": __vite_glob_0_8, "../../assets/cards/challenges/tailored/1-customized-business-software-for-business-operations-toptechsolutions.webp": __vite_glob_0_9, "../../assets/cards/challenges/tailored/2-how-to-connect-disconnected-tools-custom-software-toptechsolutions.webp": __vite_glob_0_10, "../../assets/cards/challenges/tailored/3-custom-business-software-tailored-features-integration-scalability-toptechsolutions.webp": __vite_glob_0_11, "../../assets/cards/challenges/visibility/1-business-not-ranking-on-google-seo-search-visibility-toptechsolutions.webp": __vite_glob_0_12, "../../assets/cards/challenges/visibility/2-how-to-improve-google-search-visibility-toptechsolutions.webp": __vite_glob_0_13, "../../assets/cards/challenges/visibility/3-seo-website-audit-technical-seo-content-discoverability-toptechsolutions.webp": __vite_glob_0_14, "../../assets/cards/challenges/workflow/1-inefficient-business-processes-workflow-automation-toptechsolutions.webp": __vite_glob_0_15, "../../assets/cards/challenges/workflow/2-how-to-replace-manual-tasks-with-automated-workflows-toptechsolutions.webp": __vite_glob_0_16, "../../assets/cards/challenges/workflow/3-business-process-automation-save-time-reduce-errors-toptechsolutions.webp": __vite_glob_0_17, "../../assets/cards/industries/ecommerce/1-ecommerce-solutions-pakistani-online-store-owner-toptechsolutions.webp": __vite_glob_0_18, "../../assets/cards/industries/ecommerce/2-ecommerce-store-optimization-secure-checkout-scalable-sales-toptechsolutions.webp": __vite_glob_0_19, "../../assets/cards/industries/ecommerce/3-ecommerce-systems-payment-inventory-order-management-toptechsolutions.webp": __vite_glob_0_20, "../../assets/cards/industries/education/1-education-technology-software-pakistani-educator-toptechsolutions.webp": __vite_glob_0_21, "../../assets/cards/industries/education/2-digital-learning-education-automation-progress-tracking-benefits-toptechsolutions.webp": __vite_glob_0_22, "../../assets/cards/industries/education/3-school-management-system-learning-attendance-student-records-toptechsolutions.webp": __vite_glob_0_23, "../../assets/cards/industries/finance/1-financial-technology-software-pakistani-finance-professional-toptechsolutions.webp": __vite_glob_0_24, "../../assets/cards/industries/finance/2-finance-workflow-automation-financial-visibility-data-protection-toptechsolutions.webp": __vite_glob_0_25, "../../assets/cards/industries/finance/3-financial-management-systems-accounting-payments-reporting-toptechsolutions.webp": __vite_glob_0_26, "../../assets/cards/industries/healthcare/1-healthcare-software-development-pakistani-doctor-toptechsolutions.webp": __vite_glob_0_27, "../../assets/cards/industries/healthcare/2-healthcare-workflow-automation-data-security-benefits-toptechsolutions.webp": __vite_glob_0_28, "../../assets/cards/industries/healthcare/3-hospital-management-system-patient-records-appointments-toptechsolutions.webp": __vite_glob_0_29, "../../assets/cards/industries/logistics/1-logistics-software-pakistani-operations-manager-toptechsolutions.webp": __vite_glob_0_30, "../../assets/cards/industries/logistics/2-logistics-delivery-optimization-route-planning-tracking-toptechsolutions.webp": __vite_glob_0_31, "../../assets/cards/industries/logistics/3-logistics-management-systems-shipment-tracking-fleet-warehousing-toptechsolutions.webp": __vite_glob_0_32, "../../assets/cards/industries/manufacturing/1-manufacturing-software-pakistani-factory-engineer-toptechsolutions.webp": __vite_glob_0_33, "../../assets/cards/industries/manufacturing/2-manufacturing-management-systems-inventory-production-quality-control-toptechsolutions.webp": __vite_glob_0_34, "../../assets/cards/industries/manufacturing/3-production-optimization-workflow-automation-quality-management-toptechsolutions.webp": __vite_glob_0_35, "../../assets/cards/industries/real-estate/1-real-estate-software-pakistani-property-consultant-toptechsolutions.webp": __vite_glob_0_36, "../../assets/cards/industries/real-estate/2-property-management-systems-listings-leads-site-visits-toptechsolutions.webp": __vite_glob_0_37, "../../assets/cards/industries/real-estate/3-real-estate-workflow-automation-property-listings-lead-tracking-toptechsolutions.webp": __vite_glob_0_38, "../../assets/cards/industries/startups/1-startup-technology-solutions-pakistani-founder-toptechsolutions.webp": __vite_glob_0_39, "../../assets/cards/industries/startups/2-startup-product-development-roadmap-idea-validation-mvp-launch-toptechsolutions.webp": __vite_glob_0_40, "../../assets/cards/industries/startups/3-startup-software-development-agile-launch-scalable-growth-toptechsolutions.webp": __vite_glob_0_41, "../../assets/cards/sections/connected/1-connected-automated-business-systems-crm-integration-pakistan-toptechsolutions.webp": __vite_glob_0_42, "../../assets/cards/sections/connected/2-business-workflow-automation-order-inventory-invoice-toptechsolutions.webp": __vite_glob_0_43, "../../assets/cards/sections/connected/3-integrated-software-automated-tasks-business-efficiency-toptechsolutions.webp": __vite_glob_0_44, "../../assets/cards/sections/control/1-scalable-secure-business-software-solutions-pakistan-toptechsolutions.webp": __vite_glob_0_45, "../../assets/cards/sections/control/2-business-admin-dashboard-access-roles-live-reporting-secure-backups-toptechsolutions.webp": __vite_glob_0_46, "../../assets/cards/sections/control/3-flexible-business-software-scalable-architecture-operational-visibility-toptechsolutions.webp": __vite_glob_0_47, "../../assets/cards/sections/digital/1-responsive-web-development-digital-experiences-pakistan-toptechsolutions.webp": __vite_glob_0_48, "../../assets/cards/sections/digital/2-mobile-friendly-responsive-website-design-fast-loading-toptechsolutions.webp": __vite_glob_0_49, "../../assets/cards/sections/digital/3-customer-engagement-web-design-lead-generation-toptechsolutions.webp": __vite_glob_0_50, "../../assets/cards/services/ai-automation/1-ai-business-automation-intelligent-workflows-toptechsolutions.webp": __vite_glob_0_51, "../../assets/cards/services/ai-automation/2-ai-workflow-automation-reduce-manual-tasks-toptechsolutions.webp": __vite_glob_0_52, "../../assets/cards/services/ai-automation/3-ai-assistants-business-data-insights-toptechsolutions.webp": __vite_glob_0_53, "../../assets/cards/services/cloud-devops/1-cloud-devops-consulting-cicd-scalable-infrastructure-toptechsolutions.webp": __vite_glob_0_54, "../../assets/cards/services/cloud-devops/2-cloud-infrastructure-reliable-scalable-hosting-toptechsolutions.webp": __vite_glob_0_55, "../../assets/cards/services/cloud-devops/3-devops-cicd-automation-deployment-pipeline-toptechsolutions.webp": __vite_glob_0_56, "../../assets/cards/services/custom-software-development/1-custom-software-development-tailored-business-workflows-toptechsolutions.webp": __vite_glob_0_57, "../../assets/cards/services/custom-software-development/2-custom-software-crm-erp-business-automation-toptechsolutions.webp": __vite_glob_0_58, "../../assets/cards/services/custom-software-development/3-custom-software-development-scalable-secure-solutions-toptechsolutions.webp": __vite_glob_0_59, "../../assets/cards/services/digital-marketing/1-digital-marketing-services-audience-reach-lead-generation-toptechsolutions.webp": __vite_glob_0_60, "../../assets/cards/services/digital-marketing/2-digital-marketing-campaign-strategy-customer-engagement-toptechsolutions.webp": __vite_glob_0_61, "../../assets/cards/services/digital-marketing/3-digital-marketing-lead-generation-conversion-funnel-toptechsolutions.webp": __vite_glob_0_62, "../../assets/cards/services/e-commerce/1-ecommerce-website-development-online-store-solutions-toptechsolutions.webp": __vite_glob_0_63, "../../assets/cards/services/e-commerce/2-responsive-ecommerce-storefront-shopping-experience-toptechsolutions.webp": __vite_glob_0_64, "../../assets/cards/services/e-commerce/3-ecommerce-checkout-secure-payments-order-fulfillment-toptechsolutions.webp": __vite_glob_0_65, "../../assets/cards/services/facebook-ads/1-facebook-ads-management-targeted-campaigns-lead-generation-toptechsolutions.webp": __vite_glob_0_66, "../../assets/cards/services/facebook-ads/2-facebook-advertising-audience-targeting-campaign-reach-toptechsolutions.webp": __vite_glob_0_67, "../../assets/cards/services/facebook-ads/3-facebook-ads-campaign-performance-conversion-optimization-toptechsolutions.webp": __vite_glob_0_68, "../../assets/cards/services/instagram-ads/1-instagram-ads-management-feed-stories-reels-toptechsolutions.webp": __vite_glob_0_69, "../../assets/cards/services/instagram-ads/2-instagram-advertising-creative-product-showcase-toptechsolutions.webp": __vite_glob_0_70, "../../assets/cards/services/instagram-ads/3-instagram-ads-engagement-conversion-campaigns-toptechsolutions.webp": __vite_glob_0_71, "../../assets/cards/services/it-consulting-support/1-it-consulting-technical-support-business-strategy-toptechsolutions.webp": __vite_glob_0_72, "../../assets/cards/services/it-consulting-support/2-it-infrastructure-maintenance-security-monitoring-toptechsolutions.webp": __vite_glob_0_73, "../../assets/cards/services/it-consulting-support/3-it-help-desk-technical-support-issue-resolution-toptechsolutions.webp": __vite_glob_0_74, "../../assets/cards/services/mobile-app-development/1-mobile-app-development-ios-android-cross-platform-toptechsolutions.webp": __vite_glob_0_75, "../../assets/cards/services/mobile-app-development/2-cross-platform-mobile-app-development-ios-android-toptechsolutions.webp": __vite_glob_0_76, "../../assets/cards/services/mobile-app-development/3-mobile-app-development-user-experience-performance-security-toptechsolutions.webp": __vite_glob_0_77, "../../assets/cards/services/mvp-development/1-mvp-development-for-startups-prototype-validation-launch-toptechsolutions.webp": __vite_glob_0_78, "../../assets/cards/services/mvp-development/2-minimum-viable-product-validation-startup-idea-testing-toptechsolutions.webp": __vite_glob_0_79, "../../assets/cards/services/mvp-development/3-startup-mvp-development-first-product-launch-toptechsolutions.webp": __vite_glob_0_80, "../../assets/cards/services/reels-production/1-reels-short-video-content-production-videographer-toptechsolutions.webp": __vite_glob_0_81, "../../assets/cards/services/reels-production/2-reels-short-form-video-engaging-social-media-content-toptechsolutions.webp": __vite_glob_0_82, "../../assets/cards/services/reels-production/3-short-video-production-workflow-filming-editing-publishing-toptechsolutions.webp": __vite_glob_0_83, "../../assets/cards/services/saas-development/1-saas-development-cloud-subscription-software-platform-toptechsolutions.webp": __vite_glob_0_84, "../../assets/cards/services/saas-development/2-saas-development-recurring-subscriptions-scalable-software-toptechsolutions.webp": __vite_glob_0_85, "../../assets/cards/services/saas-development/3-saas-product-development-cloud-platform-launch-toptechsolutions.webp": __vite_glob_0_86, "../../assets/cards/services/seo-services/1-seo-website-performance-search-visibility-specialist-toptechsolutions.webp": __vite_glob_0_87, "../../assets/cards/services/seo-services/2-seo-search-engine-optimization-attract-website-visitors-toptechsolutions.webp": __vite_glob_0_88, "../../assets/cards/services/seo-services/3-website-speed-optimization-page-performance-toptechsolutions.webp": __vite_glob_0_89, "../../assets/cards/services/social-media-management/1-social-media-management-content-planning-publishing-toptechsolutions.webp": __vite_glob_0_90, "../../assets/cards/services/social-media-management/2-social-media-content-strategy-calendar-scheduling-toptechsolutions.webp": __vite_glob_0_91, "../../assets/cards/services/social-media-management/3-social-media-management-audience-engagement-growth-toptechsolutions.webp": __vite_glob_0_92, "../../assets/cards/services/web-application-development/1-web-application-development-responsive-business-apps-toptechsolutions.webp": __vite_glob_0_93, "../../assets/cards/services/web-application-development/2-fast-responsive-web-app-development-cross-device-toptechsolutions.webp": __vite_glob_0_94, "../../assets/cards/services/web-application-development/3-secure-web-application-development-cloud-database-integration-toptechsolutions.webp": __vite_glob_0_95, "../../assets/cards/software/admin-portals/1-business-administration-portal-pakistani-professional-operations-management-toptechsolutions.webp": __vite_glob_0_96, "../../assets/cards/software/admin-portals/2-custom-admin-portal-document-approval-task-report-management-toptechsolutions.webp": __vite_glob_0_97, "../../assets/cards/software/admin-portals/3-business-admin-portal-benefits-centralized-records-approvals-reporting-toptechsolutions.webp": __vite_glob_0_98, "../../assets/cards/software/ai-assistants/1-custom-ai-powered-assistant-pakistani-business-professional-toptechsolutions.webp": __vite_glob_0_99, "../../assets/cards/software/ai-assistants/2-ai-assistant-workflow-request-knowledge-retrieval-action-response-toptechsolutions.webp": __vite_glob_0_100, "../../assets/cards/software/ai-assistants/3-ai-assistant-benefits-instant-support-task-automation-knowledge-access-toptechsolutions.webp": __vite_glob_0_101, "../../assets/cards/software/booking/1-online-booking-appointment-system-pakistani-professional-toptechsolutions.webp": __vite_glob_0_102, "../../assets/cards/software/booking/2-appointment-booking-workflow-service-time-confirmation-reminders-toptechsolutions.webp": __vite_glob_0_103, "../../assets/cards/software/booking/3-booking-system-benefits-online-scheduling-fewer-no-shows-toptechsolutions.webp": __vite_glob_0_104, "../../assets/cards/software/crm/1-crm-software-development-pakistani-customer-relationship-professional-toptechsolutions.webp": __vite_glob_0_105, "../../assets/cards/software/crm/2-crm-sales-workflow-lead-capture-contact-tracking-follow-up-deal-management-toptechsolutions.webp": __vite_glob_0_106, "../../assets/cards/software/crm/3-crm-platform-benefits-centralized-records-sales-pipeline-follow-ups-toptechsolutions.webp": __vite_glob_0_107, "../../assets/cards/software/customer-management/1-customer-management-platform-pakistani-customer-care-professional-toptechsolutions.webp": __vite_glob_0_108, "../../assets/cards/software/customer-management/2-customer-management-workflow-records-support-requests-service-history-feedback-toptechsolutions.webp": __vite_glob_0_109, "../../assets/cards/software/customer-management/3-customer-service-platform-benefits-personalized-service-customer-loyalty-toptechsolutions.webp": __vite_glob_0_110, "../../assets/cards/software/erp/1-erp-software-development-pakistani-business-operations-manager-toptechsolutions.webp": __vite_glob_0_111, "../../assets/cards/software/erp/2-erp-system-integration-finance-inventory-sales-operations-toptechsolutions.webp": __vite_glob_0_112, "../../assets/cards/software/erp/3-erp-software-benefits-unified-data-workflows-reporting-toptechsolutions.webp": __vite_glob_0_113, "../../assets/cards/software/inventory/1-inventory-management-software-pakistani-warehouse-professional-stock-control-toptechsolutions.webp": __vite_glob_0_114, "../../assets/cards/software/inventory/2-inventory-management-workflow-stock-receiving-tracking-reorder-toptechsolutions.webp": __vite_glob_0_115, "../../assets/cards/software/inventory/3-inventory-software-benefits-real-time-stock-fewer-stockouts-cost-control-toptechsolutions.webp": __vite_glob_0_116, "../../assets/cards/software/lms/1-learning-management-system-lms-pakistani-educator-digital-learning-toptechsolutions.webp": __vite_glob_0_117, "../../assets/cards/software/lms/2-lms-workflow-course-creation-lesson-delivery-assessments-progress-toptechsolutions.webp": __vite_glob_0_118, "../../assets/cards/software/lms/3-lms-benefits-flexible-access-centralized-content-progress-tracking-toptechsolutions.webp": __vite_glob_0_119, "../../assets/cards/software/saas/1-custom-saas-product-development-pakistani-product-founder-toptechsolutions.webp": __vite_glob_0_120, "../../assets/cards/software/saas/2-custom-saas-platform-features-subscriptions-cloud-access-integrations-toptechsolutions.webp": __vite_glob_0_121, "../../assets/cards/software/saas/3-saas-product-benefits-scalability-recurring-revenue-software-updates-toptechsolutions.webp": __vite_glob_0_122 });
 const SMALL = /* @__PURE__ */ Object.assign({ "../../assets/cards-sm/challenges/ai-opportunity/1-how-to-use-ai-in-business-ai-adoption-toptechsolutions.webp": __vite_glob_1_0, "../../assets/cards-sm/challenges/ai-opportunity/2-manual-work-to-ai-powered-workflow-automation-toptechsolutions.webp": __vite_glob_1_1, "../../assets/cards-sm/challenges/ai-opportunity/3-business-ai-use-cases-automation-customer-support-insights-toptechsolutions.webp": __vite_glob_1_2, "../../assets/cards-sm/challenges/conversion/1-website-not-generating-customers-conversion-optimization-toptechsolutions.webp": __vite_glob_1_3, "../../assets/cards-sm/challenges/conversion/2-how-to-turn-website-visitors-into-enquiries-toptechsolutions.webp": __vite_glob_1_4, "../../assets/cards-sm/challenges/conversion/3-website-traffic-to-customers-conversion-audit-toptechsolutions.webp": __vite_glob_1_5, "../../assets/cards-sm/challenges/speed/1-slow-outdated-website-redesign-performance-optimization-toptechsolutions.webp": __vite_glob_1_6, "../../assets/cards-sm/challenges/speed/2-how-to-speed-up-an-outdated-website-toptechsolutions.webp": __vite_glob_1_7, "../../assets/cards-sm/challenges/speed/3-modern-responsive-website-fast-loading-mobile-friendly-toptechsolutions.webp": __vite_glob_1_8, "../../assets/cards-sm/challenges/tailored/1-customized-business-software-for-business-operations-toptechsolutions.webp": __vite_glob_1_9, "../../assets/cards-sm/challenges/tailored/2-how-to-connect-disconnected-tools-custom-software-toptechsolutions.webp": __vite_glob_1_10, "../../assets/cards-sm/challenges/tailored/3-custom-business-software-tailored-features-integration-scalability-toptechsolutions.webp": __vite_glob_1_11, "../../assets/cards-sm/challenges/visibility/1-business-not-ranking-on-google-seo-search-visibility-toptechsolutions.webp": __vite_glob_1_12, "../../assets/cards-sm/challenges/visibility/2-how-to-improve-google-search-visibility-toptechsolutions.webp": __vite_glob_1_13, "../../assets/cards-sm/challenges/visibility/3-seo-website-audit-technical-seo-content-discoverability-toptechsolutions.webp": __vite_glob_1_14, "../../assets/cards-sm/challenges/workflow/1-inefficient-business-processes-workflow-automation-toptechsolutions.webp": __vite_glob_1_15, "../../assets/cards-sm/challenges/workflow/2-how-to-replace-manual-tasks-with-automated-workflows-toptechsolutions.webp": __vite_glob_1_16, "../../assets/cards-sm/challenges/workflow/3-business-process-automation-save-time-reduce-errors-toptechsolutions.webp": __vite_glob_1_17, "../../assets/cards-sm/industries/ecommerce/1-ecommerce-solutions-pakistani-online-store-owner-toptechsolutions.webp": __vite_glob_1_18, "../../assets/cards-sm/industries/ecommerce/2-ecommerce-store-optimization-secure-checkout-scalable-sales-toptechsolutions.webp": __vite_glob_1_19, "../../assets/cards-sm/industries/ecommerce/3-ecommerce-systems-payment-inventory-order-management-toptechsolutions.webp": __vite_glob_1_20, "../../assets/cards-sm/industries/education/1-education-technology-software-pakistani-educator-toptechsolutions.webp": __vite_glob_1_21, "../../assets/cards-sm/industries/education/2-digital-learning-education-automation-progress-tracking-benefits-toptechsolutions.webp": __vite_glob_1_22, "../../assets/cards-sm/industries/education/3-school-management-system-learning-attendance-student-records-toptechsolutions.webp": __vite_glob_1_23, "../../assets/cards-sm/industries/finance/1-financial-technology-software-pakistani-finance-professional-toptechsolutions.webp": __vite_glob_1_24, "../../assets/cards-sm/industries/finance/2-finance-workflow-automation-financial-visibility-data-protection-toptechsolutions.webp": __vite_glob_1_25, "../../assets/cards-sm/industries/finance/3-financial-management-systems-accounting-payments-reporting-toptechsolutions.webp": __vite_glob_1_26, "../../assets/cards-sm/industries/healthcare/1-healthcare-software-development-pakistani-doctor-toptechsolutions.webp": __vite_glob_1_27, "../../assets/cards-sm/industries/healthcare/2-healthcare-workflow-automation-data-security-benefits-toptechsolutions.webp": __vite_glob_1_28, "../../assets/cards-sm/industries/healthcare/3-hospital-management-system-patient-records-appointments-toptechsolutions.webp": __vite_glob_1_29, "../../assets/cards-sm/industries/logistics/1-logistics-software-pakistani-operations-manager-toptechsolutions.webp": __vite_glob_1_30, "../../assets/cards-sm/industries/logistics/2-logistics-delivery-optimization-route-planning-tracking-toptechsolutions.webp": __vite_glob_1_31, "../../assets/cards-sm/industries/logistics/3-logistics-management-systems-shipment-tracking-fleet-warehousing-toptechsolutions.webp": __vite_glob_1_32, "../../assets/cards-sm/industries/manufacturing/1-manufacturing-software-pakistani-factory-engineer-toptechsolutions.webp": __vite_glob_1_33, "../../assets/cards-sm/industries/manufacturing/2-manufacturing-management-systems-inventory-production-quality-control-toptechsolutions.webp": __vite_glob_1_34, "../../assets/cards-sm/industries/manufacturing/3-production-optimization-workflow-automation-quality-management-toptechsolutions.webp": __vite_glob_1_35, "../../assets/cards-sm/industries/real-estate/1-real-estate-software-pakistani-property-consultant-toptechsolutions.webp": __vite_glob_1_36, "../../assets/cards-sm/industries/real-estate/2-property-management-systems-listings-leads-site-visits-toptechsolutions.webp": __vite_glob_1_37, "../../assets/cards-sm/industries/real-estate/3-real-estate-workflow-automation-property-listings-lead-tracking-toptechsolutions.webp": __vite_glob_1_38, "../../assets/cards-sm/industries/startups/1-startup-technology-solutions-pakistani-founder-toptechsolutions.webp": __vite_glob_1_39, "../../assets/cards-sm/industries/startups/2-startup-product-development-roadmap-idea-validation-mvp-launch-toptechsolutions.webp": __vite_glob_1_40, "../../assets/cards-sm/industries/startups/3-startup-software-development-agile-launch-scalable-growth-toptechsolutions.webp": __vite_glob_1_41, "../../assets/cards-sm/sections/connected/1-connected-automated-business-systems-crm-integration-pakistan-toptechsolutions.webp": __vite_glob_1_42, "../../assets/cards-sm/sections/connected/2-business-workflow-automation-order-inventory-invoice-toptechsolutions.webp": __vite_glob_1_43, "../../assets/cards-sm/sections/connected/3-integrated-software-automated-tasks-business-efficiency-toptechsolutions.webp": __vite_glob_1_44, "../../assets/cards-sm/sections/control/1-scalable-secure-business-software-solutions-pakistan-toptechsolutions.webp": __vite_glob_1_45, "../../assets/cards-sm/sections/control/2-business-admin-dashboard-access-roles-live-reporting-secure-backups-toptechsolutions.webp": __vite_glob_1_46, "../../assets/cards-sm/sections/control/3-flexible-business-software-scalable-architecture-operational-visibility-toptechsolutions.webp": __vite_glob_1_47, "../../assets/cards-sm/sections/digital/1-responsive-web-development-digital-experiences-pakistan-toptechsolutions.webp": __vite_glob_1_48, "../../assets/cards-sm/sections/digital/2-mobile-friendly-responsive-website-design-fast-loading-toptechsolutions.webp": __vite_glob_1_49, "../../assets/cards-sm/sections/digital/3-customer-engagement-web-design-lead-generation-toptechsolutions.webp": __vite_glob_1_50, "../../assets/cards-sm/services/ai-automation/1-ai-business-automation-intelligent-workflows-toptechsolutions.webp": __vite_glob_1_51, "../../assets/cards-sm/services/ai-automation/2-ai-workflow-automation-reduce-manual-tasks-toptechsolutions.webp": __vite_glob_1_52, "../../assets/cards-sm/services/ai-automation/3-ai-assistants-business-data-insights-toptechsolutions.webp": __vite_glob_1_53, "../../assets/cards-sm/services/cloud-devops/1-cloud-devops-consulting-cicd-scalable-infrastructure-toptechsolutions.webp": __vite_glob_1_54, "../../assets/cards-sm/services/cloud-devops/2-cloud-infrastructure-reliable-scalable-hosting-toptechsolutions.webp": __vite_glob_1_55, "../../assets/cards-sm/services/cloud-devops/3-devops-cicd-automation-deployment-pipeline-toptechsolutions.webp": __vite_glob_1_56, "../../assets/cards-sm/services/custom-software-development/1-custom-software-development-tailored-business-workflows-toptechsolutions.webp": __vite_glob_1_57, "../../assets/cards-sm/services/custom-software-development/2-custom-software-crm-erp-business-automation-toptechsolutions.webp": __vite_glob_1_58, "../../assets/cards-sm/services/custom-software-development/3-custom-software-development-scalable-secure-solutions-toptechsolutions.webp": __vite_glob_1_59, "../../assets/cards-sm/services/digital-marketing/1-digital-marketing-services-audience-reach-lead-generation-toptechsolutions.webp": __vite_glob_1_60, "../../assets/cards-sm/services/digital-marketing/2-digital-marketing-campaign-strategy-customer-engagement-toptechsolutions.webp": __vite_glob_1_61, "../../assets/cards-sm/services/digital-marketing/3-digital-marketing-lead-generation-conversion-funnel-toptechsolutions.webp": __vite_glob_1_62, "../../assets/cards-sm/services/e-commerce/1-ecommerce-website-development-online-store-solutions-toptechsolutions.webp": __vite_glob_1_63, "../../assets/cards-sm/services/e-commerce/2-responsive-ecommerce-storefront-shopping-experience-toptechsolutions.webp": __vite_glob_1_64, "../../assets/cards-sm/services/e-commerce/3-ecommerce-checkout-secure-payments-order-fulfillment-toptechsolutions.webp": __vite_glob_1_65, "../../assets/cards-sm/services/facebook-ads/1-facebook-ads-management-targeted-campaigns-lead-generation-toptechsolutions.webp": __vite_glob_1_66, "../../assets/cards-sm/services/facebook-ads/2-facebook-advertising-audience-targeting-campaign-reach-toptechsolutions.webp": __vite_glob_1_67, "../../assets/cards-sm/services/facebook-ads/3-facebook-ads-campaign-performance-conversion-optimization-toptechsolutions.webp": __vite_glob_1_68, "../../assets/cards-sm/services/instagram-ads/1-instagram-ads-management-feed-stories-reels-toptechsolutions.webp": __vite_glob_1_69, "../../assets/cards-sm/services/instagram-ads/2-instagram-advertising-creative-product-showcase-toptechsolutions.webp": __vite_glob_1_70, "../../assets/cards-sm/services/instagram-ads/3-instagram-ads-engagement-conversion-campaigns-toptechsolutions.webp": __vite_glob_1_71, "../../assets/cards-sm/services/it-consulting-support/1-it-consulting-technical-support-business-strategy-toptechsolutions.webp": __vite_glob_1_72, "../../assets/cards-sm/services/it-consulting-support/2-it-infrastructure-maintenance-security-monitoring-toptechsolutions.webp": __vite_glob_1_73, "../../assets/cards-sm/services/it-consulting-support/3-it-help-desk-technical-support-issue-resolution-toptechsolutions.webp": __vite_glob_1_74, "../../assets/cards-sm/services/mobile-app-development/1-mobile-app-development-ios-android-cross-platform-toptechsolutions.webp": __vite_glob_1_75, "../../assets/cards-sm/services/mobile-app-development/2-cross-platform-mobile-app-development-ios-android-toptechsolutions.webp": __vite_glob_1_76, "../../assets/cards-sm/services/mobile-app-development/3-mobile-app-development-user-experience-performance-security-toptechsolutions.webp": __vite_glob_1_77, "../../assets/cards-sm/services/mvp-development/1-mvp-development-for-startups-prototype-validation-launch-toptechsolutions.webp": __vite_glob_1_78, "../../assets/cards-sm/services/mvp-development/2-minimum-viable-product-validation-startup-idea-testing-toptechsolutions.webp": __vite_glob_1_79, "../../assets/cards-sm/services/mvp-development/3-startup-mvp-development-first-product-launch-toptechsolutions.webp": __vite_glob_1_80, "../../assets/cards-sm/services/reels-production/1-reels-short-video-content-production-videographer-toptechsolutions.webp": __vite_glob_1_81, "../../assets/cards-sm/services/reels-production/2-reels-short-form-video-engaging-social-media-content-toptechsolutions.webp": __vite_glob_1_82, "../../assets/cards-sm/services/reels-production/3-short-video-production-workflow-filming-editing-publishing-toptechsolutions.webp": __vite_glob_1_83, "../../assets/cards-sm/services/saas-development/1-saas-development-cloud-subscription-software-platform-toptechsolutions.webp": __vite_glob_1_84, "../../assets/cards-sm/services/saas-development/2-saas-development-recurring-subscriptions-scalable-software-toptechsolutions.webp": __vite_glob_1_85, "../../assets/cards-sm/services/saas-development/3-saas-product-development-cloud-platform-launch-toptechsolutions.webp": __vite_glob_1_86, "../../assets/cards-sm/services/seo-services/1-seo-website-performance-search-visibility-specialist-toptechsolutions.webp": __vite_glob_1_87, "../../assets/cards-sm/services/seo-services/2-seo-search-engine-optimization-attract-website-visitors-toptechsolutions.webp": __vite_glob_1_88, "../../assets/cards-sm/services/seo-services/3-website-speed-optimization-page-performance-toptechsolutions.webp": __vite_glob_1_89, "../../assets/cards-sm/services/social-media-management/1-social-media-management-content-planning-publishing-toptechsolutions.webp": __vite_glob_1_90, "../../assets/cards-sm/services/social-media-management/2-social-media-content-strategy-calendar-scheduling-toptechsolutions.webp": __vite_glob_1_91, "../../assets/cards-sm/services/social-media-management/3-social-media-management-audience-engagement-growth-toptechsolutions.webp": __vite_glob_1_92, "../../assets/cards-sm/services/web-application-development/1-web-application-development-responsive-business-apps-toptechsolutions.webp": __vite_glob_1_93, "../../assets/cards-sm/services/web-application-development/2-fast-responsive-web-app-development-cross-device-toptechsolutions.webp": __vite_glob_1_94, "../../assets/cards-sm/services/web-application-development/3-secure-web-application-development-cloud-database-integration-toptechsolutions.webp": __vite_glob_1_95, "../../assets/cards-sm/software/admin-portals/1-business-administration-portal-pakistani-professional-operations-management-toptechsolutions.webp": __vite_glob_1_96, "../../assets/cards-sm/software/admin-portals/2-custom-admin-portal-document-approval-task-report-management-toptechsolutions.webp": __vite_glob_1_97, "../../assets/cards-sm/software/admin-portals/3-business-admin-portal-benefits-centralized-records-approvals-reporting-toptechsolutions.webp": __vite_glob_1_98, "../../assets/cards-sm/software/ai-assistants/1-custom-ai-powered-assistant-pakistani-business-professional-toptechsolutions.webp": __vite_glob_1_99, "../../assets/cards-sm/software/ai-assistants/2-ai-assistant-workflow-request-knowledge-retrieval-action-response-toptechsolutions.webp": __vite_glob_1_100, "../../assets/cards-sm/software/ai-assistants/3-ai-assistant-benefits-instant-support-task-automation-knowledge-access-toptechsolutions.webp": __vite_glob_1_101, "../../assets/cards-sm/software/booking/1-online-booking-appointment-system-pakistani-professional-toptechsolutions.webp": __vite_glob_1_102, "../../assets/cards-sm/software/booking/2-appointment-booking-workflow-service-time-confirmation-reminders-toptechsolutions.webp": __vite_glob_1_103, "../../assets/cards-sm/software/booking/3-booking-system-benefits-online-scheduling-fewer-no-shows-toptechsolutions.webp": __vite_glob_1_104, "../../assets/cards-sm/software/crm/1-crm-software-development-pakistani-customer-relationship-professional-toptechsolutions.webp": __vite_glob_1_105, "../../assets/cards-sm/software/crm/2-crm-sales-workflow-lead-capture-contact-tracking-follow-up-deal-management-toptechsolutions.webp": __vite_glob_1_106, "../../assets/cards-sm/software/crm/3-crm-platform-benefits-centralized-records-sales-pipeline-follow-ups-toptechsolutions.webp": __vite_glob_1_107, "../../assets/cards-sm/software/customer-management/1-customer-management-platform-pakistani-customer-care-professional-toptechsolutions.webp": __vite_glob_1_108, "../../assets/cards-sm/software/customer-management/2-customer-management-workflow-records-support-requests-service-history-feedback-toptechsolutions.webp": __vite_glob_1_109, "../../assets/cards-sm/software/customer-management/3-customer-service-platform-benefits-personalized-service-customer-loyalty-toptechsolutions.webp": __vite_glob_1_110, "../../assets/cards-sm/software/erp/1-erp-software-development-pakistani-business-operations-manager-toptechsolutions.webp": __vite_glob_1_111, "../../assets/cards-sm/software/erp/2-erp-system-integration-finance-inventory-sales-operations-toptechsolutions.webp": __vite_glob_1_112, "../../assets/cards-sm/software/erp/3-erp-software-benefits-unified-data-workflows-reporting-toptechsolutions.webp": __vite_glob_1_113, "../../assets/cards-sm/software/inventory/1-inventory-management-software-pakistani-warehouse-professional-stock-control-toptechsolutions.webp": __vite_glob_1_114, "../../assets/cards-sm/software/inventory/2-inventory-management-workflow-stock-receiving-tracking-reorder-toptechsolutions.webp": __vite_glob_1_115, "../../assets/cards-sm/software/inventory/3-inventory-software-benefits-real-time-stock-fewer-stockouts-cost-control-toptechsolutions.webp": __vite_glob_1_116, "../../assets/cards-sm/software/lms/1-learning-management-system-lms-pakistani-educator-digital-learning-toptechsolutions.webp": __vite_glob_1_117, "../../assets/cards-sm/software/lms/2-lms-workflow-course-creation-lesson-delivery-assessments-progress-toptechsolutions.webp": __vite_glob_1_118, "../../assets/cards-sm/software/lms/3-lms-benefits-flexible-access-centralized-content-progress-tracking-toptechsolutions.webp": __vite_glob_1_119, "../../assets/cards-sm/software/saas/1-custom-saas-product-development-pakistani-product-founder-toptechsolutions.webp": __vite_glob_1_120, "../../assets/cards-sm/software/saas/2-custom-saas-platform-features-subscriptions-cloud-access-integrations-toptechsolutions.webp": __vite_glob_1_121, "../../assets/cards-sm/software/saas/3-saas-product-benefits-scalability-recurring-revenue-software-updates-toptechsolutions.webp": __vite_glob_1_122 });
 const SETS = {};
 for (const [path, src] of Object.entries(FILES)) {
@@ -2719,7 +2719,7 @@ function LaptopFrame({ media, alt, title, sizes = "(min-width: 64rem) 26rem, (mi
 }
 const EASE$2 = [0.22, 1, 0.36, 1];
 const pad = (n) => String(n).padStart(2, "0");
-const hostOf$1 = (url) => {
+const hostOf$2 = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
   } catch {
@@ -2802,7 +2802,7 @@ function Tags({ tags = [], max = 5 }) {
 function LiveLink({ project }) {
   if (!project.liveUrl) return null;
   return /* @__PURE__ */ jsxs("a", { href: project.liveUrl, target: "_blank", rel: "noopener noreferrer", className: "pw-livelink", "aria-label": `Visit the live ${project.name} website (opens in a new tab)`, children: [
-    hostOf$1(project.liveUrl),
+    hostOf$2(project.liveUrl),
     /* @__PURE__ */ jsx(ArrowUpRight, { size: 15, "aria-hidden": "true" })
   ] });
 }
@@ -5618,7 +5618,7 @@ function MobileHome({ sections = [] }) {
     /* @__PURE__ */ jsx(ContactBlock, {})
   ] });
 }
-const SLIDE_MS = 3800;
+const SLIDE_MS$1 = 3800;
 function ProjectSlides({ project, playing, offset }) {
   const slides = project.slides?.length ? project.slides : project.cover ? [{ media: project.cover, alt: project.coverAlt }] : [];
   const [idx, setIdx] = useState(0);
@@ -5630,7 +5630,7 @@ function ProjectSlides({ project, playing, offset }) {
     if (!run) return void 0;
     const first = setTimeout(() => {
       setIdx((i) => (i + 1) % count);
-    }, SLIDE_MS + offset);
+    }, SLIDE_MS$1 + offset);
     return () => clearTimeout(first);
   }, [run, idx, count, offset]);
   useEffect(() => {
@@ -5643,14 +5643,14 @@ function ProjectSlides({ project, playing, offset }) {
         /* @__PURE__ */ jsx("i", {}),
         /* @__PURE__ */ jsx("i", {}),
         /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("span", { children: hostOf(project.liveUrl) || project.name })
+        /* @__PURE__ */ jsx("span", { children: hostOf$1(project.liveUrl) || project.name })
       ] }),
       /* @__PURE__ */ jsx("span", { className: "rp2-shot", children: slides.map((s, i) => i <= seen + 1 || i === idx ? /* @__PURE__ */ jsx(Picture, { media: s.media, alt: i === idx ? alt(s, i) : "", className: `rp2-slide${i === idx ? " is-on" : ""}`, sizes: "(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" }, i) : null) })
     ] }),
-    count > 1 ? /* @__PURE__ */ jsx("div", { className: "rp2-dots", role: "group", "aria-label": `${project.name} screenshots`, children: slides.map((s, i) => /* @__PURE__ */ jsx("button", { type: "button", className: i === idx ? "is-on" : void 0, "aria-label": `Show screenshot ${i + 1} of ${count}`, "aria-pressed": i === idx, onClick: () => setIdx(i), style: i === idx && run ? { "--ms": `${SLIDE_MS + offset}ms` } : void 0 }, i)) }) : null
+    count > 1 ? /* @__PURE__ */ jsx("div", { className: "rp2-dots", role: "group", "aria-label": `${project.name} screenshots`, children: slides.map((s, i) => /* @__PURE__ */ jsx("button", { type: "button", className: i === idx ? "is-on" : void 0, "aria-label": `Show screenshot ${i + 1} of ${count}`, "aria-pressed": i === idx, onClick: () => setIdx(i), style: i === idx && run ? { "--ms": `${SLIDE_MS$1 + offset}ms` } : void 0 }, i)) }) : null
   ] });
 }
-const hostOf = (url) => {
+const hostOf$1 = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
   } catch {
@@ -5695,97 +5695,23 @@ function RecentProjects({ id, data = {}, projects = [] }) {
     }) })
   ] }) });
 }
-const __vite_glob_0_0 = "/assets/logo-CVbASbkQ.webp";
-const __vite_glob_0_1 = "/assets/A01-m-gNsPcOHp.webp";
-const __vite_glob_0_2 = "/assets/A01-CdBoxeQ6.webp";
-const __vite_glob_0_3 = "/assets/A02-m-DDwfSmvL.webp";
-const __vite_glob_0_4 = "/assets/A02-WSC2MNbN.webp";
-const __vite_glob_0_5 = "/assets/A03-m-1D_CrF28.webp";
-const __vite_glob_0_6 = "/assets/A03-axGl283C.webp";
-const __vite_glob_0_7 = "/assets/C01-m-NciGcXJL.webp";
-const __vite_glob_0_8 = "/assets/C01-DXK8Fpmy.webp";
-const __vite_glob_0_9 = "/assets/C02-m-DK9x3Sch.webp";
-const __vite_glob_0_10 = "/assets/C02-COwTyk2n.webp";
-const __vite_glob_0_11 = "/assets/C03-m-CYXUmL4U.webp";
-const __vite_glob_0_12 = "/assets/C03-C5eA1F7V.webp";
-const __vite_glob_0_13 = "/assets/C04-m-Cn7vHSHt.webp";
-const __vite_glob_0_14 = "/assets/C04-B1BBEF7q.webp";
-const __vite_glob_0_15 = "/assets/C05-m-CwLugc1t.webp";
-const __vite_glob_0_16 = "/assets/C05-C4gButw7.webp";
-const __vite_glob_0_17 = "/assets/C06-m-PIv94ekX.webp";
-const __vite_glob_0_18 = "/assets/C06-m9jG-gRq.webp";
-const __vite_glob_0_19 = "/assets/H01-m-5e96Dx_7.webp";
-const __vite_glob_0_20 = "/assets/H01-DmGQbzWl.webp";
-const __vite_glob_0_21 = "/assets/H02-m-KC8diJAj.webp";
-const __vite_glob_0_22 = "/assets/H02-IJlDlaSm.webp";
-const __vite_glob_0_23 = "/assets/H03-m-BsTxh2U_.webp";
-const __vite_glob_0_24 = "/assets/H03-BTPrMrX2.webp";
-const __vite_glob_0_25 = "/assets/H04-m-BGr4_mYM.webp";
-const __vite_glob_0_26 = "/assets/H04-KO-gjNk3.webp";
-const __vite_glob_0_27 = "/assets/H05-m-BX4uCTw6.webp";
-const __vite_glob_0_28 = "/assets/H05-BVCg_-O2.webp";
-const __vite_glob_0_29 = "/assets/I01-m-tWnecjP7.webp";
-const __vite_glob_0_30 = "/assets/I01-CJHRx4Wt.webp";
-const __vite_glob_0_31 = "/assets/I02-m-Dqej0-PM.webp";
-const __vite_glob_0_32 = "/assets/I02-DJc15rOp.webp";
-const __vite_glob_0_33 = "/assets/I03-m-DfsWWFVY.webp";
-const __vite_glob_0_34 = "/assets/I03-DGLrBPoo.webp";
-const __vite_glob_0_35 = "/assets/I04-m-Dg7Qh2L7.webp";
-const __vite_glob_0_36 = "/assets/I04-BTmcrPZn.webp";
-const __vite_glob_0_37 = "/assets/I05-m-7qQhPt5V.webp";
-const __vite_glob_0_38 = "/assets/I05-BPVSDwur.webp";
-const __vite_glob_0_39 = "/assets/I06-m-CnH_HvQ1.webp";
-const __vite_glob_0_40 = "/assets/I06-PQ-QrZUW.webp";
-const __vite_glob_0_41 = "/assets/I07-m-BRuk6qsW.webp";
-const __vite_glob_0_42 = "/assets/I07-sTVSETMw.webp";
-const __vite_glob_0_43 = "/assets/P01-m-uqzxwtnp.webp";
-const __vite_glob_0_44 = "/assets/P01-DiQQZiyG.webp";
-const __vite_glob_0_45 = "/assets/P02-m-DX10ThU9.webp";
-const __vite_glob_0_46 = "/assets/P02-tbIfLaHt.webp";
-const __vite_glob_0_47 = "/assets/P03-m-BSZsKX4d.webp";
-const __vite_glob_0_48 = "/assets/P03-CusAnvrN.webp";
-const __vite_glob_0_49 = "/assets/S01-m-BfvomSVN.webp";
-const __vite_glob_0_50 = "/assets/S01-YpFPs3x2.webp";
-const __vite_glob_0_51 = "/assets/S02-m-CZqG0XV7.webp";
-const __vite_glob_0_52 = "/assets/S02-DciFwdK8.webp";
-const __vite_glob_0_53 = "/assets/S03-m-BSDLRQBZ.webp";
-const __vite_glob_0_54 = "/assets/S03-DTz6qnxJ.webp";
-const __vite_glob_0_55 = "/assets/S04-m-SZ-JyiDK.webp";
-const __vite_glob_0_56 = "/assets/S04-CQjMA0uS.webp";
-const __vite_glob_0_57 = "/assets/S05-m-N4qHXrAm.webp";
-const __vite_glob_0_58 = "/assets/S05-CbdxKA-A.webp";
-const __vite_glob_0_59 = "/assets/S06-m-DmZD4tRB.webp";
-const __vite_glob_0_60 = "/assets/S06-DeCiZU-d.webp";
-const __vite_glob_0_61 = "/assets/W01-m-C84R4Uyr.webp";
-const __vite_glob_0_62 = "/assets/W01-DHcj28fW.webp";
-const __vite_glob_0_63 = "/assets/W02-m-OrwXnvaj.webp";
-const __vite_glob_0_64 = "/assets/W02-_bdssz0j.webp";
-const __vite_glob_0_65 = "/assets/W03-m-L66GWn-g.webp";
-const __vite_glob_0_66 = "/assets/W03-wKWOVisS.webp";
-const __vite_glob_0_67 = "/assets/W04-m-Cx6z9Vi-.webp";
-const __vite_glob_0_68 = "/assets/W04-Bv-UNu2V.webp";
-const __vite_glob_0_69 = "/assets/W05-m-Du8O4O9x.webp";
-const __vite_glob_0_70 = "/assets/W05-Dcasko9N.webp";
-const __vite_glob_0_71 = "/assets/W06-m-CFgonEA_.webp";
-const __vite_glob_0_72 = "/assets/W06-CJq85JA1.webp";
-const __vite_glob_0_73 = "/assets/W07-m-DL3ymDkc.webp";
-const __vite_glob_0_74 = "/assets/W07-CU3djiVl.webp";
-const __vite_glob_0_75 = "/assets/W08-m-C8SYcenO.webp";
-const __vite_glob_0_76 = "/assets/W08-CHfStVT8.webp";
-const __vite_glob_0_77 = "/assets/poster-DqTpkwS7.webp";
-const __vite_glob_0_78 = "/assets/l01-sxKFbQ6J.mp3";
-const __vite_glob_0_79 = "/assets/l02-0g1AHjoM.mp3";
-const __vite_glob_0_80 = "/assets/l03-CZviKwMk.mp3";
-const __vite_glob_0_81 = "/assets/l04-CcsVLmce.mp3";
-const __vite_glob_0_82 = "/assets/l05-D9A-pY4c.mp3";
-const __vite_glob_0_83 = "/assets/l06-xT851UA0.mp3";
-const __vite_glob_0_84 = "/assets/l07-C0-z-VMF.mp3";
-const __vite_glob_0_85 = "/assets/l08-CzWFuz_C.mp3";
-const __vite_glob_0_86 = "/assets/l09-DN_Ra2Ql.mp3";
-const __vite_glob_0_87 = "/assets/l10-Bq0TuhS-.mp3";
-const __vite_glob_0_88 = "/assets/l11-BXye1YMj.mp3";
-const ASSET_URLS = /* @__PURE__ */ Object.assign({ "../../../../cinematic-hero/assets/logo.webp": __vite_glob_0_0, "../../../../cinematic-hero/assets/poses/A01-m.webp": __vite_glob_0_1, "../../../../cinematic-hero/assets/poses/A01.webp": __vite_glob_0_2, "../../../../cinematic-hero/assets/poses/A02-m.webp": __vite_glob_0_3, "../../../../cinematic-hero/assets/poses/A02.webp": __vite_glob_0_4, "../../../../cinematic-hero/assets/poses/A03-m.webp": __vite_glob_0_5, "../../../../cinematic-hero/assets/poses/A03.webp": __vite_glob_0_6, "../../../../cinematic-hero/assets/poses/C01-m.webp": __vite_glob_0_7, "../../../../cinematic-hero/assets/poses/C01.webp": __vite_glob_0_8, "../../../../cinematic-hero/assets/poses/C02-m.webp": __vite_glob_0_9, "../../../../cinematic-hero/assets/poses/C02.webp": __vite_glob_0_10, "../../../../cinematic-hero/assets/poses/C03-m.webp": __vite_glob_0_11, "../../../../cinematic-hero/assets/poses/C03.webp": __vite_glob_0_12, "../../../../cinematic-hero/assets/poses/C04-m.webp": __vite_glob_0_13, "../../../../cinematic-hero/assets/poses/C04.webp": __vite_glob_0_14, "../../../../cinematic-hero/assets/poses/C05-m.webp": __vite_glob_0_15, "../../../../cinematic-hero/assets/poses/C05.webp": __vite_glob_0_16, "../../../../cinematic-hero/assets/poses/C06-m.webp": __vite_glob_0_17, "../../../../cinematic-hero/assets/poses/C06.webp": __vite_glob_0_18, "../../../../cinematic-hero/assets/poses/H01-m.webp": __vite_glob_0_19, "../../../../cinematic-hero/assets/poses/H01.webp": __vite_glob_0_20, "../../../../cinematic-hero/assets/poses/H02-m.webp": __vite_glob_0_21, "../../../../cinematic-hero/assets/poses/H02.webp": __vite_glob_0_22, "../../../../cinematic-hero/assets/poses/H03-m.webp": __vite_glob_0_23, "../../../../cinematic-hero/assets/poses/H03.webp": __vite_glob_0_24, "../../../../cinematic-hero/assets/poses/H04-m.webp": __vite_glob_0_25, "../../../../cinematic-hero/assets/poses/H04.webp": __vite_glob_0_26, "../../../../cinematic-hero/assets/poses/H05-m.webp": __vite_glob_0_27, "../../../../cinematic-hero/assets/poses/H05.webp": __vite_glob_0_28, "../../../../cinematic-hero/assets/poses/I01-m.webp": __vite_glob_0_29, "../../../../cinematic-hero/assets/poses/I01.webp": __vite_glob_0_30, "../../../../cinematic-hero/assets/poses/I02-m.webp": __vite_glob_0_31, "../../../../cinematic-hero/assets/poses/I02.webp": __vite_glob_0_32, "../../../../cinematic-hero/assets/poses/I03-m.webp": __vite_glob_0_33, "../../../../cinematic-hero/assets/poses/I03.webp": __vite_glob_0_34, "../../../../cinematic-hero/assets/poses/I04-m.webp": __vite_glob_0_35, "../../../../cinematic-hero/assets/poses/I04.webp": __vite_glob_0_36, "../../../../cinematic-hero/assets/poses/I05-m.webp": __vite_glob_0_37, "../../../../cinematic-hero/assets/poses/I05.webp": __vite_glob_0_38, "../../../../cinematic-hero/assets/poses/I06-m.webp": __vite_glob_0_39, "../../../../cinematic-hero/assets/poses/I06.webp": __vite_glob_0_40, "../../../../cinematic-hero/assets/poses/I07-m.webp": __vite_glob_0_41, "../../../../cinematic-hero/assets/poses/I07.webp": __vite_glob_0_42, "../../../../cinematic-hero/assets/poses/P01-m.webp": __vite_glob_0_43, "../../../../cinematic-hero/assets/poses/P01.webp": __vite_glob_0_44, "../../../../cinematic-hero/assets/poses/P02-m.webp": __vite_glob_0_45, "../../../../cinematic-hero/assets/poses/P02.webp": __vite_glob_0_46, "../../../../cinematic-hero/assets/poses/P03-m.webp": __vite_glob_0_47, "../../../../cinematic-hero/assets/poses/P03.webp": __vite_glob_0_48, "../../../../cinematic-hero/assets/poses/S01-m.webp": __vite_glob_0_49, "../../../../cinematic-hero/assets/poses/S01.webp": __vite_glob_0_50, "../../../../cinematic-hero/assets/poses/S02-m.webp": __vite_glob_0_51, "../../../../cinematic-hero/assets/poses/S02.webp": __vite_glob_0_52, "../../../../cinematic-hero/assets/poses/S03-m.webp": __vite_glob_0_53, "../../../../cinematic-hero/assets/poses/S03.webp": __vite_glob_0_54, "../../../../cinematic-hero/assets/poses/S04-m.webp": __vite_glob_0_55, "../../../../cinematic-hero/assets/poses/S04.webp": __vite_glob_0_56, "../../../../cinematic-hero/assets/poses/S05-m.webp": __vite_glob_0_57, "../../../../cinematic-hero/assets/poses/S05.webp": __vite_glob_0_58, "../../../../cinematic-hero/assets/poses/S06-m.webp": __vite_glob_0_59, "../../../../cinematic-hero/assets/poses/S06.webp": __vite_glob_0_60, "../../../../cinematic-hero/assets/poses/W01-m.webp": __vite_glob_0_61, "../../../../cinematic-hero/assets/poses/W01.webp": __vite_glob_0_62, "../../../../cinematic-hero/assets/poses/W02-m.webp": __vite_glob_0_63, "../../../../cinematic-hero/assets/poses/W02.webp": __vite_glob_0_64, "../../../../cinematic-hero/assets/poses/W03-m.webp": __vite_glob_0_65, "../../../../cinematic-hero/assets/poses/W03.webp": __vite_glob_0_66, "../../../../cinematic-hero/assets/poses/W04-m.webp": __vite_glob_0_67, "../../../../cinematic-hero/assets/poses/W04.webp": __vite_glob_0_68, "../../../../cinematic-hero/assets/poses/W05-m.webp": __vite_glob_0_69, "../../../../cinematic-hero/assets/poses/W05.webp": __vite_glob_0_70, "../../../../cinematic-hero/assets/poses/W06-m.webp": __vite_glob_0_71, "../../../../cinematic-hero/assets/poses/W06.webp": __vite_glob_0_72, "../../../../cinematic-hero/assets/poses/W07-m.webp": __vite_glob_0_73, "../../../../cinematic-hero/assets/poses/W07.webp": __vite_glob_0_74, "../../../../cinematic-hero/assets/poses/W08-m.webp": __vite_glob_0_75, "../../../../cinematic-hero/assets/poses/W08.webp": __vite_glob_0_76, "../../../../cinematic-hero/assets/poster.webp": __vite_glob_0_77, "../../../../cinematic-hero/assets/voice/l01.mp3": __vite_glob_0_78, "../../../../cinematic-hero/assets/voice/l02.mp3": __vite_glob_0_79, "../../../../cinematic-hero/assets/voice/l03.mp3": __vite_glob_0_80, "../../../../cinematic-hero/assets/voice/l04.mp3": __vite_glob_0_81, "../../../../cinematic-hero/assets/voice/l05.mp3": __vite_glob_0_82, "../../../../cinematic-hero/assets/voice/l06.mp3": __vite_glob_0_83, "../../../../cinematic-hero/assets/voice/l07.mp3": __vite_glob_0_84, "../../../../cinematic-hero/assets/voice/l08.mp3": __vite_glob_0_85, "../../../../cinematic-hero/assets/voice/l09.mp3": __vite_glob_0_86, "../../../../cinematic-hero/assets/voice/l10.mp3": __vite_glob_0_87, "../../../../cinematic-hero/assets/voice/l11.mp3": __vite_glob_0_88 });
-const ASSETS = Object.fromEntries(Object.entries(ASSET_URLS).map(([path, url]) => [path.split("/cinematic-hero/assets/")[1], url]));
+const uzenguPhone = "/assets/uzengu-DBgfKQtS.webp";
+const lernedePhone = "/assets/lernede-DKuhViJe.webp";
+const vekzorsPhone = "/assets/vekzors--TGcCyl6.webp";
+const PHONES = [
+  [/uzengu/i, uzenguPhone],
+  [/lernede/i, lernedePhone],
+  [/vekzor/i, vekzorsPhone]
+];
+const phoneFor = (p) => PHONES.find(([re]) => re.test(p.slug) || re.test(p.name))?.[1] || null;
+const hostOf = (url) => {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+};
+const SLIDE_MS = 5200;
 function headlineLines(data) {
   const lines = String(data.titleLine || "").split(" / ").map((s) => s.trim()).filter(Boolean);
   const accent = String(data.titleAccent || "").trim();
@@ -5793,92 +5719,124 @@ function headlineLines(data) {
   if (accent && !lines.includes(accent)) out.push({ text: accent, accent: true });
   return out;
 }
-function CinematicHero({ id, data = {}, trust = [] }) {
+function useHeroProjects() {
+  const site = useSite();
+  const list = (site.projects || []).map((p) => ({ ...p, shot: p.slides?.[0] || (p.cover ? { media: p.cover, alt: p.coverAlt } : null), phone: phoneFor(p) })).filter((p) => p.shot);
+  return [...list.filter((p) => p.featured), ...list.filter((p) => !p.featured)].slice(0, 4);
+}
+function ProjectStage({ projects }) {
+  const [at, setAt] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [motion, setMotion] = useState(false);
   const ref = useRef(null);
+  const count = projects.length;
   useEffect(() => {
-    const root = ref.current;
-    if (!root) return void 0;
-    let destroy = null, cancelled = false;
-    root._tthAssets = ASSETS;
-    const start = () => import("./assets/hero-BixP0wHv.js").then(() => {
-      if (!cancelled && window.TopTechCinematicHero) destroy = window.TopTechCinematicHero.mount(root);
-    }).catch((err) => console.error("[cinematic-hero]", err));
-    const idle = (cb) => window.requestIdleCallback ? window.requestIdleCallback(cb, { timeout: 2500 }) : window.setTimeout(cb, 600);
-    let handle = null;
-    const onLoad = () => {
-      handle = idle(start);
-    };
-    if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
-    return () => {
-      cancelled = true;
-      window.removeEventListener("load", onLoad);
-      if (handle !== null) (window.cancelIdleCallback || window.clearTimeout)(handle);
-      destroy?.();
-    };
+    setMotion(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return void 0;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
+  const playing = motion && visible && !held && count > 1;
+  useEffect(() => {
+    if (!playing) return void 0;
+    const t2 = setTimeout(() => setAt((i) => (i + 1) % count), SLIDE_MS);
+    return () => clearTimeout(t2);
+  }, [playing, at, count]);
+  const p = projects[at];
+  const host = hostOf(p.liveUrl);
+  const hold = { onMouseEnter: () => setHeld(true), onMouseLeave: () => setHeld(false), onFocus: () => setHeld(true), onBlur: () => setHeld(false) };
+  return /* @__PURE__ */ jsxs("div", { className: "pmh-stage", ref, ...hold, children: [
+    /* @__PURE__ */ jsx("div", { className: "pmh-glow", "aria-hidden": "true" }),
+    /* @__PURE__ */ jsxs("div", { className: "pmh-browser", children: [
+      /* @__PURE__ */ jsxs("div", { className: "pmh-chrome", "aria-hidden": "true", children: [
+        /* @__PURE__ */ jsxs("span", { className: "pmh-lights", children: [
+          /* @__PURE__ */ jsx("i", {}),
+          /* @__PURE__ */ jsx("i", {}),
+          /* @__PURE__ */ jsx("i", {})
+        ] }),
+        /* @__PURE__ */ jsxs("span", { className: "pmh-url", children: [
+          /* @__PURE__ */ jsx(Lock, { size: 11, strokeWidth: 2.4 }),
+          /* @__PURE__ */ jsx("span", { children: host || p.slug }, p.id)
+        ] }),
+        /* @__PURE__ */ jsxs("span", { className: "pmh-live", children: [
+          /* @__PURE__ */ jsx("i", {}),
+          "Live"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx(SmartLink, { to: `/portfolio/${p.slug}`, className: "pmh-screen", "aria-label": `${p.name} case study`, children: projects.map((q, i) => /* @__PURE__ */ jsx(
+        Picture,
+        {
+          media: q.shot.media,
+          alt: i === at ? q.shot.alt || `${q.name} website` : "",
+          className: `pmh-shot${i === at ? " is-on" : ""}`,
+          sizes: "(min-width: 69rem) 46vw, 94vw"
+        },
+        q.id
+      )) })
+    ] }),
+    p.phone ? /* @__PURE__ */ jsxs("div", { className: "pmh-phone", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsx("span", { className: "pmh-notch" }),
+      projects.map((q, i) => q.phone ? /* @__PURE__ */ jsx("img", { src: q.phone, alt: "", width: "420", height: "909", loading: "lazy", decoding: "async", className: i === at ? "is-on" : void 0 }, q.id) : null)
+    ] }) : null,
+    /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${p.slug}`, className: "pmh-card pmh-card--project", children: [
+      p.category ? /* @__PURE__ */ jsx("span", { className: "pmh-card-label", children: p.category }) : null,
+      /* @__PURE__ */ jsx("b", { children: p.name }),
+      /* @__PURE__ */ jsxs("span", { className: "pmh-card-link", children: [
+        "View case study ",
+        /* @__PURE__ */ jsx(ArrowRight, { size: 14, "aria-hidden": "true" })
+      ] })
+    ] }, `c${p.id}`),
+    p.tags?.length ? /* @__PURE__ */ jsxs("div", { className: "pmh-card pmh-card--stack", children: [
+      /* @__PURE__ */ jsx("span", { className: "pmh-card-label", children: "Built with" }),
+      /* @__PURE__ */ jsx("ul", { children: p.tags.slice(0, 4).map((t2) => /* @__PURE__ */ jsx("li", { children: t2 }, t2)) })
+    ] }, `s${p.id}`) : null,
+    count > 1 ? /* @__PURE__ */ jsxs("div", { className: "pmh-tabs", role: "group", "aria-label": "Choose a project to preview", children: [
+      projects.map((q, i) => /* @__PURE__ */ jsxs("button", { type: "button", className: i === at ? "is-on" : void 0, "aria-pressed": i === at, onClick: () => setAt(i), children: [
+        /* @__PURE__ */ jsx("span", { children: q.name.replace(/\s+[-–—|·]\s+.*$/, "") }),
+        i === at && playing ? /* @__PURE__ */ jsx("i", { style: { "--ms": `${SLIDE_MS}ms` } }, `bar${at}`) : null
+      ] }, q.id)),
+      host ? /* @__PURE__ */ jsxs("a", { className: "pmh-visit", href: p.liveUrl, target: "_blank", rel: "noopener noreferrer", "aria-label": `Visit ${p.name} (opens in a new tab)`, children: [
+        "Visit site",
+        /* @__PURE__ */ jsx(ArrowUpRight, { size: 14, "aria-hidden": "true" })
+      ] }) : null
+    ] }) : null
+  ] });
+}
+function MockupHero({ id, data = {}, trust = [] }) {
+  const projects = useHeroProjects();
   const lines = headlineLines(data);
   const primary = data.primaryCta?.label ? data.primaryCta : null;
   const secondary = data.secondaryCta?.label ? data.secondaryCta : null;
   const titleId = `${id || "hero"}-title`;
-  return /* @__PURE__ */ jsx(
-    "section",
-    {
-      ref,
-      id,
-      className: "tth-hero tts-cine-hero",
-      "aria-labelledby": titleId,
-      "data-tth-manual": "",
-      "data-consult-url": primary?.url || "/free-consultation",
-      "data-services-url": secondary?.url || "/services",
-      "data-assets": "/",
-      children: /* @__PURE__ */ jsxs("div", { className: "tth-hero__inner", children: [
-        /* @__PURE__ */ jsxs("div", { className: "tth-hero__copy", children: [
-          data.eyebrow && /* @__PURE__ */ jsxs("p", { className: "tth-hero__eyebrow", children: [
-            /* @__PURE__ */ jsx("span", { "aria-hidden": "true" }),
-            data.eyebrow
-          ] }),
-          /* @__PURE__ */ jsx("h1", { className: "tth-hero__title", id: titleId, children: lines.map((l, i) => /* @__PURE__ */ jsx("span", { className: l.accent ? "tth-hero__accent" : void 0, children: l.text }, i)) }),
-          data.paragraph && /* @__PURE__ */ jsx("p", { className: "tth-hero__lead", children: data.paragraph }),
-          (primary || secondary) && /* @__PURE__ */ jsxs("div", { className: "tth-hero__actions", children: [
-            primary && /* @__PURE__ */ jsxs(SmartLink, { className: "tth-btn tth-btn--primary", to: primary.url, children: [
-              primary.label,
-              /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" })
-            ] }),
-            secondary && /* @__PURE__ */ jsx(SmartLink, { className: "tth-btn tth-btn--ghost", to: secondary.url, children: secondary.label })
-          ] }),
-          data.note && /* @__PURE__ */ jsx("p", { className: "tts-cine-hero__note", children: data.note }),
-          trust.length > 0 && /* @__PURE__ */ jsx("ul", { className: "tth-hero__trust", children: trust.slice(0, 4).map((t2, i) => /* @__PURE__ */ jsxs("li", { children: [
-            /* @__PURE__ */ jsx(Icon, { name: t2.icon, size: 20 }),
-            t2.title
-          ] }, i)) })
+  return /* @__PURE__ */ jsxs("section", { id, className: `pmh${projects.length ? "" : " is-solo"}`, "aria-labelledby": titleId, children: [
+    /* @__PURE__ */ jsx("div", { className: "pmh-grid", "aria-hidden": "true" }),
+    /* @__PURE__ */ jsxs("div", { className: "pmh-inner", children: [
+      /* @__PURE__ */ jsxs("div", { className: "pmh-copy", children: [
+        data.eyebrow && /* @__PURE__ */ jsxs("p", { className: "pmh-eyebrow", children: [
+          /* @__PURE__ */ jsx("span", { "aria-hidden": "true" }),
+          data.eyebrow
         ] }),
-        /* @__PURE__ */ jsx("div", { className: "tth-hero__film", children: /* @__PURE__ */ jsxs("figure", { className: "tth-player", "aria-roledescription": "animated story", "aria-label": "How TopTechSolutions works: a client brings a business problem, our consultant listens, analyses it, builds and tests a solution, and delivers it.", children: [
-          /* @__PURE__ */ jsxs("div", { className: "tth-viewport", tabIndex: -1, children: [
-            /* @__PURE__ */ jsx("img", { className: "tth-poster", src: ASSETS["poster.webp"], alt: "", width: "1600", height: "1000", fetchPriority: "high", decoding: "async" }),
-            /* @__PURE__ */ jsx("div", { className: "tth-stage", "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx("div", { className: "tth-ui", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "tth-chip-stage", children: [
-              /* @__PURE__ */ jsx("span", { className: "tth-dot" }),
-              /* @__PURE__ */ jsx("span", { "data-stage-label": "", children: "Stage 01 · Connect" })
-            ] }) }),
-            /* @__PURE__ */ jsx("p", { className: "tth-subtitle", "aria-live": "off" }),
-            /* @__PURE__ */ jsx("button", { type: "button", className: "tth-hit", "data-act": "play", "aria-label": "Pause animation" }),
-            /* @__PURE__ */ jsxs("button", { type: "button", className: "tth-ctl tth-mute", "data-act": "sound", "aria-pressed": "false", "aria-label": "Turn sound on", children: [
-              /* @__PURE__ */ jsxs("svg", { className: "i-off", viewBox: "0 0 24 24", "aria-hidden": "true", children: [
-                /* @__PURE__ */ jsx("path", { d: "M11 5 6 9H3v6h3l5 4z" }),
-                /* @__PURE__ */ jsx("path", { d: "m22 9-6 6M16 9l6 6" })
-              ] }),
-              /* @__PURE__ */ jsxs("svg", { className: "i-on", viewBox: "0 0 24 24", "aria-hidden": "true", children: [
-                /* @__PURE__ */ jsx("path", { d: "M11 5 6 9H3v6h3l5 4z" }),
-                /* @__PURE__ */ jsx("path", { d: "M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" })
-              ] })
-            ] })
+        /* @__PURE__ */ jsx("h1", { className: "pmh-title", id: titleId, children: lines.map((l, i) => /* @__PURE__ */ jsx("span", { className: l.accent ? "pmh-accent" : void 0, children: l.text }, i)) }),
+        data.paragraph && /* @__PURE__ */ jsx("p", { className: "pmh-lead", children: data.paragraph }),
+        (primary || secondary) && /* @__PURE__ */ jsxs("div", { className: "pmh-actions", children: [
+          primary && /* @__PURE__ */ jsxs(SmartLink, { className: "pmh-btn pmh-btn--primary", to: primary.url, children: [
+            primary.label,
+            /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" })
           ] }),
-          /* @__PURE__ */ jsx("figcaption", { className: "tth-visually-hidden", children: "Animated illustration. Click or tap the picture to pause or play it (or press Space or K); the button in its top-right corner turns the voices on or off." })
-        ] }) })
-      ] })
-    }
-  );
+          secondary && /* @__PURE__ */ jsx(SmartLink, { className: "pmh-btn pmh-btn--ghost", to: secondary.url, children: secondary.label })
+        ] }),
+        data.note && /* @__PURE__ */ jsx("p", { className: "pmh-note", children: data.note }),
+        trust.length > 0 && /* @__PURE__ */ jsx("ul", { className: "pmh-trust", children: trust.slice(0, 4).map((t2, i) => /* @__PURE__ */ jsxs("li", { children: [
+          /* @__PURE__ */ jsx(Icon, { name: t2.icon, size: 20 }),
+          t2.title
+        ] }, i)) })
+      ] }),
+      projects.length ? /* @__PURE__ */ jsx(ProjectStage, { projects }) : null
+    ] })
+  ] });
 }
 const MARKS = { languages: Code2, frontend: LayoutTemplate, backend: Server, delivery: Rocket };
 function StackCards({ buckets }) {
@@ -6900,7 +6858,7 @@ function HomePreview({ page, preview = false }) {
   const trust = (page.sections || []).find((s) => s.type === "capabilities")?.data?.items || [];
   const render2 = (s) => {
     const { id, type, data } = s;
-    if (type === "hero") return /* @__PURE__ */ jsx(CinematicHero, { id, data, trust }, id);
+    if (type === "hero") return /* @__PURE__ */ jsx(MockupHero, { id, data, trust }, id);
     if (type === "capabilities" && hasHero) return null;
     if (type === "solution_grid" || type === "services" || type === "services_detail") return isPublicLink(site, "/solutions") ? /* @__PURE__ */ jsx(SolutionGrid, { id, data }, id) : null;
     if (type === "about") return /* @__PURE__ */ jsx(CompanyHighlights, { id, data }, id);
