@@ -28,7 +28,7 @@ describe('bulk image upload', () => {
   it('lists every slot with its file name and places', async () => {
     const res = await editor.get('/media/slots');
     expect(res.status).toBe(200);
-    expect(res.body.data).toHaveLength(91);
+    expect(res.body.data).toHaveLength(107);
     expect(res.body.data[0]).toMatchObject({ key: 'services-custom-software-development', file: 'services-custom-software-development.webp' });
   });
 
