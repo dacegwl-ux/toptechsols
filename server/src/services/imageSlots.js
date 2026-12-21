@@ -56,7 +56,7 @@ function eachDirectImage(slot, page, content, fn) {
       fn(sec.data.image, where);
     } else if (slot.key === 'about-team' && sec.type === 'about' && isImage(sec.data?.image)) {
       fn(sec.data.image, where);
-    } else if (slot.group === 'Articles' && page.slug === slotSlug(slot.card) && sec.type === 'image_text' && isImage(sec.data?.image)) {
+    } else if (slot.group === 'Articles' && page.slug === (slot.slug || slotSlug(slot.card)) && sec.type === 'image_text' && isImage(sec.data?.image)) {
       fn(sec.data.image, where);
     }
   }
@@ -114,7 +114,7 @@ function locate(slot, state) {
     for (const p of state.projects) if (projectMatches(slot, p)) add(p.cover_media_id, `Portfolio project “${p.name}”`);
   }
   for (const page of state.pages) {
-    if (slot.group === 'Articles' && page.slug === slotSlug(slot.card)) add(page.og_media_id, `Article “${page.title}” (card image)`);
+    if (slot.group === 'Articles' && page.slug === (slot.slug || slotSlug(slot.card))) add(page.og_media_id, `Article “${page.title}” (card image)`);
     const seen = new Set();
     for (const content of [page.draft, page.live]) {
       eachDirectImage(slot, page, content, (img, label) => {
@@ -194,7 +194,7 @@ export async function placeSlotImage(req, key, file) {
       await query(`UPDATE team_members SET photo_media_id = ? WHERE photo_media_id IN (${ids.map(() => '?').join(',')})`, [newId, ...ids], conn);
     }
     for (const page of state.pages) {
-      if ((slot.group === 'Articles' && page.slug === slotSlug(slot.card)) || followed(page.og_media_id)) {
+      if ((slot.group === 'Articles' && page.slug === (slot.slug || slotSlug(slot.card))) || followed(page.og_media_id)) {
         await query('UPDATE pages SET og_media_id = ? WHERE id = ?', [newId, page.id], conn);
         changed.push(`Page “${page.title}” (card / social image)`);
       }
