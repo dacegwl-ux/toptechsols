@@ -21,3 +21,12 @@
 .tgc-foot svg { color:#1565c0; transition:transform .25s ease; }
 .tgc:hover .tgc-foot svg, .tgc:focus-visible .tgc-foot svg { transform:translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .tgc-foot svg { transition:none; } }
+
+/* v95: the same card for "What we focus on" and "What's holding your business back". */
+.tgc-li { display:flex; min-width:0; }
+.tgc-static { cursor:default; }
+.tgc-static:hover { border-color:#d6e1ee; }
+.tgc-kicker { margin-bottom:.35rem; color:#1565c0; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.tgc-checks { display:grid; gap:.45rem; margin:.55rem 0 0; padding:0; list-style:none; color:#52657c; font-size:.9rem; line-height:1.5; }
+.tgc-checks li { display:flex; gap:.5rem; align-items:flex-start; }
+.tgc-checks svg { flex:none; margin-top:.25rem; color:#1565c0; }

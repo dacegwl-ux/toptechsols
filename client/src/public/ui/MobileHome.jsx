@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CalendarCheck, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from './Icon.jsx';
-import { CardGallery, industryGallery, sectionGallery } from './CardGallery.jsx';
+import { CardGallery, challengeGallery, industryGallery, sectionGallery, serviceGallery } from './CardGallery.jsx';
+import { challengeSymbol } from './CardSymbol.jsx';
 import { Picture } from './Picture.jsx';
 import { SmartLink } from './SmartLink.jsx';
 import { SocialLogo, ToolLogo } from './BrandLogo.jsx';
@@ -92,15 +93,18 @@ function Solutions({ data, services }) {
   return (
     <section className="mh-sec mh-solutions">
       <Head eyebrow={data?.eyebrow || 'What we do'} title={data?.heading || 'Our Services'} />
-      <ul className="mh-tiles">
-        {top.map((s) => (
-          <li key={s.id}>
-            <SmartLink to={`/services/${s.slug}`} className="mh-tile">
-              <span className="mh-tile-ic"><Icon name={s.icon} size={24} /></span>
-              <span>{s.title}</span>
-            </SmartLink>
-          </li>
-        ))}
+      <ul className="mh-cards">
+        {top.map((s) => {
+          const photos = serviceGallery(s.slug);
+          return (
+            <li key={s.id}>
+              <SmartLink to={`/services/${s.slug}`} className="mh-card">
+                {photos ? <CardGallery images={photos} alt={s.title} host=".mh-card" /> : <span className="mh-card-ic"><Icon name={s.icon} size={28} /></span>}
+                <span className="mh-card-title">{s.title}</span>
+              </SmartLink>
+            </li>
+          );
+        })}
       </ul>
       <p className="mh-more"><SmartLink to="/services" className="mh-btn is-outline">View all services <ArrowRight size={16} aria-hidden="true" /></SmartLink></p>
     </section>
@@ -140,6 +144,31 @@ function useAutoplay(ref, count, delay, onTick) {
       el.removeEventListener('keydown', stop);
     };
   }, [ref, count, delay, stopped]);
+}
+
+function Challenges({ data }) {
+  const site = useSite();
+  const items = (data?.items || []).filter((it) => it.title && isPublicLink(site, it.url));
+  if (!items.length) return null;
+  return (
+    <section className="mh-sec">
+      <Head eyebrow={data.eyebrow} title={data.heading || 'What’s holding your business back?'} />
+      <ul className="mh-cards">
+        {items.map((it) => {
+          const photos = challengeGallery(challengeSymbol(it));
+          return (
+            <li key={it.title + it.url}>
+              <SmartLink to={it.url} className="mh-card">
+                {photos ? <CardGallery images={photos} alt={it.title} host=".mh-card" /> : <span className="mh-card-ic"><Icon name={it.icon} size={28} /></span>}
+                <span className="mh-card-title">{it.title}</span>
+              </SmartLink>
+            </li>
+          );
+        })}
+      </ul>
+      {data.cta?.label && data.cta?.url ? <p className="mh-more"><SmartLink to={data.cta.url} className="mh-btn is-outline">{data.cta.label} <ArrowRight size={16} aria-hidden="true" /></SmartLink></p> : null}
+    </section>
+  );
 }
 
 function CaseStudy({ data, projects }) {
@@ -298,6 +327,7 @@ export function MobileHome({ sections = [] }) {
       <Experts tools={tools} />
       <Intro about={byType('about')} hero={byType('hero')} />
       <Solutions data={byType('solution_grid')} services={services} />
+      <Challenges data={sections.find((s) => s.id === 'business-challenges' && s.visible !== false)?.data} />
       <CaseStudy data={byType('projects')} projects={site.projects || []} />
       <Industries data={industries} />
       <Expertise tools={tools} />

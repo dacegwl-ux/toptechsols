@@ -5,6 +5,7 @@ import { useInView } from './CompanyCards.jsx';
 import { challengeSymbol } from '../ui/CardSymbol.jsx';
 import { CardGallery, challengeGallery } from '../ui/CardGallery.jsx';
 import './company-cards.css';
+import '../ui/service-photo-card.css';
 
 // "What's holding your business back?" in the same card style as the company cards
 // (label, title, small illustrative mock-up, text, link). Mock-ups are decoration only.
@@ -124,16 +125,14 @@ export function ChallengeCards({ items }) {
         const Mock = MOCKS[kind] || TailoredMock;
         const photos = challengeGallery(kind);
         if (photos?.length) return (
-          <li key={item.title + item.url} className="tcc-card tch-card tch-photo-card" style={{ '--card': i % 3 }}>
-            <SmartLink to={item.url} className="tch-link">
-              <span className="tch-photo"><CardGallery images={photos} alt={item.title} /></span>
-              <div className="tcc-card-head">
-                <h3>{item.title}</h3>
-              </div>
-              <div className="tch-foot">
-                {item.text && <p className="tcc-text">{item.text}</p>}
-                <span className="tch-more">See how we help <ArrowRight size={16} aria-hidden="true" /></span>
-              </div>
+          <li key={item.title + item.url} className="tgc-li" style={{ '--card': i % 3 }}>
+            <SmartLink to={item.url} className="tgc">
+              <span className="tgc-media"><CardGallery images={photos} alt={item.title} host=".tgc" /></span>
+              <span className="tgc-body">
+                <h3 className="tgc-title">{item.title}</h3>
+                {item.text && <span className="tgc-sum">{item.text}</span>}
+                <span className="tgc-foot"><span className="tgc-price">See how we help</span><ArrowRight size={18} aria-hidden="true" /></span>
+              </span>
             </SmartLink>
           </li>
         );

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Database, FileText, Globe, Package, ShieldCheck, Users, BarChart3 } from 'lucide-react';
 import './company-cards.css';
+import '../ui/service-photo-card.css';
 import { CardGallery, sectionGallery } from '../ui/CardGallery.jsx';
 
 // "Technology built around your business" cards: label, title, a small illustrative UI mock-up
@@ -147,14 +148,29 @@ export function CompanyCards({ points }) {
         const checks = String(point.checks || '').split('\n').map((c) => c.trim()).filter(Boolean);
         // A photo set for this card (see CardGallery) replaces the drawn demo and plays on hover.
         const photos = sectionGallery(point.title);
+        if (photos) return (
+          <li key={i} className="tgc-li" style={{ '--card': i }}>
+            <div className="tgc tgc-static">
+              <span className="tgc-media"><CardGallery images={photos} alt={point.title} host=".tgc" /></span>
+              <span className="tgc-body">
+                {point.label && <span className="tgc-kicker">{point.label}</span>}
+                <h3 className="tgc-title">{point.title}</h3>
+                {checks.length ? (
+                  <ul className="tgc-checks">
+                    {checks.map((c) => <li key={c}><Check size={15} aria-hidden="true" /><span>{c}</span></li>)}
+                  </ul>
+                ) : point.text && <span className="tgc-sum">{point.text}</span>}
+              </span>
+            </div>
+          </li>
+        );
         return (
-          <li key={i} className={`tcc-card${photos ? ' tcc-photo-card' : ''}`} style={{ '--card': i }} onMouseEnter={photos ? undefined : () => replay(i)}>
-            {photos && <div className="tch-photo"><CardGallery images={photos} alt={point.title} host=".tcc-card" /></div>}
+          <li key={i} className="tcc-card" style={{ '--card': i }} onMouseEnter={() => replay(i)}>
             <div className="tcc-card-head">
               {point.label && <div className="tcc-label"><span>{point.label}</span></div>}
               {point.title && <h3>{point.title}</h3>}
             </div>
-            {!photos && <Mock anim={anim} replay={replays[i] || 0} />}
+            <Mock anim={anim} replay={replays[i] || 0} />
             {checks.length ? (
               <ul className="tcc-checks">
                 {checks.map((c) => (

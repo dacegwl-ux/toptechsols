@@ -653,3 +653,4 @@
 .tcc-photo-card > .tch-photo { margin-bottom: 1.1rem; }
 .tcc-photo-card > .tcc-card-head, .tcc-photo-card > .tcc-checks, .tcc-photo-card > .tcc-text { padding-inline: 1rem; }
 @media (max-width: 40rem) { .tcc-photo-card > .tcc-card-head, .tcc-photo-card > .tcc-checks, .tcc-photo-card > .tcc-text { padding-inline: .75rem; } }
+.tcc-play .tgc-li { animation: tccFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--card) * 0.12s); }

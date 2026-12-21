@@ -1918,13 +1918,23 @@ function CompanyCards({ points }) {
     const Mock = MOCKS$1[i % MOCKS$1.length];
     const checks = String(point.checks || "").split("\n").map((c2) => c2.trim()).filter(Boolean);
     const photos = sectionGallery(point.title);
-    return /* @__PURE__ */ jsxs("li", { className: `tcc-card${photos ? " tcc-photo-card" : ""}`, style: { "--card": i }, onMouseEnter: photos ? void 0 : () => replay(i), children: [
-      photos && /* @__PURE__ */ jsx("div", { className: "tch-photo", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: point.title, host: ".tcc-card" }) }),
+    if (photos) return /* @__PURE__ */ jsx("li", { className: "tgc-li", style: { "--card": i }, children: /* @__PURE__ */ jsxs("div", { className: "tgc tgc-static", children: [
+      /* @__PURE__ */ jsx("span", { className: "tgc-media", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: point.title, host: ".tgc" }) }),
+      /* @__PURE__ */ jsxs("span", { className: "tgc-body", children: [
+        point.label && /* @__PURE__ */ jsx("span", { className: "tgc-kicker", children: point.label }),
+        /* @__PURE__ */ jsx("h3", { className: "tgc-title", children: point.title }),
+        checks.length ? /* @__PURE__ */ jsx("ul", { className: "tgc-checks", children: checks.map((c2) => /* @__PURE__ */ jsxs("li", { children: [
+          /* @__PURE__ */ jsx(Check, { size: 15, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx("span", { children: c2 })
+        ] }, c2)) }) : point.text && /* @__PURE__ */ jsx("span", { className: "tgc-sum", children: point.text })
+      ] })
+    ] }) }, i);
+    return /* @__PURE__ */ jsxs("li", { className: "tcc-card", style: { "--card": i }, onMouseEnter: () => replay(i), children: [
       /* @__PURE__ */ jsxs("div", { className: "tcc-card-head", children: [
         point.label && /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: point.label }) }),
         point.title && /* @__PURE__ */ jsx("h3", { children: point.title })
       ] }),
-      !photos && /* @__PURE__ */ jsx(Mock, { anim, replay: replays[i] || 0 }),
+      /* @__PURE__ */ jsx(Mock, { anim, replay: replays[i] || 0 }),
       checks.length ? /* @__PURE__ */ jsx("ul", { className: "tcc-checks", children: checks.map((c2) => /* @__PURE__ */ jsxs("li", { children: [
         /* @__PURE__ */ jsx(Check, { size: 15, "aria-hidden": "true" }),
         /* @__PURE__ */ jsx("span", { children: c2 })
@@ -4496,14 +4506,14 @@ function ChallengeCards({ items }) {
     const kind = challengeSymbol(item);
     const Mock = MOCKS[kind] || TailoredMock;
     const photos = challengeGallery(kind);
-    if (photos?.length) return /* @__PURE__ */ jsx("li", { className: "tcc-card tch-card tch-photo-card", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tch-link", children: [
-      /* @__PURE__ */ jsx("span", { className: "tch-photo", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: item.title }) }),
-      /* @__PURE__ */ jsx("div", { className: "tcc-card-head", children: /* @__PURE__ */ jsx("h3", { children: item.title }) }),
-      /* @__PURE__ */ jsxs("div", { className: "tch-foot", children: [
-        item.text && /* @__PURE__ */ jsx("p", { className: "tcc-text", children: item.text }),
-        /* @__PURE__ */ jsxs("span", { className: "tch-more", children: [
-          "See how we help ",
-          /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+    if (photos?.length) return /* @__PURE__ */ jsx("li", { className: "tgc-li", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tgc", children: [
+      /* @__PURE__ */ jsx("span", { className: "tgc-media", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: item.title, host: ".tgc" }) }),
+      /* @__PURE__ */ jsxs("span", { className: "tgc-body", children: [
+        /* @__PURE__ */ jsx("h3", { className: "tgc-title", children: item.title }),
+        item.text && /* @__PURE__ */ jsx("span", { className: "tgc-sum", children: item.text }),
+        /* @__PURE__ */ jsxs("span", { className: "tgc-foot", children: [
+          /* @__PURE__ */ jsx("span", { className: "tgc-price", children: "See how we help" }),
+          /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" })
         ] })
       ] })
     ] }) }, item.title + item.url);
@@ -5379,10 +5389,13 @@ function Solutions({ data, services }) {
   if (!top.length) return null;
   return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-solutions", children: [
     /* @__PURE__ */ jsx(Head, { eyebrow: data?.eyebrow || "What we do", title: data?.heading || "Our Services" }),
-    /* @__PURE__ */ jsx("ul", { className: "mh-tiles", children: top.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${s.slug}`, className: "mh-tile", children: [
-      /* @__PURE__ */ jsx("span", { className: "mh-tile-ic", children: /* @__PURE__ */ jsx(Icon, { name: s.icon, size: 24 }) }),
-      /* @__PURE__ */ jsx("span", { children: s.title })
-    ] }) }, s.id)) }),
+    /* @__PURE__ */ jsx("ul", { className: "mh-cards", children: top.map((s) => {
+      const photos = serviceGallery(s.slug);
+      return /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${s.slug}`, className: "mh-card", children: [
+        photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: s.title, host: ".mh-card" }) : /* @__PURE__ */ jsx("span", { className: "mh-card-ic", children: /* @__PURE__ */ jsx(Icon, { name: s.icon, size: 28 }) }),
+        /* @__PURE__ */ jsx("span", { className: "mh-card-title", children: s.title })
+      ] }) }, s.id);
+    }) }),
     /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/services", className: "mh-btn is-outline", children: [
       "View all services ",
       /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
@@ -5422,6 +5435,26 @@ function useAutoplay(ref, count, delay, onTick) {
       el.removeEventListener("keydown", stop);
     };
   }, [ref, count, delay, stopped]);
+}
+function Challenges({ data }) {
+  const site = useSite();
+  const items = (data?.items || []).filter((it) => it.title && isPublicLink(site, it.url));
+  if (!items.length) return null;
+  return /* @__PURE__ */ jsxs("section", { className: "mh-sec", children: [
+    /* @__PURE__ */ jsx(Head, { eyebrow: data.eyebrow, title: data.heading || "What’s holding your business back?" }),
+    /* @__PURE__ */ jsx("ul", { className: "mh-cards", children: items.map((it) => {
+      const photos = challengeGallery(challengeSymbol(it));
+      return /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(SmartLink, { to: it.url, className: "mh-card", children: [
+        photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: it.title, host: ".mh-card" }) : /* @__PURE__ */ jsx("span", { className: "mh-card-ic", children: /* @__PURE__ */ jsx(Icon, { name: it.icon, size: 28 }) }),
+        /* @__PURE__ */ jsx("span", { className: "mh-card-title", children: it.title })
+      ] }) }, it.title + it.url);
+    }) }),
+    data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "mh-btn is-outline", children: [
+      data.cta.label,
+      " ",
+      /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+    ] }) }) : null
+  ] });
 }
 function CaseStudy({ data, projects }) {
   const list = [...projects.filter((p) => p.featured && p.cover), ...projects.filter((p) => !(p.featured && p.cover))];
@@ -5568,6 +5601,7 @@ function MobileHome({ sections = [] }) {
     /* @__PURE__ */ jsx(Experts, { tools }),
     /* @__PURE__ */ jsx(Intro, { about: byType("about"), hero: byType("hero") }),
     /* @__PURE__ */ jsx(Solutions, { data: byType("solution_grid"), services }),
+    /* @__PURE__ */ jsx(Challenges, { data: sections.find((s) => s.id === "business-challenges" && s.visible !== false)?.data }),
     /* @__PURE__ */ jsx(CaseStudy, { data: byType("projects"), projects: site.projects || [] }),
     /* @__PURE__ */ jsx(Industries, { data: industries }),
     /* @__PURE__ */ jsx(Expertise, { tools }),
