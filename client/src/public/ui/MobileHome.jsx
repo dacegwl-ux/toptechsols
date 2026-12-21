@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CalendarCheck, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from './Icon.jsx';
-import { CardGallery, industryGallery } from './CardGallery.jsx';
+import { CardGallery, industryGallery, sectionGallery } from './CardGallery.jsx';
 import { Picture } from './Picture.jsx';
 import { SmartLink } from './SmartLink.jsx';
 import { SocialLogo, ToolLogo } from './BrandLogo.jsx';
@@ -71,6 +71,16 @@ function Intro({ about, hero }) {
           <p className="mh-mission-label">What we focus on</p>
           <p>{about.points.map((pt) => pt.label || pt.title).filter(Boolean).join(' · ')}</p>
         </div>
+      ) : null}
+      {about?.points?.some((pt) => sectionGallery(pt.title)) ? (
+        <ul className="mh-focus">
+          {about.points.filter((pt) => sectionGallery(pt.title)).map((pt) => (
+            <li key={pt.title} className="mh-focus-card">
+              <CardGallery images={sectionGallery(pt.title)} alt={pt.title} host=".mh-focus-card" />
+              <h3>{pt.title}</h3>
+            </li>
+          ))}
+        </ul>
       ) : null}
     </section>
   );

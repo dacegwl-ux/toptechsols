@@ -1024,5 +1024,86 @@
   "question": "How can AI-powered assistants help businesses?",
   "keyword": "AI-powered assistant benefits",
   "keywords": "instant assistance; task automation; business knowledge access; AI support"
+ },
+ "sections/digital/1": {
+  "alt": "Pakistani female professional beside laptop and phone website mockups on a blue background with a red call to action.",
+  "title": "Digital Experiences That Deliver",
+  "caption": "Build your online presence with responsive, easy-to-use websites.",
+  "description": "Responsive website development adapts page layouts to different screen sizes, helping visitors navigate and contact a business. This TopTechSolutions graphic illustrates fast, user-friendly digital experiences with a fictional Pakistani professional and conceptual device mockups.",
+  "question": "What is responsive website development?",
+  "keyword": "responsive website development in Pakistan",
+  "keywords": "custom website design; mobile-friendly web development; user-friendly interfaces; digital experiences"
+ },
+ "sections/digital/2": {
+  "alt": "Desktop, tablet and smartphone display matching website layouts, with icons for responsive design, fast loading and easy navigation.",
+  "title": "One Website. Every Screen.",
+  "caption": "Improve the website experience across desktops, tablets and smartphones.",
+  "description": "A responsive website adjusts its layout to suit desktop, tablet and mobile screens. The TopTechSolutions infographic highlights consistent design, loading performance and clear navigation as priorities for a better experience across devices.",
+  "question": "How does responsive web design improve the mobile experience?",
+  "keyword": "mobile-friendly responsive website design",
+  "keywords": "cross-device web design; fast-loading websites; mobile usability; responsive layouts"
+ },
+ "sections/digital/3": {
+  "alt": "Blue and red workflow tiles show a visitor discovering a website, engaging with content and connecting through a message.",
+  "title": "Turn Visits Into Action",
+  "caption": "Guide visitors from discovery to engagement and customer enquiries.",
+  "description": "Conversion-focused website design helps visitors find relevant information, interact with content and reach a business through clear contact options. This TopTechSolutions infographic presents the three stages as Discover, Engage and Connect without claiming a measured conversion rate.",
+  "question": "How can a website help turn visitors into customer enquiries?",
+  "keyword": "customer engagement website design",
+  "keywords": "website lead generation; conversion-focused web design; customer journey; website contact experience"
+ },
+ "sections/connected/1": {
+  "alt": "Pakistani male systems professional beside connected website, database and CRM icons on a royal blue background.",
+  "title": "Connected, Automated Systems",
+  "caption": "Connect your website, database and CRM to reduce manual work.",
+  "description": "Business system integration connects applications and databases so information can move between systems with less duplicate entry. This TopTechSolutions illustration features a fictional Pakistani systems professional and a conceptual website, database and customer relationship management (CRM) connection.",
+  "question": "What is business system integration?",
+  "keyword": "business system integration in Pakistan",
+  "keywords": "CRM integration; website and database integration; business process automation; connected software"
+ },
+ "sections/connected/2": {
+  "alt": "Three connected workflow cards illustrate a new order, updated stock and a sent invoice using red icons on a blue background.",
+  "title": "One Connected Workflow",
+  "caption": "Automate routine tasks from order processing to stock updates and invoicing.",
+  "description": "Workflow automation can link order processing, inventory updates and invoicing so that a new order triggers related tasks. TopTechSolutions depicts a conceptual connected workflow that can reduce repetitive data entry when implemented with the appropriate integrations.",
+  "question": "How can order, inventory and invoice workflows be automated?",
+  "keyword": "business workflow automation",
+  "keywords": "order processing automation; inventory updates; automated invoicing; system integration"
+ },
+ "sections/connected/3": {
+  "alt": "Three blue and red tiles show linked systems, a checked automation gear and a clock representing time savings.",
+  "title": "Less Work. More Efficiency.",
+  "caption": "Streamline business operations with integrated systems and automated tasks.",
+  "description": "Business process automation uses connected software to perform repeatable tasks and reduce manual handling. The TopTechSolutions graphic illustrates integrated systems, automated tasks and potential time savings without promising a specific efficiency improvement.",
+  "question": "How does business process automation improve efficiency?",
+  "keyword": "business process automation software",
+  "keywords": "integrated business systems; automated tasks; operational efficiency; time-saving software"
+ },
+ "sections/control/1": {
+  "alt": "Pakistani female professional in a light blue headscarf beside a laptop illustration with growth chart, security shield and backup icons.",
+  "title": "Scalable Solutions. Complete Control.",
+  "caption": "Take control of growth with secure, flexible and scalable software.",
+  "description": "Scalable business software is designed to accommodate changing operational requirements and increasing workloads. This TopTechSolutions illustration shows a fictional Pakistani technology professional beside a conceptual dashboard, emphasizing flexibility, access security and backup capability.",
+  "question": "What is scalable business software?",
+  "keyword": "scalable business software in Pakistan",
+  "keywords": "custom business software; secure software development; flexible management systems; scalable applications"
+ },
+ "sections/control/2": {
+  "alt": "Laptop infographic shows three modules for access roles, live dashboard reporting and secure backups, with red icons.",
+  "title": "Control at Your Fingertips",
+  "caption": "Manage user access, view business activity and safeguard data with backups.",
+  "description": "A business administration dashboard can centralize role-based permissions, reporting and backup status. The TopTechSolutions conceptual dashboard illustrates three capabilities that can be designed into custom management software, rather than showing a live production system.",
+  "question": "What features should a business administration dashboard include?",
+  "keyword": "business administration dashboard",
+  "keywords": "role-based access control; live reporting dashboard; secure data backups; business management software"
+ },
+ "sections/control/3": {
+  "alt": "Blue and red infographic tiles illustrate flexible software, scalable architecture and operational visibility with puzzle, expansion and dashboard icons.",
+  "title": "Built to Grow With You",
+  "caption": "Scale business operations with adaptable software and clearer visibility.",
+  "description": "Scalable software architecture can support growing business needs through adaptable components and capacity that can be expanded as required. This TopTechSolutions infographic links flexible software, scalable architecture and visibility into business operations.",
+  "question": "Why is scalable software architecture important for growing businesses?",
+  "keyword": "scalable software architecture",
+  "keywords": "flexible business software; modular software design; operational visibility; business analytics dashboard"
  }
 }

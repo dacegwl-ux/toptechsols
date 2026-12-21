@@ -59,6 +59,17 @@ export const softwareGallery = (title = '') => {
   return key ? set(`software/${key}`) : null;
 };
 
+// The three homepage "Technology built around your business" cards, matched by card title.
+const SECTION = [
+  [/digital experience|websites?\b.*apps?/i, 'digital'],
+  [/connected|automat|integration/i, 'connected'],
+  [/scalable|complete control|dashboard/i, 'control'],
+];
+export const sectionGallery = (title = '') => {
+  const key = SECTION.find(([re]) => re.test(title))?.[1];
+  return key ? set(`sections/${key}`) : null;
+};
+
 const STEP = 1500;
 
 /*

@@ -647,3 +647,9 @@
 .tch-photo-card .tcc-card-head, .tch-photo-card .tch-foot { padding-inline:1rem; }
 .tch-photo-card .tcc-card-head { margin-bottom:.8rem; }
 @media (max-width: 40rem) { .tch-photo-card .tch-link { padding:8px 8px 1.2rem; } .tch-photo-card .tcc-card-head, .tch-photo-card .tch-foot { padding-inline:.75rem; } }
+
+/* v92 company cards with a photo set: photo on top, text below (same layout as the challenge photo cards). */
+.tcc-co .tcc-photo-card { padding: 8px 8px 1.35rem; }
+.tcc-photo-card > .tch-photo { margin-bottom: 1.1rem; }
+.tcc-photo-card > .tcc-card-head, .tcc-photo-card > .tcc-checks, .tcc-photo-card > .tcc-text { padding-inline: 1rem; }
+@media (max-width: 40rem) { .tcc-photo-card > .tcc-card-head, .tcc-photo-card > .tcc-checks, .tcc-photo-card > .tcc-text { padding-inline: .75rem; } }

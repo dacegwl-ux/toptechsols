@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Database, FileText, Globe, Package, ShieldCheck, Users, BarChart3 } from 'lucide-react';
 import './company-cards.css';
+import { CardGallery, sectionGallery } from '../ui/CardGallery.jsx';
 
 // "Technology built around your business" cards: label, title, a small illustrative UI mock-up
 // and a checklist. Layout adapted from the MotionFlow feature grid (21st.dev).
@@ -144,13 +145,16 @@ export function CompanyCards({ points }) {
       {points.map((point, i) => {
         const Mock = MOCKS[i % MOCKS.length];
         const checks = String(point.checks || '').split('\n').map((c) => c.trim()).filter(Boolean);
+        // A photo set for this card (see CardGallery) replaces the drawn demo and plays on hover.
+        const photos = sectionGallery(point.title);
         return (
-          <li key={i} className="tcc-card" style={{ '--card': i }} onMouseEnter={() => replay(i)}>
+          <li key={i} className={`tcc-card${photos ? ' tcc-photo-card' : ''}`} style={{ '--card': i }} onMouseEnter={photos ? undefined : () => replay(i)}>
+            {photos && <div className="tch-photo"><CardGallery images={photos} alt={point.title} host=".tcc-card" /></div>}
             <div className="tcc-card-head">
               {point.label && <div className="tcc-label"><span>{point.label}</span></div>}
               {point.title && <h3>{point.title}</h3>}
             </div>
-            <Mock anim={anim} replay={replays[i] || 0} />
+            {!photos && <Mock anim={anim} replay={replays[i] || 0} />}
             {checks.length ? (
               <ul className="tcc-checks">
                 {checks.map((c) => (

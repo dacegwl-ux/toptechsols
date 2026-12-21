@@ -125,3 +125,9 @@
 .mh-wall-photo { display:block; width:100%; overflow:hidden; border-radius:.7rem; }
 .mh-wall-tile:has(.mh-wall-photo) { justify-content:flex-start; padding:.5rem .5rem .8rem; }
 .mh-wall-photo picture { display:block; } .mh-wall-img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; }
+/* v92: the three focus areas as photo cards, swiped sideways */
+.mh-focus { display:flex; gap:.75rem; margin:1.2rem -1.25rem 0; padding:0 1.25rem .4rem; list-style:none; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:1.25rem; scrollbar-width:none; text-align:left; }
+.mh-focus::-webkit-scrollbar { display:none; }
+.mh-focus-card { flex:0 0 78%; min-width:0; scroll-snap-align:start; padding:6px 6px .9rem; border:1px solid #e3ebf5; border-radius:18px; background:#fff; }
+.mh-focus-card .cgl { border-radius:13px; overflow:hidden; }
+.mh-focus-card h3 { margin:.75rem .5rem 0; color:var(--navy); font-size:1rem; font-weight:800; line-height:1.25; }
