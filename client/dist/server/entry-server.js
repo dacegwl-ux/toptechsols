@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, domMax, domAnimation } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, ScanSearch, Minus, Plus, ChevronRight, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
   const site = useContext(SiteContext);
@@ -1128,20 +1128,6 @@ function Footer() {
   ].filter(Boolean);
   const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
   return /* @__PURE__ */ jsxs("footer", { className: "ft", children: [
-    /* @__PURE__ */ jsx("div", { className: "footer-cta page-container", children: /* @__PURE__ */ jsxs("div", { className: "ft-cta", children: [
-      /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("p", { className: "ft-cta-kicker", children: "Have a project in mind?" }),
-        /* @__PURE__ */ jsx("p", { className: "ft-cta-title", children: "Let’s discuss your project" }),
-        /* @__PURE__ */ jsx("p", { className: "ft-cta-text", children: "Tell us what you need, and we’ll get back to you with a tailored proposal." })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "ft-cta-actions", children: [
-        /* @__PURE__ */ jsxs(SmartLink, { to: "/contact", className: "ft-btn ft-btn-light", children: [
-          "Get a free quote ",
-          /* @__PURE__ */ jsx(ArrowRight, { size: 17, "aria-hidden": "true" })
-        ] }),
-        /* @__PURE__ */ jsx(SmartLink, { to: "/portfolio", className: "ft-btn ft-btn-ghost", children: "View portfolio" })
-      ] })
-    ] }) }),
     /* @__PURE__ */ jsxs("div", { className: "page-container ft-main", children: [
       /* @__PURE__ */ jsxs("div", { className: "ft-brand", children: [
         /* @__PURE__ */ jsxs(SmartLink, { to: "/", className: "ft-logo", children: [
@@ -1163,10 +1149,12 @@ function Footer() {
               /* @__PURE__ */ jsx("span", { className: "ft-contact-label", children: label }),
               href ? /* @__PURE__ */ jsx("a", { href, className: "ft-contact-value", ...external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: value }) : /* @__PURE__ */ jsx("span", { className: "ft-contact-value", children: value })
             ] })
-          ] }, label)) }) : /* @__PURE__ */ jsx("p", { className: "ft-card-text", children: "Tell us about your project and we’ll reply with a tailored proposal." }),
-          /* @__PURE__ */ jsxs(SmartLink, { to: "/contact", className: "ft-btn ft-btn-blue", children: [
-            "Send a quote request ",
-            /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+          ] }, label)) }) : /* @__PURE__ */ jsxs("p", { className: "ft-card-text", children: [
+            "Tell us about your project and we’ll reply with a tailored proposal. ",
+            /* @__PURE__ */ jsxs(SmartLink, { to: "/contact", className: "ft-card-link", children: [
+              "Contact us ",
+              /* @__PURE__ */ jsx(ArrowRight, { size: 15, "aria-hidden": "true" })
+            ] })
           ] }),
           hire.map((s) => /* @__PURE__ */ jsxs("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", className: "ft-hire", children: [
             "Hire us on ",
@@ -2397,57 +2385,9 @@ function ServiceMorphCarousel({ services, withHelp = false, featured = HOME_FEAT
   ] });
 }
 const EASE$3 = [0.22, 1, 0.36, 1];
-const pad$1 = (n) => String(n).padStart(2, "0");
 function usePublicServices() {
   const site = useSite();
   return (site.services || []).filter((s) => isPublicLink(site, `/services/${s.slug}`));
-}
-function SolutionsHeroLinks() {
-  const services = usePublicServices().filter((s) => !s.parentServiceId).slice(0, 6);
-  const reduce = useReducedMotion();
-  if (!services.length) return null;
-  return /* @__PURE__ */ jsxs("div", { className: "sph", children: [
-    /* @__PURE__ */ jsx("p", { className: "sph-title", children: "Popular solutions" }),
-    /* @__PURE__ */ jsx("ul", { className: "sph-list", children: services.map((s, i) => /* @__PURE__ */ jsx(m.li, { ...reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: EASE$3, delay: 0.45 + i * 0.06 } }, children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${s.slug}`, className: "sph-link", children: [
-      /* @__PURE__ */ jsx("span", { className: "sph-ic", children: /* @__PURE__ */ jsx(Icon, { name: s.icon, size: 16 }) }),
-      s.title
-    ] }) }, s.id)) })
-  ] });
-}
-function SolutionsHeroVisual() {
-  const site = useSite();
-  const reduce = useReducedMotion();
-  const nodes = usePublicServices().filter((s) => !s.parentServiceId).slice(0, 6);
-  const n = nodes.length || 1;
-  return /* @__PURE__ */ jsx("div", { className: "sov", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "sov-board", children: [
-    /* @__PURE__ */ jsx("div", { className: "sov-ring r1" }),
-    /* @__PURE__ */ jsx("div", { className: "sov-ring r2" }),
-    /* @__PURE__ */ jsx("svg", { className: "sov-lines", viewBox: "-50 -50 100 100", preserveAspectRatio: "none", children: nodes.map((s, i) => {
-      const a2 = i / n * Math.PI * 2 - Math.PI / 2;
-      return /* @__PURE__ */ jsx("line", { x1: "0", y1: "0", x2: Math.cos(a2) * 31, y2: Math.sin(a2) * 37, style: { "--d": `${i * 0.35}s` } }, s.id);
-    }) }),
-    /* @__PURE__ */ jsxs(m.div, { className: "sov-hub", ...reduce ? {} : { initial: { opacity: 0, scale: 0.7 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.8, ease: EASE$3, delay: 0.15 } }, children: [
-      /* @__PURE__ */ jsx("span", { className: "sov-hub-mark", children: (site.brand?.name || "TTS").replace(/[^A-Z]/g, "").slice(0, 3) || "TTS" }),
-      /* @__PURE__ */ jsx("strong", { children: "Your business" }),
-      /* @__PURE__ */ jsx("small", { children: "One team, end to end" })
-    ] }),
-    nodes.map((s, i) => {
-      const a2 = i / n * Math.PI * 2 - Math.PI / 2;
-      return /* @__PURE__ */ jsxs(
-        m.div,
-        {
-          className: "sov-node",
-          style: { left: `${50 + Math.cos(a2) * 31}%`, top: `${50 + Math.sin(a2) * 37}%` },
-          ...reduce ? {} : { initial: { opacity: 0, scale: 0.6 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.6, ease: EASE$3, delay: 0.4 + i * 0.1 } },
-          children: [
-            /* @__PURE__ */ jsx("span", { children: /* @__PURE__ */ jsx(Icon, { name: s.icon, size: 18 }) }),
-            /* @__PURE__ */ jsx("em", { children: s.title })
-          ]
-        },
-        s.id
-      );
-    })
-  ] }) });
 }
 function groupsOf(services) {
   const byId = new Map(services.map((s) => [String(s.id), s]));
@@ -2461,41 +2401,34 @@ function groupsOf(services) {
   });
   return groups2.map((g) => ({ ...g, count: services.filter(g.test).length }));
 }
-function ServiceCard({ service, number, parent, index, reduce, ref }) {
+function ServiceCard({ service, parent, index, reduce, ref }) {
   const photos = serviceGallery(service.slug);
-  return /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsx(
     m.li,
     {
       ref,
       layout: !reduce,
-      className: "spc",
+      className: "spc tgc-li",
       initial: { opacity: 0, y: 22 },
       animate: { opacity: 1, y: 0 },
       exit: { opacity: 0, scale: 0.97, transition: { duration: 0.2 } },
       transition: { duration: 0.5, ease: EASE$3, delay: reduce ? 0 : Math.min(index, 8) * 0.05, layout: { duration: 0.45, ease: EASE$3 } },
-      children: [
-        /* @__PURE__ */ jsxs("div", { className: `spc-media${photos ? " is-square" : ""}`, children: [
-          photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: service.title, host: ".spc" }) : service.image ? /* @__PURE__ */ jsx(Picture, { media: service.image, alt: service.imageAlt || "", sizes: "(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 92vw", imgClassName: "spc-img" }) : /* @__PURE__ */ jsx("div", { className: "spc-fallback", children: /* @__PURE__ */ jsx(Icon, { name: service.icon, size: 40 }) }),
-          /* @__PURE__ */ jsx("span", { className: "spc-num", children: pad$1(number) })
-        ] }),
-        /* @__PURE__ */ jsxs("div", { className: "spc-body", children: [
-          /* @__PURE__ */ jsxs("div", { className: "spc-top", children: [
-            /* @__PURE__ */ jsx("span", { className: "spc-ic", children: /* @__PURE__ */ jsx(Icon, { name: service.icon, size: 18 }) }),
-            parent ? /* @__PURE__ */ jsx("span", { className: "spc-parent", children: parent.title }) : null
-          ] }),
-          /* @__PURE__ */ jsx("h3", { className: "spc-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/services/${service.slug}`, className: "spc-link", children: service.title }) }),
-          service.summary ? /* @__PURE__ */ jsx("p", { className: "spc-text", children: service.summary }) : null,
-          /* @__PURE__ */ jsxs("span", { className: "spc-more", "aria-hidden": "true", children: [
-            "Explore solution ",
-            /* @__PURE__ */ jsx(ArrowRight, { size: 16 })
+      children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${service.slug}`, className: "tgc", children: [
+        /* @__PURE__ */ jsx("span", { className: "tgc-media", children: photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: service.title, host: ".tgc" }) : service.image ? /* @__PURE__ */ jsx(Picture, { media: service.image, alt: service.imageAlt || "", sizes: "(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 92vw", imgClassName: "spc-img" }) : /* @__PURE__ */ jsx("span", { className: "spc-fallback", children: /* @__PURE__ */ jsx(Icon, { name: service.icon, size: 40 }) }) }),
+        /* @__PURE__ */ jsxs("span", { className: "tgc-body", children: [
+          parent ? /* @__PURE__ */ jsx("span", { className: "tgc-kicker", children: parent.title }) : null,
+          /* @__PURE__ */ jsx("h3", { className: "tgc-title", children: service.title }),
+          service.summary ? /* @__PURE__ */ jsx("span", { className: "tgc-sum", children: service.summary }) : null,
+          /* @__PURE__ */ jsxs("span", { className: "tgc-foot", children: [
+            /* @__PURE__ */ jsx("span", { className: "tgc-price", children: "Explore solution" }),
+            /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" })
           ] })
         ] })
-      ]
+      ] })
     }
   );
 }
 function SolutionsCatalog({ id, data = {} }) {
-  const site = useSite();
   const reduce = useReducedMotion();
   const services = usePublicServices();
   const groups2 = useMemo(() => groupsOf(services), [services]);
@@ -2503,9 +2436,7 @@ function SolutionsCatalog({ id, data = {} }) {
   if (!services.length) return null;
   const group = groups2.find((g) => g.key === active) || groups2[0];
   const byId = new Map(services.map((s) => [String(s.id), s]));
-  const numbered = services.map((s, i) => ({ s, n: i + 1 }));
-  const list = numbered.filter(({ s }) => group.test(s));
-  const canQuote = isPublicLink(site, "/contact");
+  const list = services.filter((s) => group.test(s));
   return /* @__PURE__ */ jsx(LazyMotion, { features: domMax, children: /* @__PURE__ */ jsx("section", { id, className: "spg", "aria-label": data.heading || "Explore all solutions", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
     /* @__PURE__ */ jsxs("div", { className: "spg-head", children: [
       /* @__PURE__ */ jsxs("div", { children: [
@@ -2522,18 +2453,7 @@ function SolutionsCatalog({ id, data = {} }) {
         /* @__PURE__ */ jsx("small", { children: g.count })
       ] }, g.key)) }) : null
     ] }),
-    /* @__PURE__ */ jsxs(m.ul, { layout: !reduce, className: "spg-grid", children: [
-      /* @__PURE__ */ jsx(AnimatePresence, { mode: "popLayout", initial: false, children: list.map(({ s, n }, i) => /* @__PURE__ */ jsx(ServiceCard, { service: s, number: n, index: i, reduce, parent: s.parentServiceId ? byId.get(String(s.parentServiceId)) : null }, s.id)) }),
-      canQuote ? /* @__PURE__ */ jsx(m.li, { layout: !reduce, className: "spc spc-help", children: /* @__PURE__ */ jsxs("div", { className: "spc-body", children: [
-        /* @__PURE__ */ jsx("span", { className: "spc-ic", children: /* @__PURE__ */ jsx(Icon, { name: "messages", size: 18 }) }),
-        /* @__PURE__ */ jsx("h3", { className: "spc-title", children: /* @__PURE__ */ jsx(SmartLink, { to: "/contact", className: "spc-link", children: "Not sure what you need?" }) }),
-        /* @__PURE__ */ jsx("p", { className: "spc-text", children: "Tell us about your goals and we will suggest the right mix of solutions." }),
-        /* @__PURE__ */ jsxs("span", { className: "spc-more", "aria-hidden": "true", children: [
-          "Get a custom quote ",
-          /* @__PURE__ */ jsx(ArrowRight, { size: 16 })
-        ] })
-      ] }) }, "help") : null
-    ] })
+    /* @__PURE__ */ jsx(m.ul, { layout: !reduce, className: "spg-grid", children: /* @__PURE__ */ jsx(AnimatePresence, { mode: "popLayout", initial: false, children: list.map((s, i) => /* @__PURE__ */ jsx(ServiceCard, { service: s, index: i, reduce, parent: s.parentServiceId ? byId.get(String(s.parentServiceId)) : null }, s.id)) }) })
   ] }) }) });
 }
 function SolutionGrid({ id, data = {}, embedded = false }) {
@@ -4543,80 +4463,12 @@ function contactItems(contact) {
   if (contact.location) items.push({ key: "loc", icon: MapPin, label: "Location", value: contact.location });
   return items;
 }
-function ContactHeroLinks() {
-  const site = useSite();
-  const reduce = useReducedMotion();
-  const routes = [
-    { to: "#quote", icon: FileText, title: "Request a quote", text: "Share your brief below" },
-    { to: "/free-consultation", icon: CalendarCheck, title: "Book a free consultation", text: "Talk it through online" },
-    { to: "/free-website-audit", icon: ScanSearch, title: "Get a free website audit", text: "See what to fix first" }
-  ].filter((r) => r.to.startsWith("#") || isPublicLink(site, r.to));
-  return /* @__PURE__ */ jsx("ul", { className: "cth-links", children: routes.map((r, i) => /* @__PURE__ */ jsx(m.li, { ...reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay: 0.45 + i * 0.08 } }, children: r.to.startsWith("#") ? /* @__PURE__ */ jsxs("a", { href: r.to, className: "cth-link is-main", children: [
-    /* @__PURE__ */ jsx("span", { className: "cth-ic", children: /* @__PURE__ */ jsx(r.icon, { size: 19, "aria-hidden": "true" }) }),
-    /* @__PURE__ */ jsxs("span", { children: [
-      /* @__PURE__ */ jsx("strong", { children: r.title }),
-      /* @__PURE__ */ jsx("small", { children: r.text })
-    ] }),
-    /* @__PURE__ */ jsx(ArrowRight, { size: 17, className: "cth-arrow", "aria-hidden": "true" })
-  ] }) : /* @__PURE__ */ jsxs(SmartLink, { to: r.to, className: "cth-link", children: [
-    /* @__PURE__ */ jsx("span", { className: "cth-ic", children: /* @__PURE__ */ jsx(r.icon, { size: 19, "aria-hidden": "true" }) }),
-    /* @__PURE__ */ jsxs("span", { children: [
-      /* @__PURE__ */ jsx("strong", { children: r.title }),
-      /* @__PURE__ */ jsx("small", { children: r.text })
-    ] }),
-    /* @__PURE__ */ jsx(ArrowRight, { size: 17, className: "cth-arrow", "aria-hidden": "true" })
-  ] }) }, r.to)) });
-}
-function ContactHeroVisual() {
-  const reduce = useReducedMotion();
-  const stages = ["Brief received", "Reviewed", "Proposal sent"];
-  const pop = (d) => reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: EASE, delay: d } };
-  return /* @__PURE__ */ jsx("div", { className: "cth", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "cth-board", children: [
-    /* @__PURE__ */ jsxs(m.div, { className: "cth-mail", ...pop(0.2), children: [
-      /* @__PURE__ */ jsxs("div", { className: "cth-mail-bar", children: [
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("i", {}),
-        /* @__PURE__ */ jsx("span", { children: "New project enquiry" })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "cth-mail-body", children: [
-        /* @__PURE__ */ jsxs("div", { className: "cth-from", children: [
-          /* @__PURE__ */ jsx("b", { children: /* @__PURE__ */ jsx(Mail, { size: 16 }) }),
-          /* @__PURE__ */ jsxs("div", { children: [
-            /* @__PURE__ */ jsx("strong", { children: "Website for a growing business" }),
-            /* @__PURE__ */ jsx("small", { children: "Project type · Budget · Launch date" })
-          ] })
-        ] }),
-        /* @__PURE__ */ jsx("p", { className: "cth-line w90" }),
-        /* @__PURE__ */ jsx("p", { className: "cth-line w75" }),
-        /* @__PURE__ */ jsx("p", { className: "cth-line w60" }),
-        /* @__PURE__ */ jsxs("div", { className: "cth-tags", children: [
-          /* @__PURE__ */ jsx("span", { children: "Web app" }),
-          /* @__PURE__ */ jsx("span", { children: "SEO" }),
-          /* @__PURE__ */ jsx("span", { children: "Hosting" })
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsx(m.ol, { className: "cth-stages", ...pop(0.55), children: stages.map((s, i) => /* @__PURE__ */ jsxs("li", { className: reduce ? "is-done" : "", style: { "--d": `${0.9 + i * 0.55}s` }, children: [
-      /* @__PURE__ */ jsx("i", {}),
-      s
-    ] }, s)) }),
-    /* @__PURE__ */ jsxs(m.div, { className: "cth-reply", ...pop(1.1), children: [
-      /* @__PURE__ */ jsx("span", { children: /* @__PURE__ */ jsx(Send, { size: 15 }) }),
-      /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("strong", { children: "Tailored proposal" }),
-        /* @__PURE__ */ jsx("small", { children: "Scope, timeline and quotation" })
-      ] })
-    ] })
-  ] }) });
-}
 function ContactChannels({ id, data }) {
   const { contact, social } = useSite();
   const reduce = useReducedMotion();
   const items = contactItems(contact);
   const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
-  const others = social.filter((s) => !HIRE_PLATFORMS.includes(s.platform));
-  if (!items.length && !social.length) return null;
+  if (!items.length && !hire.length) return null;
   return /* @__PURE__ */ jsxs("section", { id, className: `page-container ctc${items.length ? "" : " is-slim"}`, children: [
     /* @__PURE__ */ jsxs(m.div, { className: `ctc-head${items.length ? "" : " sr-only"}`, ...reveal(reduce), children: [
       /* @__PURE__ */ jsx("h2", { children: data.heading || "Contact details" }),
@@ -4634,89 +4486,31 @@ function ContactChannels({ id, data }) {
       ] });
       return /* @__PURE__ */ jsx(m.li, { ...reveal(reduce, i * 0.06), children: it.href ? /* @__PURE__ */ jsx("a", { href: it.href, className: "ctc-card", ...it.external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: inner }) : /* @__PURE__ */ jsx("div", { className: "ctc-card", children: inner }) }, it.key);
     }) }) : null,
-    others.length || hire.length ? /* @__PURE__ */ jsxs(m.div, { className: "ctc-social", ...reveal(reduce, 0.1), children: [
-      others.length ? /* @__PURE__ */ jsxs("div", { className: "ctc-follow", children: [
-        /* @__PURE__ */ jsx("p", { children: "Follow us" }),
-        /* @__PURE__ */ jsx("ul", { children: others.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", className: "ctc-pill", children: [
-          /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }),
-          s.label || SOCIAL_LABELS[s.platform] || s.platform,
-          /* @__PURE__ */ jsx(ArrowUpRight, { size: 14, "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
-        ] }) }, s.id)) })
-      ] }) : null,
-      hire.length ? /* @__PURE__ */ jsxs("div", { className: "ctc-hire", children: [
-        /* @__PURE__ */ jsxs("p", { children: [
-          "Prefer a freelance platform? Work with us on ",
-          hire.map((s) => SOCIAL_LABELS[s.platform]).join(" or "),
-          "."
-        ] }),
-        /* @__PURE__ */ jsx("div", { children: hire.map((s) => /* @__PURE__ */ jsxs("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", className: "ctc-pill is-dark", children: [
-          "Hire us on ",
-          SOCIAL_LABELS[s.platform],
-          /* @__PURE__ */ jsx(ArrowRight, { size: 15, "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
-        ] }, s.id)) })
-      ] }) : null
-    ] }) : null
+    hire.length ? /* @__PURE__ */ jsx(m.div, { className: "ctc-social", ...reveal(reduce, 0.1), children: hire.length ? /* @__PURE__ */ jsxs("div", { className: "ctc-hire", children: [
+      /* @__PURE__ */ jsxs("p", { children: [
+        "Prefer a freelance platform? Work with us on ",
+        hire.map((s) => SOCIAL_LABELS[s.platform]).join(" or "),
+        "."
+      ] }),
+      /* @__PURE__ */ jsx("div", { children: hire.map((s) => /* @__PURE__ */ jsxs("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", className: "ctc-pill is-dark", children: [
+        "Hire us on ",
+        SOCIAL_LABELS[s.platform],
+        /* @__PURE__ */ jsx(ArrowRight, { size: 15, "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
+      ] }, s.id)) })
+    ] }) : null }) : null
   ] });
 }
-const QUOTE_POINTS = [
-  { icon: "shield-check", title: "No Obligation", text: "Get expert advice and a clear quote." },
-  { icon: "layers", title: "Tailored Solutions", text: "A plan that fits your business goals." },
-  { icon: "handshake", title: "Direct Communication", text: "Clear, quick and transparent process." }
-];
-const QUOTE_STEPS = [
-  ["Share your brief", "What you need, your budget range and timing."],
-  ["We review it", "We may ask a few questions to get the scope right."],
-  ["Get your proposal", "A tailored plan with scope, timeline and quotation."]
-];
 function QuoteSection({ id, data, preview }) {
-  const { contact } = useSite();
+  const design = usePageDesign();
   const reduce = useReducedMotion();
-  const direct = contactItems(contact).filter((it) => it.href).slice(0, 2);
-  return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section cq", children: /* @__PURE__ */ jsxs("div", { className: "cst", children: [
-    /* @__PURE__ */ jsxs(m.aside, { className: "cst-aside", ...reveal(reduce), children: [
-      /* @__PURE__ */ jsxs("p", { className: "cst-eyebrow", children: [
-        /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
-        data.eyebrow || "Quote request"
-      ] }),
-      data.heading ? /* @__PURE__ */ jsx("h2", { className: "cst-heading", children: data.heading }) : null,
-      data.intro ? /* @__PURE__ */ jsx("p", { className: "cst-intro", children: data.intro }) : null,
-      /* @__PURE__ */ jsx("ul", { className: "cq-points", children: QUOTE_POINTS.map((p) => /* @__PURE__ */ jsxs("li", { children: [
-        /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon, { name: p.icon, size: 18 }) }),
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("strong", { children: p.title }),
-          /* @__PURE__ */ jsx("small", { children: p.text })
-        ] })
-      ] }, p.title)) }),
-      /* @__PURE__ */ jsxs("div", { className: "cst-how", children: [
-        /* @__PURE__ */ jsx("p", { className: "cst-how-title", children: "What happens next" }),
-        /* @__PURE__ */ jsx("ol", { children: QUOTE_STEPS.map(([title, text2], i) => /* @__PURE__ */ jsxs("li", { children: [
-          /* @__PURE__ */ jsx("b", { children: String(i + 1).padStart(2, "0") }),
-          /* @__PURE__ */ jsxs("div", { children: [
-            /* @__PURE__ */ jsx("strong", { children: title }),
-            /* @__PURE__ */ jsx("span", { children: text2 })
-          ] })
-        ] }, title)) })
-      ] }),
-      direct.length ? /* @__PURE__ */ jsxs("div", { className: "cq-direct", children: [
-        /* @__PURE__ */ jsx("p", { children: "Prefer to write directly?" }),
-        direct.map((it) => /* @__PURE__ */ jsxs("a", { href: it.href, ...it.external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: [
-          /* @__PURE__ */ jsx(it.icon, { size: 16, "aria-hidden": "true" }),
-          it.value
-        ] }, it.key))
-      ] }) : null
+  const onContact = design?.kind === "contact";
+  return /* @__PURE__ */ jsx("section", { id, className: `page-container tts-content-section cq${onContact ? " is-contact" : ""}`, children: /* @__PURE__ */ jsxs(m.div, { className: "cq-card", ...reveal(reduce), children: [
+    onContact ? null : /* @__PURE__ */ jsxs("div", { className: "cq-head", children: [
+      /* @__PURE__ */ jsx("h2", { children: data.heading || "Get a free quote" }),
+      /* @__PURE__ */ jsx("p", { children: data.intro || "Tell us what you need, and we’ll get back to you with a tailored proposal." })
     ] }),
-    /* @__PURE__ */ jsxs(m.div, { className: "cst-panel", ...reveal(reduce, 0.12), children: [
-      /* @__PURE__ */ jsxs("div", { className: "cst-panel-head", children: [
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("p", { children: "Project brief" }),
-          /* @__PURE__ */ jsx("h3", { children: "Tell us about your project" })
-        ] }),
-        /* @__PURE__ */ jsx("span", { className: "cst-badge", children: "Free quote" })
-      ] }),
-      /* @__PURE__ */ jsx("div", { className: "cst-form-wrap", children: /* @__PURE__ */ jsx(QuoteForm, { submitLabel: data.submitLabel || "Get My Free Quote", preview }) })
-    ] })
+    /* @__PURE__ */ jsx(QuoteForm, { submitLabel: data.submitLabel || "Get My Free Quote", preview })
   ] }) });
 }
 function Quote({ id, data, preview }) {
@@ -4939,7 +4733,7 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
   const crumbText = (crumbs ?? []).map((c2) => c2.label).join(" ");
   const eyebrow = data.eyebrow && !isRedundantLabel(data.eyebrow, data.heading, crumbText) ? data.eyebrow : design.label;
   const reading = design.kind === "article";
-  const compact = design.kind === "legal";
+  const compact = design.kind === "legal" || design.kind === "contact" || design.slug === "solutions";
   return /* @__PURE__ */ jsx("header", { id, className: `page-header tts-inner-hero ${reading ? "tts-reading-hero" : ""} ${compact ? "tts-compact-hero" : ""}`, children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
     crumbs?.length ? /* @__PURE__ */ jsx(Breadcrumbs, { items: crumbs }) : null,
     /* @__PURE__ */ jsxs("div", { className: `tts-inner-hero-grid ${compact ? "tts-hero-single" : ""}`, children: [
@@ -4960,13 +4754,11 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
             new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Asia/Karachi" }).format(new Date(design.publishedAt))
           ] })
         ] }),
-        /* @__PURE__ */ jsx(HeroActions, { kind: design.kind }),
+        design.slug === "solutions" ? null : /* @__PURE__ */ jsx(HeroActions, { kind: design.kind }),
         design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroList, {}) : null,
-        design.kind === "contact" ? /* @__PURE__ */ jsx(ContactHeroLinks, {}) : null,
-        design.slug === "solutions" ? /* @__PURE__ */ jsx(SolutionsHeroLinks, {}) : null,
         design.kind === "editorial" ? /* @__PURE__ */ jsx(BlogHeroLinks, {}) : null
       ] }),
-      !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : design.slug === "technology" ? /* @__PURE__ */ jsx(StackHeroVisual, {}) : design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroVisual, {}) : design.kind === "contact" ? /* @__PURE__ */ jsx(ContactHeroVisual, {}) : design.slug === "solutions" ? /* @__PURE__ */ jsx(SolutionsHeroVisual, {}) : design.kind === "editorial" ? /* @__PURE__ */ jsx(BlogHeroVisual, {}) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
+      !compact && /* @__PURE__ */ jsx("div", { className: "tts-inner-hero-visual", children: reading && design.article?.cover ? /* @__PURE__ */ jsx(Picture, { media: design.article.cover, alt: design.article.cover.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : data.image?.media ? /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", priority: true, sizes: "(min-width: 64rem) 34vw, 90vw", imgClassName: "tts-article-hero-image" }) : design.slug === "technology" ? /* @__PURE__ */ jsx(StackHeroVisual, {}) : design.kind === "portfolio" ? /* @__PURE__ */ jsx(PortfolioHeroVisual, {}) : design.kind === "editorial" ? /* @__PURE__ */ jsx(BlogHeroVisual, {}) : /* @__PURE__ */ jsx(ProductArt, { art: design.art, priority: true }) })
     ] })
   ] }) });
 }
@@ -5584,11 +5376,7 @@ function ContactBlock() {
       /* @__PURE__ */ jsx("span", { className: "mh-contact-ic", children: /* @__PURE__ */ jsx(it.icon, { size: 18, "aria-hidden": "true" }) }),
       it.href ? /* @__PURE__ */ jsx("a", { href: it.href, ...it.external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: it.value }) : /* @__PURE__ */ jsx("span", { children: it.value })
     ] }, it.value)) }) : /* @__PURE__ */ jsx("p", { className: "mh-contact-note", children: layout.footerBlurb || "Tell us about your project and we’ll reply with a tailored proposal." }),
-    social.length ? /* @__PURE__ */ jsx("ul", { className: "mh-contact-social", children: social.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": `${s.label || SOCIAL_LABELS[s.platform] || s.platform} (opens in a new tab)`, children: /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }) }) }, s.id)) }) : null,
-    /* @__PURE__ */ jsx("p", { className: "mh-more is-left", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/contact", className: "mh-btn is-primary", children: [
-      "Request a quote ",
-      /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
-    ] }) })
+    social.length ? /* @__PURE__ */ jsx("ul", { className: "mh-contact-social", children: social.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": `${s.label || SOCIAL_LABELS[s.platform] || s.platform} (opens in a new tab)`, children: /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }) }) }, s.id)) }) : null
   ] });
 }
 function MobileHome({ sections = [] }) {

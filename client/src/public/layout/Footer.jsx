@@ -58,21 +58,6 @@ export function Footer() {
 
   return (
     <footer className="ft">
-      {/* Call to action (hidden when the page already ends with its own call-to-action banner) */}
-      <div className="footer-cta page-container">
-        <div className="ft-cta">
-          <div>
-            <p className="ft-cta-kicker">Have a project in mind?</p>
-            <p className="ft-cta-title">Let’s discuss your project</p>
-            <p className="ft-cta-text">Tell us what you need, and we’ll get back to you with a tailored proposal.</p>
-          </div>
-          <div className="ft-cta-actions">
-            <SmartLink to="/contact" className="ft-btn ft-btn-light">Get a free quote <ArrowRight size={17} aria-hidden="true" /></SmartLink>
-            <SmartLink to="/portfolio" className="ft-btn ft-btn-ghost">View portfolio</SmartLink>
-          </div>
-        </div>
-      </div>
-
       <div className="page-container ft-main">
         <div className="ft-brand">
           <SmartLink to="/" className="ft-logo">
@@ -113,9 +98,8 @@ export function Footer() {
                 ))}
               </ul>
             ) : (
-              <p className="ft-card-text">Tell us about your project and we’ll reply with a tailored proposal.</p>
+              <p className="ft-card-text">Tell us about your project and we’ll reply with a tailored proposal. <SmartLink to="/contact" className="ft-card-link">Contact us <ArrowRight size={15} aria-hidden="true" /></SmartLink></p>
             )}
-            <SmartLink to="/contact" className="ft-btn ft-btn-blue">Send a quote request <ArrowRight size={16} aria-hidden="true" /></SmartLink>
             {hire.map((s) => (
               <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" className="ft-hire">
                 Hire us on {SOCIAL_LABELS[s.platform]} <ArrowUpRight size={15} aria-hidden="true" />

@@ -95,3 +95,11 @@ a.ctc-card:hover, a.ctc-card:focus-visible { border-color:#bccde2; box-shadow:in
 @media (prefers-reduced-motion: reduce) {
   .cth-stages li, .cth-stages li i { animation:none; }
 }
+
+/* v96: the quote form as one clean card, no side panel. */
+.cq-card { max-width:56rem; margin-inline:auto; padding:clamp(1.25rem,3vw,2.25rem); border:1px solid #d6e1ee; border-radius:1.5rem; background:#fff; }
+.cq-head { margin-bottom:1.4rem; }
+.cq-head h2 { margin:0; color:#0d2946; font-size:clamp(1.6rem,2.6vw,2.1rem); font-weight:850; letter-spacing:-.02em; line-height:1.15; }
+.cq-head p { margin:.5rem 0 0; color:#52657c; line-height:1.6; }
+.cq.is-contact { padding-top:1.5rem; }
+.cq-card form { gap:.85rem; }

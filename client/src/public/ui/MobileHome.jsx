@@ -311,7 +311,6 @@ function ContactBlock() {
           ))}
         </ul>
       ) : null}
-      <p className="mh-more is-left"><SmartLink to="/contact" className="mh-btn is-primary">Request a quote <ArrowRight size={16} aria-hidden="true" /></SmartLink></p>
     </section>
   );
 }

@@ -130,3 +130,5 @@ a.ft-contact-value:hover { color:#8cc4ff; }
   .ft-contact { text-align:left; }
   .ft-bottom { flex-direction:column; align-items:center; gap:.6rem; text-align:center; }
 }
+
+.ft-card-link { display:inline-flex; align-items:center; gap:.35rem; margin-top:.6rem; color:#fff; font-weight:800; text-decoration:underline; text-underline-offset:3px; }

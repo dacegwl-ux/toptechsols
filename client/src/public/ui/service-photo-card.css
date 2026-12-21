@@ -30,3 +30,9 @@
 .tgc-checks { display:grid; gap:.45rem; margin:.55rem 0 0; padding:0; list-style:none; color:#52657c; font-size:.9rem; line-height:1.5; }
 .tgc-checks li { display:flex; gap:.5rem; align-items:flex-start; }
 .tgc-checks svg { flex:none; margin-top:.25rem; color:#1565c0; }
+
+/* v96: solutions page cards use this card too; the filter counts stay neutral. */
+.spc.tgc-li { padding:0; border:0; background:none; box-shadow:none; }
+.tgc-media .spc-fallback { display:grid; place-items:center; aspect-ratio:1/1; background:#eaf2fc; color:#1565c0; }
+.spg-tabs .pw-chip small { background:#eaf0f7 !important; color:#52657c !important; }
+.spg-tabs .pw-chip.is-on small { background:rgb(255 255 255/18%) !important; color:#fff !important; }
