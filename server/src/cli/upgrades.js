@@ -16,6 +16,7 @@ import { enrichCompany, addCompanyHighlights, addProjectAndToolContent } from '.
 import { plainCopy } from './plain-copy.js';
 import { hideRedundantHomePreview } from './home-preview-cleanup.js';
 import { publicationTime } from '../../../shared/publicVisibility.js';
+import { applyHomeCopy, updateServiceSummaries, addProjectScreenshots } from './home-copy-and-screenshots.js';
 
 async function loadSeed(file) {
   return import(pathToFileURL(path.join(config.paths.seeds, file)).href);
@@ -812,6 +813,16 @@ const UPGRADES = [
     name: '2026-12-heading-font-schibsted-v1',
     async run(conn) {
       await updateSetting(conn, 'theme', (theme) => (theme.headingFont === 'inter' ? { ...theme, headingFont: 'schibsted' } : theme));
+    },
+  },
+  {
+    // Owner request: a description of at least two lines under each homepage heading and card,
+    // and 3-4 screenshots from each portfolio website. Only starter text is replaced.
+    name: '2026-12-home-copy-and-project-screenshots-v1',
+    async run(conn) {
+      await updatePage(conn, 'home', applyHomeCopy, 'Homepage descriptions');
+      await updateServiceSummaries(conn);
+      await addProjectScreenshots(conn);
     },
   },
 ];

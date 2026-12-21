@@ -3,6 +3,7 @@
 .rp2-head{ display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
 .rp2-eyebrow{ margin: 0 0 .6rem; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1565c0; }
 .rp2-heading{ margin: 0; font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 850; line-height: 1.05; letter-spacing: -.04em; color: #252525; }
+.rp2-intro{ max-width: 44rem; margin: .85rem 0 0; font-size: 1.05rem; line-height: 1.6; color: #5b6b80; }
 .rp2-all{ display: inline-flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: 0 1.25rem; border: 1px solid #cfdcec; border-radius: 999px; color: #0d2946; font-weight: 750; text-decoration: none; transition: background .25s ease, border-color .25s ease; }
 .rp2-all:hover{ background: #eef5fd; border-color: #1565c0; }
 .rp2-all svg{ transition: transform .25s ease; } .rp2-all:hover svg{ transform: translateX(3px); }

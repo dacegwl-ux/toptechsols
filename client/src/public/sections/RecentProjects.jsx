@@ -25,6 +25,7 @@ export function RecentProjects({ id, data = {}, projects = [] }) {
           <div>
             {data.eyebrow ? <p className="rp2-eyebrow">{data.eyebrow}</p> : null}
             <h2 className="rp2-heading">{heading}</h2>
+            {data.intro ? <p className="rp2-intro">{data.intro}</p> : null}
           </div>
           {data.cta?.label && data.cta?.url ? (
             <SmartLink to={data.cta.url} className="rp2-all">{data.cta.label}<ArrowRight size={16} aria-hidden="true" /></SmartLink>

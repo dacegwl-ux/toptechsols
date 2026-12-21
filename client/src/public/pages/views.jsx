@@ -65,7 +65,10 @@ export function ProjectView({ project }) {
           {!project.sections.length ? <><h2 className="section-title">Project overview</h2><p className="mt-3 text-slate">{project.summary || (hasCaseStudy ? "Explore the published project images below." : "A detailed case study for this project is being prepared.")}</p></> : null}
         </div><DetailNextSteps title="Build something for your business"/></div>
         {project.images.length ? (
-          <ul className="mt-4 grid gap-6 md:grid-cols-2">
+          <h2 className="section-title mt-10">Website screenshots</h2>
+        ) : null}
+        {project.images.length ? (
+          <ul className="mt-5 grid gap-6 md:grid-cols-2">
             {project.images.map((img, i) => (
               <li key={i}>
                 <figure>

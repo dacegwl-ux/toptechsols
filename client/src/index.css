@@ -1999,3 +1999,6 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red{ color:#ff6b73; }
 .tts-public .tsk-tools li span{ min-width:0; overflow-wrap:anywhere; }
 @media (hover:hover) { .tts-public .tsk-tools li:hover{ transform:none; border-color:#bccde2; } }
 @media (max-width:40rem) { .tts-public .tsk-tools{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Homepage (desktop): section descriptions wrap to about two lines instead of one very long line. */
+.tts-desk-only .section-title + p{ max-width: 48rem; }

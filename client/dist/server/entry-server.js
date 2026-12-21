@@ -5129,7 +5129,8 @@ function ProjectView({ project }) {
         ] }),
         /* @__PURE__ */ jsx(DetailNextSteps, { title: "Build something for your business" })
       ] }),
-      project.images.length ? /* @__PURE__ */ jsx("ul", { className: "mt-4 grid gap-6 md:grid-cols-2", children: project.images.map((img, i) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("figure", { children: [
+      project.images.length ? /* @__PURE__ */ jsx("h2", { className: "section-title mt-10", children: "Website screenshots" }) : null,
+      project.images.length ? /* @__PURE__ */ jsx("ul", { className: "mt-5 grid gap-6 md:grid-cols-2", children: project.images.map((img, i) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("figure", { children: [
         /* @__PURE__ */ jsx(
           Picture,
           {
@@ -5570,7 +5571,8 @@ function RecentProjects({ id, data = {}, projects = [] }) {
     /* @__PURE__ */ jsxs("div", { className: "rp2-head", children: [
       /* @__PURE__ */ jsxs("div", { children: [
         data.eyebrow ? /* @__PURE__ */ jsx("p", { className: "rp2-eyebrow", children: data.eyebrow }) : null,
-        /* @__PURE__ */ jsx("h2", { className: "rp2-heading", children: heading })
+        /* @__PURE__ */ jsx("h2", { className: "rp2-heading", children: heading }),
+        data.intro ? /* @__PURE__ */ jsx("p", { className: "rp2-intro", children: data.intro }) : null
       ] }),
       data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "rp2-all", children: [
         data.cta.label,
