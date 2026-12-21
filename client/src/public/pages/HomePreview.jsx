@@ -6,7 +6,7 @@ import { RecentProjects } from '../sections/RecentProjects.jsx';
 import { ArrowRight } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
-import { StickerHero } from '../sections/StickerHero.jsx';
+import { TopTechHero } from '../sections/launch-hero/TopTechHero.jsx';
 import { SolutionGrid } from '../ui/SolutionGrid.jsx';
 import { ArticleList, LeadChoices } from '../sections/leads.jsx';
 import { CompanyHighlights, TechnologyHighlights } from './HomeHighlights.jsx';
@@ -44,12 +44,10 @@ export function HomePreview({page,preview=false}) {
  const site=useSite();
  const sections=(page.sections||[]).filter(s=>s.visible!==false);
  const hasHero=sections.some(s=>s.type==='hero');
- // The hero's trust points come from the Capabilities block (it can stay hidden as its own band).
- const trust=(page.sections||[]).find(s=>s.type==='capabilities')?.data?.items || [];
  // Phones: the hero stays, then a compact mobile layout (MobileHome) replaces the other sections.
  const render=(s)=>{
   const {id,type,data}=s;
-  if(type==='hero') return <StickerHero key={id} id={id} data={data} trust={trust}/>;
+  if(type==='hero') return <TopTechHero key={id} id={id} data={data}/>;
   if(type==='capabilities' && hasHero) return null;
   if(type==='solution_grid'||type==='services'||type==='services_detail') return isPublicLink(site,'/solutions') ? <SolutionGrid key={id} id={id} data={data}/> : null;
   if(type==='about') return <CompanyHighlights key={id} id={id} data={data}/>;

@@ -833,6 +833,34 @@ const UPGRADES = [
       await removeFirstScreenshots(conn);
       await addProjectScreenshots(conn);
     },
+  },  {
+    // The 3D launch hero: its own headline, intro and buttons become the homepage hero copy
+    // (still editable in Admin → Pages → Home → Hero).
+    name: '2026-12-launch-hero-copy-v1',
+    async run(conn) {
+      await updatePage(
+        conn,
+        'home',
+        (sections) =>
+          sections.map((s) =>
+            s.type !== 'hero'
+              ? s
+              : {
+                  ...s,
+                  data: {
+                    ...s.data,
+                    eyebrow: 'Development & marketing',
+                    titleLine: 'Get online. / Get noticed.',
+                    titleAccent: 'Get noticed.',
+                    paragraph: 'We build custom websites and web apps, then help customers find you through search and social media.',
+                    primaryCta: { label: 'Free consultation', url: '/free-consultation' },
+                    secondaryCta: { label: 'View our work', url: '/portfolio' },
+                  },
+                },
+          ),
+        'Launch hero copy',
+      );
+    },
   },
 ];
 
