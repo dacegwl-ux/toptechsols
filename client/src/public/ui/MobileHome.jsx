@@ -259,9 +259,11 @@ function Expertise({ tools }) {
           <button key={label} type="button" role="tab" aria-selected={i === tab} className={i === tab ? 'is-on' : ''} onClick={() => show(i)}>{label}</button>
         ))}
       </div>
-      <ul className="mh-logos" role="tabpanel" key={tab}>
-        {current.map((t) => <li key={t.id}><ToolMark tool={t} size={30} /><span>{t.label}</span></li>)}
-      </ul>
+      <div role="tabpanel">
+        <ul className="mh-logos" key={tab}>
+          {current.map((t) => <li key={t.id}><ToolMark tool={t} size={30} /><span>{t.label}</span></li>)}
+        </ul>
+      </div>
       {isPublicLink(site, '/technology') ? <p className="mh-more"><SmartLink to="/technology" className="mh-btn is-light">View our expertise <ArrowRight size={16} aria-hidden="true" /></SmartLink></p> : null}
     </section>
   );

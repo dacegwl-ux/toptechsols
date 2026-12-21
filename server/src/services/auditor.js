@@ -36,7 +36,9 @@ function isPublicIp(ip) {
     const v = ip.toLowerCase();
     if (v === '::' || v === '::1') return false;
     if (v.startsWith('::ffff:')) return isPublicIp(v.slice(7));
-    if (/^f[cd]/.test(v) || /^fe[89ab]/.test(v) || v.startsWith('ff')) return false;
+    if (/^f[cdef]/.test(v)) return false; // unique-local, link-local, site-local and multicast
+    if (v.startsWith('64:ff9b:') || v.startsWith('2002:') || v.startsWith('2001:0:') || v.startsWith('2001::')) return false; // NAT64, 6to4, Teredo
+    if (v.startsWith('::') && net.isIPv4(v.slice(2))) return isPublicIp(v.slice(2)); // IPv4-compatible
     return true;
   }
   return false;

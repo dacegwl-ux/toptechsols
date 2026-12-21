@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, LazyMotion, domMax, m, useReducedMotion } from 'motion/react';
+import { AnimatePresence, LazyMotion, m, useReducedMotion } from 'motion/react';
+import { loadMotionFeatures } from './loadMotion.js';
 import { ArrowRight, ArrowUpRight, Layers } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Picture } from './Picture.jsx';
@@ -158,7 +159,7 @@ export function PortfolioShowcase({ id, projects, data = {} }) {
   const list = numbered.filter(({ p }) => filter.test(p) && !(showSpot && p.id === spot.p.id));
 
   return (
-    <LazyMotion features={domMax}>
+    <LazyMotion features={loadMotionFeatures}>
       <section id={id} className="pw" aria-label={data.heading || 'Projects'}>
         <div className="page-container">
           <div className="pw-head">

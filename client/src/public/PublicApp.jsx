@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { LazyMotion, domAnimation } from 'motion/react';
+import { LazyMotion } from 'motion/react';
+import { loadMotionFeatures } from './ui/loadMotion.js';
 import { SiteContext, useSite } from './site.jsx';
 import { SocialLogo } from './ui/BrandLogo.jsx';
 import { applyHead } from './head.js';
@@ -37,7 +38,6 @@ async function loadSite(signal) {
 }
 
 export function RouteContent({ route, preview = false }) {
-  const site = useSite();
   if (route.kind === 'page' && route.page.slug === 'home') return <HomePreview page={route.page} preview={preview} />;
   if (route.kind === 'page') return <PageSections page={route.page} preview={preview} />;
   if (route.kind === 'solution') return <SolutionView solution={route.solution} />;
@@ -63,7 +63,7 @@ export function SiteFrame({ site, children, mainRef }) {
   const isHome = pathname === "/" || pathname === "/home";
   return (
     <SiteContext.Provider value={site}>
-      <LazyMotion features={domAnimation}>
+      <LazyMotion features={loadMotionFeatures}>
         <div className={`tts-public${isHome ? " tts-home-fluent" : ""}`} style={themeVariables(site.theme)}>
         <a href="#main" className="skip-link">
           Skip to main content

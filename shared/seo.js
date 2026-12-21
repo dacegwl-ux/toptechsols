@@ -56,7 +56,8 @@ export function buildHead({ site, route, path }) {
   let description = seo.defaultDescription || brand.description || '';
   let canonical = absolute(baseUrl, path === '/' ? '/' : path);
   let noindex = seo.robotsPolicy === 'noindex';
-  let ogImage = seo.defaultOgImage || '';
+  // A bundled share image (client/public/og-default.jpg) is used until one is set in Admin → SEO.
+  let ogImage = seo.defaultOgImage || '/og-default.jpg';
   let ogType = 'website';
   let modified = null;
   const jsonLd = [];
@@ -72,6 +73,25 @@ export function buildHead({ site, route, path }) {
     noindex = noindex || Boolean(page.noindex);
     ogImage = page.ogImage || ogImage;
     modified = page.updatedAt || page.publishedAt || null;
+    // Blog posts and guides (pages with a category) are articles.
+    if (!isHome && page.category) {
+      ogType = 'article';
+      const article = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: truncate(page.title, 110),
+        description: truncate(description, 300) || undefined,
+        articleSection: page.category,
+        mainEntityOfPage: canonical,
+        url: canonical,
+        author: { '@id': orgId, '@type': 'Organization', name: brand.name },
+        publisher: { '@id': orgId },
+        image: absolute(baseUrl, ogImage),
+      };
+      if (page.publishedAt) article.datePublished = page.publishedAt;
+      if (page.updatedAt || page.publishedAt) article.dateModified = page.updatedAt || page.publishedAt;
+      jsonLd.push(article);
+    }
     if (isHome) {
       jsonLd.push({
         '@context': 'https://schema.org',
@@ -178,7 +198,7 @@ export function buildHead({ site, route, path }) {
 
   return {
     title: truncate(title, 110),
-    description: truncate(description, 320),
+    description: truncate(description, 160),
     canonical: noindex ? '' : canonical,
     robots: noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
     ogType,

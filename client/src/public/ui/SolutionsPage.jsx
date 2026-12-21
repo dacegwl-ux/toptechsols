@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, LazyMotion, domMax, m, useReducedMotion } from 'motion/react';
+import { AnimatePresence, LazyMotion, m, useReducedMotion } from 'motion/react';
+import { loadMotionFeatures } from './loadMotion.js';
 import { ArrowRight, LayoutGrid } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from './Icon.jsx';
@@ -72,7 +73,7 @@ export function SolutionsCatalog({ id, data = {} }) {
   const byId = new Map(services.map((s) => [String(s.id), s]));
   const list = services.filter((s) => group.test(s));
   return (
-    <LazyMotion features={domMax}>
+    <LazyMotion features={loadMotionFeatures}>
       <section id={id} className="spg" aria-label={data.heading || 'Explore all solutions'}>
         <div className="page-container">
           <div className="spg-head">

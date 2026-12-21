@@ -29,9 +29,9 @@ export function ServicesPage() {
           { key: 'icon', label: 'Icon', type: 'icon' },
           {
             key: 'imageMediaId',
-            label: 'Card image (optional)',
+            label: 'Service image (optional)',
             type: 'mediaId',
-            help: 'Shown in the top half of the service card when a visitor hovers or taps it (instead of the animated icon), and at the top of the service page. A wide image (about 16:9) works best. Leave empty to show the icon.',
+            help: 'Shown at the top of this service\'s page. On the homepage, Services and Solutions cards, the current services show their built-in set of three card photos instead; this image is used on the card only for a new service that has no photo set yet. A wide image (about 16:9) works best.',
           },
           { key: 'imageAlt', label: 'Image description (alt text)', type: 'text', max: 300, help: 'Inspect the actual uploaded image. A service title is not an image description.' },
           { key: 'summary', label: 'Card summary', type: 'textarea', max: 400 },

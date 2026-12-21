@@ -201,7 +201,7 @@ export function ServiceMorphCarousel({ services, withHelp = false, featured = HO
         <nav className="tsm-pager" aria-label="More services" onKeyDown={onKey}>
           <button type="button" className="tsm-pager-arrow" onClick={() => go(page - 1)} disabled={page === 0} aria-label="Previous services"><ArrowLeft size={18} aria-hidden="true" /></button>
           {pages.map((_, pi) => (
-            <button key={pi} type="button" className={`tsm-pager-num${pi === page ? ' is-current' : ''}`} onClick={() => go(pi)} aria-current={pi === page ? 'true' : undefined} aria-label={`Show services ${pi * perPage + 1}–${Math.min(items.length, (pi + 1) * perPage)}`}>{pi + 1}</button>
+            <button key={pi} type="button" className={`tsm-pager-num${pi === page ? ' is-current' : ''}`} onClick={() => go(pi)} aria-current={pi === page ? 'true' : undefined} aria-label={`Page ${pi + 1}: services ${pi * perPage + 1}–${Math.min(items.length, (pi + 1) * perPage)}`}>{pi + 1}</button>
           ))}
           <button type="button" className="tsm-pager-arrow" onClick={() => go(page + 1)} disabled={page === pages.length - 1} aria-label="Next services"><ArrowRight size={18} aria-hidden="true" /></button>
         </nav>

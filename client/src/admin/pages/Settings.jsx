@@ -171,9 +171,14 @@ const GROUPS = [
     key: 'quoteForm',
     label: 'Quote form',
     title: 'Quote form options',
-    intro: 'Choices offered in the public form. Budget ranges are intake options, not published prices.',
+    intro: 'Choices offered in the public form. The service checkboxes are filled automatically from your published Services, so add, rename or unpublish a service under Services to change them. Budget ranges are intake options, not published prices.',
     fields: [
-      { key: 'projectTypes', label: 'Project types', type: 'stringlist' },
+      {
+        key: 'projectTypes',
+        label: 'Extra accepted project types (legacy)',
+        type: 'stringlist',
+        help: 'Not shown to visitors any more. Kept so older links and integrations that send one of these values are still accepted.',
+      },
       { key: 'budgetRanges', label: 'Budget ranges (leave empty to hide the field)', type: 'stringlist' },
       { key: 'timelines', label: 'Expected launch options (leave empty to hide the field)', type: 'stringlist' },
       { key: 'privacyNote', label: 'Privacy note under the form', type: 'text', max: 300 },
@@ -205,7 +210,12 @@ const GROUPS = [
         max: 300,
         help: 'Leave empty to use the standard message with the turnaround above.',
       },
-      { key: 'consultationTopics', label: 'Consultation topics', type: 'stringlist' },
+      {
+        key: 'consultationTopics',
+        label: 'Extra accepted consultation topics (legacy)',
+        type: 'stringlist',
+        help: 'The consultation form lists your published Services as checkboxes. These values are only accepted from older links and integrations.',
+      },
       { key: 'timeWindows', label: 'Preferred time options', type: 'stringlist' },
       {
         key: 'consultationBookingUrl',

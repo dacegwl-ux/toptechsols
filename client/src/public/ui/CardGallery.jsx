@@ -13,13 +13,16 @@ import META from '../../assets/cards/meta.json';
     industries: see INDUSTRY below
 */
 const FILES = import.meta.glob('../../assets/cards/*/*/*.webp', { eager: true, query: '?url', import: 'default' });
+// 400px copies of every photo (same folders) so phones and small cards download a quarter of the bytes.
+const SMALL = import.meta.glob('../../assets/cards-sm/*/*/*.webp', { eager: true, query: '?url', import: 'default' });
 
 const SETS = {};
 for (const [path, src] of Object.entries(FILES)) {
   const m = path.match(/cards\/([\w-]+)\/([\w-]+)\/(\d+)-[^/]+\.webp$/);
   if (!m) continue;
   const key = `${m[1]}/${m[2]}`;
-  (SETS[key] ||= [])[Number(m[3]) - 1] = { src, ...(META[`${key}/${m[3]}`] || {}) };
+  const small = SMALL[path.replace('/cards/', '/cards-sm/')];
+  (SETS[key] ||= [])[Number(m[3]) - 1] = { src, small, ...(META[`${key}/${m[3]}`] || {}) };
 }
 const set = (key) => SETS[key]?.filter(Boolean) || null;
 
@@ -84,6 +87,9 @@ export function CardGallery({ images, alt = '', host = 'li', className = "" }) {
   const ref = useRef(null);
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // Only the first photo is downloaded with the page; the others load once the visitor shows
+  // interest (hover, focus or a touch on the card), which keeps the first load light.
+  const [armed, setArmed] = useState(false);
   const count = images.length;
 
   useEffect(() => {
@@ -94,7 +100,7 @@ export function CardGallery({ images, alt = '', host = 'li', className = "" }) {
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     // Swipe (any pointer that is a finger or pen): left = next photo, right = previous.
     let start = null;
-    const down = (e) => { if (e.pointerType !== 'mouse') start = { x: e.clientX, y: e.clientY }; };
+    const down = (e) => { setArmed(true); if (e.pointerType !== 'mouse') start = { x: e.clientX, y: e.clientY }; };
     const up = (e) => {
       if (!start) return;
       const dx = e.clientX - start.x, dy = e.clientY - start.y;
@@ -110,7 +116,7 @@ export function CardGallery({ images, alt = '', host = 'li', className = "" }) {
     frame.addEventListener('pointerdown', down);
     frame.addEventListener('pointerup', up);
     frame.addEventListener('pointercancel', cancel);
-    const on = () => setPlaying(true);
+    const on = () => { setArmed(true); setPlaying(true); };
     const off = () => { setPlaying(false); setAt(0); };
     const hover = !touch && !still;
     if (hover) {
@@ -148,8 +154,10 @@ export function CardGallery({ images, alt = '', host = 'li', className = "" }) {
       {images.map((img, i) => (
         // Each photo carries its own SEO text as schema.org ImageObject microdata.
         <span key={img.src} className="cgl-item" itemScope itemType="https://schema.org/ImageObject">
-          <img
-            src={img.src}
+          {i === 0 || armed ? <img
+            src={img.small || img.src}
+            srcSet={img.small ? `${img.small} 400w, ${img.src} 800w` : undefined}
+            sizes={img.small ? '(min-width: 64rem) 360px, (min-width: 40rem) 45vw, 50vw' : undefined}
             alt={img.alt || (i === 0 ? alt : '')}
             aria-hidden={i === 0 ? undefined : 'true'}
             className={i === at ? 'is-on' : ''}
@@ -158,7 +166,7 @@ export function CardGallery({ images, alt = '', host = 'li', className = "" }) {
             height="800"
             loading="lazy"
             decoding="async"
-          />
+          /> : <link itemProp="contentUrl" href={img.src} />}
           {img.title ? <meta itemProp="name" content={img.title} /> : null}
           {img.caption ? <meta itemProp="caption" content={img.caption} /> : null}
           {img.description ? <meta itemProp="description" content={img.description} /> : null}

@@ -9,6 +9,9 @@ export function normalizePath(pathname) {
   let p = String(pathname || '/')
     .split('?')[0]
     .split('#')[0];
+  // Collapse repeated slashes and backslashes so a path like "//evil.com/" can never
+  // become a protocol-relative redirect to another site.
+  p = p.replace(/[\\/]+/g, '/');
   if (!p.startsWith('/')) p = `/${p}`;
   if (p.length > 1 && p.endsWith('/')) p = p.replace(/\/+$/, '');
   return p || '/';

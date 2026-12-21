@@ -18,11 +18,11 @@ export function BrandMark({ brand, light = false, footer = false }) {
   const useNavbarArtwork = !footer && !light && !selectedLogo?.url;
   const useFullNavbarArtwork = useNavbarArtwork && showTagline && String(brand.name || '').toLowerCase() === 'toptechsolutions' && String(brand.tagline || '').trim().toLowerCase() === 'full stack web development';
   if (useFullNavbarArtwork) {
-    return <span className="brand-logo tts-navbar-lockup flex items-center" style={{ '--logo-h': `${desktop}px`, '--logo-h-sm': `${mobile}px` }}><img src="/tts-navbar-logo.png" alt={`${brand.name} — ${brand.tagline}`} width="1868" height="326" className="brand-img tts-navbar-logo object-contain" /></span>;
+    return <span className="brand-logo tts-navbar-lockup flex items-center" style={{ '--logo-h': `${desktop}px`, '--logo-h-sm': `${mobile}px` }}><img src="/tts-navbar-logo.webp" alt={`${brand.name} — ${brand.tagline}`} width="760" height="133" className="brand-img tts-navbar-logo object-contain" /></span>;
   }
   return (
     <span className="brand-logo flex items-center gap-3" style={{ '--logo-h': `${desktop}px`, '--logo-h-sm': `${mobile}px` }}>
-      <img src={useNavbarArtwork ? "/tts-navbar-mark.png" : (selectedLogo?.url || "/tts-brand.svg")} alt={showName ? '' : brand.name} width="100" height="48" className="brand-img tts-brand-img w-auto flex-none object-contain" />
+      <img src={useNavbarArtwork ? "/tts-navbar-mark.webp" : (selectedLogo?.url || "/tts-brand.svg")} alt={showName ? '' : brand.name} width="100" height="48" className="brand-img tts-brand-img w-auto flex-none object-contain" />
       {showName ? (
         <span className="leading-none">
           <span className="block font-[family-name:var(--font-heading)] text-[1.3rem] font-extrabold tracking-[-0.03em]">

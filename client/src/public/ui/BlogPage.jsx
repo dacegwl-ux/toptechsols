@@ -1,5 +1,6 @@
 import { useId, useMemo, useRef, useState } from 'react';
-import { LazyMotion, domMax, m, useReducedMotion } from 'motion/react';
+import { LazyMotion, m, useReducedMotion } from 'motion/react';
+import { loadMotionFeatures } from './loadMotion.js';
 import { ArrowLeft, ArrowRight, BookOpen, Clock, Search, X } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Picture } from './Picture.jsx';
@@ -137,7 +138,7 @@ export function BlogIndex({ id, data = {} }) {
   const count = list.length + (spot ? 1 : 0);
 
   return (
-    <LazyMotion features={domMax}>
+    <LazyMotion features={loadMotionFeatures}>
       <section id={id} className="bix" aria-label={data.heading || 'Articles'}>
         <div className="page-container">
           <div className="bix-head">

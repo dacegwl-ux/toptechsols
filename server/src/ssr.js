@@ -63,7 +63,7 @@ export async function mountSsr(app) {
     }
     // Fingerprinted build assets: cache for a year. Other static files (favicon etc.): one hour.
     app.use('/assets', express.static(path.join(config.paths.clientDist, 'assets'), { immutable: true, maxAge: '365d', index: false, fallthrough: false }));
-    app.use(express.static(config.paths.clientDist, { index: false, maxAge: '1h' }));
+    app.use(express.static(config.paths.clientDist, { index: false, maxAge: '7d' }));
   } else {
     const { createServer } = await import('vite');
     vite = await createServer({ root: config.paths.clientRoot, server: { middlewareMode: true }, appType: 'custom' });

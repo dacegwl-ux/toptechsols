@@ -30,10 +30,21 @@ export function CinematicHero({ id, data = {}, trust = [] }) {
     if (!root) return undefined;
     let destroy = null, cancelled = false;
     root._tthAssets = ASSETS;
-    import('../../../../cinematic-hero/hero.js').then(() => {
+    // The player starts once the page has loaded and the browser is idle, so it never competes
+    // with the headline and first paint (faster LCP and less blocking on phones).
+    const start = () => import('../../../../cinematic-hero/hero.js').then(() => {
       if (!cancelled && window.TopTechCinematicHero) destroy = window.TopTechCinematicHero.mount(root);
     }).catch(err => console.error('[cinematic-hero]', err));
-    return () => { cancelled = true; destroy?.(); };
+    const idle = (cb) => (window.requestIdleCallback ? window.requestIdleCallback(cb, { timeout: 2500 }) : window.setTimeout(cb, 600));
+    let handle = null;
+    const onLoad = () => { handle = idle(start); };
+    if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', onLoad);
+      if (handle !== null) (window.cancelIdleCallback || window.clearTimeout)(handle);
+      destroy?.();
+    };
   }, []);
 
   const lines = headlineLines(data);
