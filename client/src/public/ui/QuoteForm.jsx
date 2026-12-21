@@ -1,14 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ArrowRight, CalendarDays, CircleCheck, Layers, LoaderCircle, Mail, MessageSquareMore, Phone, Send, TriangleAlert, User, Wallet } from 'lucide-react';
+import { ArrowRight, CalendarDays, Check, CircleCheck, LoaderCircle, Mail, MessageSquareMore, Phone, Send, TriangleAlert, User, Wallet } from 'lucide-react';
 import { useSite } from '../site.jsx';
+import { Icon } from './Icon.jsx';
 
 // The validation library is loaded on first interaction with the form, keeping it out of the
 // initial page load. The API validates every submission again with the same schema.
 let quoteModule;
 const loadQuoteModule = () => (quoteModule ??= import('../../../../shared/quote.js'));
 
-const EMPTY = { fullName: '', email: '', phone: '', projectType: '', budgetRange: '', expectedLaunch: '', projectDetails: '', website: '' };
+const EMPTY = { fullName: '', email: '', phone: '', services: [], projectType: '', budgetRange: '', expectedLaunch: '', projectDetails: '', website: '' };
 
 export const newKey = () =>
   typeof crypto !== 'undefined' && crypto.randomUUID
@@ -44,13 +45,49 @@ export function FieldBox({ id, icon: IconComponent, label, required, optional, e
   );
 }
 
+// The site's published services as choices (main services first), for the quote and consultation forms.
+export function useServiceChoices() {
+  const { services = [] } = useSite();
+  return [...services.filter((sv) => !sv.parentServiceId), ...services.filter((sv) => sv.parentServiceId)].map((sv) => ({ title: sv.title, icon: sv.icon }));
+}
+
+// Pick one or more services: checkbox chips, keyboard and screen-reader friendly.
+export function ServicePicker({ id, label = 'Which services do you need?', hint = 'Choose one or more.', choices, value, onChange, error }) {
+  const all = [...choices, { title: 'Other', icon: 'messages' }];
+  const toggle = (title) => onChange(value.includes(title) ? value.filter((v) => v !== title) : [...value, title]);
+  return (
+    <fieldset id={id} tabIndex={-1} className="svp" aria-describedby={error ? `${id}-error` : undefined} data-invalid={error ? 'true' : undefined}>
+      <legend><span>{label}<span className="text-danger" aria-hidden="true"> *</span></span><small>{hint}</small></legend>
+      <div className="svp-grid">
+        {all.map((c) => {
+          const on = value.includes(c.title);
+          return (
+            <label key={c.title} className={`svp-item${on ? ' is-on' : ''}`}>
+              <input type="checkbox" name="services" value={c.title} checked={on} onChange={() => toggle(c.title)} aria-invalid={error ? 'true' : undefined} />
+              <span className="svp-ic" aria-hidden="true">{on ? <Check size={16} strokeWidth={3} /> : <Icon name={c.icon || 'layers'} size={16} />}</span>
+              <span className="svp-label">{c.title}</span>
+            </label>
+          );
+        })}
+      </div>
+      {error ? (
+        <p id={`${id}-error`} className="mt-1 flex items-start gap-1.5 text-sm font-medium text-danger">
+          <TriangleAlert size={16} className="mt-0.5 flex-none" aria-hidden="true" />
+          {error}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}
+
 // The Get a Free Quote form.
 //  - Validated in the browser with the same Zod schema the API uses (the API check is authoritative).
 //  - Honeypot + fill-time signal + Idempotency-Key (a double click or retry never creates two requests).
 //  - On any failure the visitor's input is kept exactly as typed.
 export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }) {
   const site = useSite();
-  const options = site.quoteForm;
+  const choices = useServiceChoices();
+  const options = { ...site.quoteForm, serviceChoices: choices.map((c) => c.title) };
   const uid = useId();
   const id = (name) => `${uid}-${name}`;
   const location = useLocation();
@@ -164,6 +201,7 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
     fullName: 'Your Name',
     email: 'Email Address',
     phone: 'Phone Number',
+    services: 'Services',
     projectType: 'Project Type',
     budgetRange: 'Budget Range',
     expectedLaunch: 'Expected Launch',
@@ -188,6 +226,18 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
         </div>
       ) : null}
 
+      <div className="sm:col-span-2">
+        <ServicePicker
+          id={id('services')}
+          choices={choices}
+          value={values.services}
+          onChange={(list) => {
+            setValues((v) => ({ ...v, services: list }));
+            if (errors.services) setErrors((prev) => ({ ...prev, services: undefined }));
+          }}
+          error={errors.services}
+        />
+      </div>
       <FieldBox id={id('fullName')} icon={User} label="Your Name" required error={errors.fullName}>
         <input
           id={id('fullName')}
@@ -230,16 +280,6 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           onChange={set('phone')}
           {...describe('phone')}
         />
-      </FieldBox>
-      <FieldBox id={id('projectType')} icon={Layers} label="Project Type" required error={errors.projectType}>
-        <select id={id('projectType')} name="projectType" required value={values.projectType} onChange={set('projectType')} {...describe('projectType')}>
-          <option value="">Select a service</option>
-          {options.projectTypes.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
       </FieldBox>
       {options.budgetRanges.length ? (
         <FieldBox id={id('budgetRange')} icon={Wallet} label="Budget Range" optional error={errors.budgetRange}>

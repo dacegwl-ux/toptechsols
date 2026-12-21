@@ -334,7 +334,7 @@ export function PageHeader({ id, data, headingTag: H = 'h1', crumbs }) {
   const crumbText = (crumbs ?? []).map(c => c.label).join(' ');
   const eyebrow = data.eyebrow && !isRedundantLabel(data.eyebrow, data.heading, crumbText) ? data.eyebrow : design.label;
   const reading = design.kind === 'article';
-  const compact = design.kind === 'legal' || design.kind === 'contact' || design.slug === 'solutions';
+  const compact = ['legal', 'contact', 'consultation', 'audit'].includes(design.kind) || design.slug === 'solutions';
   return <header id={id} className={`page-header tts-inner-hero ${reading ? 'tts-reading-hero' : ''} ${compact ? 'tts-compact-hero' : ''}`}>
     <div className="page-container">
       {crumbs?.length ? <Breadcrumbs items={crumbs}/> : null}

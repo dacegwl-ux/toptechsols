@@ -86,7 +86,9 @@ async function saveLead(req, res, settings, lead) {
 async function openSettings() {
   const settings = await getAllSettings();
   if (settings.maintenance.enabled) throw errors.conflict('Enquiries are temporarily unavailable. Please try again later.');
-  return settings;
+  // Visitors can pick any published service (several at once) in the quote and consultation forms.
+  const serviceChoices = (await query("SELECT title FROM services WHERE status = 'published'")).map((r) => r.title);
+  return { ...settings, quoteForm: { ...settings.quoteForm, serviceChoices }, leads: { ...settings.leads, serviceChoices } };
 }
 const bodyOf = (req) => {
   req.body = req.body && typeof req.body === 'object' ? req.body : {};

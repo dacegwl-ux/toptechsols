@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from './Icon.jsx';
-import { FieldBox, newKey } from './QuoteForm.jsx';
+import { FieldBox, ServicePicker, newKey, useServiceChoices } from './QuoteForm.jsx';
 
 let leadsModule;
 const loadLeads = () => (leadsModule ??= Promise.all([import('../../../../shared/leads.js'), import('../../../../shared/quote.js')]));
@@ -102,7 +102,7 @@ function useLeadForm({ endpoint, empty, schema, preview, extraBody }) {
     }
   }
 
-  return { values, setValues, set, errors, status, setStatus, serverMessage, submit, summaryRef, successRef };
+  return { values, setValues, set, errors, setErrors, status, setStatus, serverMessage, submit, summaryRef, successRef };
 }
 
 function ErrorSummary({ errors, labels, id, summaryRef }) {
@@ -522,11 +522,12 @@ function ChipChoice({ id, name, label, options = [], value, onChange, error, til
 /* ------------------------------------------------------------------ */
 /* Free consultation                                                    */
 /* ------------------------------------------------------------------ */
-const CONSULT_EMPTY = { fullName: '', email: '', phone: '', topic: '', preferredDate: '', timeWindow: '', timeZone: '', message: '', website: '' };
+const CONSULT_EMPTY = { fullName: '', email: '', phone: '', services: [], topic: '', preferredDate: '', timeWindow: '', timeZone: '', message: '', website: '' };
 
 export function ConsultationForm({ preview = false, submitLabel = 'Book My Free Consultation' }) {
   const site = useSite();
-  const options = site.leads;
+  const choices = useServiceChoices();
+  const options = { ...site.leads, serviceChoices: choices.map((c) => c.title) };
   const uid = useId();
   const id = (n) => `${uid}-${n}`;
   const f = useLeadForm({ endpoint: '/api/leads/consultation', empty: CONSULT_EMPTY, schema: (L) => L.makeConsultationSchema(options), preview });
@@ -579,6 +580,7 @@ export function ConsultationForm({ preview = false, submitLabel = 'Book My Free 
             fullName: 'Your Name',
             email: 'Email Address',
             phone: 'Phone / WhatsApp',
+            services: 'Services',
             topic: 'Topic',
             preferredDate: 'Preferred Date',
             timeWindow: 'Preferred Time',
@@ -608,7 +610,17 @@ export function ConsultationForm({ preview = false, submitLabel = 'Book My Free 
         </fieldset>
         <fieldset className="cst-step">
           <legend><b>02</b>Your project</legend>
-          <ChipChoice tiles id={id('topic')} name="topic" label="What would you like to discuss?" options={options.consultationTopics} value={f.values.topic} onChange={f.set('topic')} error={f.errors.topic} />
+          <ServicePicker
+            id={id('services')}
+            label="Which services would you like to discuss?"
+            choices={choices}
+            value={f.values.services}
+            onChange={(list) => {
+              f.setValues((v) => ({ ...v, services: list }));
+              if (f.errors.services) f.setErrors((prev) => ({ ...prev, services: undefined }));
+            }}
+            error={f.errors.services}
+          />
           <FieldBox id={id('message')} icon={MessageSquareMore} label="What do you need help with?" required error={f.errors.message}>
             <textarea
               id={id('message')}

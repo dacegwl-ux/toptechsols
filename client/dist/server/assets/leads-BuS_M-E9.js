@@ -1,4 +1,12 @@
 import { z } from "zod";
+import { servicesField, serviceChoicesOf } from "./quote-DLLGlEsj.js";
+import "../entry-server.js";
+import "react/jsx-runtime";
+import "react";
+import "react-dom/server";
+import "react-router";
+import "motion/react";
+import "lucide-react";
 const LEAD_TYPES = ["quote", "audit", "consultation"];
 const LEAD_TYPE_LABELS = { quote: "Quote request", audit: "Free website audit", consultation: "Free consultation" };
 const DEFAULT_LEAD_OPTIONS = {
@@ -59,17 +67,19 @@ function makeAuditSchema(options = DEFAULT_LEAD_OPTIONS) {
   });
 }
 function makeConsultationSchema(options = DEFAULT_LEAD_OPTIONS) {
+  const topics = options.consultationTopics?.length ? options.consultationTopics : DEFAULT_LEAD_OPTIONS.consultationTopics;
   const today = new Date(Date.now() - 36 * 3600 * 1e3).toISOString().slice(0, 10);
   return z.object({
     fullName: name(),
     email: email(),
     phone: phone(),
-    topic: choice(options.consultationTopics?.length ? options.consultationTopics : DEFAULT_LEAD_OPTIONS.consultationTopics, "Choose what you would like to discuss."),
+    services: servicesField(serviceChoicesOf(options, topics)),
+    topic: z.union([z.literal(""), z.string()]).optional().transform((v) => v ? v.trim() : "").refine((v) => v === "" || topics.includes(v), "Choose what you would like to discuss."),
     preferredDate: optional(10).refine((v) => v === null || /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today, "Choose today or a later date."),
     timeWindow: choice(options.timeWindows?.length ? options.timeWindows : DEFAULT_LEAD_OPTIONS.timeWindows, "Choose a preferred time."),
     timeZone: optional(64).refine((v) => v === null || /^[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+){0,2}$|^UTC$/.test(v), "Enter a valid time zone."),
     message: clean(3e3).pipe(z.string().min(10, "Tell us briefly what you would like to discuss (at least 10 characters)."))
-  });
+  }).refine((d) => d.services.length || d.topic, { path: ["services"], message: "Choose at least one service to discuss." }).transform((d) => ({ ...d, topic: d.services.length ? d.services.join(", ") : d.topic }));
 }
 export {
   DEFAULT_LEAD_OPTIONS,

@@ -3,12 +3,12 @@ import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { isPublicLink } from '../../../../shared/publicVisibility.js';
 import { useId, useMemo, useRef, useState } from 'react';
 
-import { ArrowLeft, ArrowRight, CalendarCheck, Clock, MailCheck, Search, Video } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, Search } from 'lucide-react';
 import { m } from 'motion/react';
 import './consultation.css';
+import '../ui/contact.css';
 import './articles.css';
 import { useSite } from '../site.jsx';
-import { Icon } from '../ui/Icon.jsx';
 import { usePageDesign } from '../ui/PageDesign.jsx';
 import { Picture } from '../ui/Picture.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
@@ -26,56 +26,13 @@ export function AuditTool({ id, data, preview }) {
   );
 }
 
-/* Free consultation: a navy "what to expect" panel beside a three-step booking form. */
-const CONSULT_STEPS = [
-  ['Send your request', 'Tell us a little about your project and when suits you.'],
-  ['We confirm by email', 'We reply to agree a time that works for both sides.'],
-  ['Meet online', 'Talk it through and leave with a clear next step.'],
-];
-export function Consultation({ id, data, preview }) {
-  const points = (data.points ?? []).filter((p) => p.text);
-  const reveal = (d = 0) => ({ initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: d } });
+/* Free consultation: one clean form card (the page title above introduces it). */
+export function Consultation({ id, preview }) {
   return (
-    <section id={id} className="page-container tts-content-section">
-      <div className="cst">
-        <m.aside className="cst-aside" {...reveal(0)}>
-          <p className="cst-eyebrow"><i aria-hidden="true" />{data.eyebrow || 'Free consultation'}</p>
-          {data.heading ? <h2 className="cst-heading">{data.heading}</h2> : null}
-          {data.intro ? <p className="cst-intro">{data.intro}</p> : null}
-          {points.length ? (
-            <ul className="cst-points">
-              {points.map((p, i) => (
-                <li key={i}><span aria-hidden="true"><Icon name="check" size={13} strokeWidth={3.5} /></span>{p.text}</li>
-              ))}
-            </ul>
-          ) : null}
-          <div className="cst-how">
-            <p className="cst-how-title">How it works</p>
-            <ol>
-              {CONSULT_STEPS.map(([title, text], i) => (
-                <li key={title}><b>{String(i + 1).padStart(2, '0')}</b><div><strong>{title}</strong><span>{text}</span></div></li>
-              ))}
-            </ol>
-          </div>
-          <div className="cst-invite" aria-hidden="true">
-            <div className="cst-cal"><small>Free</small><CalendarCheck size={22} /></div>
-            <div>
-              <strong>Your consultation</strong>
-              <span><Video size={13} /> Online meeting · <MailCheck size={13} /> Confirmed by email</span>
-            </div>
-          </div>
-        </m.aside>
-        <m.div className="cst-panel" {...reveal(0.12)}>
-          <div className="cst-panel-head">
-            <div>
-              <p>Book in three short steps</p>
-              <h3>Request your free consultation</h3>
-            </div>
-            <span className="cst-badge">No obligation</span>
-          </div>
-          <ConsultationForm preview={preview} />
-        </m.div>
-      </div>
+    <section id={id} className="page-container tts-content-section cq is-contact">
+      <m.div className="cq-card" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
+        <ConsultationForm preview={preview} />
+      </m.div>
     </section>
   );
 }

@@ -103,3 +103,21 @@ a.ctc-card:hover, a.ctc-card:focus-visible { border-color:#bccde2; box-shadow:in
 .cq-head p { margin:.5rem 0 0; color:#52657c; line-height:1.6; }
 .cq.is-contact { padding-top:1.5rem; }
 .cq-card form { gap:.85rem; }
+
+/* v97: pick one or more services (quote and consultation forms). */
+.svp { min-width:0; margin:0; padding:0; border:0; outline:none; }
+.svp legend { display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem .5rem; margin:0 0 .65rem; padding:0; color:#0d2946; font-size:.95rem; font-weight:800; }
+.svp legend small { color:#64748b; font-size:.82rem; font-weight:500; }
+.svp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr)); gap:.5rem; }
+.svp-item { position:relative; display:flex; align-items:center; gap:.6rem; min-height:2.9rem; padding:.45rem .75rem; border:1px solid #d6e1ee; border-radius:.85rem; background:#fff; color:#25384f; font-size:.88rem; font-weight:650; line-height:1.25; cursor:pointer; transition:border-color .2s ease, background-color .2s ease; }
+.svp-item input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.svp-ic { display:grid; place-items:center; flex:none; width:1.9rem; height:1.9rem; border-radius:.6rem; background:#eef4fb; color:#1565c0; transition:background-color .2s ease, color .2s ease; }
+.svp-item:hover { border-color:#9db8d8; }
+.svp-item:has(input:focus-visible) { outline:3px solid #1565c0; outline-offset:2px; }
+.svp-item.is-on { border-color:#1565c0; background:#f2f7fd; color:#0d2946; }
+.svp-item.is-on .svp-ic { background:#1565c0; color:#fff; }
+.svp[data-invalid="true"] .svp-item { border-color:#f3b8ba; }
+@media (max-width: 30rem) { .svp-grid { grid-template-columns:1fr 1fr; } .svp-item { font-size:.8rem; padding:.4rem .55rem; gap:.45rem; } .svp-ic { width:1.6rem; height:1.6rem; } }
+.cq-card .cst-form { display:grid; gap:1.25rem; }
+.svp legend small { flex-basis:100%; }
+@media (max-width: 40rem) { .cq-card { padding:0; border:0; border-radius:0; background:none; } }

@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, domMax, domAnimation } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, CalendarCheck, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
   const site = useContext(SiteContext);
@@ -3081,8 +3081,8 @@ function About({ id, data }) {
   ] }) });
 }
 let quoteModule;
-const loadQuoteModule = () => quoteModule ?? (quoteModule = import("./assets/quote-C6Lv190Y.js"));
-const EMPTY = { fullName: "", email: "", phone: "", projectType: "", budgetRange: "", expectedLaunch: "", projectDetails: "", website: "" };
+const loadQuoteModule = () => quoteModule ?? (quoteModule = import("./assets/quote-DLLGlEsj.js"));
+const EMPTY = { fullName: "", email: "", phone: "", services: [], projectType: "", budgetRange: "", expectedLaunch: "", projectDetails: "", website: "" };
 const newKey = () => typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
 function FieldBox({ id, icon: IconComponent, label, required, optional, error, className = "", children }) {
   return /* @__PURE__ */ jsxs("div", { className, children: [
@@ -3106,9 +3106,39 @@ function FieldBox({ id, icon: IconComponent, label, required, optional, error, c
     ] }) : null
   ] });
 }
+function useServiceChoices() {
+  const { services = [] } = useSite();
+  return [...services.filter((sv) => !sv.parentServiceId), ...services.filter((sv) => sv.parentServiceId)].map((sv) => ({ title: sv.title, icon: sv.icon }));
+}
+function ServicePicker({ id, label = "Which services do you need?", hint = "Choose one or more.", choices, value, onChange, error }) {
+  const all = [...choices, { title: "Other", icon: "messages" }];
+  const toggle2 = (title) => onChange(value.includes(title) ? value.filter((v) => v !== title) : [...value, title]);
+  return /* @__PURE__ */ jsxs("fieldset", { id, tabIndex: -1, className: "svp", "aria-describedby": error ? `${id}-error` : void 0, "data-invalid": error ? "true" : void 0, children: [
+    /* @__PURE__ */ jsxs("legend", { children: [
+      /* @__PURE__ */ jsxs("span", { children: [
+        label,
+        /* @__PURE__ */ jsx("span", { className: "text-danger", "aria-hidden": "true", children: " *" })
+      ] }),
+      /* @__PURE__ */ jsx("small", { children: hint })
+    ] }),
+    /* @__PURE__ */ jsx("div", { className: "svp-grid", children: all.map((c2) => {
+      const on = value.includes(c2.title);
+      return /* @__PURE__ */ jsxs("label", { className: `svp-item${on ? " is-on" : ""}`, children: [
+        /* @__PURE__ */ jsx("input", { type: "checkbox", name: "services", value: c2.title, checked: on, onChange: () => toggle2(c2.title), "aria-invalid": error ? "true" : void 0 }),
+        /* @__PURE__ */ jsx("span", { className: "svp-ic", "aria-hidden": "true", children: on ? /* @__PURE__ */ jsx(Check, { size: 16, strokeWidth: 3 }) : /* @__PURE__ */ jsx(Icon, { name: c2.icon || "layers", size: 16 }) }),
+        /* @__PURE__ */ jsx("span", { className: "svp-label", children: c2.title })
+      ] }, c2.title);
+    }) }),
+    error ? /* @__PURE__ */ jsxs("p", { id: `${id}-error`, className: "mt-1 flex items-start gap-1.5 text-sm font-medium text-danger", children: [
+      /* @__PURE__ */ jsx(TriangleAlert, { size: 16, className: "mt-0.5 flex-none", "aria-hidden": "true" }),
+      error
+    ] }) : null
+  ] });
+}
 function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
   const site = useSite();
-  const options = site.quoteForm;
+  const choices = useServiceChoices();
+  const options = { ...site.quoteForm, serviceChoices: choices.map((c2) => c2.title) };
   const uid = useId();
   const id = (name) => `${uid}-${name}`;
   const location = useLocation();
@@ -3212,6 +3242,7 @@ function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
     fullName: "Your Name",
     email: "Email Address",
     phone: "Phone Number",
+    services: "Services",
     projectType: "Project Type",
     budgetRange: "Budget Range",
     expectedLaunch: "Expected Launch",
@@ -3230,6 +3261,19 @@ function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
         message
       ] }, name)) })
     ] }) : null,
+    /* @__PURE__ */ jsx("div", { className: "sm:col-span-2", children: /* @__PURE__ */ jsx(
+      ServicePicker,
+      {
+        id: id("services"),
+        choices,
+        value: values.services,
+        onChange: (list) => {
+          setValues((v) => ({ ...v, services: list }));
+          if (errors.services) setErrors((prev) => ({ ...prev, services: void 0 }));
+        },
+        error: errors.services
+      }
+    ) }),
     /* @__PURE__ */ jsx(FieldBox, { id: id("fullName"), icon: User, label: "Your Name", required: true, error: errors.fullName, children: /* @__PURE__ */ jsx(
       "input",
       {
@@ -3276,10 +3320,6 @@ function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
         ...describe2("phone")
       }
     ) }),
-    /* @__PURE__ */ jsx(FieldBox, { id: id("projectType"), icon: Layers, label: "Project Type", required: true, error: errors.projectType, children: /* @__PURE__ */ jsxs("select", { id: id("projectType"), name: "projectType", required: true, value: values.projectType, onChange: set2("projectType"), ...describe2("projectType"), children: [
-      /* @__PURE__ */ jsx("option", { value: "", children: "Select a service" }),
-      options.projectTypes.map((o) => /* @__PURE__ */ jsx("option", { value: o, children: o }, o))
-    ] }) }),
     options.budgetRanges.length ? /* @__PURE__ */ jsx(FieldBox, { id: id("budgetRange"), icon: Wallet, label: "Budget Range", optional: true, error: errors.budgetRange, children: /* @__PURE__ */ jsxs("select", { id: id("budgetRange"), name: "budgetRange", value: values.budgetRange, onChange: set2("budgetRange"), ...describe2("budgetRange"), children: [
       /* @__PURE__ */ jsx("option", { value: "", children: "Select budget range" }),
       options.budgetRanges.map((o) => /* @__PURE__ */ jsx("option", { value: o, children: o }, o))
@@ -3331,7 +3371,7 @@ function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
   ] });
 }
 let leadsModule;
-const loadLeads = () => leadsModule ?? (leadsModule = Promise.all([import("./assets/leads-Cdmp9ov1.js"), import("./assets/quote-C6Lv190Y.js")]));
+const loadLeads = () => leadsModule ?? (leadsModule = Promise.all([import("./assets/leads-BuS_M-E9.js"), import("./assets/quote-DLLGlEsj.js")]));
 function useLeadForm({ endpoint, empty, schema, preview, extraBody }) {
   const location = useLocation();
   const [values, setValues] = useState(empty);
@@ -3401,7 +3441,7 @@ function useLeadForm({ endpoint, empty, schema, preview, extraBody }) {
       setStatus("error");
     }
   }
-  return { values, setValues, set: set2, errors, status, setStatus, serverMessage, submit, summaryRef, successRef };
+  return { values, setValues, set: set2, errors, setErrors, status, setStatus, serverMessage, submit, summaryRef, successRef };
 }
 function ErrorSummary({ errors, labels, id, summaryRef }) {
   const list = Object.entries(errors).filter(([, m2]) => m2);
@@ -3759,10 +3799,11 @@ function ChipChoice({ id, name, label, options = [], value, onChange, error, til
     ] }) : null
   ] });
 }
-const CONSULT_EMPTY = { fullName: "", email: "", phone: "", topic: "", preferredDate: "", timeWindow: "", timeZone: "", message: "", website: "" };
+const CONSULT_EMPTY = { fullName: "", email: "", phone: "", services: [], topic: "", preferredDate: "", timeWindow: "", timeZone: "", message: "", website: "" };
 function ConsultationForm({ preview = false, submitLabel = "Book My Free Consultation" }) {
   const site = useSite();
-  const options = site.leads;
+  const choices = useServiceChoices();
+  const options = { ...site.leads, serviceChoices: choices.map((c2) => c2.title) };
   const uid = useId();
   const id = (n) => `${uid}-${n}`;
   const f = useLeadForm({ endpoint: "/api/leads/consultation", empty: CONSULT_EMPTY, schema: (L) => L.makeConsultationSchema(options), preview });
@@ -3812,6 +3853,7 @@ function ConsultationForm({ preview = false, submitLabel = "Book My Free Consult
             fullName: "Your Name",
             email: "Email Address",
             phone: "Phone / WhatsApp",
+            services: "Services",
             topic: "Topic",
             preferredDate: "Preferred Date",
             timeWindow: "Preferred Time",
@@ -3849,7 +3891,20 @@ function ConsultationForm({ preview = false, submitLabel = "Book My Free Consult
           /* @__PURE__ */ jsx("b", { children: "02" }),
           "Your project"
         ] }),
-        /* @__PURE__ */ jsx(ChipChoice, { tiles: true, id: id("topic"), name: "topic", label: "What would you like to discuss?", options: options.consultationTopics, value: f.values.topic, onChange: f.set("topic"), error: f.errors.topic }),
+        /* @__PURE__ */ jsx(
+          ServicePicker,
+          {
+            id: id("services"),
+            label: "Which services would you like to discuss?",
+            choices,
+            value: f.values.services,
+            onChange: (list) => {
+              f.setValues((v) => ({ ...v, services: list }));
+              if (f.errors.services) f.setErrors((prev) => ({ ...prev, services: void 0 }));
+            },
+            error: f.errors.services
+          }
+        ),
         /* @__PURE__ */ jsx(FieldBox, { id: id("message"), icon: MessageSquareMore, label: "What do you need help with?", required: true, error: f.errors.message, children: /* @__PURE__ */ jsx(
           "textarea",
           {
@@ -4099,63 +4154,8 @@ function AuditTool({ id, data, preview }) {
     /* @__PURE__ */ jsx("div", { className: "tts-audit-workspace", children: /* @__PURE__ */ jsx(WebsiteAudit, { preview }) })
   ] });
 }
-const CONSULT_STEPS = [
-  ["Send your request", "Tell us a little about your project and when suits you."],
-  ["We confirm by email", "We reply to agree a time that works for both sides."],
-  ["Meet online", "Talk it through and leave with a clear next step."]
-];
-function Consultation({ id, data, preview }) {
-  const points = (data.points ?? []).filter((p) => p.text);
-  const reveal2 = (d = 0) => ({ initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: d } });
-  return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section", children: /* @__PURE__ */ jsxs("div", { className: "cst", children: [
-    /* @__PURE__ */ jsxs(m.aside, { className: "cst-aside", ...reveal2(0), children: [
-      /* @__PURE__ */ jsxs("p", { className: "cst-eyebrow", children: [
-        /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
-        data.eyebrow || "Free consultation"
-      ] }),
-      data.heading ? /* @__PURE__ */ jsx("h2", { className: "cst-heading", children: data.heading }) : null,
-      data.intro ? /* @__PURE__ */ jsx("p", { className: "cst-intro", children: data.intro }) : null,
-      points.length ? /* @__PURE__ */ jsx("ul", { className: "cst-points", children: points.map((p, i) => /* @__PURE__ */ jsxs("li", { children: [
-        /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon, { name: "check", size: 13, strokeWidth: 3.5 }) }),
-        p.text
-      ] }, i)) }) : null,
-      /* @__PURE__ */ jsxs("div", { className: "cst-how", children: [
-        /* @__PURE__ */ jsx("p", { className: "cst-how-title", children: "How it works" }),
-        /* @__PURE__ */ jsx("ol", { children: CONSULT_STEPS.map(([title, text2], i) => /* @__PURE__ */ jsxs("li", { children: [
-          /* @__PURE__ */ jsx("b", { children: String(i + 1).padStart(2, "0") }),
-          /* @__PURE__ */ jsxs("div", { children: [
-            /* @__PURE__ */ jsx("strong", { children: title }),
-            /* @__PURE__ */ jsx("span", { children: text2 })
-          ] })
-        ] }, title)) })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "cst-invite", "aria-hidden": "true", children: [
-        /* @__PURE__ */ jsxs("div", { className: "cst-cal", children: [
-          /* @__PURE__ */ jsx("small", { children: "Free" }),
-          /* @__PURE__ */ jsx(CalendarCheck, { size: 22 })
-        ] }),
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("strong", { children: "Your consultation" }),
-          /* @__PURE__ */ jsxs("span", { children: [
-            /* @__PURE__ */ jsx(Video, { size: 13 }),
-            " Online meeting · ",
-            /* @__PURE__ */ jsx(MailCheck, { size: 13 }),
-            " Confirmed by email"
-          ] })
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs(m.div, { className: "cst-panel", ...reveal2(0.12), children: [
-      /* @__PURE__ */ jsxs("div", { className: "cst-panel-head", children: [
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("p", { children: "Book in three short steps" }),
-          /* @__PURE__ */ jsx("h3", { children: "Request your free consultation" })
-        ] }),
-        /* @__PURE__ */ jsx("span", { className: "cst-badge", children: "No obligation" })
-      ] }),
-      /* @__PURE__ */ jsx(ConsultationForm, { preview })
-    ] })
-  ] }) });
+function Consultation({ id, preview }) {
+  return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section cq is-contact", children: /* @__PURE__ */ jsx(m.div, { className: "cq-card", initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }, children: /* @__PURE__ */ jsx(ConsultationForm, { preview }) }) });
 }
 function LeadChoices({ id, data }) {
   const site = useSite();
@@ -4733,7 +4733,7 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
   const crumbText = (crumbs ?? []).map((c2) => c2.label).join(" ");
   const eyebrow = data.eyebrow && !isRedundantLabel(data.eyebrow, data.heading, crumbText) ? data.eyebrow : design.label;
   const reading = design.kind === "article";
-  const compact = design.kind === "legal" || design.kind === "contact" || design.slug === "solutions";
+  const compact = ["legal", "contact", "consultation", "audit"].includes(design.kind) || design.slug === "solutions";
   return /* @__PURE__ */ jsx("header", { id, className: `page-header tts-inner-hero ${reading ? "tts-reading-hero" : ""} ${compact ? "tts-compact-hero" : ""}`, children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
     crumbs?.length ? /* @__PURE__ */ jsx(Breadcrumbs, { items: crumbs }) : null,
     /* @__PURE__ */ jsxs("div", { className: `tts-inner-hero-grid ${compact ? "tts-hero-single" : ""}`, children: [

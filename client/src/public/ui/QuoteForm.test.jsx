@@ -9,7 +9,7 @@ const ok = (status, body) => Promise.resolve({ ok: status < 400, status, json: (
 async function fillValid(user) {
   await user.type(screen.getByLabelText(/Your Name/), 'Muhammad Ali');
   await user.type(screen.getByLabelText(/Email Address/), 'ali@email.com');
-  await user.selectOptions(screen.getByLabelText(/Project Type/), 'Website Development');
+  await user.click(screen.getByRole('checkbox', { name: 'Website Development' }));
   await user.type(screen.getByLabelText(/Project Details/), 'I need a website for my restaurant with a menu.');
 }
 
@@ -61,7 +61,7 @@ describe('QuoteForm', () => {
     expect(init.method).toBe('POST');
     expect(init.headers['Idempotency-Key']).toMatch(/^[A-Za-z0-9_-]{16,}$/);
     const body = JSON.parse(init.body);
-    expect(body).toMatchObject({ fullName: 'Muhammad Ali', email: 'ali@email.com', projectType: 'Website Development', website: '', sourcePath: '/contact' });
+    expect(body).toMatchObject({ fullName: 'Muhammad Ali', email: 'ali@email.com', services: ['Website Development'], website: '', sourcePath: '/contact' });
     expect(typeof body.elapsedMs).toBe('number');
   });
 
