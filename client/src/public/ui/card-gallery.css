@@ -1,18 +1,15 @@
-/* Card photo set: square photos stacked on top of each other, cross-fading while the card is
-   hovered. Thin progress bars (like stories) appear along the top while it plays. */
+/* Card photo set: square photos stacked on top of each other with a short cross-fade, and three
+   small dots under the photo (never over it, because the photos carry their own text).
+   Mouse: plays slowly while the card is hovered. Touch: swipe sideways on the photo. */
+.cgl-wrap { display:block; }
 .cgl { position:relative; display:block; width:100%; aspect-ratio:1/1; overflow:hidden; background:#eef4fb; }
-.cgl img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.04); transition:opacity .6s ease, transform 1.6s cubic-bezier(.22,1,.36,1); }
-.cgl img.is-on { opacity:1; transform:none; }
-.cgl.is-playing img.is-on { transform:scale(1.03); }
-.cgl-bars { position:absolute; z-index:2; top:.6rem; left:.7rem; right:.7rem; display:flex; gap:.3rem; opacity:0; transition:opacity .3s ease; }
-.cgl.is-playing .cgl-bars { opacity:1; }
-.cgl-bars i { flex:1; height:3px; overflow:hidden; border-radius:3px; background:rgb(13 41 70/18%); }
-.cgl-bars i::after { content:''; display:block; height:100%; width:0; border-radius:inherit; background:#1565c0; }
-.cgl-bars i.is-done::after { width:100%; }
-.cgl.is-playing .cgl-bars i.is-now::after { animation:cgl-fill var(--step) linear forwards; }
-@keyframes cgl-fill { to { width:100%; } }
+.cgl.is-swipe { touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.cgl img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .45s ease; -webkit-user-drag:none; }
+.cgl img.is-on { opacity:1; }
+.cgl-dots { display:flex; justify-content:center; gap:.4rem; padding:.55rem 0 .5rem; background:#fff; }
+.cgl-dots i { width:6px; height:6px; border-radius:50%; background:#c9d6e5; transition:background-color .3s ease, width .3s ease; }
+.cgl-dots i.is-on { width:16px; border-radius:3px; background:#0d2946; }
 @media (prefers-reduced-motion: reduce) {
-  .cgl img { transition:none; transform:none !important; }
-  .cgl-bars { display:none; }
+  .cgl img, .cgl-dots i { transition:none; }
 }
 .cgl-item { display:contents; }

@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, domMax, domAnimation } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, ScanSearch, Minus, Plus, ChevronRight, Monitor, TrendingUp, Code2, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, Server, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, CalendarCheck, Video, MailCheck, FileInput, ClipboardList, Bell, ScanSearch, Minus, Plus, ChevronRight, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const SiteContext = createContext(null);
 function useCardImage(key) {
   const site = useContext(SiteContext);
@@ -1658,50 +1658,80 @@ const sectionGallery = (title = "") => {
   const key = SECTION.find(([re]) => re.test(title))?.[1];
   return key ? set(`sections/${key}`) : null;
 };
-const STEP = 1500;
+const STEP = 2600;
+const FIRST = 900;
 function CardGallery({ images, alt = "", host = "li", className = "" }) {
   const ref = useRef(null);
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const count = images.length;
   useEffect(() => {
-    const card = ref.current?.closest(host);
-    if (!card || images.length < 2) return void 0;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
+    const frame = ref.current;
+    const card = frame?.closest(host);
+    if (!frame || !card || count < 2) return void 0;
+    const touch = window.matchMedia?.("(hover: none)").matches;
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let start = null;
+    const down = (e) => {
+      if (e.pointerType !== "mouse") start = { x: e.clientX, y: e.clientY };
+    };
+    const up = (e) => {
+      if (!start) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      setAt((i) => (i + (dx < 0 ? 1 : count - 1)) % count);
+      const block = (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      frame.addEventListener("click", block, { capture: true, once: true });
+      window.setTimeout(() => frame.removeEventListener("click", block, { capture: true }), 400);
+    };
+    const cancel = () => {
+      start = null;
+    };
+    frame.addEventListener("pointerdown", down);
+    frame.addEventListener("pointerup", up);
+    frame.addEventListener("pointercancel", cancel);
     const on = () => setPlaying(true);
     const off = () => {
       setPlaying(false);
       setAt(0);
     };
-    const touch = window.matchMedia?.("(hover: none)").matches;
-    let io;
-    if (touch && typeof IntersectionObserver !== "undefined") {
-      io = new IntersectionObserver(([e]) => e.isIntersecting ? on() : off(), { rootMargin: "-30% 0px -30% 0px" });
-      io.observe(card);
-    } else {
+    const hover = !touch && !still;
+    if (hover) {
       card.addEventListener("pointerenter", on);
       card.addEventListener("pointerleave", off);
       card.addEventListener("focusin", on);
       card.addEventListener("focusout", off);
     }
     return () => {
-      io?.disconnect();
-      card.removeEventListener("pointerenter", on);
-      card.removeEventListener("pointerleave", off);
-      card.removeEventListener("focusin", on);
-      card.removeEventListener("focusout", off);
+      frame.removeEventListener("pointerdown", down);
+      frame.removeEventListener("pointerup", up);
+      frame.removeEventListener("pointercancel", cancel);
+      if (hover) {
+        card.removeEventListener("pointerenter", on);
+        card.removeEventListener("pointerleave", off);
+        card.removeEventListener("focusin", on);
+        card.removeEventListener("focusout", off);
+      }
     };
-  }, [host, images.length]);
+  }, [host, count]);
   useEffect(() => {
     if (!playing) return void 0;
-    const first = window.setTimeout(() => setAt((i) => (i + 1) % images.length), 450);
-    const timer = window.setInterval(() => setAt((i) => (i + 1) % images.length), STEP);
+    let timer;
+    const first = window.setTimeout(() => {
+      setAt((i) => (i + 1) % count);
+      timer = window.setInterval(() => setAt((i) => (i + 1) % count), STEP);
+    }, FIRST);
     return () => {
       window.clearTimeout(first);
       window.clearInterval(timer);
     };
-  }, [playing, images.length]);
-  return /* @__PURE__ */ jsxs("span", { ref, className: `cgl${playing ? " is-playing" : ""} ${className}`, style: { "--step": `${STEP}ms` }, children: [
-    images.map((img, i) => (
+  }, [playing, count]);
+  return /* @__PURE__ */ jsxs("span", { className: `cgl-wrap ${className}`, children: [
+    /* @__PURE__ */ jsx("span", { ref, className: `cgl${playing ? " is-playing" : ""}${count > 1 ? " is-swipe" : ""}`, children: images.map((img, i) => (
       // Each photo carries its own SEO text as schema.org ImageObject microdata.
       /* @__PURE__ */ jsxs("span", { className: "cgl-item", itemScope: true, itemType: "https://schema.org/ImageObject", children: [
         /* @__PURE__ */ jsx(
@@ -1724,8 +1754,8 @@ function CardGallery({ images, alt = "", host = "li", className = "" }) {
         img.keyword ? /* @__PURE__ */ jsx("meta", { itemProp: "keywords", content: [img.keyword, img.keywords].filter(Boolean).join("; ") }) : null,
         /* @__PURE__ */ jsx("meta", { itemProp: "creditText", content: "TopTechSolutions" })
       ] }, img.src)
-    )),
-    images.length > 1 ? /* @__PURE__ */ jsx("span", { className: "cgl-bars", "aria-hidden": "true", children: images.map((img, i) => /* @__PURE__ */ jsx("i", { className: i < at ? "is-done" : i === at ? "is-now" : "" }, img.src)) }) : null
+    )) }),
+    count > 1 ? /* @__PURE__ */ jsx("span", { className: "cgl-dots", "aria-hidden": "true", children: images.map((img, i) => /* @__PURE__ */ jsx("i", { className: i === at ? "is-on" : "" }, img.src)) }) : null
   ] });
 }
 function useInView(ref, { replay = true } = {}) {
@@ -1878,14 +1908,14 @@ function ControlMock() {
     ] })
   ] });
 }
-const MOCKS$2 = [WebsiteMock, SystemsMock, ControlMock];
+const MOCKS$1 = [WebsiteMock, SystemsMock, ControlMock];
 function CompanyCards({ points }) {
   const ref = useRef(null);
   const anim = useInView(ref);
   const [replays, setReplays] = useState({});
   const replay = (i) => setReplays((r) => ({ ...r, [i]: (r[i] || 0) + 1 }));
   return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tcc-co tcc-${anim}`, children: points.map((point, i) => {
-    const Mock = MOCKS$2[i % MOCKS$2.length];
+    const Mock = MOCKS$1[i % MOCKS$1.length];
     const checks = String(point.checks || "").split("\n").map((c2) => c2.trim()).filter(Boolean);
     const photos = sectionGallery(point.title);
     return /* @__PURE__ */ jsxs("li", { className: `tcc-card${photos ? " tcc-photo-card" : ""}`, style: { "--card": i }, onMouseEnter: photos ? void 0 : () => replay(i), children: [
@@ -4458,13 +4488,13 @@ function AiMock() {
     ] })
   ] });
 }
-const MOCKS$1 = { conversion: ConversionMock, visibility: VisibilityMock, speed: SpeedMock, workflow: WorkflowMock, tailored: TailoredMock, "ai-opportunity": AiMock };
+const MOCKS = { conversion: ConversionMock, visibility: VisibilityMock, speed: SpeedMock, workflow: WorkflowMock, tailored: TailoredMock, "ai-opportunity": AiMock };
 function ChallengeCards({ items }) {
   const ref = useRef(null);
   const anim = useInView(ref);
   return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tch-grid tcc-${anim}`, children: items.map((item, i) => {
     const kind = challengeSymbol(item);
-    const Mock = MOCKS$1[kind] || TailoredMock;
+    const Mock = MOCKS[kind] || TailoredMock;
     const photos = challengeGallery(kind);
     if (photos?.length) return /* @__PURE__ */ jsx("li", { className: "tcc-card tch-card tch-photo-card", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tch-link", children: [
       /* @__PURE__ */ jsx("span", { className: "tch-photo", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: item.title }) }),
@@ -5793,96 +5823,20 @@ function CinematicHero({ id, data = {}, trust = [] }) {
     }
   );
 }
-function CodeMock() {
-  return /* @__PURE__ */ jsx("div", { className: "tcc-visual", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "tsk-editor", children: [
-    /* @__PURE__ */ jsxs("div", { className: "tsk-editor-bar", children: [
-      /* @__PURE__ */ jsx("i", {}),
-      /* @__PURE__ */ jsx("i", {}),
-      /* @__PURE__ */ jsx("i", {}),
-      /* @__PURE__ */ jsx("span", { className: "on", children: "app.ts" }),
-      /* @__PURE__ */ jsx("span", { children: "index.html" }),
-      /* @__PURE__ */ jsx("span", { children: "styles.css" })
-    ] }),
-    /* @__PURE__ */ jsx("div", { className: "tsk-code", children: [["k", "v", "f"], ["k", "f"], ["p", "v", "s"], ["p", "f", "s"], ["k", "v"]].map((line, i) => /* @__PURE__ */ jsxs("div", { className: "tsk-line", style: { "--l": i }, children: [
-      /* @__PURE__ */ jsx("em", { children: i + 1 }),
-      line.map((t2, j) => /* @__PURE__ */ jsx("b", { className: `t-${t2}` }, j)),
-      i === 4 && /* @__PURE__ */ jsx("span", { className: "tsk-caret" })
-    ] }, i)) })
-  ] }) });
-}
-function UiMock() {
-  return /* @__PURE__ */ jsx("div", { className: "tcc-visual", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "tsk-ui", children: [
-    /* @__PURE__ */ jsxs("div", { className: "tcc-browser-bar", children: [
-      /* @__PURE__ */ jsx("i", {}),
-      /* @__PURE__ */ jsx("i", {}),
-      /* @__PURE__ */ jsx("i", {}),
-      /* @__PURE__ */ jsx("span", {})
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "tsk-ui-body", children: [
-      /* @__PURE__ */ jsxs("div", { className: "tsk-ui-nav", children: [
-        /* @__PURE__ */ jsx("b", {}),
-        /* @__PURE__ */ jsx("span", {}),
-        /* @__PURE__ */ jsx("span", {}),
-        /* @__PURE__ */ jsx("span", {})
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "tsk-ui-hero", children: [
-        /* @__PURE__ */ jsx("b", {}),
-        /* @__PURE__ */ jsx("em", {}),
-        /* @__PURE__ */ jsx("span", { className: "tsk-ui-btn" })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "tsk-ui-tiles", children: [
-        /* @__PURE__ */ jsx("span", {}),
-        /* @__PURE__ */ jsx("span", {}),
-        /* @__PURE__ */ jsx("span", {})
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "tsk-ui-devices", children: [
-      /* @__PURE__ */ jsx("span", { className: "on", children: /* @__PURE__ */ jsx(Monitor, { size: 13 }) }),
-      /* @__PURE__ */ jsx("span", { children: /* @__PURE__ */ jsx(Smartphone, { size: 13 }) })
-    ] })
-  ] }) });
-}
-function ApiMock() {
-  return /* @__PURE__ */ jsxs("div", { className: "tcc-visual tsk-api", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsxs("div", { className: "tsk-req", children: [
-      /* @__PURE__ */ jsx("span", { className: "tsk-verb", children: "GET" }),
-      /* @__PURE__ */ jsx("code", { children: "/api/orders" }),
-      /* @__PURE__ */ jsx("span", { className: "tsk-ok", children: "200 OK" })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "tsk-table", children: [
-      /* @__PURE__ */ jsxs("div", { className: "tsk-table-head", children: [
-        /* @__PURE__ */ jsx(Database, { size: 14 }),
-        /* @__PURE__ */ jsx("span", { children: "orders" })
-      ] }),
-      [0, 1, 2].map((r) => /* @__PURE__ */ jsxs("div", { className: "tsk-row", style: { "--r": r }, children: [
-        /* @__PURE__ */ jsx("b", {}),
-        /* @__PURE__ */ jsx("span", {}),
-        /* @__PURE__ */ jsx("em", {})
-      ] }, r))
-    ] })
-  ] });
-}
-function DeployMock() {
-  const steps = ["Code pushed", "Tests passed", "Live on the server"];
-  return /* @__PURE__ */ jsx("div", { className: "tcc-visual", "aria-hidden": "true", children: /* @__PURE__ */ jsx("ol", { className: "tsk-pipe", children: steps.map((s, i) => /* @__PURE__ */ jsxs("li", { style: { "--s": i }, children: [
-    /* @__PURE__ */ jsx("span", { className: "tsk-pipe-dot", children: /* @__PURE__ */ jsx(Check, { size: 13 }) }),
-    s
-  ] }, s)) }) });
-}
-const MOCKS = { languages: CodeMock, frontend: UiMock, backend: ApiMock, delivery: DeployMock };
+const MARKS = { languages: Code2, frontend: LayoutTemplate, backend: Server, delivery: Rocket };
 function StackCards({ buckets }) {
   const ref = useRef(null);
   const anim = useInView(ref);
   const starts = buckets.reduce((acc, b, i) => [...acc, i ? acc[i - 1] + buckets[i - 1].list.length : 0], []);
   return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tsk-grid tcc-${anim}`, children: buckets.map(({ name, caption, art, list }, i) => {
-    const Mock = MOCKS[art] || CodeMock;
+    const Mark = MARKS[art] || Code2;
     return /* @__PURE__ */ jsxs("li", { className: "tcc-card tsk-card", style: { "--card": i }, children: [
+      /* @__PURE__ */ jsx(Mark, { className: "tsk-mark", size: 112, strokeWidth: 1.25, "aria-hidden": "true" }),
       /* @__PURE__ */ jsxs("div", { className: "tcc-card-head", children: [
         /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: name }) }),
         caption && /* @__PURE__ */ jsx("h3", { children: caption.replace(/\.$/, "") })
       ] }),
-      /* @__PURE__ */ jsx(Mock, {}),
-      /* @__PURE__ */ jsx("ul", { className: "tsk-tools", "aria-label": `${name} tools`, children: list.map((tool, t2) => /* @__PURE__ */ jsxs("li", { style: { "--t": starts[i] + t2 }, children: [
+      /* @__PURE__ */ jsx("ul", { className: "tsk-tools", "aria-label": `${name} tools`, children: list.map((tool, t2) => /* @__PURE__ */ jsxs("li", { className: tool.label.length > 14 ? "is-wide" : void 0, style: { "--t": starts[i] + t2 }, children: [
         tool.logo ? /* @__PURE__ */ jsx("img", { src: tool.logo.thumbUrl || tool.logo.url, alt: "", width: "18", height: "18", loading: "lazy" }) : /* @__PURE__ */ jsx(ToolLogo, { logoKey: tool.logoKey, size: 18 }),
         /* @__PURE__ */ jsx("span", { children: tool.label })
       ] }, tool.id)) })

@@ -2347,3 +2347,16 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red { color:#ff6b73; }
 .tts-public .tsk-editor .tsk-caret, .tts-public .cst-eyebrow i { box-shadow:none !important; }
 .tts-public .tcc-co .tcc-main::before { animation:none !important; box-shadow:none !important; }
 .tts-public .tsm-pager .tsm-pager-num.is-current { box-shadow:none !important; }
+
+/* v94 Technology stack cards: no mock-ups. Label + title, a large faint group icon in the
+   corner, and the tools in a tidy two-column list. No red accent bars beside labels/titles. */
+.tts-public .tsk-card { position:relative; grid-row:span 2; min-height:0; padding:1.5rem 1.4rem 1.5rem; overflow:hidden; }
+.tts-public .tsk-card .tcc-card-head { position:relative; z-index:1; margin-bottom:1.25rem; padding-right:2.5rem; }
+.tts-public .tsk-mark { position:absolute; top:-14px; right:-18px; z-index:0; color:#1565c0; opacity:.07; pointer-events:none; }
+.tts-public .tsk-card .tcc-label::after, .tts-public .tcc-co .tcc-card h3::after { display:none !important; }
+.tts-public .tsk-tools { position:relative; z-index:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:0; align-self:start; }
+.tts-public .tsk-tools li { display:flex; min-width:0; min-height:40px; padding:.45rem .65rem; border:1px solid #e1e9f3; border-radius:10px; background:#fff; font-size:.84rem; }
+.tts-public .tsk-tools li.is-wide { grid-column:1 / -1; }
+.tts-public .tsk-tools li span { min-width:0; overflow-wrap:anywhere; }
+@media (hover:hover) { .tts-public .tsk-tools li:hover { transform:none; border-color:#bccde2; } }
+@media (max-width:40rem) { .tts-public .tsk-tools { grid-template-columns:repeat(2,minmax(0,1fr)); } }

@@ -70,55 +70,81 @@ export const sectionGallery = (title = '') => {
   return key ? set(`sections/${key}`) : null;
 };
 
-const STEP = 1500;
+const STEP = 2600;
+const FIRST = 900;
 
 /*
-  Stacked photos that cross-fade. They play while the card is hovered or focused; on touch
-  screens (no hover) they play while the card sits in the middle of the screen. When the
-  pointer leaves, the set returns to the first photo. Reduced motion: first photo only.
+  Stacked photos with a short cross-fade and three dots underneath (never on top of the photo,
+  which carries its own text). With a mouse they play while the card is hovered or focused and
+  return to the first photo when the pointer leaves. On touch screens nothing plays by itself:
+  a sideways swipe on the photo shows the next or previous one. Reduced motion: no autoplay.
   `host` is the selector of the card element that the hover is read from.
 */
 export function CardGallery({ images, alt = '', host = 'li', className = "" }) {
   const ref = useRef(null);
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const count = images.length;
 
   useEffect(() => {
-    const card = ref.current?.closest(host);
-    if (!card || images.length < 2) return undefined;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const frame = ref.current;
+    const card = frame?.closest(host);
+    if (!frame || !card || count < 2) return undefined;
+    const touch = window.matchMedia?.('(hover: none)').matches;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    // Swipe (any pointer that is a finger or pen): left = next photo, right = previous.
+    let start = null;
+    const down = (e) => { if (e.pointerType !== 'mouse') start = { x: e.clientX, y: e.clientY }; };
+    const up = (e) => {
+      if (!start) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      setAt((i) => (i + (dx < 0 ? 1 : count - 1)) % count);
+      // A swipe is not a tap: stop the click that may follow from opening the card's link.
+      const block = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+      frame.addEventListener('click', block, { capture: true, once: true });
+      window.setTimeout(() => frame.removeEventListener('click', block, { capture: true }), 400);
+    };
+    const cancel = () => { start = null; };
+    frame.addEventListener('pointerdown', down);
+    frame.addEventListener('pointerup', up);
+    frame.addEventListener('pointercancel', cancel);
     const on = () => setPlaying(true);
     const off = () => { setPlaying(false); setAt(0); };
-    const touch = window.matchMedia?.('(hover: none)').matches;
-    let io;
-    if (touch && typeof IntersectionObserver !== 'undefined') {
-      io = new IntersectionObserver(([e]) => (e.isIntersecting ? on() : off()), { rootMargin: '-30% 0px -30% 0px' });
-      io.observe(card);
-    } else {
+    const hover = !touch && !still;
+    if (hover) {
       card.addEventListener('pointerenter', on);
       card.addEventListener('pointerleave', off);
       card.addEventListener('focusin', on);
       card.addEventListener('focusout', off);
     }
     return () => {
-      io?.disconnect();
-      card.removeEventListener('pointerenter', on);
-      card.removeEventListener('pointerleave', off);
-      card.removeEventListener('focusin', on);
-      card.removeEventListener('focusout', off);
+      frame.removeEventListener('pointerdown', down);
+      frame.removeEventListener('pointerup', up);
+      frame.removeEventListener('pointercancel', cancel);
+      if (hover) {
+        card.removeEventListener('pointerenter', on);
+        card.removeEventListener('pointerleave', off);
+        card.removeEventListener('focusin', on);
+        card.removeEventListener('focusout', off);
+      }
     };
-  }, [host, images.length]);
+  }, [host, count]);
 
   useEffect(() => {
     if (!playing) return undefined;
-    // First change comes quickly so the hover visibly does something.
-    const first = window.setTimeout(() => setAt((i) => (i + 1) % images.length), 450);
-    const timer = window.setInterval(() => setAt((i) => (i + 1) % images.length), STEP);
+    let timer;
+    const first = window.setTimeout(() => {
+      setAt((i) => (i + 1) % count);
+      timer = window.setInterval(() => setAt((i) => (i + 1) % count), STEP);
+    }, FIRST);
     return () => { window.clearTimeout(first); window.clearInterval(timer); };
-  }, [playing, images.length]);
+  }, [playing, count]);
 
   return (
-    <span ref={ref} className={`cgl${playing ? ' is-playing' : ''} ${className}`} style={{ '--step': `${STEP}ms` }}>
+    <span className={`cgl-wrap ${className}`}>
+    <span ref={ref} className={`cgl${playing ? ' is-playing' : ''}${count > 1 ? ' is-swipe' : ''}`}>
       {images.map((img, i) => (
         // Each photo carries its own SEO text as schema.org ImageObject microdata.
         <span key={img.src} className="cgl-item" itemScope itemType="https://schema.org/ImageObject">
@@ -140,11 +166,12 @@ export function CardGallery({ images, alt = '', host = 'li', className = "" }) {
           <meta itemProp="creditText" content="TopTechSolutions" />
         </span>
       ))}
-      {images.length > 1 ? (
-        <span className="cgl-bars" aria-hidden="true">
-          {images.map((img, i) => <i key={img.src} className={i < at ? 'is-done' : i === at ? 'is-now' : ''} />)}
-        </span>
-      ) : null}
+    </span>
+    {count > 1 ? (
+      <span className="cgl-dots" aria-hidden="true">
+        {images.map((img, i) => <i key={img.src} className={i === at ? 'is-on' : ''} />)}
+      </span>
+    ) : null}
     </span>
   );
 }
