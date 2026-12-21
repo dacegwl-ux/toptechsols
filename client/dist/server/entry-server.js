@@ -4576,14 +4576,12 @@ function AiMock() {
   ] });
 }
 const MOCKS = { conversion: ConversionMock, visibility: VisibilityMock, speed: SpeedMock, workflow: WorkflowMock, tailored: TailoredMock, "ai-opportunity": AiMock };
-function ChallengeCards({ items }) {
-  const ref = useRef(null);
-  const anim = useInView(ref);
-  return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tch-grid tcc-${anim}`, children: items.map((item, i) => {
-    const kind = challengeSymbol(item);
-    const Mock = MOCKS[kind] || TailoredMock;
-    const photos = challengeGallery(kind);
-    if (photos?.length) return /* @__PURE__ */ jsx("li", { className: "tgc-li", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tgc", children: [
+function ChallengeCard({ item, i }) {
+  const kind = challengeSymbol(item);
+  const Mock = MOCKS[kind] || TailoredMock;
+  const photos = challengeGallery(kind);
+  if (photos?.length)
+    return /* @__PURE__ */ jsx("li", { className: "tgc-li", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tgc", children: [
       /* @__PURE__ */ jsx("span", { className: "tgc-media", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: item.title, host: ".tgc" }) }),
       /* @__PURE__ */ jsxs("span", { className: "tgc-body", children: [
         /* @__PURE__ */ jsx("h3", { className: "tgc-title", children: item.title }),
@@ -4594,21 +4592,71 @@ function ChallengeCards({ items }) {
         ] })
       ] })
     ] }) }, item.title + item.url);
-    return /* @__PURE__ */ jsx("li", { className: "tcc-card tch-card", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tch-link", children: [
-      /* @__PURE__ */ jsxs("div", { className: "tcc-card-head", children: [
-        LABELS[kind] && /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: LABELS[kind] }) }),
-        /* @__PURE__ */ jsx("h3", { children: item.title })
-      ] }),
-      /* @__PURE__ */ jsx(Mock, {}),
-      /* @__PURE__ */ jsxs("div", { className: "tch-foot", children: [
-        item.text && /* @__PURE__ */ jsx("p", { className: "tcc-text", children: item.text }),
-        /* @__PURE__ */ jsxs("span", { className: "tch-more", children: [
-          "See how we help ",
-          /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
-        ] })
+  return /* @__PURE__ */ jsx("li", { className: "tcc-card tch-card", style: { "--card": i % 3 }, children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: "tch-link", children: [
+    /* @__PURE__ */ jsxs("div", { className: "tcc-card-head", children: [
+      LABELS[kind] && /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: LABELS[kind] }) }),
+      /* @__PURE__ */ jsx("h3", { children: item.title })
+    ] }),
+    /* @__PURE__ */ jsx(Mock, {}),
+    /* @__PURE__ */ jsxs("div", { className: "tch-foot", children: [
+      item.text && /* @__PURE__ */ jsx("p", { className: "tcc-text", children: item.text }),
+      /* @__PURE__ */ jsxs("span", { className: "tch-more", children: [
+        "See how we help ",
+        /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
       ] })
-    ] }) }, item.title + item.url);
-  }) });
+    ] })
+  ] }) }, item.title + item.url);
+}
+function ChallengeCards({ items, perPage = 0 }) {
+  const ref = useRef(null);
+  const anim = useInView(ref);
+  const [page, setPage] = useState(0);
+  const size = perPage > 0 ? perPage : items.length;
+  const pages = [];
+  for (let i = 0; i < items.length; i += size) pages.push(items.slice(i, i + size));
+  if (pages.length < 2) {
+    return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tch-grid tcc-${anim}`, children: items.map((item, i) => /* @__PURE__ */ jsx(ChallengeCard, { item, i }, item.title + item.url)) });
+  }
+  const go = (n) => setPage(Math.max(0, Math.min(pages.length - 1, n)));
+  const onKey = (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(page + 1);
+    }
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(page - 1);
+    }
+  };
+  return /* @__PURE__ */ jsxs("div", { ref, className: "tsm-carousel tch-carousel", children: [
+    /* @__PURE__ */ jsx("div", { className: "tsm-viewport", children: /* @__PURE__ */ jsx("div", { className: "tsm-track", style: { "--page": page }, children: pages.map((group, pi) => /* @__PURE__ */ jsx(
+      "ul",
+      {
+        className: `tcc-grid tch-grid tsm-page tcc-${anim}${pi === page ? " is-current" : ""}`,
+        "aria-hidden": pi !== page,
+        inert: pi !== page,
+        "aria-label": `Challenges ${pi + 1} of ${pages.length}`,
+        children: group.map((item, j) => /* @__PURE__ */ jsx(ChallengeCard, { item, i: pi * size + j }, item.title + item.url))
+      },
+      pi
+    )) }) }),
+    /* @__PURE__ */ jsxs("nav", { className: "tsm-pager", "aria-label": "More business challenges", onKeyDown: onKey, children: [
+      /* @__PURE__ */ jsx("button", { type: "button", className: "tsm-pager-arrow", onClick: () => go(page - 1), disabled: page === 0, "aria-label": "Previous challenges", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18, "aria-hidden": "true" }) }),
+      pages.map((_, pi) => /* @__PURE__ */ jsx(
+        "button",
+        {
+          type: "button",
+          className: `tsm-pager-num${pi === page ? " is-current" : ""}`,
+          onClick: () => go(pi),
+          "aria-current": pi === page ? "true" : void 0,
+          "aria-label": `Page ${pi + 1}: challenges ${pi * size + 1}–${Math.min(items.length, (pi + 1) * size)}`,
+          children: pi + 1
+        },
+        pi
+      )),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "tsm-pager-arrow", onClick: () => go(page + 1), disabled: page === pages.length - 1, "aria-label": "Next challenges", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" }) })
+    ] })
+  ] });
 }
 const EASE = [0.22, 1, 0.36, 1];
 const reveal = (reduce, d = 0) => reduce ? {} : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: EASE, delay: d } };
@@ -4823,7 +4871,7 @@ function LinkGrid({ id, data }) {
   if (!items.length) return null;
   if (id === "business-challenges") return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "tts-preview-band", children: [
     /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro }),
-    /* @__PURE__ */ jsx(ChallengeCards, { items }),
+    /* @__PURE__ */ jsx(ChallengeCards, { items, perPage: 4 }),
     data.cta?.label && /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "btn btn-outline mt-7", children: [
       data.cta.label,
       /* @__PURE__ */ jsx(ArrowRight, { size: 18 })
@@ -5406,6 +5454,21 @@ function Challenges({ data }) {
     ] }) }) : null
   ] });
 }
+function CaseSlides({ project, active }) {
+  const slides = project.slides;
+  const [idx, setIdx] = useState(0);
+  const [seen, setSeen] = useState(0);
+  useEffect(() => {
+    if (!active || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return void 0;
+    const t2 = setInterval(() => setIdx((i) => {
+      const n = (i + 1) % slides.length;
+      setSeen((v) => Math.max(v, n));
+      return n;
+    }), 2600);
+    return () => clearInterval(t2);
+  }, [active, slides.length]);
+  return /* @__PURE__ */ jsx("div", { className: "mh-case-media mh-case-slides", children: slides.map((s, i) => i <= seen + 1 ? /* @__PURE__ */ jsx(Picture, { media: s.media, alt: i === idx ? s.alt || `${project.name} website screenshot ${i + 1}` : "", sizes: "92vw", className: i === idx ? "is-on" : void 0 }, i) : null) });
+}
 function CaseStudy({ data, projects }) {
   const list = [...projects.filter((p) => p.featured && p.cover), ...projects.filter((p) => !(p.featured && p.cover))];
   const track = useRef(null);
@@ -5423,8 +5486,8 @@ function CaseStudy({ data, projects }) {
   };
   return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-case", ref: box, children: [
     /* @__PURE__ */ jsx(Head, { eyebrow: data?.eyebrow || "Our work", title: "Case Study", dark: true }),
-    /* @__PURE__ */ jsx("div", { className: "mh-case-track", ref: track, onScroll, "aria-live": "off", children: list.map((p) => /* @__PURE__ */ jsxs("article", { className: "mh-case-card", children: [
-      /* @__PURE__ */ jsx("div", { className: "mh-case-media", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "92vw", imgClassName: "mh-case-img" }) : /* @__PURE__ */ jsx("span", { className: "mh-case-initial", children: p.name.slice(0, 1) }) }),
+    /* @__PURE__ */ jsx("div", { className: "mh-case-track", ref: track, onScroll, "aria-live": "off", children: list.map((p, pi) => /* @__PURE__ */ jsxs("article", { className: "mh-case-card", children: [
+      p.slides?.length > 1 ? /* @__PURE__ */ jsx(CaseSlides, { project: p, active: pi === at }) : /* @__PURE__ */ jsx("div", { className: "mh-case-media", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "92vw", imgClassName: "mh-case-img" }) : /* @__PURE__ */ jsx("span", { className: "mh-case-initial", children: p.name.slice(0, 1) }) }),
       /* @__PURE__ */ jsxs("div", { className: "mh-case-body", children: [
         /* @__PURE__ */ jsx("h3", { children: p.name }),
         p.category ? /* @__PURE__ */ jsx("p", { className: "mh-case-cat", children: p.category }) : null,
@@ -5555,6 +5618,38 @@ function MobileHome({ sections = [] }) {
     /* @__PURE__ */ jsx(ContactBlock, {})
   ] });
 }
+const SLIDE_MS = 3800;
+function ProjectSlides({ project, playing, offset }) {
+  const slides = project.slides?.length ? project.slides : project.cover ? [{ media: project.cover, alt: project.coverAlt }] : [];
+  const [idx, setIdx] = useState(0);
+  const [seen, setSeen] = useState(0);
+  const [held, setHeld] = useState(false);
+  const count = slides.length;
+  const run = playing && !held && count > 1;
+  useEffect(() => {
+    if (!run) return void 0;
+    const first = setTimeout(() => {
+      setIdx((i) => (i + 1) % count);
+    }, SLIDE_MS + offset);
+    return () => clearTimeout(first);
+  }, [run, idx, count, offset]);
+  useEffect(() => {
+    setSeen((s) => Math.max(s, idx));
+  }, [idx]);
+  const alt = (s, i) => s.alt || `${project.name} website screenshot ${i + 1}`;
+  return /* @__PURE__ */ jsxs("div", { className: "rp2-show", onMouseEnter: () => setHeld(true), onMouseLeave: () => setHeld(false), onFocus: () => setHeld(true), onBlur: () => setHeld(false), children: [
+    /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${project.slug}`, className: "rp2-frame", "aria-label": `${project.name} case study`, children: [
+      /* @__PURE__ */ jsxs("span", { className: "rp2-chrome", "aria-hidden": "true", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("i", {}),
+        /* @__PURE__ */ jsx("span", { children: hostOf(project.liveUrl) || project.name })
+      ] }),
+      /* @__PURE__ */ jsx("span", { className: "rp2-shot", children: slides.map((s, i) => i <= seen + 1 || i === idx ? /* @__PURE__ */ jsx(Picture, { media: s.media, alt: i === idx ? alt(s, i) : "", className: `rp2-slide${i === idx ? " is-on" : ""}`, sizes: "(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" }, i) : null) })
+    ] }),
+    count > 1 ? /* @__PURE__ */ jsx("div", { className: "rp2-dots", role: "group", "aria-label": `${project.name} screenshots`, children: slides.map((s, i) => /* @__PURE__ */ jsx("button", { type: "button", className: i === idx ? "is-on" : void 0, "aria-label": `Show screenshot ${i + 1} of ${count}`, "aria-pressed": i === idx, onClick: () => setIdx(i), style: i === idx && run ? { "--ms": `${SLIDE_MS + offset}ms` } : void 0 }, i)) }) : null
+  ] });
+}
 const hostOf = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
@@ -5580,17 +5675,8 @@ function RecentProjects({ id, data = {}, projects = [] }) {
       ] }) : null
     ] }),
     /* @__PURE__ */ jsx("ul", { className: "rp2-grid", style: { "--n": Math.min(projects.length, 3) }, children: projects.map((p, i) => {
-      const host = hostOf(p.liveUrl);
       return /* @__PURE__ */ jsxs("li", { className: "rp2-card", style: { "--i": i }, children: [
-        /* @__PURE__ */ jsxs(SmartLink, { to: `/portfolio/${p.slug}`, className: "rp2-frame", "aria-label": `${p.name} case study`, children: [
-          /* @__PURE__ */ jsxs("span", { className: "rp2-chrome", "aria-hidden": "true", children: [
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsx("i", {}),
-            /* @__PURE__ */ jsx("span", { children: host || p.name })
-          ] }),
-          /* @__PURE__ */ jsx("span", { className: "rp2-shot", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" }) : null })
-        ] }),
+        /* @__PURE__ */ jsx(ProjectSlides, { project: p, playing: view === "play", offset: i * 700 }),
         /* @__PURE__ */ jsxs("div", { className: "rp2-meta", children: [
           p.category ? /* @__PURE__ */ jsx("span", { className: "rp2-cat", children: p.category }) : null,
           /* @__PURE__ */ jsx("h3", { children: p.name }),
@@ -5798,7 +5884,6 @@ const MARKS = { languages: Code2, frontend: LayoutTemplate, backend: Server, del
 function StackCards({ buckets }) {
   const ref = useRef(null);
   const anim = useInView(ref);
-  const starts = buckets.reduce((acc, b, i) => [...acc, i ? acc[i - 1] + buckets[i - 1].list.length : 0], []);
   return /* @__PURE__ */ jsx("ul", { ref, className: `tcc-grid tsk-grid tcc-${anim}`, children: buckets.map(({ name, caption, art, list }, i) => {
     const Mark = MARKS[art] || Code2;
     return /* @__PURE__ */ jsxs("li", { className: "tcc-card tsk-card", style: { "--card": i }, children: [
@@ -5807,7 +5892,7 @@ function StackCards({ buckets }) {
         /* @__PURE__ */ jsx("div", { className: "tcc-label", children: /* @__PURE__ */ jsx("span", { children: name }) }),
         caption && /* @__PURE__ */ jsx("h3", { children: caption.replace(/\.$/, "") })
       ] }),
-      /* @__PURE__ */ jsx("ul", { className: "tsk-tools", "aria-label": `${name} tools`, children: list.map((tool, t2) => /* @__PURE__ */ jsxs("li", { className: tool.label.length > 14 ? "is-wide" : void 0, style: { "--t": starts[i] + t2 }, children: [
+      /* @__PURE__ */ jsx("ul", { className: "tsk-tools", "aria-label": `${name} tools`, children: list.map((tool) => /* @__PURE__ */ jsxs("li", { className: tool.label.length > 14 ? "is-wide" : void 0, children: [
         tool.logo ? /* @__PURE__ */ jsx("img", { src: tool.logo.thumbUrl || tool.logo.url, alt: "", width: "18", height: "18", loading: "lazy" }) : /* @__PURE__ */ jsx(ToolLogo, { logoKey: tool.logoKey, size: 18 }),
         /* @__PURE__ */ jsx("span", { children: tool.label })
       ] }, tool.id)) })

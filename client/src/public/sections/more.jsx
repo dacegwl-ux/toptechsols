@@ -234,7 +234,7 @@ export function LinkGrid({ id, data }) {
   if (!items.length) return null;
   if (id === 'business-challenges') return <Band id={id} tone={data.tone} className="tts-preview-band">
     <SectionIntro eyebrow={data.eyebrow} heading={data.heading} intro={data.intro}/>
-    <ChallengeCards items={items}/>
+    <ChallengeCards items={items} perPage={4}/>
     {data.cta?.label && <SmartLink to={data.cta.url} className="btn btn-outline mt-7">{data.cta.label}<ArrowRight size={18}/></SmartLink>}
   </Band>;
   // The full "business challenges" page uses the same photo cards as the homepage section.

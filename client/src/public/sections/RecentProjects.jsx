@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Picture } from '../ui/Picture.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
@@ -9,6 +9,48 @@ import './recent-projects.css';
   "Our Recent Projects": every project side by side, one row on desktop. Each card is the site
   screenshot in a browser frame, with the project name, category and two links underneath.
 */
+
+const SLIDE_MS = 3800;
+
+// The project's website screenshots, cross-fading on their own while the section is on screen.
+// Hovering or focusing the card pauses it; the dots pick a screenshot. Each next screenshot is
+// only added to the page just before it shows, so the first load stays light.
+function ProjectSlides({ project, playing, offset }) {
+  const slides = project.slides?.length ? project.slides : project.cover ? [{ media: project.cover, alt: project.coverAlt }] : [];
+  const [idx, setIdx] = useState(0);
+  const [seen, setSeen] = useState(0);
+  const [held, setHeld] = useState(false);
+  const count = slides.length;
+  const run = playing && !held && count > 1;
+  useEffect(() => {
+    if (!run) return undefined;
+    const first = setTimeout(() => {
+      setIdx((i) => (i + 1) % count);
+    }, SLIDE_MS + offset);
+    return () => clearTimeout(first);
+  }, [run, idx, count, offset]);
+  useEffect(() => { setSeen((s) => Math.max(s, idx)); }, [idx]);
+  const alt = (s, i) => s.alt || `${project.name} website screenshot ${i + 1}`;
+  return (
+    <div className="rp2-show" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+      <SmartLink to={`/portfolio/${project.slug}`} className="rp2-frame" aria-label={`${project.name} case study`}>
+        <span className="rp2-chrome" aria-hidden="true"><i /><i /><i /><span>{hostOf(project.liveUrl) || project.name}</span></span>
+        <span className="rp2-shot">
+          {slides.map((s, i) => (i <= seen + 1 || i === idx ? (
+            <Picture key={i} media={s.media} alt={i === idx ? alt(s, i) : ''} className={`rp2-slide${i === idx ? ' is-on' : ''}`} sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" />
+          ) : null))}
+        </span>
+      </SmartLink>
+      {count > 1 ? (
+        <div className="rp2-dots" role="group" aria-label={`${project.name} screenshots`}>
+          {slides.map((s, i) => (
+            <button key={i} type="button" className={i === idx ? 'is-on' : undefined} aria-label={`Show screenshot ${i + 1} of ${count}`} aria-pressed={i === idx} onClick={() => setIdx(i)} style={i === idx && run ? { '--ms': `${SLIDE_MS + offset}ms` } : undefined} />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 const hostOf = (url) => { try { return new URL(url).host.replace(/^www\./, ''); } catch { return ''; } };
 
@@ -34,15 +76,9 @@ export function RecentProjects({ id, data = {}, projects = [] }) {
 
         <ul className="rp2-grid" style={{ '--n': Math.min(projects.length, 3) }}>
           {projects.map((p, i) => {
-            const host = hostOf(p.liveUrl);
             return (
               <li key={p.id} className="rp2-card" style={{ '--i': i }}>
-                <SmartLink to={`/portfolio/${p.slug}`} className="rp2-frame" aria-label={`${p.name} case study`}>
-                  <span className="rp2-chrome" aria-hidden="true"><i /><i /><i /><span>{host || p.name}</span></span>
-                  <span className="rp2-shot">
-                    {p.cover ? <Picture media={p.cover} alt={p.coverAlt || `Preview of the ${p.name} website`} sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" /> : null}
-                  </span>
-                </SmartLink>
+                <ProjectSlides project={p} playing={view === 'play'} offset={i * 700} />
                 <div className="rp2-meta">
                   {p.category ? <span className="rp2-cat">{p.category}</span> : null}
                   <h3>{p.name}</h3>

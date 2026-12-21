@@ -171,6 +171,23 @@ function Challenges({ data }) {
   );
 }
 
+// A project's website screenshots, cross-fading while its card is the one on screen.
+function CaseSlides({ project, active }) {
+  const slides = project.slides;
+  const [idx, setIdx] = useState(0);
+  const [seen, setSeen] = useState(0);
+  useEffect(() => {
+    if (!active || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const t = setInterval(() => setIdx((i) => { const n = (i + 1) % slides.length; setSeen((v) => Math.max(v, n)); return n; }), 2600);
+    return () => clearInterval(t);
+  }, [active, slides.length]);
+  return (
+    <div className="mh-case-media mh-case-slides">
+      {slides.map((s, i) => (i <= seen + 1 ? <Picture key={i} media={s.media} alt={i === idx ? s.alt || `${project.name} website screenshot ${i + 1}` : ''} sizes="92vw" className={i === idx ? 'is-on' : undefined} /> : null))}
+    </div>
+  );
+}
+
 function CaseStudy({ data, projects }) {
   const list = [...projects.filter((p) => p.featured && p.cover), ...projects.filter((p) => !(p.featured && p.cover))];
   const track = useRef(null);
@@ -187,11 +204,11 @@ function CaseStudy({ data, projects }) {
     <section className="mh-sec mh-case" ref={box}>
       <Head eyebrow={data?.eyebrow || 'Our work'} title="Case Study" dark />
       <div className="mh-case-track" ref={track} onScroll={onScroll} aria-live="off">
-        {list.map((p) => (
+        {list.map((p, pi) => (
           <article key={p.id} className="mh-case-card">
-            <div className="mh-case-media">
+            {p.slides?.length > 1 ? <CaseSlides project={p} active={pi === at} /> : <div className="mh-case-media">
               {p.cover ? <Picture media={p.cover} alt={p.coverAlt || `Preview of the ${p.name} website`} sizes="92vw" imgClassName="mh-case-img" /> : <span className="mh-case-initial">{p.name.slice(0, 1)}</span>}
-            </div>
+            </div>}
             <div className="mh-case-body">
               <h3>{p.name}</h3>
               {p.category ? <p className="mh-case-cat">{p.category}</p> : null}

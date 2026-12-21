@@ -47,36 +47,40 @@ export const SERVICE_SUMMARIES = {
   'Plan campaigns and measure how visitors engage with your business.': 'Plan campaigns and measure how visitors engage with your business, so your budget goes where it works best.',
 };
 
-// Screenshots taken from each live website (database/seeds/assets/portfolio).
+// Website screenshots supplied by the owner (database/seeds/assets/portfolio). They form each
+// project's gallery, which also plays as the slideshow on the homepage project cards.
 export const PROJECT_SCREENSHOTS = [
   {
     match: ['uzengu%', 'UzEngu%'],
     shots: [
-      ['uzengu-1.webp', 'UzEngu courses page listing General English, CEFR and IELTS preparation courses', 'Courses: General English, CEFR / Multilevel and IELTS preparation'],
-      ['uzengu-2.webp', 'UzEngu free English basics page with the alphabet, numbers and phrases study route', 'Free English basics with a recommended study route'],
-      ['uzengu-3.webp', 'UzEngu homepage section with everyday English topics: alphabet, numbers, phrases and vocabulary', 'Everyday English topics on the homepage'],
-      ['uzengu-4.webp', 'UzEngu blog with guides about learning English and studying abroad', 'Blog with guides for English learners'],
+      ['uzengu-site-1.webp', 'UzEngu homepage hero: Learn English to Grow Internationally', 'Homepage with the 90-day English plan'],
+      ['uzengu-site-2.webp', 'UzEngu English courses: General English, CEFR / Multilevel and IELTS preparation', 'Course catalogue with prices'],
+      ['uzengu-site-3.webp', 'UzEngu free vocabulary cards for fruits with pronunciation and Uzbek meanings', 'Free vocabulary cards with pronunciation'],
+      ['uzengu-site-4.webp', 'UzEngu lesson vocabulary section with pictures, pronunciation tips and example sentences', 'Lesson vocabulary with pronunciation tips'],
+      ['uzengu-site-5.webp', 'UzEngu speaking practice where the browser converts speech to text and compares the words', 'Speaking practice with speech recognition'],
+      ['uzengu-site-6.webp', 'UzEngu admin analytics with live visitors, page views and visit time', 'Admin panel with privacy-friendly analytics'],
     ],
   },
   {
     match: ['lernede%', 'Lernede%'],
     shots: [
-      ['lernede-1.webp', 'Lernede homepage section showing vocabulary, conversation, grammar and exam preparation', 'The learning system: vocabulary, conversation, grammar and exam prep'],
-      ['lernede-2.webp', 'Lernede weekly exam practice section with reading, listening, writing and speaking progress', 'Weekly exam practice with progress for each skill'],
-      ['lernede-3.webp', 'Lernede German A1 course page in Urdu and English', 'German A1 course page in Urdu and English'],
-      ['lernede-4.webp', 'Lernede German vocabulary by topic page with Urdu meanings', 'German vocabulary by topic with Urdu meanings'],
+      ['lernede-site-1.webp', 'LerneDeutsch day 1 lesson: greetings and introducing yourself, with a study path and checklist', 'Daily lesson with study path and checklist'],
+      ['lernede-site-2.webp', 'LerneDeutsch speaking practice with Lena, the animated course guide', 'Say it aloud with Lena, the animated guide'],
+      ['lernede-site-3.webp', 'LerneDeutsch word list with German, pronunciation, English and Urdu', 'Words in German, English and Urdu with audio'],
     ],
   },
   {
     match: ['vekzor%', 'Vekzor%'],
     shots: [
-      ['vekzors-1.webp', 'Vekzors wholesale sportswear catalogue with filters for category, price, gender and age', 'Product catalogue with filters'],
-      ['vekzors-2.webp', 'Vekzors custom sportswear manufacturing and private label services page', 'Custom manufacturing and private label services'],
-      ['vekzors-3.webp', 'Vekzors about page describing the sportswear factory in Sialkot, Pakistan', 'About the factory in Sialkot'],
-      ['vekzors-4.webp', 'Vekzors wholesale quote request form with direct contact details', 'Quote request form and direct contact lines'],
+      ['vekzors-site-1.webp', 'Vekzor sportswear catalogue with 13 divisions, starting with cycling wear', 'Product catalogue by division'],
+      ['vekzors-site-2.webp', 'Vekzor product page for a sublimated esports jersey with gallery and wholesale price tiers', 'Product page with wholesale price tiers'],
+      ['vekzors-site-3.webp', 'Vekzor footer with payment methods and delivery partners', 'Payment methods and delivery partners'],
     ],
   },
 ];
+
+// The screenshots added by the first version of this upgrade, titled "<project> screenshot N".
+const FIRST_SET_TITLE = (name) => `${name} screenshot %`;
 
 export function applyHomeCopy(sections) {
   return sections.map((s) => {
@@ -103,13 +107,34 @@ export async function addProjectScreenshots(conn, log = () => {}) {
     const has = await queryOne('SELECT COUNT(*) AS n FROM project_images WHERE project_id = ?', [project.id], conn);
     if (Number(has.n) > 0) continue;
     for (const [i, [file, alt, caption]] of shots.entries()) {
-      const title = `${project.name} screenshot ${i + 1}`;
+      const title = `${project.name} website screenshot ${i + 1}`;
       const existing = await queryOne('SELECT id FROM media_assets WHERE title = ? ORDER BY id LIMIT 1', [title], conn);
       const mediaId = existing
         ? Number(existing.id)
-        : await createAsset(await fs.readFile(path.join(config.paths.seeds, 'assets', 'portfolio', file)), { originalName: file.replace(/-\d+\.webp$/, `-screenshot-${i + 1}.webp`), title, altText: alt });
+        : await createAsset(await fs.readFile(path.join(config.paths.seeds, 'assets', 'portfolio', file)), { originalName: file, title, altText: alt });
       await query('INSERT INTO project_images (project_id, media_id, alt_text, caption, sort_order) VALUES (?,?,?,?,?)', [project.id, mediaId, alt, caption, i], conn);
     }
     log(`screenshots: ${project.name}`);
+  }
+}
+
+// Takes out the first set of screenshots (only those rows, so images added in the admin stay) and
+// deletes their media files when nothing else uses them. addProjectScreenshots then fills any
+// gallery that is left empty with the owner's screenshots.
+export async function removeFirstScreenshots(conn) {
+  for (const { match } of PROJECT_SCREENSHOTS) {
+    const project = await queryOne('SELECT id, name FROM projects WHERE slug LIKE ? OR name LIKE ? ORDER BY id LIMIT 1', match, conn);
+    if (!project) continue;
+    const rows = await query(
+      'SELECT i.id, i.media_id FROM project_images i JOIN media_assets m ON m.id = i.media_id WHERE i.project_id = ? AND m.title LIKE ?',
+      [project.id, FIRST_SET_TITLE(project.name)],
+      conn,
+    );
+    if (!rows.length) continue;
+    await query(`DELETE FROM project_images WHERE id IN (${rows.map(() => '?').join(',')})`, rows.map((r) => r.id), conn);
+    for (const r of rows) {
+      const used = await queryOne('SELECT COUNT(*) AS n FROM project_images WHERE media_id = ?', [r.media_id], conn);
+      if (Number(used.n) === 0) await query('UPDATE media_assets SET deleted_at = COALESCE(deleted_at, UTC_TIMESTAMP()) WHERE id = ?', [r.media_id], conn);
+    }
   }
 }

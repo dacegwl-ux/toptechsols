@@ -54,7 +54,7 @@ const projectCard = (p, tags, map) => ({
 
 async function buildSite() {
   const settings = await getAllSettings();
-  const [nav, social, services, tools, faqs, projects, tagRows, team, articleRows, pageRows, redirects] = await Promise.all([
+  const [nav, social, services, tools, faqs, projects, tagRows, imageRows, team, articleRows, pageRows, redirects] = await Promise.all([
     query('SELECT id, location, label, url, open_new_tab FROM navigation_items WHERE visible = 1 ORDER BY location, sort_order, id'),
     query("SELECT id, platform, label, url FROM social_links WHERE visible = 1 AND verified = 1 AND url <> '' ORDER BY sort_order, id"),
     query("SELECT id, title, slug, icon, image_media_id, image_alt, summary, details_html, updated_at, parent_service_id, related_paths, price_min, price_max, currency, price_unit, show_price, show_in_solutions FROM services WHERE status = 'published' ORDER BY sort_order, id"),
@@ -62,6 +62,7 @@ async function buildSite() {
     query("SELECT id, question, answer_html, icon FROM faqs WHERE status = 'published' ORDER BY sort_order, id"),
     query("SELECT * FROM projects WHERE status = 'published' ORDER BY sort_order, id"),
     query("SELECT t.project_id, t.tag FROM project_tags t JOIN projects p ON p.id = t.project_id WHERE p.status = 'published' ORDER BY t.sort_order, t.tag"),
+    query("SELECT i.project_id, i.media_id, i.alt_text FROM project_images i JOIN projects p ON p.id = i.project_id WHERE p.status = 'published' ORDER BY i.sort_order, i.id"),
     query("SELECT id, name, role, bio, photo_media_id, photo_alt FROM team_members WHERE status = 'published' ORDER BY sort_order, id"),
     query(
       `SELECT p.slug, r.title, p.category, p.meta_description, p.og_media_id, p.published_at, r.content_json
@@ -75,6 +76,7 @@ async function buildSite() {
   const mediaIds = new Set([settings.brand.logoMediaId, settings.brand.footerLogoMediaId, settings.brand.faviconMediaId, settings.seo.defaultOgMediaId]);
   tools.forEach((t) => mediaIds.add(Number(t.logo_media_id)));
   projects.forEach((p) => mediaIds.add(Number(p.cover_media_id)));
+  imageRows.forEach((i) => mediaIds.add(Number(i.media_id)));
   team.forEach((m) => mediaIds.add(Number(m.photo_media_id)));
   services.forEach((s) => mediaIds.add(Number(s.image_media_id)));
   // Article cards use the page's social image, or else the first image in its content.
@@ -177,13 +179,19 @@ async function buildSite() {
     team: team.map((m) => ({ id: Number(m.id), name: m.name, role: m.role, bio: m.bio, photo: media(m.photo_media_id), photoAlt: m.photo_alt })),
     tools: tools.map((t) => ({ id: Number(t.id), label: t.label, logoKey: t.logo_key, logo: media(t.logo_media_id) })),
     faqs: faqs.map((f) => ({ id: Number(f.id), question: f.question, answerHtml: f.answer_html, icon: f.icon })),
-    projects: liveProjects.map((p) =>
-      projectCard(
+    projects: liveProjects.map((p) => ({
+      ...projectCard(
         p,
         tagRows.filter((t) => Number(t.project_id) === Number(p.id)).map((t) => t.tag),
         map,
       ),
-    ),
+      // Gallery screenshots, played as a slideshow on the homepage project cards.
+      slides: imageRows
+        .filter((i) => Number(i.project_id) === Number(p.id))
+        .map((i) => ({ media: map.get(Number(i.media_id)) ?? null, alt: i.alt_text }))
+        .filter((i) => i.media)
+        .slice(0, 8),
+    })),
   };
 }
 

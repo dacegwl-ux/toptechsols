@@ -46,3 +46,18 @@
   .rp2-grid{ grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .rp2 *, .rp2{ animation: none !important; transition: none !important; } }
+
+/* Screenshot slideshow inside each project card */
+.rp2-show{ position: relative; }
+.rp2-shot{ aspect-ratio: 40 / 19; }
+.rp2-shot .rp2-slide{ position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.rp2-shot .rp2-slide.is-on{ opacity: 1; }
+.rp2-shot .rp2-slide img{ object-position: center top; }
+.rp2-dots{ position: absolute; left: 50%; bottom: .95rem; transform: translateX(-50%); display: flex; gap: .35rem; padding: .3rem .45rem; border-radius: 999px; background: rgb(13 41 70 / 55%); backdrop-filter: blur(6px); }
+.rp2-dots button{ position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgb(255 255 255 / 55%); cursor: pointer; overflow: hidden; transition: width .35s ease, background .35s ease; }
+.rp2-dots button::before{ content: ""; position: absolute; inset: -8px -3px; }
+.rp2-dots button.is-on{ width: 22px; background: rgb(255 255 255 / 40%); }
+.rp2-dots button.is-on::after{ content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; transform-origin: left; }
+.rp2-dots button.is-on[style]::after{ animation: rp2Bar var(--ms, 3800ms) linear both; }
+.rp2-dots button:focus-visible{ outline: 2px solid #fff; outline-offset: 2px; }
+@keyframes rp2Bar { from { transform: scaleX(0); } }

@@ -11,8 +11,6 @@ const MARKS = { languages: Code2, frontend: LayoutTemplate, backend: Server, del
 export function StackCards({ buckets }) {
   const ref = useRef(null);
   const anim = useInView(ref);
-  // Tools appear one by one, in reading order across the cards.
-  const starts = buckets.reduce((acc, b, i) => [...acc, i ? acc[i - 1] + buckets[i - 1].list.length : 0], []);
   return (
     <ul ref={ref} className={`tcc-grid tsk-grid tcc-${anim}`}>
       {buckets.map(({ name, caption, art, list }, i) => {
@@ -25,8 +23,8 @@ export function StackCards({ buckets }) {
               {caption && <h3>{caption.replace(/\.$/, '')}</h3>}
             </div>
             <ul className="tsk-tools" aria-label={`${name} tools`}>
-              {list.map((tool, t) => (
-                <li key={tool.id} className={tool.label.length > 14 ? 'is-wide' : undefined} style={{ '--t': starts[i] + t }}>
+              {list.map((tool) => (
+                <li key={tool.id} className={tool.label.length > 14 ? 'is-wide' : undefined}>
                   {tool.logo ? <img src={tool.logo.thumbUrl || tool.logo.url} alt="" width="18" height="18" loading="lazy" /> : <ToolLogo logoKey={tool.logoKey} size={18} />}
                   <span>{tool.label}</span>
                 </li>

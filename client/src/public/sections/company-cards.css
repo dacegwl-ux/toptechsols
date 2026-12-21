@@ -632,7 +632,7 @@
 .tcc-co .tcc-checks li{ font-size: .86rem; }
 /* v67: tools pop in one by one, in order */
 .tcc-wait .tsk-tools li{ opacity: 0; transform: translateY(10px) scale(.92); }
-.tcc-play .tsk-tools li{ animation: tskToolIn .5s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(.7s + var(--t, 0) * .11s); }
+.tcc-play .tsk-tools li{ animation: tskToolIn .5s cubic-bezier(.22,1,.36,1) .45s both; }
 @keyframes tskToolIn { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
 
 /* Challenge card with a photo set: square photos at the top (they play on hover), text below. */
@@ -655,3 +655,14 @@
 .tcc-grid.tch-grid > li{ flex: 0 0 calc((100% - 3 * 1.25rem) / 4); min-width: 0; }
 @media (max-width: 64rem) { .tcc-grid.tch-grid > li{ flex-basis: calc((100% - 1.25rem) / 2); } }
 @media (max-width: 40rem) { .tcc-grid.tch-grid{ gap: 1rem; } .tcc-grid.tch-grid > li{ flex-basis: 100%; } }
+
+/* Homepage challenges: four cards per page with numbered pages (see ChallengeCards). */
+.tch-carousel{ margin-top: 2rem; }
+.tch-carousel .tsm-page{ margin: 0; }
+.tch-carousel .tsm-page{ align-items: stretch; }
+.tch-carousel .tsm-page > li{ transition: opacity .7s ease, transform .9s cubic-bezier(.22,.8,.24,1); }
+.tch-carousel .tsm-page:not(.is-current) > li{ opacity: 0; transform: translateX(40px); visibility: hidden; transition: opacity .5s ease, transform .9s cubic-bezier(.22,.8,.24,1), visibility 0s linear .5s; }
+.tch-carousel .tsm-page.is-current > li:nth-child(2){ transition-delay: .06s; }
+.tch-carousel .tsm-page.is-current > li:nth-child(3){ transition-delay: .12s; }
+.tch-carousel .tsm-page.is-current > li:nth-child(4){ transition-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { .tch-carousel .tsm-page > li{ transition: none; transform: none !important; } }

@@ -16,7 +16,7 @@ import { enrichCompany, addCompanyHighlights, addProjectAndToolContent } from '.
 import { plainCopy } from './plain-copy.js';
 import { hideRedundantHomePreview } from './home-preview-cleanup.js';
 import { publicationTime } from '../../../shared/publicVisibility.js';
-import { applyHomeCopy, updateServiceSummaries, addProjectScreenshots } from './home-copy-and-screenshots.js';
+import { applyHomeCopy, updateServiceSummaries, addProjectScreenshots, removeFirstScreenshots } from './home-copy-and-screenshots.js';
 
 async function loadSeed(file) {
   return import(pathToFileURL(path.join(config.paths.seeds, file)).href);
@@ -822,6 +822,15 @@ const UPGRADES = [
     async run(conn) {
       await updatePage(conn, 'home', applyHomeCopy, 'Homepage descriptions');
       await updateServiceSummaries(conn);
+      await addProjectScreenshots(conn);
+    },
+  },
+  {
+    // The owner's own website screenshots replace the first set; they also play as the slideshow
+    // on the homepage project cards.
+    name: '2026-12-owner-project-screenshots-v1',
+    async run(conn) {
+      await removeFirstScreenshots(conn);
       await addProjectScreenshots(conn);
     },
   },

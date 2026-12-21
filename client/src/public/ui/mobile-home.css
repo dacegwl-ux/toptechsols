@@ -146,3 +146,7 @@
 .mh-case-cat{ color:#1565c0; }
 .mh-dots{ gap:0; }
 .mh-dots button{ box-sizing:content-box; padding:8px; background-clip:content-box; }
+.mh-case-slides{ position:relative; display:block; aspect-ratio:40/19; background:#dbe5f1; }
+.mh-case-slides picture{ position:absolute; inset:0; opacity:0; transition:opacity .8s ease; }
+.mh-case-slides picture.is-on{ opacity:1; }
+.mh-case-slides img{ width:100%; height:100%; object-fit:cover; object-position:center top; }
