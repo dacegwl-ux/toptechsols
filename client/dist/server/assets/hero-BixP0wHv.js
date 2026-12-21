@@ -610,10 +610,12 @@
     const codePre = codePanel.querySelector("pre");
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     let shownChars = -1;
+    let shownLines = 0;
     const typeCode = (n) => {
       if (n === shownChars) return;
       shownChars = n;
       let left = n, html = "";
+      shownLines = 1;
       for (const line of CODE) {
         for (const [cls, s] of line) {
           if (left <= 0) break;
@@ -624,6 +626,7 @@
         if (left <= 0) break;
         html += "\n";
         left -= 1;
+        shownLines += 1;
       }
       codePre.innerHTML = `${html}<span class="tth-caret"></span>`;
     };
@@ -667,7 +670,7 @@
     const growthBars = [...growth.querySelectorAll("[data-g]")];
     const msgEls = MESSAGES.map(([, , , , text]) => el(`<div class="tth-message is-dark">${text}</div>`));
     const brand = el(`<div class="tth-brand">
-      <img src="${asset("logo.webp")}" alt="${CONFIG.brand}">
+      <img src="${asset("logo.webp")}" alt="${CONFIG.brand}" width="560" height="98" decoding="async">
       <h3>Get your business <em>online.</em></h3>
       <p>Websites, admin panels and full-stack development, built so customers can find you, trust you and contact you.</p>
       <div class="tth-brand__cta"><a class="is-primary" href="${urls.consult}">Get a Free Consultation</a><a class="is-ghost" href="${urls.services}">Explore Our Services</a></div></div>`);
@@ -686,6 +689,8 @@
       if (portrait) return [4 + i % 4 * 23.4, 14 + Math.floor(i / 4) * 15, 21.5];
       return [50 - (n * 17 - 3) / 2 + i * 17, 12.5, 14];
     };
+    let castW = 0;
+    let boxes = null;
     const layout = () => {
       W = viewport.clientWidth || 1;
       H = viewport.clientHeight || 1;
@@ -727,9 +732,13 @@
         n.style.fontSize = "1.2em";
         n.style.whiteSpace = "";
       });
+      const holoW = holo.clientWidth, holoH = holo.clientHeight;
+      castW = castWrap.offsetWidth;
+      const box = (n) => ({ l: n.offsetLeft, t: n.offsetTop, w: n.offsetWidth, h: n.offsetHeight });
+      boxes = { holo: box(holo), code: box(codePanel), build: box(buildPanel), lines: shownLines, lineH: parseFloat(window.getComputedStyle(codePre).lineHeight) || 0 };
       [holoCanvas, flowCanvas, particles].forEach((c) => {
         const r = Math.min(2, window.devicePixelRatio || 1);
-        const cw = c === holoCanvas ? holo.clientWidth : W, ch = c === holoCanvas ? holo.clientHeight : H;
+        const cw = c === holoCanvas ? holoW : W, ch = c === holoCanvas ? holoH : H;
         c.width = Math.max(1, Math.round(cw * r));
         c.height = Math.max(1, Math.round(ch * r));
         c._r = r;
@@ -744,7 +753,7 @@
       return { s, tx, ty };
     };
     const project = (u, v) => {
-      const cw = castWrap.offsetWidth, ch = cw / CONFIG.castAspect;
+      const cw = castW || castWrap.offsetWidth, ch = cw / CONFIG.castAspect;
       const left = (W - cw) / 2, top = H + H * (portrait ? 0.02 : 0.01) - ch;
       const px = left + u * cw, py = top + v * ch;
       const { s, tx, ty } = castTransform();
@@ -967,7 +976,7 @@
       }
       mockEls.forEach((m, i) => css(m, "opacity", clamp((pct - i * 12) / 10).toFixed(2)));
       css(gearEl, "transform", `rotate(${t2 * 90 % 360}deg)`);
-      drawFlow(t2, Math.max(an * 1, dv * 0.85), an > 0.01 ? [[holo.offsetLeft + holo.offsetWidth * 0.35, holo.offsetTop + holo.offsetHeight], [holo.offsetLeft + holo.offsetWidth * 0.7, holo.offsetTop + holo.offsetHeight]] : [[codePanel.offsetLeft + codePanel.offsetWidth * 0.6, codePanel.offsetTop + codePanel.offsetHeight], [buildPanel.offsetLeft + buildPanel.offsetWidth * 0.4, buildPanel.offsetTop + buildPanel.offsetHeight]]);
+      drawFlow(t2, Math.max(an * 1, dv * 0.85), an > 0.01 ? [[boxes.holo.l + boxes.holo.w * 0.35, boxes.holo.t + boxes.holo.h], [boxes.holo.l + boxes.holo.w * 0.7, boxes.holo.t + boxes.holo.h]] : [[boxes.code.l + boxes.code.w * 0.6, boxes.code.t + boxes.code.h + (shownLines - boxes.lines) * boxes.lineH], [boxes.build.l + boxes.build.w * 0.4, boxes.build.t + boxes.build.h]]);
       const qa = win(t2, 29.4, 33.55, 0.6, 0.45);
       show(qaPanel, qa);
       let qaDone = -1;

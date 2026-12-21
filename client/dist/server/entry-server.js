@@ -884,6 +884,11 @@ function distinctHeaderLabels(links) {
   const hasSolutions = links.some((item) => item.url === "/solutions" && isSolutions(item));
   return hasSolutions ? links.map((item) => item.url === "/services" && isSolutions(item) ? { ...item, label: "Services" } : item) : links;
 }
+function logoSrcSet(media, height) {
+  if (!media?.thumbUrl || !media.width || !media.height || media.width <= 320) return {};
+  const shown = Math.ceil(height * media.width / media.height);
+  return { srcSet: `${media.thumbUrl} 320w, ${media.url} ${media.width}w`, sizes: `${shown}px` };
+}
 function BrandMark({ brand, light = false, footer = false }) {
   const desktop = (footer ? brand.footerLogoHeight : brand.logoHeight) || 44;
   const mobile = footer ? desktop : brand.logoHeightMobile || Math.min(desktop, 40);
@@ -896,7 +901,7 @@ function BrandMark({ brand, light = false, footer = false }) {
     return /* @__PURE__ */ jsx("span", { className: "brand-logo tts-navbar-lockup flex items-center", style: { "--logo-h": `${desktop}px`, "--logo-h-sm": `${mobile}px` }, children: /* @__PURE__ */ jsx("img", { src: "/tts-navbar-logo.webp", alt: `${brand.name} — ${brand.tagline}`, width: "760", height: "133", className: "brand-img tts-navbar-logo object-contain" }) });
   }
   return /* @__PURE__ */ jsxs("span", { className: "brand-logo flex items-center gap-3", style: { "--logo-h": `${desktop}px`, "--logo-h-sm": `${mobile}px` }, children: [
-    /* @__PURE__ */ jsx("img", { src: useNavbarArtwork ? "/tts-navbar-mark.webp" : selectedLogo?.url || "/tts-brand.svg", alt: showName ? "" : brand.name, width: "100", height: "48", className: "brand-img tts-brand-img w-auto flex-none object-contain" }),
+    /* @__PURE__ */ jsx("img", { src: useNavbarArtwork ? "/tts-navbar-mark.webp" : selectedLogo?.url || "/tts-brand.svg", ...logoSrcSet(useNavbarArtwork ? null : selectedLogo, Math.max(desktop, mobile)), alt: showName ? "" : brand.name, width: "100", height: "48", className: "brand-img tts-brand-img w-auto flex-none object-contain" }),
     showName ? /* @__PURE__ */ jsxs("span", { className: "leading-none", children: [
       /* @__PURE__ */ jsx("span", { className: "block font-[family-name:var(--font-heading)] text-[1.3rem] font-extrabold tracking-[-0.03em]", children: /* @__PURE__ */ jsx(Wordmark$1, { name: brand.name, light }) }),
       showTagline ? /* @__PURE__ */ jsx(
@@ -5726,7 +5731,7 @@ function CinematicHero({ id, data = {}, trust = [] }) {
     if (!root) return void 0;
     let destroy = null, cancelled = false;
     root._tthAssets = ASSETS;
-    const start = () => import("./assets/hero-BVjM9yGm.js").then(() => {
+    const start = () => import("./assets/hero-BixP0wHv.js").then(() => {
       if (!cancelled && window.TopTechCinematicHero) destroy = window.TopTechCinematicHero.mount(root);
     }).catch((err) => console.error("[cinematic-hero]", err));
     const idle = (cb) => window.requestIdleCallback ? window.requestIdleCallback(cb, { timeout: 2500 }) : window.setTimeout(cb, 600);

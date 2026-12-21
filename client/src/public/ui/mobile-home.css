@@ -86,7 +86,7 @@
 .mh-tabs{ display:flex; gap:.4rem; margin:0 -1rem 1.1rem; padding:0 1rem; overflow-x:auto; scrollbar-width:none; }
 .mh-tabs::-webkit-scrollbar{ display:none; }
 .mh-tabs button{ flex:none; min-height:2.4rem; padding:.35rem .9rem; border:1px solid rgb(255 255 255/18%); border-radius:999px; background:transparent; color:#c4d5ea; font:inherit; font-size:.8rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; cursor:pointer; }
-.mh-tabs button.is-on{ border-color:var(--red); background:var(--red); color:#fff; }
+.mh-tabs button.is-on{ border-color:#cc2b37; background:#cc2b37; color:#fff; }
 .mh-logos{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin:0; padding:0; list-style:none; }
 .mh-logos li{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; min-height:5.6rem; padding:.7rem .3rem; border:1px solid rgb(255 255 255/10%); border-radius:.9rem; background:rgb(255 255 255/6%); color:#fff; font-size:.72rem; font-weight:700; text-align:center; }
 .mh-logos li img, .mh-logos li svg{ width:30px; height:30px; object-fit:contain; padding:3px; border-radius:.5rem; background:#fff; box-sizing:content-box; }

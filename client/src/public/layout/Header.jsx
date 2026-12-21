@@ -9,6 +9,14 @@ import { isPublicLink } from '../../../../shared/publicVisibility.js';
 import { distinctHeaderLabels } from '../../../../shared/headerNavigation.js';
 
 // Logo + wordmark. Sizes and visibility come from Admin → Settings → Brand.
+// An uploaded logo is shown at about 50px tall, so offer its 320px thumbnail as well:
+// the browser then downloads about half the bytes instead of the full upload.
+function logoSrcSet(media, height) {
+  if (!media?.thumbUrl || !media.width || !media.height || media.width <= 320) return {};
+  const shown = Math.ceil((height * media.width) / media.height);
+  return { srcSet: `${media.thumbUrl} 320w, ${media.url} ${media.width}w`, sizes: `${shown}px` };
+}
+
 export function BrandMark({ brand, light = false, footer = false }) {
   const desktop = (footer ? brand.footerLogoHeight : brand.logoHeight) || 44;
   const mobile = footer ? desktop : brand.logoHeightMobile || Math.min(desktop, 40);
@@ -22,7 +30,7 @@ export function BrandMark({ brand, light = false, footer = false }) {
   }
   return (
     <span className="brand-logo flex items-center gap-3" style={{ '--logo-h': `${desktop}px`, '--logo-h-sm': `${mobile}px` }}>
-      <img src={useNavbarArtwork ? "/tts-navbar-mark.webp" : (selectedLogo?.url || "/tts-brand.svg")} alt={showName ? '' : brand.name} width="100" height="48" className="brand-img tts-brand-img w-auto flex-none object-contain" />
+      <img src={useNavbarArtwork ? "/tts-navbar-mark.webp" : (selectedLogo?.url || "/tts-brand.svg")} {...logoSrcSet(useNavbarArtwork ? null : selectedLogo, Math.max(desktop, mobile))} alt={showName ? '' : brand.name} width="100" height="48" className="brand-img tts-brand-img w-auto flex-none object-contain" />
       {showName ? (
         <span className="leading-none">
           <span className="block font-[family-name:var(--font-heading)] text-[1.3rem] font-extrabold tracking-[-0.03em]">
