@@ -1,10 +1,11 @@
-import { ArrowRight, ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUp, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useSite } from '../site.jsx';
 import { SmartLink } from '../ui/SmartLink.jsx';
 import { SocialLogo } from '../ui/BrandLogo.jsx';
+import { TopRatedBadges } from '../ui/TopRated.jsx';
 import { Brand } from './Header.jsx';
-import { HIRE_PLATFORMS, SOCIAL_LABELS } from '../../../../shared/constants.js';
+import { SOCIAL_LABELS } from '../../../../shared/constants.js';
 import './footer.css';
 
 function LinkColumn({ title, items, twoCol = false }) {
@@ -54,7 +55,6 @@ export function Footer() {
     contact.whatsapp ? { icon: MessageCircle, label: 'WhatsApp', value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`, external: true } : null,
     contact.location ? { icon: MapPin, label: 'Location', value: contact.location } : null,
   ].filter(Boolean);
-  const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
 
   return (
     <footer className="ft">
@@ -100,12 +100,7 @@ export function Footer() {
             ) : (
               <p className="ft-card-text">Tell us about your project and we’ll reply with a tailored proposal. <SmartLink to="/contact" className="ft-card-link">Contact us <ArrowRight size={15} aria-hidden="true" /></SmartLink></p>
             )}
-            {hire.map((s) => (
-              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" className="ft-hire">
-                Hire us on {SOCIAL_LABELS[s.platform]} <ArrowUpRight size={15} aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ))}
+            <TopRatedBadges compact className="ft-toprated" />
           </div>
         </div>
       </div>

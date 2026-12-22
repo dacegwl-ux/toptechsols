@@ -109,7 +109,7 @@ export function FaqsPage() {
 export function TeamPage() {
   return (
     <>
-      <PageTitle title="Team" description="People shown in the “Meet the Team” section. Upload a real photo for each person; without one, their initials are shown." />
+      <PageTitle title="Team" description="People shown on the Who Are We page and in the “Meet the Team” section. Upload a real photo for each person; without one, their initials are shown." />
       <CollectionManager
         title="Team members"
         endpoint="/team"
@@ -117,7 +117,9 @@ export function TeamPage() {
         fields={[
           { key: 'name', label: 'Name', type: 'text', max: 150, required: true },
           { key: 'role', label: 'Role / job title', type: 'text', max: 150 },
-          { key: 'bio', label: 'Short bio', type: 'textarea', max: 600, help: 'One or two factual sentences.' },
+          { key: 'bio', label: 'Profile', type: 'textarea', max: 1200, help: 'A short professional profile: background and what this person brings to projects.' },
+          { key: 'expertise', label: 'Expertise', type: 'textarea', max: 1200, help: 'One skill or technology per line, e.g. React, Node.js, UI/UX design.' },
+          { key: 'responsibilities', label: 'Responsibilities', type: 'textarea', max: 1200, help: 'One responsibility per line, e.g. Client communication and project planning.' },
           { key: 'photoMediaId', label: 'Photo', type: 'mediaId', help: 'A square, well-lit head-and-shoulders photo works best (at least 400×400).' },
           { key: 'photoAlt', label: 'Photo description (alt text)', type: 'text', max: 300, help: 'For example: Photo of Sikandar Iqbal' },
           STATUS_FIELD,

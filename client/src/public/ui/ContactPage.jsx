@@ -1,9 +1,9 @@
-import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
 import { useSite } from '../site.jsx';
 import { usePageDesign } from './PageDesign.jsx';
 import { QuoteForm } from './QuoteForm.jsx';
-import { HIRE_PLATFORMS, SOCIAL_LABELS } from '../../../../shared/constants.js';
+import { TopRatedBadges } from './TopRated.jsx';
 import '../sections/consultation.css';
 import './contact.css';
 
@@ -27,11 +27,9 @@ function contactItems(contact) {
 
 /* Contact details: verified channels as cards, then follow and freelance-platform links. */
 export function ContactChannels({ id, data }) {
-  const { contact, social } = useSite();
+  const { contact } = useSite();
   const reduce = useReducedMotion();
   const items = contactItems(contact);
-  const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
-  if (!items.length && !hire.length) return null;
   return (
     <section id={id} className={`page-container ctc${items.length ? '' : ' is-slim'}`}>
       <m.div className={`ctc-head${items.length ? '' : ' sr-only'}`} {...reveal(reduce)}>
@@ -57,23 +55,12 @@ export function ContactChannels({ id, data }) {
           })}
         </ul>
       ) : null}
-      {hire.length ? (
-        <m.div className="ctc-social" {...reveal(reduce, 0.1)}>
-          {hire.length ? (
-            <div className="ctc-hire">
-              <p>Prefer a freelance platform? Work with us on {hire.map((s) => SOCIAL_LABELS[s.platform]).join(' or ')}.</p>
-              <div>
-                {hire.map((s) => (
-                  <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" className="ctc-pill is-dark">
-                    Hire us on {SOCIAL_LABELS[s.platform]}<ArrowRight size={15} aria-hidden="true" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          ) : null}
-        </m.div>
-      ) : null}
+      <m.div className="ctc-social" {...reveal(reduce, 0.1)}>
+        <div className="ctc-hire">
+          <p>We are Top Rated on Fiverr and Upwork. Prefer a freelance platform? Work with us there.</p>
+          <TopRatedBadges />
+        </div>
+      </m.div>
     </section>
   );
 }

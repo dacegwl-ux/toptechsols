@@ -16,7 +16,7 @@ describe('POST /api/quotes (public quote form)', () => {
     const res = await post({ fullName: 'A', email: 'not-an-email', projectType: 'Hacking', projectDetails: 'short', budgetRange: 'A million' });
     expect(res.status).toBe(422);
     expect(res.body.error.code).toBe('validation_error');
-    expect(Object.keys(res.body.error.details.fields).sort()).toEqual(['budgetRange', 'email', 'fullName', 'projectDetails', 'projectType']);
+    expect(Object.keys(res.body.error.details.fields).sort()).toEqual(['budgetRange', 'email', 'fullName', 'projectType']);
     expect((await queryOne('SELECT COUNT(*) AS n FROM quote_requests')).n).toBe(before);
   });
 

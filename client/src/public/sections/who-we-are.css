@@ -1,0 +1,40 @@
+/* Who Are We page: mission statement, then the team profiles side by side. */
+.wwa-eyebrow{ margin:0 0 .5rem; color:#1565c0; font-size:.8rem; font-weight:850; letter-spacing:.14em; text-transform:uppercase; }
+
+.wwa-mission{ padding:1.4rem 0 3.2rem; background:linear-gradient(135deg,#0d2946 0%,#15396a 60%,#1d4f86 100%); color:#fff; }
+.wwa-crumbs{ margin-bottom:1.6rem; }
+.wwa-crumbs nav, .wwa-crumbs a, .wwa-crumbs span{ color:#c4d5ea !important; }
+.wwa-mission-inner{ display:grid; gap:2.2rem; align-items:center; }
+@media (min-width: 64rem){ .wwa-mission-inner{ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:3.5rem; } }
+.wwa-mission .wwa-eyebrow{ color:#9cc7ff; }
+.tts-public .wwa-mission-title{ margin:0; color:#fff; font-size:clamp(2rem,4.2vw,3.1rem); font-weight:850; line-height:1.08; letter-spacing:-.02em; }
+.wwa-statement{ margin:1.1rem 0 0; color:#dbe7f5; font-size:1.08rem; line-height:1.7; max-width:46rem; }
+.wwa-badges{ margin-top:1.6rem; }
+.wwa-points{ display:grid; gap:.85rem; margin:0; padding:0; list-style:none; }
+.wwa-points li{ display:flex; gap:1rem; align-items:flex-start; padding:1.1rem 1.2rem; border:1px solid rgb(255 255 255/14%); border-radius:1.1rem; background:rgb(255 255 255/6%); }
+.wwa-point-ic{ display:grid; place-items:center; flex:none; width:2.8rem; height:2.8rem; border-radius:.85rem; background:#fff; color:#1565c0; }
+.wwa-points strong{ display:block; color:#fff; font-size:1.02rem; font-weight:800; }
+.wwa-points li span span{ display:block; margin-top:.2rem; color:#c4d5ea; font-size:.93rem; line-height:1.55; }
+
+.wwa-team{ padding:3.5rem 0 3rem; }
+.wwa-team-head{ max-width:44rem; margin:0 auto 2rem; text-align:center; }
+.wwa-team-intro{ margin:.6rem 0 0; color:#3f5068; font-size:1.05rem; line-height:1.6; }
+.wwa-profiles{ display:grid; gap:1.5rem; margin:0; padding:0; list-style:none; }
+@media (min-width: 48rem){ .wwa-profiles{ grid-template-columns:repeat(2,minmax(0,1fr)); } .wwa-profiles.is-single{ grid-template-columns:minmax(0,36rem); justify-content:center; } }
+.wwa-profile{ display:flex; flex-direction:column; overflow:hidden; border:1px solid #d6e1ee; border-radius:1.4rem; background:#fff; box-shadow:0 24px 48px -36px rgb(13 41 70/55%); }
+.wwa-photo{ display:grid; place-items:center; aspect-ratio:4/3; overflow:hidden; background:linear-gradient(160deg,#eaf2fc,#d4e4f7); }
+.wwa-photo picture{ display:block; width:100%; height:100%; }
+.wwa-photo-img{ width:100%; height:100%; object-fit:cover; object-position:center 20%; }
+.wwa-initials{ display:grid; place-items:center; width:8.5rem; height:8.5rem; border-radius:999px; background:#fff; color:#1565c0; font-size:3rem; font-weight:900; box-shadow:0 16px 32px -20px rgb(13 41 70/60%); }
+.wwa-profile-body{ padding:1.4rem 1.5rem 1.6rem; }
+.wwa-profile-body h3{ margin:0; color:#0d2946; font-size:1.45rem; font-weight:850; }
+.wwa-role{ margin:.2rem 0 0; color:#1565c0; font-weight:750; }
+.wwa-bio{ margin:.9rem 0 0; color:#3f5068; line-height:1.65; }
+.wwa-block{ margin-top:1.2rem; }
+.tts-public .wwa-block h4{ margin:0 0 .55rem; color:#0d2946; font-size:.78rem; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+.wwa-chips{ display:flex; flex-wrap:wrap; gap:.4rem; margin:0; padding:0; list-style:none; }
+.wwa-chips li{ padding:.3rem .7rem; border:1px solid #d6e1ee; border-radius:999px; background:#f4f8fc; color:#0d2946; font-size:.82rem; font-weight:700; }
+.wwa-duties{ display:grid; gap:.45rem; margin:0; padding:0; list-style:none; }
+.wwa-duties li{ display:flex; gap:.5rem; align-items:flex-start; color:#3f5068; line-height:1.5; }
+.wwa-duties svg{ flex:none; margin-top:.2rem; color:#1565c0; }
+.wwa-photo.is-empty{ aspect-ratio:auto; height:13rem; }

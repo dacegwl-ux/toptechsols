@@ -63,7 +63,7 @@ async function buildSite() {
     query("SELECT * FROM projects WHERE status = 'published' ORDER BY sort_order, id"),
     query("SELECT t.project_id, t.tag FROM project_tags t JOIN projects p ON p.id = t.project_id WHERE p.status = 'published' ORDER BY t.sort_order, t.tag"),
     query("SELECT i.project_id, i.media_id, i.alt_text FROM project_images i JOIN projects p ON p.id = i.project_id WHERE p.status = 'published' ORDER BY i.sort_order, i.id"),
-    query("SELECT id, name, role, bio, photo_media_id, photo_alt FROM team_members WHERE status = 'published' ORDER BY sort_order, id"),
+    query("SELECT id, name, role, bio, expertise, responsibilities, photo_media_id, photo_alt FROM team_members WHERE status = 'published' ORDER BY sort_order, id"),
     query(
       `SELECT p.slug, r.title, p.category, p.meta_description, p.og_media_id, p.published_at, r.content_json
          FROM pages p JOIN content_revisions r ON r.id = p.published_revision_id
@@ -176,7 +176,7 @@ async function buildSite() {
       showInSolutions: s.show_in_solutions==null?null:Boolean(s.show_in_solutions),
       parentServiceId: s.parent_service_id ? Number(s.parent_service_id) : null,
     })),
-    team: team.map((m) => ({ id: Number(m.id), name: m.name, role: m.role, bio: m.bio, photo: media(m.photo_media_id), photoAlt: m.photo_alt })),
+    team: team.map((m) => ({ id: Number(m.id), name: m.name, role: m.role, bio: m.bio, expertise: lines(m.expertise), responsibilities: lines(m.responsibilities), photo: media(m.photo_media_id), photoAlt: m.photo_alt })),
     tools: tools.map((t) => ({ id: Number(t.id), label: t.label, logoKey: t.logo_key, logo: media(t.logo_media_id) })),
     faqs: faqs.map((f) => ({ id: Number(f.id), question: f.question, answerHtml: f.answer_html, icon: f.icon })),
     projects: liveProjects.map((p) => ({
@@ -287,6 +287,8 @@ export function getPublishedService(slug) {
 }
 
 // Everything a public route needs, used by SSR. Mirrors the REST endpoints the browser calls.
+const lines = (v) => String(v || '').split(/\r?\n/).map((l) => l.replace(/^[-•*\s]+/, '').trim()).filter(Boolean).slice(0, 12);
+
 export async function resolveRouteData(pathname, site = null) {
   const source = normalizePath(pathname);
   const redirects = await getActiveRedirects(site?.seo?.baseUrl);

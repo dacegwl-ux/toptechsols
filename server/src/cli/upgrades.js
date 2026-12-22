@@ -16,6 +16,7 @@ import { enrichCompany, addCompanyHighlights, addProjectAndToolContent } from '.
 import { plainCopy } from './plain-copy.js';
 import { hideRedundantHomePreview } from './home-preview-cleanup.js';
 import { publicationTime } from '../../../shared/publicVisibility.js';
+import { upgradeLongArticles } from './long-articles.js';
 import { applyHomeCopy, updateServiceSummaries, addProjectScreenshots, removeFirstScreenshots } from './home-copy-and-screenshots.js';
 
 async function loadSeed(file) {
@@ -860,6 +861,49 @@ const UPGRADES = [
           ),
         'Launch hero copy',
       );
+    },
+  },
+  {
+    // Who Are We page (mission statement, then both team members side by side) replaces Home in
+    // the header menu; the logo already links to the homepage.
+    name: '2026-12-who-we-are-page-v1',
+    async run(conn) {
+      await createManagedPage(conn, 'who-we-are', 'Who Are We', [
+        {
+          id: 'mission',
+          type: 'mission',
+          data: {
+            eyebrow: 'Our mission',
+            heading: 'Who Are We',
+            statement:
+              'Our mission is to build software that fits your business, not the other way round.\n\nWe have expertise in both traditional programming and modern AI-assisted development (vibe coding). A solid understanding of programming fundamentals lets us use AI tools to work faster while we still review, test and fully understand every line of code we deliver. That combination is how we develop fully customized solutions built around each client\u2019s business requirements.',
+            points: [
+              { icon: 'code', title: 'Traditional programming', text: 'Well-structured code built on a solid understanding of programming fundamentals.' },
+              { icon: 'sparkles', title: 'AI-assisted development', text: 'Modern AI tools (vibe coding) to prototype and deliver faster, always reviewed by developers who understand the code.' },
+              { icon: 'layers', title: 'Fully customized solutions', text: 'Every website, web app and system is planned around your business requirements, not a template.' },
+            ],
+            badges: true,
+          },
+        },
+        { id: 'team', type: 'team', data: { eyebrow: '', heading: 'Meet the Team', intro: 'The people behind TopTechSolutions: who they are, what they specialise in and what they take care of on your project.', layout: 'profiles' } },
+        { id: 'cta', type: 'cta_banner', data: { heading: 'Let\u2019s Discuss Your Project', text: 'Tell us what you need and we\u2019ll get back to you with a tailored proposal.', cta: { label: 'Contact Us', url: '/contact' }, image: { mediaId: null, alt: '' } } },
+      ], 'Who are TopTechSolutions? Our mission, our approach to traditional and AI-assisted development, and the team behind your project.');
+      const home = await queryOne("SELECT id FROM navigation_items WHERE location = 'header' AND url = '/' AND label = 'Home'", [], conn);
+      if (home) await query("UPDATE navigation_items SET label = 'Who Are We', url = '/who-we-are' WHERE id = ?", [home.id], conn);
+    },
+  },
+  {
+    // The WhatsApp number for the floating chat button, footer, contact page and service picker.
+    name: '2026-12-whatsapp-number-v1',
+    async run(conn) {
+      await updateSetting(conn, 'contact', (v) => (v?.whatsapp ? v : { ...v, whatsapp: '+92 303 4764656' }));
+    },
+  },
+  {
+    // Short, FAQ-like articles become long-form guides with images (only while still short).
+    name: '2026-12-long-form-articles-v1',
+    async run(conn) {
+      await upgradeLongArticles(conn, updatePage);
     },
   },
 ];

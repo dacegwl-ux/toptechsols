@@ -234,8 +234,31 @@ export const SECTION_TYPES = {
   },
   team: {
     label: 'Team',
-    description: 'Shows published people from the Team manager (photo, name, role, short bio).',
-    fields: [...heading3],
+    description: 'Shows published people from the Team manager (photo, name, role, profile, expertise, responsibilities).',
+    fields: [
+      ...heading3,
+      {
+        key: 'layout',
+        label: 'Layout',
+        type: 'select',
+        options: [
+          { value: 'cards', label: 'Compact cards (photo, name, role, bio)' },
+          { value: 'profiles', label: 'Full profiles side by side (with expertise and responsibilities)' },
+        ],
+        default: 'cards',
+      },
+    ],
+  },
+  mission: {
+    label: 'Mission statement',
+    description: 'Mission statement with supporting points and the Fiverr / Upwork Top Rated badges.',
+    fields: [
+      text('eyebrow', 'Eyebrow (small label)', 60),
+      text('heading', 'Heading', 120),
+      area('statement', 'Mission statement', 1200),
+      iconItems('points', 'Supporting points', 'Point', 6),
+      toggle('badges', 'Show the Fiverr and Upwork Top Rated badges'),
+    ],
   },
   quote: {
     label: 'Quote form',

@@ -5,6 +5,7 @@ import { ArchitectureDiagram, ProcessRoadmap } from '../ui/JourneyDiagrams.jsx';
 import { SolutionGrid } from '../ui/SolutionGrid.jsx';
 import { About, Capabilities, Differentiators, Hero, Process, Projects, Services, Tools } from './home.jsx';
 import { ArticleList, AuditTool, Consultation, LeadChoices } from './leads.jsx';
+import { Mission, TeamProfiles } from './WhoWeAre.jsx';
 import { Breadcrumbs, ContactDetails, CtaBanner, Faq, ImageText, PageHeader, Quote, RichText, ServicesDetail, Team, LinkGrid, Packages } from './more.jsx';
 
 // Section type → component. Keys match shared/sections.js.
@@ -21,7 +22,8 @@ const COMPONENTS = {
   process: Process,
   tools: Tools,
   about: About,
-  team: Team,
+  team: (props) => (props.data?.layout === 'profiles' ? <TeamProfiles {...props} /> : <Team {...props} />),
+  mission: Mission,
   link_grid: LinkGrid,
   packages: Packages,
   quote: Quote,
@@ -39,7 +41,7 @@ const COMPONENTS = {
 
 export function SectionBlock({section,preview=false}) {const Component=COMPONENTS[section.type];return Component ? <Component id={section.id} data={section.data} headingTag="h2" preview={preview}/> : null;}
 
-const H1_TYPES = new Set(['hero', 'page_header']);
+const H1_TYPES = new Set(['hero', 'page_header', 'mission']);
 
 // Renders a page's ordered, visible sections. Exactly one section owns the <h1>;
 // if none can, the page title is rendered as the <h1>.

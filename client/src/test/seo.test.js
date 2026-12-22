@@ -112,7 +112,13 @@ describe('shared rules', () => {
     expect(good.data).toMatchObject({ fullName: 'Ali', phone: null, budgetRange: null, expectedLaunch: 'Flexible' });
     const bad = schema.safeParse({ fullName: 'A', email: 'x', phone: 'abc', projectType: 'Other thing', projectDetails: 'short' });
     expect(bad.success).toBe(false);
-    expect(new Set(bad.error.issues.map((i) => i.path[0]))).toEqual(new Set(['fullName', 'email', 'phone', 'projectType', 'projectDetails']));
+    expect(new Set(bad.error.issues.map((i) => i.path[0]))).toEqual(new Set(['fullName', 'email', 'phone', 'projectType']));
+    // Short form: a name plus a phone number (no email, no message, no service) is enough.
+    const short = schema.safeParse({ fullName: 'Ali', phone: '+92 300 1234567' });
+    expect(short.success).toBe(true);
+    expect(short.data).toMatchObject({ email: '', projectDetails: '', projectType: 'General enquiry' });
+    const noContact = schema.safeParse({ fullName: 'Ali' });
+    expect(noContact.error.issues.map((i) => i.path[0])).toEqual(['email']);
     expect(schema.safeParse({}).error.issues.every((i) => i.message !== 'Required')).toBe(true);
   });
 

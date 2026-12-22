@@ -256,6 +256,8 @@ export function teamRouter() {
     name: r.name,
     role: r.role,
     bio: r.bio,
+    expertise: r.expertise || '',
+    responsibilities: r.responsibilities || '',
     photoMediaId: r.photo_media_id === null ? null : Number(r.photo_media_id),
     photoAlt: r.photo_alt,
     status: r.status,
@@ -269,7 +271,9 @@ export function teamRouter() {
     schema: z.object({
       name: line(150, { required: true, label: 'The name' }),
       role: line(150),
-      bio: line(600),
+      bio: multiline(1200),
+      expertise: multiline(1200).optional(),
+      responsibilities: multiline(1200).optional(),
       photoMediaId: mediaIdField(),
       photoAlt: line(300),
       status: statusField(),
@@ -278,7 +282,7 @@ export function teamRouter() {
     validate: async (data) => {
       if (data.photoMediaId) await assertMediaExists([data.photoMediaId]);
     },
-    toColumns: (d) => ({ name: d.name, role: d.role, bio: d.bio, photo_media_id: d.photoMediaId, photo_alt: d.photoAlt, status: d.status, sort_order: d.sortOrder }),
+    toColumns: (d) => ({ name: d.name, role: d.role, bio: d.bio, expertise: d.expertise ?? '', responsibilities: d.responsibilities ?? '', photo_media_id: d.photoMediaId, photo_alt: d.photoAlt, status: d.status, sort_order: d.sortOrder }),
     fromRow,
     present: async (rows) => {
       const map = await getMediaMap(rows.map((r) => r.photo_media_id));

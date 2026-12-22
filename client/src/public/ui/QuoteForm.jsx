@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ArrowRight, CalendarDays, Check, CircleCheck, LoaderCircle, Mail, MessageSquareMore, Phone, Send, TriangleAlert, User, Wallet } from 'lucide-react';
+import { ArrowRight, Check, CircleCheck, LoaderCircle, Mail, MessageSquareMore, Phone, ScanBarcode, Send, Ship, Smartphone, Store, TriangleAlert, User } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Icon } from './Icon.jsx';
+import { SocialLogo } from './BrandLogo.jsx';
+import { QUICK_SERVICES } from '../../../../shared/constants.js';
 
 // The validation library is loaded on first interaction with the form, keeping it out of the
 // initial page load. The API validates every submission again with the same schema.
@@ -51,25 +53,77 @@ export function useServiceChoices() {
   return [...services.filter((sv) => !sv.parentServiceId), ...services.filter((sv) => sv.parentServiceId)].map((sv) => ({ title: sv.title, icon: sv.icon }));
 }
 
-// Pick one or more services: checkbox chips, keyboard and screen-reader friendly.
-export function ServicePicker({ id, label = 'Which services do you need?', hint = 'Choose one or more.', choices, value, onChange, error }) {
-  const all = [...choices, { title: 'Other', icon: 'messages' }];
-  const toggle = (title) => onChange(value.includes(title) ? value.filter((v) => v !== title) : [...value, title]);
+const QUICK_ICONS = { store: Store, ship: Ship, scan: ScanBarcode, phone: Smartphone };
+
+// WhatsApp chat link with the chosen service already in the message.
+export function whatsappHref(number, service) {
+  const digits = String(number || '').replace(/\D/g, '');
+  if (!digits) return null;
+  const text = service ? `Hello TopTechSolutions, I'm interested in: ${service}. Can we discuss it?` : 'Hello TopTechSolutions, I would like to discuss a project.';
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
+/*
+  Service choice: four large tiles for the most requested services, the rest behind
+  "See more services". Picking one immediately offers a WhatsApp chat about it, so the
+  visitor does not have to fill in a form at all. One service at a time.
+*/
+export function ServicePicker({ id, label = 'What do you need?', hint = 'Pick a service, then chat with us on WhatsApp or leave your details below.', choices, value, onChange, error }) {
+  const { contact = {} } = useSite();
+  const quickTitles = QUICK_SERVICES.map((q) => q.title);
+  const more = [...choices.filter((c) => !quickTitles.includes(c.title)), { title: 'Other', icon: 'messages' }];
+  const current = value[0] || '';
+  const [open, setOpen] = useState(() => !!current && !quickTitles.includes(current));
+  const pick = (title) => onChange(current === title ? [] : [title]);
+  const wa = whatsappHref(contact.whatsapp, current);
+  const quickPicked = quickTitles.includes(current);
+  const waPanel = current && wa ? (
+    <div className="svq-wa" role="status">
+      <p><strong>{current}</strong> — chat with us on WhatsApp now. No form needed.</p>
+      <a href={wa} target="_blank" rel="noopener noreferrer" className="svq-wa-btn">
+        <SocialLogo platform="whatsapp" size={22} />
+        Chat on WhatsApp
+        <span className="sr-only"> (opens WhatsApp in a new tab)</span>
+      </a>
+    </div>
+  ) : null;
   return (
-    <fieldset id={id} tabIndex={-1} className="svp" aria-describedby={error ? `${id}-error` : undefined} data-invalid={error ? 'true' : undefined}>
-      <legend><span>{label}<span className="text-danger" aria-hidden="true"> *</span></span><small>{hint}</small></legend>
-      <div className="svp-grid">
-        {all.map((c) => {
-          const on = value.includes(c.title);
+    <fieldset id={id} tabIndex={-1} className="svq" aria-describedby={error ? `${id}-error` : undefined} data-invalid={error ? 'true' : undefined}>
+      <legend><span>{label}</span><small>{hint}</small></legend>
+      <div className="svq-quick">
+        {QUICK_SERVICES.map((q) => {
+          const Ic = QUICK_ICONS[q.icon] || Store;
+          const on = current === q.title;
           return (
-            <label key={c.title} className={`svp-item${on ? ' is-on' : ''}`}>
-              <input type="checkbox" name="services" value={c.title} checked={on} onChange={() => toggle(c.title)} aria-invalid={error ? 'true' : undefined} />
-              <span className="svp-ic" aria-hidden="true">{on ? <Check size={16} strokeWidth={3} /> : <Icon name={c.icon || 'layers'} size={16} />}</span>
-              <span className="svp-label">{c.title}</span>
+            <label key={q.title} className={`svq-tile${on ? ' is-on' : ''}`}>
+              <input type="radio" name={`${id}-service`} value={q.title} checked={on} onChange={() => {}} onClick={() => pick(q.title)} />
+              <span className="svq-tile-ic" aria-hidden="true">{on ? <Check size={30} strokeWidth={3} /> : <Ic size={34} strokeWidth={1.8} />}</span>
+              <span className="svq-tile-title">{q.title}</span>
+              <span className="svq-tile-text">{q.text}</span>
             </label>
           );
         })}
       </div>
+      {quickPicked ? waPanel : null}
+      <button type="button" className="svq-more-btn" aria-expanded={open} aria-controls={`${id}-more`} onClick={() => setOpen((o) => !o)}>
+        {open ? 'Show fewer services' : 'See more services'}
+        <ArrowRight size={17} aria-hidden="true" className={open ? 'is-open' : undefined} />
+      </button>
+      {open ? (
+        <div id={`${id}-more`} className="svq-more">
+          {more.map((c) => {
+            const on = current === c.title;
+            return (
+              <label key={c.title} className={`svp-item${on ? ' is-on' : ''}`}>
+                <input type="radio" name={`${id}-service`} value={c.title} checked={on} onChange={() => {}} onClick={() => pick(c.title)} />
+                <span className="svp-ic" aria-hidden="true">{on ? <Check size={16} strokeWidth={3} /> : <Icon name={c.icon || 'layers'} size={16} />}</span>
+                <span className="svp-label">{c.title}</span>
+              </label>
+            );
+          })}
+        </div>
+      ) : null}
+      {quickPicked ? null : waPanel}
       {error ? (
         <p id={`${id}-error`} className="mt-1 flex items-start gap-1.5 text-sm font-medium text-danger">
           <TriangleAlert size={16} className="mt-0.5 flex-none" aria-hidden="true" />
@@ -199,13 +253,10 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
   const errorList = Object.entries(errors).filter(([, message]) => message);
   const labels = {
     fullName: 'Your Name',
-    email: 'Email Address',
-    phone: 'Phone Number',
-    services: 'Services',
-    projectType: 'Project Type',
-    budgetRange: 'Budget Range',
-    expectedLaunch: 'Expected Launch',
-    projectDetails: 'Project Details',
+    email: 'Email',
+    phone: 'Phone / WhatsApp',
+    services: 'Service',
+    projectDetails: 'Message',
   };
 
   return (
@@ -238,6 +289,7 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           error={errors.services}
         />
       </div>
+      <p className="svq-or sm:col-span-2"><span>Prefer to leave your details? We’ll get back to you.</span></p>
       <FieldBox id={id('fullName')} icon={User} label="Your Name" required error={errors.fullName}>
         <input
           id={id('fullName')}
@@ -252,22 +304,7 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           {...describe('fullName')}
         />
       </FieldBox>
-      <FieldBox id={id('email')} icon={Mail} label="Email Address" required error={errors.email}>
-        <input
-          id={id('email')}
-          name="email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          required
-          maxLength={255}
-          placeholder="e.g. ali@email.com"
-          value={values.email}
-          onChange={set('email')}
-          {...describe('email')}
-        />
-      </FieldBox>
-      <FieldBox id={id('phone')} icon={Phone} label="Phone Number" optional error={errors.phone}>
+      <FieldBox id={id('phone')} icon={Phone} label="Phone / WhatsApp" error={errors.phone}>
         <input
           id={id('phone')}
           name="phone"
@@ -281,38 +318,27 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           {...describe('phone')}
         />
       </FieldBox>
-      {options.budgetRanges.length ? (
-        <FieldBox id={id('budgetRange')} icon={Wallet} label="Budget Range" optional error={errors.budgetRange}>
-          <select id={id('budgetRange')} name="budgetRange" value={values.budgetRange} onChange={set('budgetRange')} {...describe('budgetRange')}>
-            <option value="">Select budget range</option>
-            {options.budgetRanges.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </FieldBox>
-      ) : null}
-      {options.timelines.length ? (
-        <FieldBox id={id('expectedLaunch')} icon={CalendarDays} label="Expected Launch" optional error={errors.expectedLaunch}>
-          <select id={id('expectedLaunch')} name="expectedLaunch" value={values.expectedLaunch} onChange={set('expectedLaunch')} {...describe('expectedLaunch')}>
-            <option value="">Select timeframe</option>
-            {options.timelines.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </FieldBox>
-      ) : null}
-      <FieldBox id={id('projectDetails')} icon={MessageSquareMore} label="Project Details" required error={errors.projectDetails} className="sm:col-span-2">
+      <FieldBox id={id('email')} icon={Mail} label="Email" error={errors.email} className="sm:col-span-2">
+        <input
+          id={id('email')}
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          maxLength={255}
+          placeholder="e.g. ali@email.com"
+          value={values.email}
+          onChange={set('email')}
+          {...describe('email')}
+        />
+      </FieldBox>
+      <FieldBox id={id('projectDetails')} icon={MessageSquareMore} label="Message" optional error={errors.projectDetails} className="sm:col-span-2">
         <textarea
           id={id('projectDetails')}
           name="projectDetails"
-          required
-          rows={4}
+          rows={3}
           maxLength={5000}
-          placeholder="Tell us about your project, goals, and key requirements..."
+          placeholder="A line or two about what you need (optional)"
           value={values.projectDetails}
           onChange={set('projectDetails')}
           className="resize-y"
@@ -338,7 +364,7 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           <span className="text-danger" aria-hidden="true">
             *
           </span>{' '}
-          Required. {options.privacyNote ? `${options.privacyNote} ` : ''}See the{' '}
+          Required. Give us an email or a phone / WhatsApp number. {options.privacyNote ? `${options.privacyNote} ` : ''}See the{' '}
           <Link to="/privacy" className="font-semibold text-blue-strong underline underline-offset-2">
             Privacy Notice
           </Link>

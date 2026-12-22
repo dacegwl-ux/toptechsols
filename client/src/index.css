@@ -2002,3 +2002,21 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red{ color:#ff6b73; }
 
 /* Homepage (desktop): section descriptions wrap to about two lines instead of one very long line. */
 .tts-desk-only .section-title + p{ max-width: 48rem; }
+
+/* v111: long-form articles: quick-answer box, key-facts tables and in-article images. */
+.rich-text blockquote.quick-answer{ margin:0 0 1.8rem; padding:1.15rem 1.3rem; border:1px solid #cfe0f5; border-left:5px solid #1565c0; border-radius:.9rem; background:#f2f7fd; color:#0d2946; font-style:normal; }
+.rich-text blockquote.quick-answer p{ margin:0; line-height:1.65; }
+.rich-text blockquote.tip{ margin:1.6rem 0; padding:1rem 1.2rem; border-left:4px solid #e5484d; border-radius:.6rem; background:#fff5f5; color:#3f5068; font-style:normal; }
+.rich-text figure{ margin:2rem auto; max-width:36rem; }
+.rich-text figure img{ display:block; width:100%; height:auto; border:1px solid #e3ebf5; border-radius:1.1rem; background:#eef4fb; box-shadow:0 22px 44px -34px rgb(13 41 70/60%); }
+.rich-text figcaption{ margin-top:.6rem; color:#5b6f86; font-size:.88rem; line-height:1.5; text-align:center; }
+.rich-text table{ width:100%; margin:1.6rem 0; border-collapse:separate; border-spacing:0; overflow:hidden; border:1px solid #d6e1ee; border-radius:.9rem; font-size:.95rem; }
+.rich-text caption{ padding:0 0 .6rem; color:#0d2946; font-weight:800; text-align:left; caption-side:top; }
+.rich-text th, .rich-text td{ padding:.7rem .9rem; border-bottom:1px solid #e3ebf5; text-align:left; vertical-align:top; line-height:1.5; }
+.rich-text thead th{ background:#0d2946; color:#fff; font-weight:800; }
+.rich-text tbody th{ color:#0d2946; font-weight:750; background:#f7fafd; }
+.rich-text tbody tr:last-child > *{ border-bottom:0; }
+.tts-content-card .rich-text table{ display:table; overflow:hidden; }
+.rich-text th, .rich-text td{ overflow-wrap:normal; word-break:normal; hyphens:manual; }
+.rich-text tbody th{ white-space:nowrap; }
+@media (max-width: 40rem){ .tts-content-card .rich-text table, .rich-text table{ display:block; overflow-x:auto; font-size:.88rem; } .rich-text th, .rich-text td{ min-width:8.5rem; } .rich-text tbody th, .rich-text thead th:first-child{ min-width:0; } }

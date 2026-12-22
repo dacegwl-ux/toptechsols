@@ -2,11 +2,13 @@ import { publicDestination, sameOriginPath } from '../../../shared/serviceArchit
 import sanitizeHtmlLib from 'sanitize-html';
 import { safeUrl, sanitizeContent as sanitizeContentShared } from '../../../shared/sections.js';
 
-// Restricted rich text: structure and emphasis only. No scripts, styles,
-// iframes, event handlers or images (images are managed as media fields).
+// Restricted rich text: structure and emphasis, simple tables, and figures whose image comes
+// from this site (/blog-images/ or the media library). No scripts, styles, iframes or handlers.
+const SITE_IMAGE = /^\/(blog-images|media)\/[a-z0-9][a-z0-9/._-]*\.(webp|avif|png|jpe?g)$/i;
 const RICH_OPTIONS = {
-  allowedTags: ['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'a', 'blockquote'],
-  allowedAttributes: { a: ['href', 'target', 'rel'] },
+  allowedTags: ['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'a', 'blockquote', 'figure', 'figcaption', 'img', 'table', 'caption', 'thead', 'tbody', 'tr', 'th', 'td'],
+  allowedAttributes: { a: ['href', 'target', 'rel'], img: ['src', 'alt', 'width', 'height', 'loading', 'decoding'], th: ['scope'], blockquote: ['class'] },
+  allowedClasses: { blockquote: ['quick-answer', 'tip'] },
   allowedSchemes: ['http', 'https', 'mailto', 'tel'],
   allowProtocolRelative: false,
   disallowedTagsMode: 'discard',
@@ -23,7 +25,9 @@ const RICH_OPTIONS = {
       return { tagName: 'a', attribs: external ? { href, target: '_blank', rel: 'noopener noreferrer' } : { href } };
     },
   },
-  exclusiveFilter: (frame) => frame.tag === 'p' && !frame.text.trim() && !frame.mediaChildren?.length,
+  exclusiveFilter: (frame) =>
+    (frame.tag === 'p' && !frame.text.trim() && !frame.mediaChildren?.length) ||
+    (frame.tag === 'img' && !SITE_IMAGE.test(String(frame.attribs?.src || ''))),
 };
 
 export function sanitizeRichText(html) {

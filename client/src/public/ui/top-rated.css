@@ -1,0 +1,17 @@
+/* Fiverr / Upwork "Top Rated" badges */
+.trb{ display:flex; flex-wrap:wrap; gap:.75rem; margin:0; padding:0; list-style:none; }
+.trb-badge{ display:inline-flex; align-items:center; gap:.7rem; min-height:3.6rem; padding:.55rem 1.1rem .55rem .6rem; border:1px solid #d6e1ee; border-radius:999px; background:#fff; color:#0d2946; text-decoration:none; box-shadow:0 10px 24px -18px rgb(13 41 70/55%); transition:border-color .2s ease, transform .2s ease; }
+a.trb-badge:hover{ border-color:#1565c0; transform:translateY(-1px); }
+a.trb-badge:focus-visible{ outline:3px solid #1565c0; outline-offset:2px; }
+.trb-logo{ display:grid; place-items:center; width:2.5rem; height:2.5rem; border-radius:999px; color:#fff; }
+.trb-logo.is-fiverr{ background:#1dbf73; }
+.trb-logo.is-upwork{ background:#14a800; }
+.trb-text{ display:flex; flex-direction:column; line-height:1.15; }
+.trb-text strong{ display:inline-flex; align-items:center; gap:.3rem; font-size:.95rem; font-weight:850; }
+.trb-text strong svg{ color:#e0a100; }
+.trb-text small{ color:#5b6f86; font-size:.78rem; font-weight:650; }
+.trb-arrow{ color:#5b6f86; }
+.trb.is-compact .trb-badge{ min-height:2.9rem; padding:.4rem .9rem .4rem .45rem; gap:.55rem; }
+.trb.is-compact .trb-logo{ width:2rem; height:2rem; }
+.trb.is-compact .trb-text strong{ font-size:.85rem; }
+.ft-toprated{ margin-top:1rem; flex-direction:column; gap:.5rem; } .ft-toprated .trb-badge{ background:rgb(255 255 255/6%); border-color:rgb(255 255 255/14%); color:#fff; box-shadow:none; } .ft-toprated .trb-text small{ color:#b7c7db; }

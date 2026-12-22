@@ -94,6 +94,15 @@ export const SOCIAL_LABELS = {
 // Platforms where clients can hire you directly; shown as a highlighted card on the Contact page.
 export const HIRE_PLATFORMS = ['fiverr', 'upwork'];
 
+// The four services shown as large tiles at the top of the quote and consultation forms.
+// Every other published service sits behind "See more services".
+export const QUICK_SERVICES = [
+  { title: 'New Business Website', icon: 'store', text: 'A professional website for a new or growing business' },
+  { title: 'Export Website', icon: 'ship', text: 'Show your products to buyers worldwide' },
+  { title: 'Point of Sale (POS) System', icon: 'scan', text: 'Billing, stock and sales for your shop' },
+  { title: 'Android App Development', icon: 'phone', text: 'A custom Android app for your business' },
+];
+
 export const NAV_LOCATIONS = ['header', 'footer_quick', 'footer_services', 'footer_legal'];
 
 export const NAV_LOCATION_LABELS = {
