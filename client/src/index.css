@@ -2020,3 +2020,10 @@ footer .tts-wordmark-red, .band-dark .tts-wordmark-red{ color:#ff6b73; }
 .rich-text th, .rich-text td{ overflow-wrap:normal; word-break:normal; hyphens:manual; }
 .rich-text tbody th{ white-space:nowrap; }
 @media (max-width: 40rem){ .tts-content-card .rich-text table, .rich-text table{ display:block; overflow-x:auto; font-size:.88rem; } .rich-text th, .rich-text td{ min-width:8.5rem; } .rich-text tbody th, .rich-text thead th:first-child{ min-width:0; } }
+
+/* v116: one typographic voice, taken from the hero ("Get online. Get noticed."): Schibsted Grotesk
+   at a medium-bold weight with tight tracking, instead of very heavy headings. */
+html body .tts-public :is(h1,h2,.section-title){ font-family:var(--font-heading); font-weight:650; letter-spacing:-.045em; }
+html body .tts-public :is(h3,h4){ font-family:var(--font-heading); font-weight:700; letter-spacing:-.02em; }
+html body .tts-public .tt-hero h1{ font-weight:625; letter-spacing:-.057em; }
+html body .tts-public{ font-weight:420; letter-spacing:-.01em; }
