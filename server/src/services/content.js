@@ -65,7 +65,7 @@ async function buildSite() {
     query("SELECT i.project_id, i.media_id, i.alt_text FROM project_images i JOIN projects p ON p.id = i.project_id WHERE p.status = 'published' ORDER BY i.sort_order, i.id"),
     query("SELECT id, name, role, education, experience, bio, expertise, responsibilities, photo_media_id, photo_alt FROM team_members WHERE status = 'published' ORDER BY sort_order, id"),
     query(
-      `SELECT p.slug, r.title, p.category, p.meta_description, p.og_media_id, p.published_at, r.content_json
+      `SELECT p.slug, r.title, p.category, p.meta_description, p.og_media_id, p.published_at, r.created_at AS revised_at, r.content_json
          FROM pages p JOIN content_revisions r ON r.id = p.published_revision_id
         WHERE p.category <> '' AND (p.published_at IS NULL OR p.published_at <= UTC_TIMESTAMP()) ORDER BY p.published_at DESC, p.id DESC`,
     ),
@@ -97,6 +97,7 @@ async function buildSite() {
       coverId,
       readingMinutes: Math.max(2, Math.round(words / 220)),
       publishedAt: iso(a.published_at),
+      updatedAt: iso(a.revised_at),
     };
   });
   const map = await getMediaMap(mediaIds);

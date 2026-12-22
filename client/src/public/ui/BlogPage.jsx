@@ -1,6 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'react';
-import { LazyMotion, m, useReducedMotion } from 'motion/react';
-import { loadMotionFeatures } from './loadMotion.js';
+import { m, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, BookOpen, Clock, Search, X } from 'lucide-react';
 import { useSite } from '../site.jsx';
 import { Picture } from './Picture.jsx';
@@ -9,6 +8,7 @@ import { usePageDesign } from './PageDesign.jsx';
 import '../sections/articles.css';
 import './portfolio.css';
 import './blog-page.css';
+import { GuideCard, GuideFeature, GuidesExplore } from './Guides.jsx';
 
 /*
   Blog page. Header: the newest guide as an open "reading card" on the navy board, with the
@@ -21,7 +21,7 @@ const EASE = [0.22, 1, 0.36, 1];
 // "12 Dec 2026" in Pakistan time (UTC+5 all year, no daylight saving). Built by hand
 // because loading the browser's time-zone data for Intl is slow on phones.
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const dateLabel = (iso) => {
+export const dateLabel = (iso) => {
   const t = iso ? Date.parse(iso) : NaN;
   if (Number.isNaN(t)) return '';
   const d = new Date(t + 5 * 3600 * 1000);
@@ -98,20 +98,6 @@ export function BlogHeroVisual() {
   );
 }
 
-function Spotlight({ article }) {
-  return (
-    <m.article className="bsp" initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.7, ease: EASE }}>
-      <div className="bsp-media"><ArticleCover article={article} index={0} size="lg" /></div>
-      <div className="bsp-body">
-        <p className="bsp-kicker"><span>Latest guide</span><span className="bsp-cat"><i />{article.category}</span></p>
-        <h3 className="bsp-title"><SmartLink to={`/${article.slug}`} className="bsp-link">{article.title}</SmartLink></h3>
-        {article.excerpt ? <p className="bsp-text">{article.excerpt}</p> : null}
-        <p className="bsp-meta"><Clock size={14} aria-hidden="true" />{article.readingMinutes} min read{article.publishedAt ? <><span aria-hidden="true">·</span><time dateTime={article.publishedAt}>{dateLabel(article.publishedAt)}</time></> : null}</p>
-        <span className="btn btn-primary bsp-btn" aria-hidden="true">Read article <ArrowRight size={17} /></span>
-      </div>
-    </m.article>
-  );
-}
 
 /* Blog listing: featured guide, search + category chips, grid with page numbers. */
 export function BlogIndex({ id, data = {} }) {
@@ -131,7 +117,7 @@ export function BlogIndex({ id, data = {} }) {
     .filter((a) => !(spot && a.slug === spot.slug))
     .filter((a) => cat === 'All' || a.category === cat)
     .filter((a) => !needle || `${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(needle));
-  const perPage = 9;
+  const perPage = 12;
   const pages = Math.max(1, Math.ceil(list.length / perPage));
   const current = Math.min(page, pages - 1);
   const shown = list.slice(current * perPage, current * perPage + perPage);
@@ -142,66 +128,54 @@ export function BlogIndex({ id, data = {} }) {
   };
   const count = list.length + (spot ? 1 : 0);
 
+  const counts = useMemo(() => {
+    const m = new Map();
+    pool.forEach((a) => m.set(a.category, (m.get(a.category) || 0) + 1));
+    return m;
+  }, [pool]);
+
   return (
-    <LazyMotion features={loadMotionFeatures}>
-      <section id={id} className="bix" aria-label={data.heading || 'Articles'}>
-        <div className="page-container">
-          <div className="bix-head">
-            <p className="bix-eyebrow"><BookOpen size={15} aria-hidden="true" />{data.eyebrow || 'Knowledge hub'}</p>
-            <h2 className="bix-heading">{data.heading || 'Latest Articles & Guides'}</h2>
-            {data.intro ? <p className="bix-intro">{data.intro}</p> : null}
-          </div>
-
-          {spot ? <Spotlight article={spot} /> : null}
-
-          <div className="bix-tools">
-            <div className="bix-search">
-              <label htmlFor={`${uid}-q`} className="sr-only">Search articles</label>
-              <Search size={19} aria-hidden="true" />
-              <input id={`${uid}-q`} type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search guides, e.g. cost, SEO, timeline…" />
-              {q ? <button type="button" onClick={() => { setQ(''); setPage(0); }} aria-label="Clear search"><X size={16} /></button> : null}
+    <section id={id} className="gx-index" aria-label={data.heading || 'Guides'}>
+      <div className="page-container">
+        <div className="gx-tools">
+          {categories.length > 1 ? (
+            <div className="gx-chips" role="group" aria-label="Filter by topic">
+              {categories.map((c) => (
+                <button key={c} type="button" className={`gx-chip${c === cat ? ' is-on' : ''}`} aria-pressed={c === cat} onClick={() => { setCat(c); setPage(0); }}>
+                  {c === 'All' ? 'All guides' : c} <small>({c === 'All' ? pool.length : counts.get(c) || 0})</small>
+                </button>
+              ))}
             </div>
-            {categories.length > 1 ? (
-              <div className="pw-filters bix-chips" role="group" aria-label="Filter by category">
-                {categories.map((c) => (
-                  <button key={c} type="button" className={`pw-chip${c === cat ? ' is-on' : ''}`} aria-pressed={c === cat} onClick={() => { setCat(c); setPage(0); }}>
-                    {c === cat ? <m.span layoutId="bix-pill" className="pw-chip-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} /> : null}
-                    <span className="pw-chip-label">{c === 'All' ? 'All topics' : c}</span>
-                  </button>
-                ))}
-              </div>
-            ) : null}
+          ) : <span />}
+          <div className="gx-search">
+            <label htmlFor={`${uid}-q`} className="sr-only">Search guides</label>
+            <Search size={17} aria-hidden="true" />
+            <input id={`${uid}-q`} type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search guides, e.g. cost, SEO, timeline…" />
+            {q ? <button type="button" onClick={() => { setQ(''); setPage(0); }} aria-label="Clear search"><X size={15} /></button> : null}
           </div>
-          <p className="sr-only" aria-live="polite">{`${count} article${count === 1 ? '' : 's'} shown`}</p>
-
-          {shown.length ? (
-            <ul ref={gridRef} key={`${current}-${cat}-${needle}`} className="ar-grid ar-grid-3 bix-grid">
-              {shown.map((a, i) => (
-                <li key={a.slug} className="ar-card bix-card" style={{ '--i': i }}>
-                  <div className="ar-media"><ArticleCover article={a} index={i + 1} /><span className="ar-cat"><i aria-hidden="true" />{a.category}</span></div>
-                  <div className="ar-body">
-                    <p className="ar-meta"><Clock size={13} aria-hidden="true" />{a.readingMinutes} min read{a.publishedAt ? <><span aria-hidden="true">·</span><time dateTime={a.publishedAt}>{dateLabel(a.publishedAt)}</time></> : null}</p>
-                    <h3 className="ar-title"><SmartLink to={`/${a.slug}`} className="ar-link">{a.title}</SmartLink></h3>
-                    {a.excerpt ? <p className="ar-text">{a.excerpt}</p> : null}
-                    <span className="ar-more" aria-hidden="true">Read article <span className="ar-arrow"><ArrowRight size={16} /></span></span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : spot ? null : (
-            <div className="bix-empty"><Search size={22} aria-hidden="true" /><p>No articles match your search. Try another word or topic.</p></div>
-          )}
-          {pages > 1 ? (
-            <nav className="ar-pager" aria-label="Article pages">
-              <button type="button" className="ar-pg ar-pg-arrow" onClick={() => goTo(Math.max(0, current - 1))} disabled={current === 0} aria-label="Previous page"><ArrowLeft size={18} /></button>
-              {Array.from({ length: pages }, (_, n) => (
-                <button key={n} type="button" className={`ar-pg${n === current ? ' is-current' : ''}`} aria-current={n === current ? 'page' : undefined} aria-label={`Page ${n + 1}`} onClick={() => goTo(n)}>{n + 1}</button>
-              ))}
-              <button type="button" className="ar-pg ar-pg-arrow" onClick={() => goTo(Math.min(pages - 1, current + 1))} disabled={current === pages - 1} aria-label="Next page"><ArrowRight size={18} /></button>
-            </nav>
-          ) : null}
         </div>
-      </section>
-    </LazyMotion>
+        <p className="sr-only" aria-live="polite">{`${count} guide${count === 1 ? '' : 's'} shown`}</p>
+
+        {spot && current === 0 ? <GuideFeature article={spot} /> : null}
+
+        {shown.length ? (
+          <ul ref={gridRef} className="gx-grid">
+            {shown.map((a, i) => <GuideCard key={a.slug} article={a} index={i + 1} />)}
+          </ul>
+        ) : spot ? null : (
+          <div className="bix-empty"><Search size={22} aria-hidden="true" /><p>No guides match your search. Try another word or topic.</p></div>
+        )}
+        {pages > 1 ? (
+          <nav className="ar-pager" aria-label="Guide pages">
+            <button type="button" className="ar-pg ar-pg-arrow" onClick={() => goTo(Math.max(0, current - 1))} disabled={current === 0} aria-label="Previous page"><ArrowLeft size={18} /></button>
+            {Array.from({ length: pages }, (_, n) => (
+              <button key={n} type="button" className={`ar-pg${n === current ? ' is-current' : ''}`} aria-current={n === current ? 'page' : undefined} aria-label={`Page ${n + 1}`} onClick={() => goTo(n)}>{n + 1}</button>
+            ))}
+            <button type="button" className="ar-pg ar-pg-arrow" onClick={() => goTo(Math.min(pages - 1, current + 1))} disabled={current === pages - 1} aria-label="Next page"><ArrowRight size={18} /></button>
+          </nav>
+        ) : null}
+        <GuidesExplore />
+      </div>
+    </section>
   );
 }

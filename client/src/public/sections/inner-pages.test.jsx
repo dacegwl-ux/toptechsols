@@ -33,6 +33,6 @@ describe('branded inner-page templates',()=>{
     const page=sample('test-guide','Test guide');page.sections[1].id='article';
     const {container}=renderWithSite(<PageSections page={page}/>);
     expect(container.querySelector('.tts-editorial-body')).toBeInTheDocument();
-    expect(screen.getByRole('complementary',{name:'Related resources'})).toBeInTheDocument();
+    expect(screen.getByRole('complementary',{name:'About this guide'})).toBeInTheDocument();
   });
 });

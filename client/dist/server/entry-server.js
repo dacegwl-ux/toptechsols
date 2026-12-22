@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, useMotionValue, useTransform, motion, animate, MotionConfig } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Award, ArrowUpRight, Mail, Phone, MessageCircle, MapPin, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, ScanBarcode, Ship, Store, CircleCheck, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, GraduationCap, BriefcaseBusiness, ChevronLeft, Pause, Server, LayoutTemplate, Code2, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Award, ArrowUpRight, Mail, Phone, MessageCircle, MapPin, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, ScanBarcode, Ship, Store, CircleCheck, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, ListOrdered, BookOpen, Link2, Share2, GraduationCap, BriefcaseBusiness, ChevronLeft, Pause, Server, LayoutTemplate, Code2, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const loadMotionFeatures = () => import("./assets/motionFeatures-DKSU6QXY.js").then((mod) => mod.default);
 const SiteContext = createContext(null);
 function useCardImage(key) {
@@ -2848,7 +2848,7 @@ function LiveLink({ project }) {
     /* @__PURE__ */ jsx(ArrowUpRight, { size: 15, "aria-hidden": "true" })
   ] });
 }
-function Spotlight$1({ project, number }) {
+function Spotlight({ project, number }) {
   return /* @__PURE__ */ jsxs(
     m.article,
     {
@@ -2931,7 +2931,7 @@ function PortfolioShowcase({ id, projects, data = {} }) {
       /* @__PURE__ */ jsx("h2", { className: "pw-heading", children: data.heading || "Projects we have designed and built" }),
       data.intro ? /* @__PURE__ */ jsx("p", { className: "pw-intro", children: data.intro }) : null
     ] }) }),
-    showSpot ? /* @__PURE__ */ jsx(Spotlight$1, { project: spot.p, number: spot.n }) : null,
+    showSpot ? /* @__PURE__ */ jsx(Spotlight, { project: spot.p, number: spot.n }) : null,
     filters.length > 1 ? /* @__PURE__ */ jsx("div", { className: "pw-filters", role: "toolbar", "aria-label": "Filter projects", children: filters.map((f) => /* @__PURE__ */ jsxs("button", { type: "button", className: `pw-chip${f.key === active ? " is-on" : ""}`, "aria-pressed": f.key === active, onClick: () => setActive(f.key), children: [
       f.key === active ? /* @__PURE__ */ jsx(m.span, { layoutId: "pw-chip-pill", className: "pw-chip-pill", transition: { type: "spring", stiffness: 420, damping: 34 } }) : null,
       /* @__PURE__ */ jsx("span", { className: "pw-chip-label", children: f.label }),
@@ -4192,339 +4192,6 @@ function ConsultationForm({ preview = false, submitLabel = "Book My Free Consult
     ] })
   ] });
 }
-const EASE$1 = [0.22, 1, 0.36, 1];
-const MONTHS$1 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const dateLabel$1 = (iso) => {
-  const t2 = iso ? Date.parse(iso) : NaN;
-  if (Number.isNaN(t2)) return "";
-  const d = new Date(t2 + 5 * 3600 * 1e3);
-  return `${d.getUTCDate()} ${MONTHS$1[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-};
-const TONES = ["#1565c0", "#0d2946", "#0f766e", "#7c3aed", "#b45309"];
-function ArticleCover({ article, index = 0, size = "md" }) {
-  if (article.cover) return /* @__PURE__ */ jsx(Picture, { media: article.cover, alt: article.cover.alt || "", sizes: size === "lg" ? "(min-width: 64rem) 46vw, 92vw" : "(min-width: 64rem) 30vw, 92vw", imgClassName: "bc-img" });
-  return /* @__PURE__ */ jsxs("div", { className: `bc-type bc-${size}`, style: { "--tone": TONES[index % TONES.length] }, "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx("span", { className: "bc-type-icon", children: /* @__PURE__ */ jsx(BookOpen, { size: size === "lg" ? 30 : 22 }) }),
-    /* @__PURE__ */ jsx("span", { className: "bc-type-cat", children: article.category }),
-    /* @__PURE__ */ jsxs("span", { className: "bc-type-lines", children: [
-      /* @__PURE__ */ jsx("i", {}),
-      /* @__PURE__ */ jsx("i", {}),
-      /* @__PURE__ */ jsx("i", { className: "short" })
-    ] })
-  ] });
-}
-function BlogHeroLinks() {
-  const { articles = [] } = useSite();
-  const reduce = useReducedMotion();
-  const latest = articles.slice(0, 3);
-  if (!latest.length) return null;
-  return /* @__PURE__ */ jsxs("div", { className: "bhl", children: [
-    /* @__PURE__ */ jsx("p", { className: "bhl-title", children: "Latest reads" }),
-    /* @__PURE__ */ jsx("ul", { children: latest.map((a2, i) => /* @__PURE__ */ jsx(m.li, { ...reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: EASE$1, delay: 0.45 + i * 0.08 } }, children: /* @__PURE__ */ jsxs(SmartLink, { to: `/${a2.slug}`, className: "bhl-link", children: [
-      /* @__PURE__ */ jsx("span", { className: "bhl-num", children: String(i + 1).padStart(2, "0") }),
-      /* @__PURE__ */ jsxs("span", { className: "bhl-text", children: [
-        /* @__PURE__ */ jsx("strong", { children: a2.title }),
-        /* @__PURE__ */ jsxs("small", { children: [
-          /* @__PURE__ */ jsx(Clock, { size: 12, "aria-hidden": "true" }),
-          a2.readingMinutes,
-          " min read · ",
-          a2.category
-        ] })
-      ] }),
-      /* @__PURE__ */ jsx(ArrowRight, { size: 16, className: "bhl-arrow", "aria-hidden": "true" })
-    ] }) }, a2.slug)) })
-  ] });
-}
-function BlogHeroVisual() {
-  const { articles = [] } = useSite();
-  const reduce = useReducedMotion();
-  const [first, second] = articles;
-  const pop = (d, rot = 0) => reduce ? {} : { initial: { opacity: 0, y: 26, rotate: 0 }, animate: { opacity: 1, y: 0, rotate: rot }, transition: { duration: 0.85, ease: EASE$1, delay: d } };
-  return /* @__PURE__ */ jsx("div", { className: "bhv", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "bhv-board", children: [
-    second ? /* @__PURE__ */ jsx(m.div, { className: "bhv-card is-back", ...pop(0.15, 4), style: reduce ? { rotate: 4 } : void 0, children: /* @__PURE__ */ jsx("div", { className: "bhv-cover", children: /* @__PURE__ */ jsx(ArticleCover, { article: second, index: 1 }) }) }) : null,
-    first ? /* @__PURE__ */ jsxs(m.div, { className: "bhv-card", ...pop(0.35, -2), style: reduce ? { rotate: -2 } : void 0, children: [
-      /* @__PURE__ */ jsx("div", { className: "bhv-cover", children: /* @__PURE__ */ jsx(ArticleCover, { article: first, index: 0 }) }),
-      /* @__PURE__ */ jsxs("div", { className: "bhv-body", children: [
-        /* @__PURE__ */ jsxs("span", { className: "bhv-chip", children: [
-          /* @__PURE__ */ jsx("i", {}),
-          first.category
-        ] }),
-        /* @__PURE__ */ jsx("strong", { children: first.title }),
-        /* @__PURE__ */ jsxs("small", { children: [
-          /* @__PURE__ */ jsx(Clock, { size: 12 }),
-          first.readingMinutes,
-          " min read",
-          first.publishedAt ? ` · ${dateLabel$1(first.publishedAt)}` : ""
-        ] }),
-        /* @__PURE__ */ jsx("span", { className: "bhv-progress", children: /* @__PURE__ */ jsx("b", {}) })
-      ] })
-    ] }) : /* @__PURE__ */ jsx("div", { className: "bhv-card", children: /* @__PURE__ */ jsxs("div", { className: "bhv-body", children: [
-      /* @__PURE__ */ jsxs("span", { className: "bhv-chip", children: [
-        /* @__PURE__ */ jsx("i", {}),
-        "Guides"
-      ] }),
-      /* @__PURE__ */ jsx("strong", { children: "Practical guides are on the way" })
-    ] }) }),
-    /* @__PURE__ */ jsxs(m.span, { className: "bhv-badge", ...pop(0.8), children: [
-      /* @__PURE__ */ jsx(BookOpen, { size: 15 }),
-      "Practical guides"
-    ] })
-  ] }) });
-}
-function Spotlight({ article }) {
-  return /* @__PURE__ */ jsxs(m.article, { className: "bsp", initial: { opacity: 0, y: 26 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.25 }, transition: { duration: 0.7, ease: EASE$1 }, children: [
-    /* @__PURE__ */ jsx("div", { className: "bsp-media", children: /* @__PURE__ */ jsx(ArticleCover, { article, index: 0, size: "lg" }) }),
-    /* @__PURE__ */ jsxs("div", { className: "bsp-body", children: [
-      /* @__PURE__ */ jsxs("p", { className: "bsp-kicker", children: [
-        /* @__PURE__ */ jsx("span", { children: "Latest guide" }),
-        /* @__PURE__ */ jsxs("span", { className: "bsp-cat", children: [
-          /* @__PURE__ */ jsx("i", {}),
-          article.category
-        ] })
-      ] }),
-      /* @__PURE__ */ jsx("h3", { className: "bsp-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${article.slug}`, className: "bsp-link", children: article.title }) }),
-      article.excerpt ? /* @__PURE__ */ jsx("p", { className: "bsp-text", children: article.excerpt }) : null,
-      /* @__PURE__ */ jsxs("p", { className: "bsp-meta", children: [
-        /* @__PURE__ */ jsx(Clock, { size: 14, "aria-hidden": "true" }),
-        article.readingMinutes,
-        " min read",
-        article.publishedAt ? /* @__PURE__ */ jsxs(Fragment, { children: [
-          /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
-          /* @__PURE__ */ jsx("time", { dateTime: article.publishedAt, children: dateLabel$1(article.publishedAt) })
-        ] }) : null
-      ] }),
-      /* @__PURE__ */ jsxs("span", { className: "btn btn-primary bsp-btn", "aria-hidden": "true", children: [
-        "Read article ",
-        /* @__PURE__ */ jsx(ArrowRight, { size: 17 })
-      ] })
-    ] })
-  ] });
-}
-function BlogIndex({ id, data = {} }) {
-  const { articles = [] } = useSite();
-  const design = usePageDesign();
-  const uid = useId();
-  const [q, setQ] = useState("");
-  const [cat, setCat] = useState("All");
-  const [page, setPage] = useState(0);
-  const gridRef = useRef(null);
-  const pool = articles.filter((a2) => a2.slug !== design.slug);
-  const categories = useMemo(() => ["All", ...new Set(pool.map((a2) => a2.category).filter(Boolean))], [pool]);
-  const needle = q.trim().toLowerCase();
-  const browsing = cat === "All" && !needle;
-  const spot = browsing && pool.length > 1 ? pool[0] : null;
-  const list = pool.filter((a2) => !(spot && a2.slug === spot.slug)).filter((a2) => cat === "All" || a2.category === cat).filter((a2) => !needle || `${a2.title} ${a2.excerpt} ${a2.category}`.toLowerCase().includes(needle));
-  const perPage = 9;
-  const pages = Math.max(1, Math.ceil(list.length / perPage));
-  const current = Math.min(page, pages - 1);
-  const shown = list.slice(current * perPage, current * perPage + perPage);
-  const goTo = (n) => {
-    setPage(n);
-    const top = gridRef.current?.getBoundingClientRect().top;
-    if (top !== void 0 && top < 80) gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-  const count = list.length + (spot ? 1 : 0);
-  return /* @__PURE__ */ jsx(LazyMotion, { features: loadMotionFeatures, children: /* @__PURE__ */ jsx("section", { id, className: "bix", "aria-label": data.heading || "Articles", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
-    /* @__PURE__ */ jsxs("div", { className: "bix-head", children: [
-      /* @__PURE__ */ jsxs("p", { className: "bix-eyebrow", children: [
-        /* @__PURE__ */ jsx(BookOpen, { size: 15, "aria-hidden": "true" }),
-        data.eyebrow || "Knowledge hub"
-      ] }),
-      /* @__PURE__ */ jsx("h2", { className: "bix-heading", children: data.heading || "Latest Articles & Guides" }),
-      data.intro ? /* @__PURE__ */ jsx("p", { className: "bix-intro", children: data.intro }) : null
-    ] }),
-    spot ? /* @__PURE__ */ jsx(Spotlight, { article: spot }) : null,
-    /* @__PURE__ */ jsxs("div", { className: "bix-tools", children: [
-      /* @__PURE__ */ jsxs("div", { className: "bix-search", children: [
-        /* @__PURE__ */ jsx("label", { htmlFor: `${uid}-q`, className: "sr-only", children: "Search articles" }),
-        /* @__PURE__ */ jsx(Search, { size: 19, "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx("input", { id: `${uid}-q`, type: "search", value: q, onChange: (e) => {
-          setQ(e.target.value);
-          setPage(0);
-        }, placeholder: "Search guides, e.g. cost, SEO, timeline…" }),
-        q ? /* @__PURE__ */ jsx("button", { type: "button", onClick: () => {
-          setQ("");
-          setPage(0);
-        }, "aria-label": "Clear search", children: /* @__PURE__ */ jsx(X, { size: 16 }) }) : null
-      ] }),
-      categories.length > 1 ? /* @__PURE__ */ jsx("div", { className: "pw-filters bix-chips", role: "group", "aria-label": "Filter by category", children: categories.map((c2) => /* @__PURE__ */ jsxs("button", { type: "button", className: `pw-chip${c2 === cat ? " is-on" : ""}`, "aria-pressed": c2 === cat, onClick: () => {
-        setCat(c2);
-        setPage(0);
-      }, children: [
-        c2 === cat ? /* @__PURE__ */ jsx(m.span, { layoutId: "bix-pill", className: "pw-chip-pill", transition: { type: "spring", stiffness: 420, damping: 34 } }) : null,
-        /* @__PURE__ */ jsx("span", { className: "pw-chip-label", children: c2 === "All" ? "All topics" : c2 })
-      ] }, c2)) }) : null
-    ] }),
-    /* @__PURE__ */ jsx("p", { className: "sr-only", "aria-live": "polite", children: `${count} article${count === 1 ? "" : "s"} shown` }),
-    shown.length ? /* @__PURE__ */ jsx("ul", { ref: gridRef, className: "ar-grid ar-grid-3 bix-grid", children: shown.map((a2, i) => /* @__PURE__ */ jsxs("li", { className: "ar-card bix-card", style: { "--i": i }, children: [
-      /* @__PURE__ */ jsxs("div", { className: "ar-media", children: [
-        /* @__PURE__ */ jsx(ArticleCover, { article: a2, index: i + 1 }),
-        /* @__PURE__ */ jsxs("span", { className: "ar-cat", children: [
-          /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
-          a2.category
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "ar-body", children: [
-        /* @__PURE__ */ jsxs("p", { className: "ar-meta", children: [
-          /* @__PURE__ */ jsx(Clock, { size: 13, "aria-hidden": "true" }),
-          a2.readingMinutes,
-          " min read",
-          a2.publishedAt ? /* @__PURE__ */ jsxs(Fragment, { children: [
-            /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
-            /* @__PURE__ */ jsx("time", { dateTime: a2.publishedAt, children: dateLabel$1(a2.publishedAt) })
-          ] }) : null
-        ] }),
-        /* @__PURE__ */ jsx("h3", { className: "ar-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${a2.slug}`, className: "ar-link", children: a2.title }) }),
-        a2.excerpt ? /* @__PURE__ */ jsx("p", { className: "ar-text", children: a2.excerpt }) : null,
-        /* @__PURE__ */ jsxs("span", { className: "ar-more", "aria-hidden": "true", children: [
-          "Read article ",
-          /* @__PURE__ */ jsx("span", { className: "ar-arrow", children: /* @__PURE__ */ jsx(ArrowRight, { size: 16 }) })
-        ] })
-      ] })
-    ] }, a2.slug)) }, `${current}-${cat}-${needle}`) : spot ? null : /* @__PURE__ */ jsxs("div", { className: "bix-empty", children: [
-      /* @__PURE__ */ jsx(Search, { size: 22, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx("p", { children: "No articles match your search. Try another word or topic." })
-    ] }),
-    pages > 1 ? /* @__PURE__ */ jsxs("nav", { className: "ar-pager", "aria-label": "Article pages", children: [
-      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.max(0, current - 1)), disabled: current === 0, "aria-label": "Previous page", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18 }) }),
-      Array.from({ length: pages }, (_, n) => /* @__PURE__ */ jsx("button", { type: "button", className: `ar-pg${n === current ? " is-current" : ""}`, "aria-current": n === current ? "page" : void 0, "aria-label": `Page ${n + 1}`, onClick: () => goTo(n), children: n + 1 }, n)),
-      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.min(pages - 1, current + 1)), disabled: current === pages - 1, "aria-label": "Next page", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18 }) })
-    ] }) : null
-  ] }) }) });
-}
-function AuditTool({ id, data, preview }) {
-  return /* @__PURE__ */ jsxs("section", { id, className: "page-container tts-content-section", children: [
-    /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, className: "mb-8 max-w-3xl" }),
-    /* @__PURE__ */ jsx("div", { className: "tts-audit-workspace", children: /* @__PURE__ */ jsx(WebsiteAudit, { preview }) })
-  ] });
-}
-function Consultation({ id, preview }) {
-  return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section cq is-contact", children: /* @__PURE__ */ jsx(m.div, { className: "cq-card", initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }, children: /* @__PURE__ */ jsx(ConsultationForm, { preview }) }) });
-}
-function LeadChoices({ id, data }) {
-  const site = useSite();
-  const cards = [data.audit, data.consult].filter((c2) => c2?.title && isPublicLink(site, c2.url));
-  if (!cards.length) return null;
-  return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "py-12 lg:py-16", children: [
-    /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, centered: true }),
-    /* @__PURE__ */ jsx("ul", { className: "mt-9 grid gap-5 md:grid-cols-2", children: cards.map((c2, i) => /* @__PURE__ */ jsxs("li", { className: `lead-card ${i === 0 ? "lead-card-primary" : ""}`, children: [
-      /* @__PURE__ */ jsx(CardThumbnail, { topic: `${c2.title} ${c2.icon}`, slot: cardSlotKey("free-offers", c2.title) }),
-      /* @__PURE__ */ jsx("h3", { className: "mt-4 text-2xl font-extrabold", children: c2.title }),
-      c2.text ? /* @__PURE__ */ jsx("p", { className: "lead-card-text mt-2", children: c2.text }) : null,
-      c2.ctaLabel && c2.url ? /* @__PURE__ */ jsxs(SmartLink, { to: c2.url, className: `btn mt-6 ${i === 0 ? "btn-light" : "btn-primary"}`, children: [
-        c2.ctaLabel,
-        /* @__PURE__ */ jsx(ArrowRight, { size: 18, className: "arrow-shift", "aria-hidden": "true" })
-      ] }) : null
-    ] }, i)) })
-  ] });
-}
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const dateLabel = (iso) => {
-  const t2 = iso ? Date.parse(iso) : NaN;
-  if (Number.isNaN(t2)) return "";
-  const d = new Date(t2 + 5 * 3600 * 1e3);
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-};
-function ArticleList({ id, data }) {
-  const { articles = [] } = useSite();
-  const design = usePageDesign();
-  const uid = useId();
-  const [q, setQ] = useState("");
-  const [cat, setCat] = useState("All");
-  const categories = useMemo(() => ["All", ...new Set(articles.map((a2) => a2.category))], [articles]);
-  const limit = data.limit === "all" || !data.limit ? Infinity : Number(data.limit);
-  const searchable = data.showSearch !== false && limit === Infinity;
-  const perPage = searchable ? 9 : 4;
-  const [page, setPage] = useState(0);
-  const gridRef = useRef(null);
-  const list = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return articles.filter((a2) => a2.slug !== design.slug).filter((a2) => cat === "All" || a2.category === cat).filter((a2) => !needle || `${a2.title} ${a2.excerpt} ${a2.category}`.toLowerCase().includes(needle));
-  }, [articles, cat, q, design.slug]);
-  const pages = Math.max(1, Math.ceil(list.length / perPage));
-  const current = Math.min(page, pages - 1);
-  const shown = list.slice(current * perPage, current * perPage + perPage);
-  const goTo = (n) => {
-    setPage(n);
-    const top = gridRef.current?.getBoundingClientRect().top;
-    if (top !== void 0 && top < 80) gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-  if (!articles.length && !searchable) return null;
-  if (searchable) return /* @__PURE__ */ jsx(BlogIndex, { id, data });
-  return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "py-12 lg:py-16", children: [
-    /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, centered: true }),
-    searchable ? /* @__PURE__ */ jsxs("div", { className: "tts-article-controls", children: [
-      /* @__PURE__ */ jsxs("div", { className: "relative", children: [
-        /* @__PURE__ */ jsx("label", { htmlFor: `${uid}-q`, className: "sr-only", children: "Search articles" }),
-        /* @__PURE__ */ jsx(Search, { size: 20, className: "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx(
-          "input",
-          {
-            id: `${uid}-q`,
-            type: "search",
-            value: q,
-            onChange: (e) => {
-              setQ(e.target.value);
-              setPage(0);
-            },
-            placeholder: "Search guides — e.g. Search Console, ChatGPT, ranking…",
-            className: "min-h-12 w-full rounded-full border border-line bg-white pl-12 pr-4 text-base shadow-[var(--shadow-card)] outline-none focus:border-blue-strong focus:ring-2 focus:ring-blue/30"
-          }
-        )
-      ] }),
-      /* @__PURE__ */ jsx("div", { role: "group", "aria-label": "Filter by category", className: "flex flex-wrap justify-center gap-2", children: categories.map((c2) => /* @__PURE__ */ jsx(
-        "button",
-        {
-          type: "button",
-          "aria-pressed": cat === c2,
-          onClick: () => {
-            setCat(c2);
-            setPage(0);
-          },
-          className: `min-h-10 rounded-full border px-4 text-sm font-bold transition-colors duration-300 ${cat === c2 ? "border-blue-strong bg-blue-strong text-white" : "border-line bg-white text-navy hover:border-blue-strong"}`,
-          children: c2
-        },
-        c2
-      )) })
-    ] }) : null,
-    /* @__PURE__ */ jsx("p", { className: "sr-only", "aria-live": "polite", children: searchable ? `${list.length} article${list.length === 1 ? "" : "s"} shown` : "" }),
-    list.length ? /* @__PURE__ */ jsx("ul", { ref: gridRef, className: `ar-grid ${searchable ? "ar-grid-3" : "ar-grid-4"}`, children: shown.map((a2, i) => /* @__PURE__ */ jsxs("li", { className: "ar-card", style: { "--i": i }, children: [
-      /* @__PURE__ */ jsxs("div", { className: "ar-media", children: [
-        a2.cover ? /* @__PURE__ */ jsx(Picture, { media: a2.cover, alt: a2.cover.alt || "", sizes: "(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw", imgClassName: "ar-img" }) : /* @__PURE__ */ jsx("div", { className: "tts-article-placeholder ar-img", children: /* @__PURE__ */ jsx(CardThumbnail, { topic: `${a2.title} ${a2.category}` }) }),
-        /* @__PURE__ */ jsxs("span", { className: "ar-cat", children: [
-          /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
-          a2.category
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "ar-body", children: [
-        /* @__PURE__ */ jsxs("p", { className: "ar-meta", children: [
-          /* @__PURE__ */ jsx(Clock, { size: 13, "aria-hidden": "true" }),
-          a2.readingMinutes,
-          " min read",
-          a2.publishedAt ? /* @__PURE__ */ jsxs(Fragment, { children: [
-            /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
-            /* @__PURE__ */ jsx("time", { dateTime: a2.publishedAt, children: dateLabel(a2.publishedAt) })
-          ] }) : null
-        ] }),
-        /* @__PURE__ */ jsx("h3", { className: "ar-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${a2.slug}`, className: "ar-link", children: a2.title }) }),
-        a2.excerpt ? /* @__PURE__ */ jsx("p", { className: "ar-text", children: a2.excerpt }) : null,
-        /* @__PURE__ */ jsxs("span", { className: "ar-more", "aria-hidden": "true", children: [
-          "Read article ",
-          /* @__PURE__ */ jsx("span", { className: "ar-arrow", children: /* @__PURE__ */ jsx(ArrowRight, { size: 16 }) })
-        ] })
-      ] })
-    ] }, a2.slug)) }, current) : /* @__PURE__ */ jsx("p", { className: "mt-9 text-center text-slate", children: "No articles match your search. Try another word or category." }),
-    pages > 1 ? /* @__PURE__ */ jsxs("nav", { className: "ar-pager", "aria-label": "Article pages", children: [
-      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.max(0, current - 1)), disabled: current === 0, "aria-label": "Previous page", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18 }) }),
-      Array.from({ length: pages }, (_, n) => /* @__PURE__ */ jsx("button", { type: "button", className: `ar-pg${n === current ? " is-current" : ""}`, "aria-current": n === current ? "page" : void 0, "aria-label": `Page ${n + 1}`, onClick: () => goTo(n), children: n + 1 }, n)),
-      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.min(pages - 1, current + 1)), disabled: current === pages - 1, "aria-label": "Next page", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18 }) })
-    ] }) : null,
-    data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsx("p", { className: "mt-9 text-center", children: /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "btn btn-outline", children: [
-      data.cta.label,
-      /* @__PURE__ */ jsx(ArrowRight, { size: 18, className: "arrow-shift", "aria-hidden": "true" })
-    ] }) }) : null
-  ] });
-}
 const challenges = [
   [/generating customers|conversion|customer journey/i, "conversion"],
   [/ranking|visibility|Google/i, "visibility"],
@@ -4744,8 +4411,8 @@ function ChallengeCards({ items, perPage = 0 }) {
     ] })
   ] });
 }
-const EASE = [0.22, 1, 0.36, 1];
-const reveal = (reduce, d = 0) => reduce ? {} : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: EASE, delay: d } };
+const EASE$1 = [0.22, 1, 0.36, 1];
+const reveal = (reduce, d = 0) => reduce ? {} : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: EASE$1, delay: d } };
 function contactItems(contact) {
   const items = [];
   if (contact.email) items.push({ key: "email", icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, action: "Send an email" });
@@ -4958,6 +4625,8 @@ function Packages({ id, data }) {
 }
 function LinkGrid({ id, data }) {
   const site = useSite();
+  const design = usePageDesign();
+  if (design.kind === "article" && id === "more") return /* @__PURE__ */ jsx(RelatedGuides, { id, data });
   const items = (data.items ?? []).filter((i) => i.title && isPublicLink(site, i.url));
   if (!items.length) return null;
   if (id === "business-challenges") return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "tts-preview-band", children: [
@@ -5030,6 +4699,8 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
   const eyebrow = data.eyebrow && !isRedundantLabel(data.eyebrow, data.heading, crumbText) ? data.eyebrow : design.label;
   const reading = design.kind === "article";
   const compact = ["legal", "contact", "consultation", "audit"].includes(design.kind) || design.slug === "solutions";
+  if (reading) return /* @__PURE__ */ jsx("div", { id, children: /* @__PURE__ */ jsx(ArticleHero, { data, crumbs, H }) });
+  if (design.kind === "editorial") return /* @__PURE__ */ jsx("div", { id, children: /* @__PURE__ */ jsx(GuidesHeader, { data, crumbs, H }) });
   return /* @__PURE__ */ jsx("header", { id, className: `page-header tts-inner-hero ${reading ? "tts-reading-hero" : ""} ${compact ? "tts-compact-hero" : ""}`, children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
     crumbs?.length ? /* @__PURE__ */ jsx(Breadcrumbs, { items: crumbs }) : null,
     /* @__PURE__ */ jsxs("div", { className: `tts-inner-hero-grid ${compact ? "tts-hero-single" : ""}`, children: [
@@ -5066,6 +4737,7 @@ function RichText({ id, data }) {
   const design = usePageDesign();
   if (!data.heading && !data.html) return null;
   const reading = design.kind === "article" && id === "article";
+  if (reading && data.html) return /* @__PURE__ */ jsx(ArticleBody, { id, html: data.html, heading: data.heading });
   return /* @__PURE__ */ jsxs("section", { id, className: `page-container tts-content-section ${reading ? "tts-reading-layout" : ""}`, children: [
     /* @__PURE__ */ jsxs("div", { className: `tts-content-card ${reading ? "tts-editorial-body" : ""}`, children: [
       data.heading ? /* @__PURE__ */ jsx("h2", { className: "section-title", children: data.heading }) : null,
@@ -5164,6 +4836,601 @@ function ContactDetails({ id, data }) {
 }
 function ServicesDetail({ id, data }) {
   return /* @__PURE__ */ jsx(Services, { id, data: { ...data, heading: data.heading || "Explore our services" } });
+}
+const slugify = (s) => s.toLowerCase().replace(/&[a-z]+;/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+const plain = (html) => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;|&rsquo;/g, "’").trim();
+function prepareArticle(html = "") {
+  const toc = [];
+  const used = /* @__PURE__ */ new Set();
+  let out = html.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (m2, attrs = "", inner) => {
+    const text2 = plain(inner);
+    let id = slugify(text2) || "section";
+    while (used.has(id)) id += "-2";
+    used.add(id);
+    toc.push({ id, text: text2 });
+    return `<h2 id="${id}"${attrs.replace(/\sid="[^"]*"/, "")}>${inner}</h2>`;
+  });
+  const faq = out.search(/<h2[^>]*>\s*(frequently asked questions|faqs?)\b/i);
+  if (faq >= 0) {
+    const headEnd = out.indexOf("</h2>", faq) + 5;
+    const next = out.indexOf("<h2", headEnd);
+    const end = next < 0 ? out.length : next;
+    const part = out.slice(headEnd, end).replace(/<h3(\s[^>]*)?>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/g, (m2, a2 = "", q, ans) => `<div class="gx-faq"><h3${a2}>${q}</h3><div class="gx-faq-a">${ans}</div></div>`);
+    out = `${out.slice(0, headEnd)}<div class="gx-faqs">${part}</div>${out.slice(end)}`;
+  }
+  return { html: out, toc };
+}
+function GuidesHeader({ data, crumbs, H = "h1" }) {
+  const { articles = [] } = useSite();
+  const topics = new Set(articles.map((a2) => a2.category).filter(Boolean)).size;
+  const avg = articles.length ? Math.round(articles.reduce((n, a2) => n + (a2.readingMinutes || 0), 0) / articles.length) : 0;
+  const latest = articles.map((a2) => a2.updatedAt || a2.publishedAt).filter(Boolean).sort().pop();
+  const stats = [
+    ["Guides published", articles.length],
+    ["Topics covered", topics],
+    ["Average read", avg ? `${avg} min` : "—"],
+    ["Last updated", latest ? dateLabel$1(latest) : "—"]
+  ];
+  return /* @__PURE__ */ jsx("header", { className: "gx-head tts-inner-hero", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
+    crumbs?.length ? /* @__PURE__ */ jsx(Breadcrumbs, { items: crumbs }) : null,
+    /* @__PURE__ */ jsxs("div", { className: "gx-head-grid", children: [
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsxs("p", { className: "gx-eyebrow", children: [
+          data.eyebrow || "Practical guides library",
+          /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
+          "TopTechSolutions"
+        ] }),
+        /* @__PURE__ */ jsx(H, { className: "gx-title", children: data.heading }),
+        data.intro ? /* @__PURE__ */ jsx("p", { className: "gx-lead", children: data.intro }) : null
+      ] }),
+      articles.length ? /* @__PURE__ */ jsx("dl", { className: "gx-stats", children: stats.map(([k, v]) => /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsx("dt", { children: k }),
+        /* @__PURE__ */ jsx("dd", { children: v })
+      ] }, k)) }) : null
+    ] })
+  ] }) });
+}
+function GuideCard({ article, index = 0, headingTag: Hd = "h3" }) {
+  return /* @__PURE__ */ jsxs("li", { className: "gx-card", children: [
+    /* @__PURE__ */ jsx("div", { className: "gx-card-media", children: /* @__PURE__ */ jsx(ArticleCover, { article, index }) }),
+    /* @__PURE__ */ jsxs("div", { className: "gx-card-body", children: [
+      /* @__PURE__ */ jsxs("p", { className: "gx-card-meta", children: [
+        /* @__PURE__ */ jsx("span", { children: article.category }),
+        /* @__PURE__ */ jsxs("span", { children: [
+          /* @__PURE__ */ jsx(Clock, { size: 12, "aria-hidden": "true" }),
+          article.readingMinutes,
+          " min read"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx(Hd, { className: "gx-card-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${article.slug}`, className: "gx-cover-link", children: article.title }) }),
+      article.excerpt ? /* @__PURE__ */ jsx("p", { className: "gx-card-text", children: article.excerpt }) : null,
+      /* @__PURE__ */ jsxs("p", { className: "gx-card-foot", children: [
+        /* @__PURE__ */ jsxs("span", { className: "gx-read", children: [
+          "Read guide ",
+          /* @__PURE__ */ jsx(ArrowRight, { size: 14, "aria-hidden": "true" })
+        ] }),
+        article.publishedAt ? /* @__PURE__ */ jsx("time", { dateTime: article.publishedAt, children: dateLabel$1(article.publishedAt) }) : null
+      ] })
+    ] })
+  ] });
+}
+function GuideFeature({ article }) {
+  const sections = article.sections;
+  return /* @__PURE__ */ jsxs("article", { className: "gx-feature", children: [
+    /* @__PURE__ */ jsxs("div", { className: "gx-feature-media", children: [
+      /* @__PURE__ */ jsx(ArticleCover, { article, index: 0, size: "lg" }),
+      /* @__PURE__ */ jsxs("span", { className: "gx-badge", children: [
+        /* @__PURE__ */ jsx(BookOpen, { size: 13, "aria-hidden": "true" }),
+        "Featured guide"
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "gx-feature-body", children: [
+      /* @__PURE__ */ jsxs("p", { className: "gx-card-meta", children: [
+        /* @__PURE__ */ jsx("span", { children: article.category }),
+        /* @__PURE__ */ jsxs("span", { children: [
+          /* @__PURE__ */ jsx(Clock, { size: 12, "aria-hidden": "true" }),
+          article.readingMinutes,
+          " min read"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx("h3", { className: "gx-feature-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${article.slug}`, className: "gx-cover-link", children: article.title }) }),
+      article.excerpt ? /* @__PURE__ */ jsx("p", { className: "gx-feature-text", children: article.excerpt }) : null,
+      /* @__PURE__ */ jsxs("dl", { className: "gx-mini", children: [
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("dt", { children: "Reading time" }),
+          /* @__PURE__ */ jsxs("dd", { children: [
+            article.readingMinutes,
+            " minutes"
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("dt", { children: sections ? "Sections" : "Published" }),
+          /* @__PURE__ */ jsx("dd", { children: sections || (article.publishedAt ? dateLabel$1(article.publishedAt) : "—") })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("p", { className: "gx-card-foot", children: [
+        /* @__PURE__ */ jsxs("span", { className: "gx-read", children: [
+          "Read the complete guide ",
+          /* @__PURE__ */ jsx(ArrowRight, { size: 14, "aria-hidden": "true" })
+        ] }),
+        article.publishedAt ? /* @__PURE__ */ jsx("time", { dateTime: article.publishedAt, children: dateLabel$1(article.publishedAt) }) : null
+      ] })
+    ] })
+  ] });
+}
+function GuidesExplore() {
+  const { services: services2 = [] } = useSite();
+  const list = services2.filter((s) => s.title && s.slug && !s.parentServiceId);
+  if (!list.length) return null;
+  const top = list.slice(0, 4);
+  const rest = list.slice(4, 12);
+  return /* @__PURE__ */ jsxs("section", { className: "gx-explore", "aria-labelledby": "gx-explore-h", children: [
+    /* @__PURE__ */ jsxs("div", { className: "gx-explore-head", children: [
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsx("p", { className: "gx-eyebrow", children: "Put the guides into practice" }),
+        /* @__PURE__ */ jsx("h2", { id: "gx-explore-h", className: "gx-h2", children: "Explore TopTechSolutions services" })
+      ] }),
+      /* @__PURE__ */ jsxs(SmartLink, { to: "/contact", className: "gx-btn", children: [
+        "Get a free quote ",
+        /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx("ul", { className: "gx-explore-grid", children: top.map((s, i) => /* @__PURE__ */ jsx("li", { style: { "--k": i }, children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${s.slug}`, className: "gx-explore-tile", children: [
+      /* @__PURE__ */ jsx("span", { className: "gx-explore-ic", "aria-hidden": "true", children: /* @__PURE__ */ jsx(Layers, { size: 18 }) }),
+      /* @__PURE__ */ jsx("strong", { children: s.title }),
+      s.summary ? /* @__PURE__ */ jsx("small", { children: s.summary }) : null
+    ] }) }, s.id || s.slug)) }),
+    rest.length ? /* @__PURE__ */ jsx("p", { className: "gx-explore-links", children: rest.map((s) => /* @__PURE__ */ jsx(SmartLink, { to: `/services/${s.slug}`, children: s.title }, s.id || s.slug)) }) : null
+  ] });
+}
+function ShareButton({ title }) {
+  const [done, setDone] = useState(false);
+  const share = async () => {
+    const url2 = window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title, url: url2 });
+      else {
+        await navigator.clipboard.writeText(url2);
+        setDone(true);
+        window.setTimeout(() => setDone(false), 2e3);
+      }
+    } catch {
+    }
+  };
+  return /* @__PURE__ */ jsxs("button", { type: "button", className: "gx-share", onClick: share, children: [
+    done ? /* @__PURE__ */ jsx(Check, { size: 15, "aria-hidden": "true" }) : /* @__PURE__ */ jsx(Share2, { size: 15, "aria-hidden": "true" }),
+    done ? "Link copied" : "Share guide"
+  ] });
+}
+function ArticleHero({ data, crumbs, H = "h1" }) {
+  const design = usePageDesign();
+  const a2 = design.article || {};
+  const cover = a2.cover || data.image?.media;
+  const updated = a2.updatedAt || design.publishedAt;
+  return /* @__PURE__ */ jsx("header", { className: "gx-ahead tts-inner-hero", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
+    crumbs?.length ? /* @__PURE__ */ jsx(Breadcrumbs, { items: crumbs }) : null,
+    /* @__PURE__ */ jsxs("p", { className: "gx-ameta", children: [
+      /* @__PURE__ */ jsx("span", { className: "gx-acat", children: a2.category || design.label }),
+      a2.readingMinutes ? /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx(Clock, { size: 14, "aria-hidden": "true" }),
+        a2.readingMinutes,
+        " min read"
+      ] }) : null,
+      updated ? /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx(CalendarDays, { size: 14, "aria-hidden": "true" }),
+        "Updated ",
+        /* @__PURE__ */ jsx("time", { dateTime: updated, children: dateLabel$1(updated) })
+      ] }) : null
+    ] }),
+    /* @__PURE__ */ jsx(H, { className: "gx-atitle", children: data.heading }),
+    data.intro ? /* @__PURE__ */ jsx("p", { className: "gx-lead", children: data.intro }) : null,
+    /* @__PURE__ */ jsxs("div", { className: "gx-byline", children: [
+      /* @__PURE__ */ jsxs("p", { children: [
+        "By the ",
+        /* @__PURE__ */ jsx("strong", { children: "TopTechSolutions team" }),
+        /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
+        "Web & software development"
+      ] }),
+      /* @__PURE__ */ jsx(ShareButton, { title: data.heading })
+    ] }),
+    cover ? /* @__PURE__ */ jsxs("figure", { className: "gx-cover", children: [
+      /* @__PURE__ */ jsx(Picture, { media: cover, alt: cover.alt || "", priority: true, sizes: "(min-width: 80rem) 76rem, 94vw", imgClassName: "gx-cover-img" }),
+      cover.alt ? /* @__PURE__ */ jsxs("figcaption", { children: [
+        "Fig. 1 — ",
+        cover.alt
+      ] }) : null
+    ] }) : null
+  ] }) });
+}
+function useActive(ids) {
+  const [active, setActive] = useState(ids[0] || "");
+  useEffect(() => {
+    if (!ids.length || typeof IntersectionObserver === "undefined") return void 0;
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting).sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top);
+      if (vis[0]) setActive(vis[0].target.id);
+    }, { rootMargin: "-90px 0px -65% 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [ids]);
+  return active;
+}
+function ArticleBody({ id, html, heading }) {
+  const design = usePageDesign();
+  const { contact = {} } = useSite();
+  const prepared = useMemo(() => prepareArticle(html), [html]);
+  const ids = useMemo(() => prepared.toc.map((t2) => t2.id), [prepared]);
+  const active = useActive(ids);
+  const a2 = design.article || {};
+  const wa = whatsappHref(contact.whatsapp, a2.title ? `help after reading “${a2.title}”` : "");
+  const updated = a2.updatedAt || design.publishedAt;
+  return /* @__PURE__ */ jsxs("section", { id, className: "page-container gx-body", children: [
+    /* @__PURE__ */ jsxs("div", { className: "gx-content tts-editorial-body rich-text", children: [
+      heading ? /* @__PURE__ */ jsx("h2", { children: heading }) : null,
+      /* @__PURE__ */ jsx("div", { dangerouslySetInnerHTML: { __html: prepared.html } })
+    ] }),
+    /* @__PURE__ */ jsxs("aside", { className: "gx-side", "aria-label": "About this guide", children: [
+      prepared.toc.length > 1 ? /* @__PURE__ */ jsxs("nav", { className: "gx-box gx-toc", "aria-label": "In this guide", children: [
+        /* @__PURE__ */ jsxs("p", { className: "gx-box-title", children: [
+          /* @__PURE__ */ jsx(ListOrdered, { size: 15, "aria-hidden": "true" }),
+          "In this guide"
+        ] }),
+        /* @__PURE__ */ jsx("ol", { children: prepared.toc.map((t2, i) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { href: `#${t2.id}`, className: active === t2.id ? "is-on" : void 0, "aria-current": active === t2.id ? "true" : void 0, children: [
+          /* @__PURE__ */ jsx("b", { children: String(i + 1).padStart(2, "0") }),
+          t2.text
+        ] }) }, t2.id)) })
+      ] }) : null,
+      /* @__PURE__ */ jsxs("div", { className: "gx-box gx-facts", children: [
+        /* @__PURE__ */ jsxs("p", { className: "gx-box-title gx-red", children: [
+          /* @__PURE__ */ jsx(BookOpen, { size: 15, "aria-hidden": "true" }),
+          "Guide at a glance"
+        ] }),
+        /* @__PURE__ */ jsxs("dl", { children: [
+          a2.readingMinutes ? /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsx("dt", { children: "Reading time" }),
+            /* @__PURE__ */ jsxs("dd", { children: [
+              a2.readingMinutes,
+              " minutes"
+            ] })
+          ] }) : null,
+          prepared.toc.length ? /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsx("dt", { children: "Sections" }),
+            /* @__PURE__ */ jsx("dd", { children: prepared.toc.length })
+          ] }) : null,
+          a2.category ? /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsx("dt", { children: "Topic" }),
+            /* @__PURE__ */ jsx("dd", { children: a2.category })
+          ] }) : null,
+          updated ? /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsx("dt", { children: "Last updated" }),
+            /* @__PURE__ */ jsx("dd", { children: dateLabel$1(updated) })
+          ] }) : null
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "gx-box gx-cta", children: [
+        /* @__PURE__ */ jsx("p", { className: "gx-box-title", children: "Free consultation" }),
+        /* @__PURE__ */ jsx("p", { className: "gx-cta-h", children: "Need this done for your business?" }),
+        /* @__PURE__ */ jsx("p", { className: "gx-cta-t", children: "Tell us what you need. We’ll suggest the right scope and send a tailored proposal." }),
+        /* @__PURE__ */ jsxs(SmartLink, { to: "/contact", className: "gx-btn gx-btn-light", children: [
+          "Get a free quote ",
+          /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+        ] }),
+        wa ? /* @__PURE__ */ jsxs("a", { href: wa, target: "_blank", rel: "noopener noreferrer", className: "gx-cta-wa", children: [
+          /* @__PURE__ */ jsx(MessageCircle, { size: 16, "aria-hidden": "true" }),
+          "Chat on WhatsApp",
+          /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens in a new tab)" })
+        ] }) : null,
+        /* @__PURE__ */ jsxs("a", { href: "#top", className: "gx-cta-top", onClick: (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, children: [
+          /* @__PURE__ */ jsx(Link2, { size: 14, "aria-hidden": "true" }),
+          "Back to top"
+        ] })
+      ] })
+    ] })
+  ] });
+}
+function RelatedGuides({ id, data = {} }) {
+  const { articles = [] } = useSite();
+  const design = usePageDesign();
+  const others = articles.filter((a2) => a2.slug !== design.slug);
+  const cat = design.article?.category;
+  const list = [...others.filter((a2) => a2.category === cat), ...others.filter((a2) => a2.category !== cat)].slice(0, 3);
+  if (!list.length) return null;
+  return /* @__PURE__ */ jsxs("section", { id, className: "page-container gx-related", "aria-labelledby": `${id}-h`, children: [
+    /* @__PURE__ */ jsxs("div", { className: "gx-related-head", children: [
+      /* @__PURE__ */ jsx("h2", { id: `${id}-h`, className: "gx-h2", children: data.heading && data.heading !== "More Guides" ? data.heading : "More practical guides" }),
+      /* @__PURE__ */ jsxs(SmartLink, { to: data.cta?.url || "/blog", className: "gx-all", children: [
+        "All guides ",
+        /* @__PURE__ */ jsx(ArrowRight, { size: 15, "aria-hidden": "true" })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx("ul", { className: "gx-grid", children: list.map((a2, i) => /* @__PURE__ */ jsx(GuideCard, { article: a2, index: i + 1 }, a2.slug)) })
+  ] });
+}
+const EASE = [0.22, 1, 0.36, 1];
+const MONTHS$1 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dateLabel$1 = (iso) => {
+  const t2 = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(t2)) return "";
+  const d = new Date(t2 + 5 * 3600 * 1e3);
+  return `${d.getUTCDate()} ${MONTHS$1[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
+const TONES = ["#1565c0", "#0d2946", "#0f766e", "#7c3aed", "#b45309"];
+function ArticleCover({ article, index = 0, size = "md" }) {
+  if (article.cover) return /* @__PURE__ */ jsx(Picture, { media: article.cover, alt: article.cover.alt || "", sizes: size === "lg" ? "(min-width: 64rem) 46vw, 92vw" : "(min-width: 64rem) 30vw, 92vw", imgClassName: "bc-img" });
+  return /* @__PURE__ */ jsxs("div", { className: `bc-type bc-${size}`, style: { "--tone": TONES[index % TONES.length] }, "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx("span", { className: "bc-type-icon", children: /* @__PURE__ */ jsx(BookOpen, { size: size === "lg" ? 30 : 22 }) }),
+    /* @__PURE__ */ jsx("span", { className: "bc-type-cat", children: article.category }),
+    /* @__PURE__ */ jsxs("span", { className: "bc-type-lines", children: [
+      /* @__PURE__ */ jsx("i", {}),
+      /* @__PURE__ */ jsx("i", {}),
+      /* @__PURE__ */ jsx("i", { className: "short" })
+    ] })
+  ] });
+}
+function BlogHeroLinks() {
+  const { articles = [] } = useSite();
+  const reduce = useReducedMotion();
+  const latest = articles.slice(0, 3);
+  if (!latest.length) return null;
+  return /* @__PURE__ */ jsxs("div", { className: "bhl", children: [
+    /* @__PURE__ */ jsx("p", { className: "bhl-title", children: "Latest reads" }),
+    /* @__PURE__ */ jsx("ul", { children: latest.map((a2, i) => /* @__PURE__ */ jsx(m.li, { ...reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: EASE, delay: 0.45 + i * 0.08 } }, children: /* @__PURE__ */ jsxs(SmartLink, { to: `/${a2.slug}`, className: "bhl-link", children: [
+      /* @__PURE__ */ jsx("span", { className: "bhl-num", children: String(i + 1).padStart(2, "0") }),
+      /* @__PURE__ */ jsxs("span", { className: "bhl-text", children: [
+        /* @__PURE__ */ jsx("strong", { children: a2.title }),
+        /* @__PURE__ */ jsxs("small", { children: [
+          /* @__PURE__ */ jsx(Clock, { size: 12, "aria-hidden": "true" }),
+          a2.readingMinutes,
+          " min read · ",
+          a2.category
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx(ArrowRight, { size: 16, className: "bhl-arrow", "aria-hidden": "true" })
+    ] }) }, a2.slug)) })
+  ] });
+}
+function BlogHeroVisual() {
+  const { articles = [] } = useSite();
+  const reduce = useReducedMotion();
+  const [first, second] = articles;
+  const pop = (d, rot = 0) => reduce ? {} : { initial: { opacity: 0, y: 26, rotate: 0 }, animate: { opacity: 1, y: 0, rotate: rot }, transition: { duration: 0.85, ease: EASE, delay: d } };
+  return /* @__PURE__ */ jsx("div", { className: "bhv", "aria-hidden": "true", children: /* @__PURE__ */ jsxs("div", { className: "bhv-board", children: [
+    second ? /* @__PURE__ */ jsx(m.div, { className: "bhv-card is-back", ...pop(0.15, 4), style: reduce ? { rotate: 4 } : void 0, children: /* @__PURE__ */ jsx("div", { className: "bhv-cover", children: /* @__PURE__ */ jsx(ArticleCover, { article: second, index: 1 }) }) }) : null,
+    first ? /* @__PURE__ */ jsxs(m.div, { className: "bhv-card", ...pop(0.35, -2), style: reduce ? { rotate: -2 } : void 0, children: [
+      /* @__PURE__ */ jsx("div", { className: "bhv-cover", children: /* @__PURE__ */ jsx(ArticleCover, { article: first, index: 0 }) }),
+      /* @__PURE__ */ jsxs("div", { className: "bhv-body", children: [
+        /* @__PURE__ */ jsxs("span", { className: "bhv-chip", children: [
+          /* @__PURE__ */ jsx("i", {}),
+          first.category
+        ] }),
+        /* @__PURE__ */ jsx("strong", { children: first.title }),
+        /* @__PURE__ */ jsxs("small", { children: [
+          /* @__PURE__ */ jsx(Clock, { size: 12 }),
+          first.readingMinutes,
+          " min read",
+          first.publishedAt ? ` · ${dateLabel$1(first.publishedAt)}` : ""
+        ] }),
+        /* @__PURE__ */ jsx("span", { className: "bhv-progress", children: /* @__PURE__ */ jsx("b", {}) })
+      ] })
+    ] }) : /* @__PURE__ */ jsx("div", { className: "bhv-card", children: /* @__PURE__ */ jsxs("div", { className: "bhv-body", children: [
+      /* @__PURE__ */ jsxs("span", { className: "bhv-chip", children: [
+        /* @__PURE__ */ jsx("i", {}),
+        "Guides"
+      ] }),
+      /* @__PURE__ */ jsx("strong", { children: "Practical guides are on the way" })
+    ] }) }),
+    /* @__PURE__ */ jsxs(m.span, { className: "bhv-badge", ...pop(0.8), children: [
+      /* @__PURE__ */ jsx(BookOpen, { size: 15 }),
+      "Practical guides"
+    ] })
+  ] }) });
+}
+function BlogIndex({ id, data = {} }) {
+  const { articles = [] } = useSite();
+  const design = usePageDesign();
+  const uid = useId();
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("All");
+  const [page, setPage] = useState(0);
+  const gridRef = useRef(null);
+  const pool = articles.filter((a2) => a2.slug !== design.slug);
+  const categories = useMemo(() => ["All", ...new Set(pool.map((a2) => a2.category).filter(Boolean))], [pool]);
+  const needle = q.trim().toLowerCase();
+  const browsing = cat === "All" && !needle;
+  const spot = browsing && pool.length > 1 ? pool[0] : null;
+  const list = pool.filter((a2) => !(spot && a2.slug === spot.slug)).filter((a2) => cat === "All" || a2.category === cat).filter((a2) => !needle || `${a2.title} ${a2.excerpt} ${a2.category}`.toLowerCase().includes(needle));
+  const perPage = 12;
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  const current = Math.min(page, pages - 1);
+  const shown = list.slice(current * perPage, current * perPage + perPage);
+  const goTo = (n) => {
+    setPage(n);
+    const top = gridRef.current?.getBoundingClientRect().top;
+    if (top !== void 0 && top < 80) gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const count = list.length + (spot ? 1 : 0);
+  const counts = useMemo(() => {
+    const m2 = /* @__PURE__ */ new Map();
+    pool.forEach((a2) => m2.set(a2.category, (m2.get(a2.category) || 0) + 1));
+    return m2;
+  }, [pool]);
+  return /* @__PURE__ */ jsx("section", { id, className: "gx-index", "aria-label": data.heading || "Guides", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
+    /* @__PURE__ */ jsxs("div", { className: "gx-tools", children: [
+      categories.length > 1 ? /* @__PURE__ */ jsx("div", { className: "gx-chips", role: "group", "aria-label": "Filter by topic", children: categories.map((c2) => /* @__PURE__ */ jsxs("button", { type: "button", className: `gx-chip${c2 === cat ? " is-on" : ""}`, "aria-pressed": c2 === cat, onClick: () => {
+        setCat(c2);
+        setPage(0);
+      }, children: [
+        c2 === "All" ? "All guides" : c2,
+        " ",
+        /* @__PURE__ */ jsxs("small", { children: [
+          "(",
+          c2 === "All" ? pool.length : counts.get(c2) || 0,
+          ")"
+        ] })
+      ] }, c2)) }) : /* @__PURE__ */ jsx("span", {}),
+      /* @__PURE__ */ jsxs("div", { className: "gx-search", children: [
+        /* @__PURE__ */ jsx("label", { htmlFor: `${uid}-q`, className: "sr-only", children: "Search guides" }),
+        /* @__PURE__ */ jsx(Search, { size: 17, "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx("input", { id: `${uid}-q`, type: "search", value: q, onChange: (e) => {
+          setQ(e.target.value);
+          setPage(0);
+        }, placeholder: "Search guides, e.g. cost, SEO, timeline…" }),
+        q ? /* @__PURE__ */ jsx("button", { type: "button", onClick: () => {
+          setQ("");
+          setPage(0);
+        }, "aria-label": "Clear search", children: /* @__PURE__ */ jsx(X, { size: 15 }) }) : null
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx("p", { className: "sr-only", "aria-live": "polite", children: `${count} guide${count === 1 ? "" : "s"} shown` }),
+    spot && current === 0 ? /* @__PURE__ */ jsx(GuideFeature, { article: spot }) : null,
+    shown.length ? /* @__PURE__ */ jsx("ul", { ref: gridRef, className: "gx-grid", children: shown.map((a2, i) => /* @__PURE__ */ jsx(GuideCard, { article: a2, index: i + 1 }, a2.slug)) }) : spot ? null : /* @__PURE__ */ jsxs("div", { className: "bix-empty", children: [
+      /* @__PURE__ */ jsx(Search, { size: 22, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx("p", { children: "No guides match your search. Try another word or topic." })
+    ] }),
+    pages > 1 ? /* @__PURE__ */ jsxs("nav", { className: "ar-pager", "aria-label": "Guide pages", children: [
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.max(0, current - 1)), disabled: current === 0, "aria-label": "Previous page", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18 }) }),
+      Array.from({ length: pages }, (_, n) => /* @__PURE__ */ jsx("button", { type: "button", className: `ar-pg${n === current ? " is-current" : ""}`, "aria-current": n === current ? "page" : void 0, "aria-label": `Page ${n + 1}`, onClick: () => goTo(n), children: n + 1 }, n)),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.min(pages - 1, current + 1)), disabled: current === pages - 1, "aria-label": "Next page", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18 }) })
+    ] }) : null,
+    /* @__PURE__ */ jsx(GuidesExplore, {})
+  ] }) });
+}
+function AuditTool({ id, data, preview }) {
+  return /* @__PURE__ */ jsxs("section", { id, className: "page-container tts-content-section", children: [
+    /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, className: "mb-8 max-w-3xl" }),
+    /* @__PURE__ */ jsx("div", { className: "tts-audit-workspace", children: /* @__PURE__ */ jsx(WebsiteAudit, { preview }) })
+  ] });
+}
+function Consultation({ id, preview }) {
+  return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section cq is-contact", children: /* @__PURE__ */ jsx(m.div, { className: "cq-card", initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }, children: /* @__PURE__ */ jsx(ConsultationForm, { preview }) }) });
+}
+function LeadChoices({ id, data }) {
+  const site = useSite();
+  const cards = [data.audit, data.consult].filter((c2) => c2?.title && isPublicLink(site, c2.url));
+  if (!cards.length) return null;
+  return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "py-12 lg:py-16", children: [
+    /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, centered: true }),
+    /* @__PURE__ */ jsx("ul", { className: "mt-9 grid gap-5 md:grid-cols-2", children: cards.map((c2, i) => /* @__PURE__ */ jsxs("li", { className: `lead-card ${i === 0 ? "lead-card-primary" : ""}`, children: [
+      /* @__PURE__ */ jsx(CardThumbnail, { topic: `${c2.title} ${c2.icon}`, slot: cardSlotKey("free-offers", c2.title) }),
+      /* @__PURE__ */ jsx("h3", { className: "mt-4 text-2xl font-extrabold", children: c2.title }),
+      c2.text ? /* @__PURE__ */ jsx("p", { className: "lead-card-text mt-2", children: c2.text }) : null,
+      c2.ctaLabel && c2.url ? /* @__PURE__ */ jsxs(SmartLink, { to: c2.url, className: `btn mt-6 ${i === 0 ? "btn-light" : "btn-primary"}`, children: [
+        c2.ctaLabel,
+        /* @__PURE__ */ jsx(ArrowRight, { size: 18, className: "arrow-shift", "aria-hidden": "true" })
+      ] }) : null
+    ] }, i)) })
+  ] });
+}
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dateLabel = (iso) => {
+  const t2 = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(t2)) return "";
+  const d = new Date(t2 + 5 * 3600 * 1e3);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
+function ArticleList({ id, data }) {
+  const { articles = [] } = useSite();
+  const design = usePageDesign();
+  const uid = useId();
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("All");
+  const categories = useMemo(() => ["All", ...new Set(articles.map((a2) => a2.category))], [articles]);
+  const limit = data.limit === "all" || !data.limit ? Infinity : Number(data.limit);
+  const searchable = data.showSearch !== false && limit === Infinity;
+  const perPage = searchable ? 9 : 4;
+  const [page, setPage] = useState(0);
+  const gridRef = useRef(null);
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return articles.filter((a2) => a2.slug !== design.slug).filter((a2) => cat === "All" || a2.category === cat).filter((a2) => !needle || `${a2.title} ${a2.excerpt} ${a2.category}`.toLowerCase().includes(needle));
+  }, [articles, cat, q, design.slug]);
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  const current = Math.min(page, pages - 1);
+  const shown = list.slice(current * perPage, current * perPage + perPage);
+  const goTo = (n) => {
+    setPage(n);
+    const top = gridRef.current?.getBoundingClientRect().top;
+    if (top !== void 0 && top < 80) gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  if (!articles.length && !searchable) return null;
+  if (searchable) return /* @__PURE__ */ jsx(BlogIndex, { id, data });
+  return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "py-12 lg:py-16", children: [
+    /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro, centered: true }),
+    searchable ? /* @__PURE__ */ jsxs("div", { className: "tts-article-controls", children: [
+      /* @__PURE__ */ jsxs("div", { className: "relative", children: [
+        /* @__PURE__ */ jsx("label", { htmlFor: `${uid}-q`, className: "sr-only", children: "Search articles" }),
+        /* @__PURE__ */ jsx(Search, { size: 20, className: "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx(
+          "input",
+          {
+            id: `${uid}-q`,
+            type: "search",
+            value: q,
+            onChange: (e) => {
+              setQ(e.target.value);
+              setPage(0);
+            },
+            placeholder: "Search guides — e.g. Search Console, ChatGPT, ranking…",
+            className: "min-h-12 w-full rounded-full border border-line bg-white pl-12 pr-4 text-base shadow-[var(--shadow-card)] outline-none focus:border-blue-strong focus:ring-2 focus:ring-blue/30"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ jsx("div", { role: "group", "aria-label": "Filter by category", className: "flex flex-wrap justify-center gap-2", children: categories.map((c2) => /* @__PURE__ */ jsx(
+        "button",
+        {
+          type: "button",
+          "aria-pressed": cat === c2,
+          onClick: () => {
+            setCat(c2);
+            setPage(0);
+          },
+          className: `min-h-10 rounded-full border px-4 text-sm font-bold transition-colors duration-300 ${cat === c2 ? "border-blue-strong bg-blue-strong text-white" : "border-line bg-white text-navy hover:border-blue-strong"}`,
+          children: c2
+        },
+        c2
+      )) })
+    ] }) : null,
+    /* @__PURE__ */ jsx("p", { className: "sr-only", "aria-live": "polite", children: searchable ? `${list.length} article${list.length === 1 ? "" : "s"} shown` : "" }),
+    list.length ? /* @__PURE__ */ jsx("ul", { ref: gridRef, className: `ar-grid ${searchable ? "ar-grid-3" : "ar-grid-4"}`, children: shown.map((a2, i) => /* @__PURE__ */ jsxs("li", { className: "ar-card", style: { "--i": i }, children: [
+      /* @__PURE__ */ jsxs("div", { className: "ar-media", children: [
+        a2.cover ? /* @__PURE__ */ jsx(Picture, { media: a2.cover, alt: a2.cover.alt || "", sizes: "(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw", imgClassName: "ar-img" }) : /* @__PURE__ */ jsx("div", { className: "tts-article-placeholder ar-img", children: /* @__PURE__ */ jsx(CardThumbnail, { topic: `${a2.title} ${a2.category}` }) }),
+        /* @__PURE__ */ jsxs("span", { className: "ar-cat", children: [
+          /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
+          a2.category
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "ar-body", children: [
+        /* @__PURE__ */ jsxs("p", { className: "ar-meta", children: [
+          /* @__PURE__ */ jsx(Clock, { size: 13, "aria-hidden": "true" }),
+          a2.readingMinutes,
+          " min read",
+          a2.publishedAt ? /* @__PURE__ */ jsxs(Fragment, { children: [
+            /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
+            /* @__PURE__ */ jsx("time", { dateTime: a2.publishedAt, children: dateLabel(a2.publishedAt) })
+          ] }) : null
+        ] }),
+        /* @__PURE__ */ jsx("h3", { className: "ar-title", children: /* @__PURE__ */ jsx(SmartLink, { to: `/${a2.slug}`, className: "ar-link", children: a2.title }) }),
+        a2.excerpt ? /* @__PURE__ */ jsx("p", { className: "ar-text", children: a2.excerpt }) : null,
+        /* @__PURE__ */ jsxs("span", { className: "ar-more", "aria-hidden": "true", children: [
+          "Read article ",
+          /* @__PURE__ */ jsx("span", { className: "ar-arrow", children: /* @__PURE__ */ jsx(ArrowRight, { size: 16 }) })
+        ] })
+      ] })
+    ] }, a2.slug)) }, current) : /* @__PURE__ */ jsx("p", { className: "mt-9 text-center text-slate", children: "No articles match your search. Try another word or category." }),
+    pages > 1 ? /* @__PURE__ */ jsxs("nav", { className: "ar-pager", "aria-label": "Article pages", children: [
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.max(0, current - 1)), disabled: current === 0, "aria-label": "Previous page", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18 }) }),
+      Array.from({ length: pages }, (_, n) => /* @__PURE__ */ jsx("button", { type: "button", className: `ar-pg${n === current ? " is-current" : ""}`, "aria-current": n === current ? "page" : void 0, "aria-label": `Page ${n + 1}`, onClick: () => goTo(n), children: n + 1 }, n)),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ar-pg ar-pg-arrow", onClick: () => goTo(Math.min(pages - 1, current + 1)), disabled: current === pages - 1, "aria-label": "Next page", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18 }) })
+    ] }) : null,
+    data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsx("p", { className: "mt-9 text-center", children: /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "btn btn-outline", children: [
+      data.cta.label,
+      /* @__PURE__ */ jsx(ArrowRight, { size: 18, className: "arrow-shift", "aria-hidden": "true" })
+    ] }) }) : null
+  ] });
 }
 function Mission({ id, data = {}, headingTag = "h2", crumbs = null }) {
   const Title = headingTag;

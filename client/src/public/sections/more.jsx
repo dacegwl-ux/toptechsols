@@ -1,4 +1,5 @@
 import { ChallengeCards } from './ChallengeCards.jsx';
+import { ArticleBody, ArticleHero, GuidesHeader, RelatedGuides } from '../ui/Guides.jsx';
 import { challengeKind } from '../ui/CardSymbol.jsx';
 import { industryGallery, softwareGallery } from '../ui/CardGallery.jsx';
 import { CardThumbnail } from '../ui/CardThumbnail.jsx';
@@ -230,6 +231,8 @@ export function Packages({ id, data }) {
 /* Link cards: industries, guides and other internal links. */
 export function LinkGrid({ id, data }) {
   const site = useSite();
+  const design = usePageDesign();
+  if (design.kind === 'article' && id === 'more') return <RelatedGuides id={id} data={data}/>;
   const items = (data.items ?? []).filter(i => i.title && isPublicLink(site,i.url));
   if (!items.length) return null;
   if (id === 'business-challenges') return <Band id={id} tone={data.tone} className="tts-preview-band">
@@ -335,6 +338,8 @@ export function PageHeader({ id, data, headingTag: H = 'h1', crumbs }) {
   const eyebrow = data.eyebrow && !isRedundantLabel(data.eyebrow, data.heading, crumbText) ? data.eyebrow : design.label;
   const reading = design.kind === 'article';
   const compact = ['legal', 'contact', 'consultation', 'audit'].includes(design.kind) || design.slug === 'solutions';
+  if (reading) return <div id={id}><ArticleHero data={data} crumbs={crumbs} H={H}/></div>;
+  if (design.kind === 'editorial') return <div id={id}><GuidesHeader data={data} crumbs={crumbs} H={H}/></div>;
   return <header id={id} className={`page-header tts-inner-hero ${reading ? 'tts-reading-hero' : ''} ${compact ? 'tts-compact-hero' : ''}`}>
     <div className="page-container">
       {crumbs?.length ? <Breadcrumbs items={crumbs}/> : null}
@@ -360,6 +365,7 @@ export function RichText({ id, data }) {
   const design = usePageDesign();
   if (!data.heading && !data.html) return null;
   const reading = design.kind === 'article' && id === 'article';
+  if (reading && data.html) return <ArticleBody id={id} html={data.html} heading={data.heading}/>;
   return <section id={id} className={`page-container tts-content-section ${reading ? 'tts-reading-layout' : ''}`}>
     <div className={`tts-content-card ${reading ? 'tts-editorial-body' : ''}`}>
       {data.heading ? <h2 className="section-title">{data.heading}</h2> : null}
