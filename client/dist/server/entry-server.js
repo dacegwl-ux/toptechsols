@@ -3338,10 +3338,10 @@ function ServicePicker({ id, label = "What do you need?", hint = "Pick a service
       /* @__PURE__ */ jsx("span", { children: label }),
       /* @__PURE__ */ jsx("small", { children: hint })
     ] }),
-    /* @__PURE__ */ jsx("div", { className: "svq-quick", children: QUICK_SERVICES.map((q) => {
+    /* @__PURE__ */ jsx("div", { className: "svq-quick", children: QUICK_SERVICES.map((q, i) => {
       const Ic = QUICK_ICONS[q.icon] || Store;
       const on = current === q.title;
-      return /* @__PURE__ */ jsxs("label", { className: `svq-tile${on ? " is-on" : ""}`, children: [
+      return /* @__PURE__ */ jsxs("label", { className: `svq-tile svq-c${i + 1}${on ? " is-on" : ""}`, children: [
         /* @__PURE__ */ jsx("input", { type: "radio", name: `${id}-service`, value: q.title, checked: on, onChange: () => {
         }, onClick: () => pick(q.title) }),
         /* @__PURE__ */ jsx("span", { className: "svq-tile-ic", "aria-hidden": "true", children: on ? /* @__PURE__ */ jsx(Check, { size: 30, strokeWidth: 3 }) : /* @__PURE__ */ jsx(Ic, { size: 34, strokeWidth: 1.8 }) }),

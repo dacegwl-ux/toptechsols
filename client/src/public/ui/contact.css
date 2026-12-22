@@ -152,3 +152,17 @@ a.ctc-card:hover, a.ctc-card:focus-visible{ border-color:#bccde2; box-shadow:ins
 .svq-or::before, .svq-or::after{ content:''; flex:1; height:1px; background:#d6e1ee; }
 @media (max-width: 30rem){ .svq-tile{ min-height:9.5rem; padding:1rem .5rem .8rem; } .svq-tile-ic{ width:3.6rem; height:3.6rem; } .svq-tile-text{ display:none; } }
 @media (prefers-reduced-motion: reduce){ .svq-tile, .svq-wa{ transition:none; animation:none; } }
+
+/* v113: each quick-service tile has its own colour. */
+.svq-c1{ --svq-a:#2563eb; --svq-b:#06b6d4; --svq-soft:#eef5ff; }
+.svq-c2{ --svq-a:#7c3aed; --svq-b:#ec4899; --svq-soft:#f7f0ff; }
+.svq-c3{ --svq-a:#ea580c; --svq-b:#f59e0b; --svq-soft:#fff6ec; }
+.svq-c4{ --svq-a:#16a34a; --svq-b:#84cc16; --svq-soft:#f0fbf2; }
+.svq-quick .svq-tile-ic{ background:linear-gradient(135deg,var(--svq-a),var(--svq-b)); color:#fff; box-shadow:0 14px 26px -16px var(--svq-a); }
+.svq-quick .svq-tile:hover{ border-color:var(--svq-a); box-shadow:0 18px 32px -24px var(--svq-a); }
+.svq-quick .svq-tile:hover .svq-tile-ic{ transform:scale(1.06) rotate(-3deg); }
+.svq-quick .svq-tile-ic{ transition:transform .25s ease; }
+.svq-quick .svq-tile.is-on{ border-color:var(--svq-a); background:var(--svq-soft); box-shadow:0 0 0 3px color-mix(in srgb, var(--svq-a) 22%, transparent); }
+.svq-quick .svq-tile.is-on .svq-tile-ic{ background:linear-gradient(135deg,var(--svq-a),var(--svq-b)); color:#fff; }
+.svq-quick .svq-tile:has(input:focus-visible){ outline-color:var(--svq-a); }
+@media (prefers-reduced-motion: reduce){ .svq-quick .svq-tile:hover .svq-tile-ic{ transform:none; } }

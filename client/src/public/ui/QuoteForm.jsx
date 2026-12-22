@@ -91,11 +91,11 @@ export function ServicePicker({ id, label = 'What do you need?', hint = 'Pick a 
     <fieldset id={id} tabIndex={-1} className="svq" aria-describedby={error ? `${id}-error` : undefined} data-invalid={error ? 'true' : undefined}>
       <legend><span>{label}</span><small>{hint}</small></legend>
       <div className="svq-quick">
-        {QUICK_SERVICES.map((q) => {
+        {QUICK_SERVICES.map((q, i) => {
           const Ic = QUICK_ICONS[q.icon] || Store;
           const on = current === q.title;
           return (
-            <label key={q.title} className={`svq-tile${on ? ' is-on' : ''}`}>
+            <label key={q.title} className={`svq-tile svq-c${i + 1}${on ? ' is-on' : ''}`}>
               <input type="radio" name={`${id}-service`} value={q.title} checked={on} onChange={() => {}} onClick={() => pick(q.title)} />
               <span className="svq-tile-ic" aria-hidden="true">{on ? <Check size={30} strokeWidth={3} /> : <Ic size={34} strokeWidth={1.8} />}</span>
               <span className="svq-tile-title">{q.title}</span>
