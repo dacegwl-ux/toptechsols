@@ -2,9 +2,9 @@
 const cycles = [5.8, 6.6, 6.2, 7.1],
   starts = [0.04, 1.92, 3.25, 5.25];
 export const angle = (i, t) => (t * 2 * Math.PI) / cycles[i] + starts[i];
-export const modelScale = 0.847 * 1.1;
+
 export const zoom = (focus) => 1 + 0.085 * focus;
-export const lift = (rise, focus) => 0.154 * rise + 0.073 * focus;
+export const lift = (rise) => 0.154 * rise;
 export const maxYaw = (14 * Math.PI) / 180;
 export const maxPitch = (10 * Math.PI) / 180;
 

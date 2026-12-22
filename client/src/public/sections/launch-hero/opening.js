@@ -86,13 +86,14 @@ export function bindOpening(el) {
   return (pose) => {
     if (el.dataset.sequence !== pose.stage) el.dataset.sequence = pose.stage;
     hub.style.transform = "scale(" + pose.hubScale + ")";
+    hub.style.setProperty("--tt-seam", Math.min(1, 0.12 + pose.charge + pose.glow * 0.34));
     halo.style.opacity = pose.charge;
     ring.style.opacity = pose.ringOpacity;
     ring.style.transform =
       "translate(-50%, -50%) scale(" + (0.61 + 0.92 * pose.ring) + ")";
-    const p = pose.trace;
     beams.forEach(
       ({ path, length, tracks, joint, head, bright, stream }, i) => {
+        const p = pose.trace;
         // Paths are authored device to center. A negative dash offset
         // reveals the final segment first, from the box outwards.
         tracks.setAttribute("stroke-dashoffset", -100 * (1 - p));

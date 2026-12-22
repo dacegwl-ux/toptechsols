@@ -1,21 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPartClocks } from "./replay";
+import { createServiceTaps, tapStrength } from "./serviceTaps";
+import TitaniumHub from "./TitaniumHub";
+import { ArrowUpRight } from "lucide-react";
+import { loadParts } from "./parts";
+import { software } from "./software";
 import { angle, lift, zoom, maxPitch, maxYaw, damp } from "./motion";
 import { bindOpening, sampleOpening, openingEnd, connectedAt } from "./opening";
-import stack from "./assets/layer-0.webp";
-import web from "./assets/layer-1.webp";
-import social from "./assets/layer-2.webp";
-import search from "./assets/layer-3.webp";
-import chip from "./assets/layer-4.webp";
 
-import rack from "./assets/detail-0.webp";
-import mobile from "./assets/detail-1.webp";
-import networks from "./assets/detail-2.webp";
-import growth from "./assets/detail-3.webp";
-
-const renders = [stack, web, social, search];
-const details = [rack, mobile, networks, growth];
 // Adaptation of Magic UI Animated Beam. The two paths per service share
 // the scene clock so the illumination stays in sync with the 3D motion.
 // Copyright (c) Magic UI, MIT license in licenses/MagicUI.txt.
@@ -141,7 +134,7 @@ function AnimatedBeam({ index, active }) {
           className="tt-return"
           pathLength="100"
           d={edge}
-          stroke="#1673ff"
+          stroke={active ? "#e3203a" : "#1673ff"}
           strokeWidth="3.8"
           strokeDasharray="14 86"
           strokeDashoffset="50"
@@ -153,16 +146,16 @@ function AnimatedBeam({ index, active }) {
 
 // One animation clock drives both the live viewport and the separate
 // transparent 3D renders used while loading and on software-only devices.
-function useStudio(region, logo, active, playing, reduced) {
-  const config = useRef({ active, playing, reduced }),
+function useStudio(region, active, playing, reduced, preview) {
+  const config = useRef({ active, playing, reduced, preview }),
     wake = useRef(null);
   useEffect(() => {
-    config.current = { active, playing, reduced };
+    config.current = { active, playing, reduced, preview };
     wake.current?.();
-  }, [active, playing, reduced]);
+  }, [active, playing, reduced, preview]);
   useEffect(() => {
     const el = region.current,
-      canvas = el.querySelector("canvas");
+      canvas = el.querySelector(".tt-webgl");
     const layers = el.querySelector(".tt-layers");
     const sprites = layers.querySelectorAll(".tt-sprite");
     const tiltPlanes = layers.querySelectorAll(".tt-gimbal");
@@ -179,14 +172,26 @@ function useStudio(region, logo, active, playing, reduced) {
       returns = el.querySelectorAll(".tt-return");
     const shade = el.querySelectorAll(".tt-ground");
     const setOpening = bindOpening(el);
+    const tickParts = createPartClocks();
+    let art, drawSoftware;
+    let selected = null, tapAge = 0;
     let elapsed = 0,
       opening = true,
       skip = false;
     const revealForKeyboard = () => {
       skip = true;
-      request();
+      engage();
     };
     el.addEventListener("focusin", revealForKeyboard);
+    // Without hardware WebGL 2 the scene is drawn on the main thread, which is slow. There it
+    // shows the finished scene and stays still until the visitor points at or taps it.
+    let engaged = false;
+    const engage = () => {
+      engaged = true;
+      request();
+    };
+    el.addEventListener("pointerenter", engage);
+    el.addEventListener("pointerdown", engage);
     const levels = [0, 0, 0, 0],
       phase = [0.09, 0.035, 0.045, 0.115];
     let disposed = false,
@@ -219,6 +224,7 @@ function useStudio(region, logo, active, playing, reduced) {
     };
     function fallback() {
       layers.style.visibility = "visible";
+      if (art && !drawSoftware) drawSoftware = software(layers, art);
       canvas.style.visibility = "hidden";
       live = false;
       const old = engine;
@@ -226,7 +232,7 @@ function useStudio(region, logo, active, playing, reduced) {
       old?.dispose();
       request();
     }
-    function enableGL(brand, setup) {
+    function enableGL(setup) {
       if (disposed) return;
       const gl = canvas.getContext("webgl2", {
         alpha: true,
@@ -243,40 +249,51 @@ function useStudio(region, logo, active, playing, reduced) {
         )
       )
         return;
-      engine = setup(canvas, brand);
+      engine = setup(canvas, art);
       resize();
     }
     function draw(now) {
       frame = 0;
-      if (!visible || document.hidden || disposed) return;
+      if (!art || !visible || document.hidden || disposed) return;
       const ms = now - previous;
       if (
-        engine &&
-        ms <
-          (opening ||
-          config.current.active >= 0 ||
-          levels.some((a) => a > 0.001)
-            ? 14
-            : 30)
+        engine
+          ? ms <
+            (opening ||
+            config.current.active >= 0 ||
+            levels.some((a) => a > 0.001)
+              ? 14
+              : 30)
+          : ms < 32
       ) {
         request();
         return;
       }
       previous = now;
       const dt = Math.max(0, Math.min(0.08, ms * 0.001));
-      const { playing, active, reduced } = config.current;
+      const { playing: wanted, active, reduced, preview } = config.current;
+      const playing = wanted && (!!engine || engaged);
+      const tapped = preview !== null && preview !== selected;
+      if (selected !== preview) {
+        selected = preview;
+        tapAge = 0;
+      }
+      if (preview && playing) tapAge += dt;
       // A single clock controls the launch and the regular hover loop. The
       // two never compete. Keyboard navigation and pause settle immediately.
       let pose = null;
       if (opening) {
         elapsed =
-          skip || reduced || !playing
+          skip || preview || reduced || !playing
             ? openingEnd
             : Math.min(openingEnd, elapsed + dt);
         pose = sampleOpening(elapsed);
-        setOpening(pose);
         opening = elapsed < openingEnd;
+        setOpening(pose);
       }
+      const clocks = tickParts(
+        dt, active, !opening && playing && !reduced, elapsed, tapped,
+      );
       const idle = pose?.idle ?? 1;
       const enabled = elapsed >= connectedAt;
       const ease = 1 - Math.exp(-dt * 10.6);
@@ -291,8 +308,12 @@ function useStudio(region, logo, active, playing, reduced) {
         // Use model-local pointer targets. A rapid jump to another service
         // lets the first model spring home without inheriting the next tilt.
         const orientation = tilt[i];
-        const toPitch = goal && !reduced ? orientation.ty * maxPitch : 0;
-        const toYaw = goal && !reduced ? orientation.tx * maxYaw : 0;
+        const touch = preview?.index === i && playing ? preview : null;
+        const strength = touch ? tapStrength(tapAge) : 1;
+        const toPitch = goal && !reduced
+          ? (touch ?? orientation).ty * maxPitch * strength : 0;
+        const toYaw = goal && !reduced
+          ? (touch ?? orientation).tx * maxYaw * strength : 0;
         if (reduced) {
           orientation.pitch =
             orientation.yaw =
@@ -320,9 +341,10 @@ function useStudio(region, logo, active, playing, reduced) {
           ")";
         shade[i].style.opacity =
           (travel?.shadow ?? 1) * (0.62 - rise * 0.14 - hover * 0.109);
-        if (!live) {
-          // 13.7 is the height of the orthographic view. Each layer occupies 48%.
-          const offset = (-100 * lift(rise, hover) * 0.894427) / (13.7 * 0.48);
+        if (!live && drawSoftware) {
+          drawSoftware(i, clocks[i], time, hover, orientation);
+          // Convert the original lift distance into the local 48% canvas height.
+          const offset = (-100 * lift(rise) * 0.894427) / (13.7 * 0.48);
           const yaw = orientation.yaw + (travel?.yaw ?? 0);
           const pitch = orientation.pitch + (travel?.pitch ?? 0);
           const x = (100 * (travel?.x ?? 0)) / 0.4;
@@ -336,7 +358,7 @@ function useStudio(region, logo, active, playing, reduced) {
       }
       if (engine) {
         try {
-          engine.render(levels, time, tilt, -1, -1, pose);
+          engine.render(levels, time, tilt, pose, clocks);
           if (!live) {
             canvas.style.visibility = "visible";
             layers.style.visibility = "hidden";
@@ -400,18 +422,46 @@ function useStudio(region, logo, active, playing, reduced) {
     document.addEventListener("visibilitychange", sync);
 
     canvas.addEventListener("webglcontextlost", fallback);
-    const brand = new Image();
-    brand.src = logo;
-    // Three.js (Studio and Displays) loads only in the browser, after the page is up.
-    // Until then, and on devices without hardware WebGL 2, the pre-rendered images show.
-    Promise.all([brand.decode(), import("./Studio.js"), import("./Displays.js")])
-      .then(([, studio, displays]) =>
-        displays.prepareDisplays().then(() => enableGL(brand, studio.setup)),
+    // The flat (2D) version of the scene draws first. Three.js (Studio.js) loads afterwards,
+    // only in the browser, and takes over on devices with hardware WebGL 2.
+    // Three.js (Studio.js) loads only in the browser, after the page is up.
+    // Only devices with hardware WebGL 2 download Three.js at all.
+    const hardware = (() => {
+      try {
+        const gl = canvas.getContext("webgl2");
+        const info = gl?.getExtension("WEBGL_debug_renderer_info");
+        return !!gl && !(
+          info &&
+          /swiftshader|llvmpipe|software rasterizer/i.test(
+            gl.getParameter(info.UNMASKED_RENDERER_WEBGL),
+          )
+        );
+      } catch {
+        return false;
+      }
+    })();
+    loadParts()
+      .then((images) =>
+        hardware
+          ? import("./Studio.js").then(
+              ({ setup }) => [images, setup],
+              () => [images, null],
+            )
+          : [images, null],
       )
-      .catch(() => {
-        if (!disposed) fallback();
-      });
-    request();
+      .then(([images, setup]) => {
+        if (disposed) return;
+        art = images;
+        try {
+          if (setup) enableGL(setup);
+        } catch {
+          fallback();
+        }
+        if (!engine && !drawSoftware) drawSoftware = software(layers, art);
+        previous = performance.now() - 17;
+        request();
+      })
+      .catch(() => {});
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
@@ -420,30 +470,52 @@ function useStudio(region, logo, active, playing, reduced) {
       ro.disconnect();
       document.removeEventListener("visibilitychange", sync);
       el.removeEventListener("focusin", revealForKeyboard);
+      el.removeEventListener("pointerenter", engage);
+      el.removeEventListener("pointerdown", engage);
       inputs.forEach((disconnect) => disconnect());
       canvas.removeEventListener("webglcontextlost", fallback);
       engine?.dispose();
     };
-  }, [logo, region]);
+  }, [region]);
 }
 
-export default function Showcase({ services, url, reduced, logo }) {
+export default function Showcase({ services, url, reduced }) {
   const [hover, setHover] = useState(-1);
   const [focus, setFocus] = useState(-1);
   const [paused, setPaused] = useState(reduced);
   const stage = useRef(null);
   useEffect(() => setPaused(reduced), [reduced]);
-  const active = hover === -1 ? focus : hover;
-  useStudio(stage, logo, active, !paused, reduced && paused);
-  const playback = paused
-    ? "Play service animations"
-    : "Pause service animations";
+  const [preview, setPreview] = useState(null);
+  const taps = useMemo(() => createServiceTaps(setPreview), []);
+  useEffect(() => {
+    const outside = (e) => {
+      const link = e.target.closest?.(".tt-service");
+      if (!link || !stage.current?.contains(link)) taps.clear();
+    };
+    const keyboard = (e) => {
+      if (e.key === "Escape" || e.key === "Tab") taps.clear();
+    };
+    const down = window.PointerEvent ? "pointerdown" : "touchstart";
+    document.addEventListener(down, outside, true);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", keyboard);
+    window.addEventListener("pagehide", taps.clear);
+    return () => {
+      document.removeEventListener(down, outside, true);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", keyboard);
+      window.removeEventListener("pagehide", taps.clear);
+    };
+  }, [taps]);
+  const active = preview?.index ?? (hover === -1 ? focus : hover);
+  useStudio(stage, active, !paused, reduced && paused, preview);
   return (
     <nav
       className="tt-showcase"
       aria-label="Explore our services"
       ref={stage}
       data-sequence="charge"
+      data-preview={preview ? "true" : undefined}
     >
       <div className="tt-charge" aria-hidden="true" />
       <div className="tt-ring" aria-hidden="true" />
@@ -464,9 +536,9 @@ export default function Showcase({ services, url, reduced, logo }) {
         ))}
       </svg>
       <div className="tt-render tt-layers" aria-hidden="true">
-        {renders.map((src, i) => (
+        {services.map((service, i) => (
           <div
-            key={services[i].link}
+            key={service.link}
             className="tt-sprite"
             style={{
               top: i < 2 ? 0 : "48%",
@@ -475,24 +547,14 @@ export default function Showcase({ services, url, reduced, logo }) {
             }}
           >
             <div className="tt-gimbal">
-              <img src={src} alt="" width="768" height="768" decoding="async" fetchPriority="low" />
-              <img
-                className="tt-depth"
-                src={details[i]}
-                alt=""
-                width="768"
-                height="768"
-                decoding="async"
-                fetchPriority="low"
-              />
+              <canvas className="tt-partcanvas" width="704" height="704" />
             </div>
           </div>
         ))}
-        <img className="tt-hub" alt="" src={chip} width="672" height="528" decoding="async" fetchPriority="low" />
       </div>
       <canvas
         aria-hidden="true"
-        className="tt-render"
+        className="tt-render tt-webgl"
         style={{ visibility: "hidden" }}
       />
       {services.map((s, i) => (
@@ -501,22 +563,37 @@ export default function Showcase({ services, url, reduced, logo }) {
           key={s.link}
           href={url(s.link)}
           data-active={i === active}
+          data-selected={preview?.index === i || undefined}
           style={{
             "--x": i % 2 ? "77.8%" : "22.2%",
             "--y": i < 2 ? "2%" : "50%",
           }}
           onPointerEnter={(e) => {
-            if (e.pointerType !== "touch") setHover(i);
+            if (e.pointerType === "touch") return;
+            taps.clear();
+            setHover(i);
           }}
-          onPointerLeave={() => setHover(-1)}
+          onPointerLeave={(e) => {
+            if (e.pointerType !== "touch") setHover(-1);
+          }}
           onPointerDown={(e) => {
-            if (e.pointerType === "touch") setHover(i);
+            if (!e.isPrimary) return taps.cancel();
+            taps.begin(i, e.pointerType, e);
+            if (e.pointerType === "touch") {
+              setHover(-1);
+              setFocus(-1);
+            }
           }}
-          onPointerUp={(e) => {
-            if (e.pointerType === "touch") setHover(-1);
+          onTouchStart={(e) => {
+            if (e.touches.length > 1) taps.cancel();
+            else if (!window.PointerEvent) taps.begin(i, "touch", e.touches[0]);
           }}
-          onPointerCancel={() => setHover(-1)}
-          onFocus={() => setFocus(i)}
+          onPointerCancel={taps.cancel}
+          onTouchCancel={taps.cancel}
+          onClick={(e) => taps.activate(i, e)}
+          onFocus={(e) => {
+            if (e.currentTarget.matches(":focus-visible")) setFocus(i);
+          }}
           onBlur={() => setFocus(-1)}
         >
           <span>
@@ -525,23 +602,15 @@ export default function Showcase({ services, url, reduced, logo }) {
           </span>
         </a>
       ))}
-      <motion.button
-        type="button"
-        aria-label={playback}
-        title={playback}
-        className="tt-pause"
-        data-paused={paused}
-        whileTap={reduced ? undefined : { scale: 0.97 }}
-        onClick={() => setPaused((p) => !p)}
-      >
-        <span>
-          {paused ? (
-            <Play size={14} fill="currentColor" />
-          ) : (
-            <Pause size={14} fill="currentColor" />
-          )}
-        </span>
-      </motion.button>
+      <div className="tt-tap-hint" role="status" aria-live="polite" aria-atomic="true">
+        {preview && (
+          <>
+            Tap again to open {services[preview.index].name}
+            <ArrowUpRight aria-hidden="true" size={15} strokeWidth={2.2} />
+          </>
+        )}
+      </div>
+      <TitaniumHub reduced={reduced} paused={paused} onToggle={() => setPaused(p => !p)} />
     </nav>
   );
 }

@@ -143,6 +143,7 @@
 }
 .tt-header .tt-contact:hover svg,
 .tt-primary:hover svg {
+  color: #de1932;
   transform: translate(2px, -2px);
 }
 .tt-hero .tt-stage {
@@ -546,11 +547,14 @@
   .tt-showcase .tt-service {
     font-size: 3.28cqw;
   }
+}
+/* Clear the wide shoulders of the central hub on compact layouts. */
+@container (max-width: 600px) {
   .tt-service:nth-of-type(odd) span {
-    margin-left: -2.6cqw;
+    margin-left: -4.2cqw;
   }
   .tt-service:nth-of-type(even) span {
-    margin-left: 2.6cqw;
+    margin-left: 3.4cqw;
   }
   .tt-service span svg {
     display: none;
@@ -684,7 +688,7 @@
   will-change: transform;
 }
 .tt-showcase .tt-gimbal,
-.tt-showcase .tt-gimbal img {
+.tt-showcase .tt-gimbal .tt-partcanvas {
   position: absolute;
   display: block;
   width: 100%;
@@ -697,31 +701,51 @@
   transform-style: preserve-3d;
   will-change: transform;
 }
-.tt-showcase .tt-depth {
-  /* Inverse perspective compensation keeps both model passes registered
-     in their neutral pose while preserving parallax during tilt. */
-  transform: translateZ(4.2cqw) scale(0.95);
-}
 .tt-showcase .tt-hub {
   position: absolute;
-  left: 32.5%;
-  top: 34.5%;
-  width: 35%;
-  height: 33%;
+  pointer-events: none;
+  user-select: none;
+  left: 50%;
+  top: 52.2%;
+  translate: -50% -50%;
+  width: 24.8%;
+  aspect-ratio: 720 / 565;
+}
+.tt-hub img,
+.tt-hub svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.tt-hub img {
+  filter: drop-shadow(0 0.7cqw 0.55cqw #09245836)
+          drop-shadow(0 1.7cqw 1.3cqw #0e428b2e);
+}
+.tt-hub .tt-seam {
+  filter: drop-shadow(0 0 0.56cqw #009cff);
+  opacity: var(--tt-seam, 0.12);
+}
+@container (max-width: 600px) {
+  .tt-showcase .tt-hub {
+    width: 22.8%;
+  }
 }
 .tt-hero .tt-pause {
   position: absolute;
-  left: 41.4%;
-  width: 17.2%;
-  height: 15.5%;
-  top: 44.8%;
+  left: 40.5%;
+  width: 19%;
+  height: 18%;
+  top: 43.2%;
   border-radius: 42%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .tt-pause span {
   position: absolute;
-  top: 70%;
+  pointer-events: none;
+  top: 103%;
   width: 28px;
   height: 28px;
   display: grid;
@@ -795,9 +819,6 @@
   opacity: 1 !important;
   translate: none !important;
 }
-.tt-showcase .tt-hub {
-  transform-origin: 50% 53%;
-}
 .tt-showcase .tt-charge,
 .tt-showcase .tt-ring,
 .tt-showcase .tt-head,
@@ -805,7 +826,7 @@
   pointer-events: none;
 }
 .tt-showcase[data-sequence="live"]
-  :is(.tt-charge, .tt-ring, .tt-head, .tt-current) {
+  :is(.tt-charge, .tt-ring) {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -817,4 +838,33 @@
   .tt-showcase .tt-current {
     display: none;
   }
+}
+
+/* Preserve a stable hit area and a place for the second-tap cue.
+   Mixed-input laptops still use one click with a mouse. */
+.tt-showcase .tt-service[data-selected] span {
+  text-decoration: underline;
+  text-decoration-color: #e42339;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 0.12em;
+}
+.tt-showcase .tt-tap-hint {
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  color: #24436a;
+  font-size: clamp(12px, 3.5cqw, 14px);
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.tt-tap-hint svg { color: #1555e2; }
+@media (any-pointer: coarse), (hover: none) {
+  .tt-hero .tt-showcase { margin-bottom: 1.7rem; }
 }

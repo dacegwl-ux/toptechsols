@@ -18,9 +18,14 @@ import './blog-page.css';
 */
 
 const EASE = [0.22, 1, 0.36, 1];
+// "12 Dec 2026" in Pakistan time (UTC+5 all year, no daylight saving). Built by hand
+// because loading the browser's time-zone data for Intl is slow on phones.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dateLabel = (iso) => {
-  if (!iso) return '';
-  try { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Karachi' }); } catch { return ''; }
+  const t = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(t)) return '';
+  const d = new Date(t + 5 * 3600 * 1000);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
 const TONES = ['#1565c0', '#0d2946', '#0f766e', '#7c3aed', '#b45309'];
 

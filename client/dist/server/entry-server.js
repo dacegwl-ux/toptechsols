@@ -2,7 +2,7 @@ import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { createContext, useContext, Children, isValidElement, useState, useRef, useEffect, Fragment as Fragment$1, useMemo, useId, useLayoutEffect, useCallback, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
-import { useReducedMotion, AnimatePresence, m, LazyMotion, motion, MotionConfig } from "motion/react";
+import { useReducedMotion, AnimatePresence, m, LazyMotion, useMotionValue, useTransform, motion, animate, MotionConfig } from "motion/react";
 import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, CalendarCheck, Pause, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const loadMotionFeatures = () => import("./assets/motionFeatures-DKSU6QXY.js").then((mod) => mod.default);
 const SiteContext = createContext(null);
@@ -238,15 +238,15 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function resolveRoute(pathname) {
   const path = normalizePath(canonicalServiceLink(pathname));
   if (path === "/") return { kind: "page", slug: "home", path };
-  const parts = path.slice(1).split("/");
-  if (parts.length === 1 && SLUG.test(parts[0]) && parts[0] !== "home" && !(parts[0].startsWith("solution-") && findSolution(parts[0].slice(9)))) {
-    return { kind: "page", slug: parts[0], path };
+  const parts2 = path.slice(1).split("/");
+  if (parts2.length === 1 && SLUG.test(parts2[0]) && parts2[0] !== "home" && !(parts2[0].startsWith("solution-") && findSolution(parts2[0].slice(9)))) {
+    return { kind: "page", slug: parts2[0], path };
   }
-  if (parts.length === 2 && parts[0] === "portfolio" && SLUG.test(parts[1])) {
-    return { kind: "project", slug: parts[1], path };
+  if (parts2.length === 2 && parts2[0] === "portfolio" && SLUG.test(parts2[1])) {
+    return { kind: "project", slug: parts2[1], path };
   }
-  if (parts.length === 2 && parts[0] === "services" && SLUG.test(parts[1])) {
-    return { kind: "service", slug: parts[1], path };
+  if (parts2.length === 2 && parts2[0] === "services" && SLUG.test(parts2[1])) {
+    return { kind: "service", slug: parts2[1], path };
   }
   return { kind: "notfound", slug: null, path };
 }
@@ -891,17 +891,17 @@ function logoSrcSet(media, height) {
 }
 function BrandMark({ brand, light = false, footer = false }) {
   const desktop = (footer ? brand.footerLogoHeight : brand.logoHeight) || 44;
-  const mobile2 = footer ? desktop : brand.logoHeightMobile || Math.min(desktop, 40);
+  const mobile = footer ? desktop : brand.logoHeightMobile || Math.min(desktop, 40);
   const showName = brand.showName !== false;
   const showTagline = showName && brand.showTagline !== false && brand.tagline;
   const selectedLogo = footer ? brand.footerLogo || brand.logo : brand.logo;
   const useNavbarArtwork = !footer && !light && !selectedLogo?.url;
   const useFullNavbarArtwork = useNavbarArtwork && showTagline && String(brand.name || "").toLowerCase() === "toptechsolutions" && String(brand.tagline || "").trim().toLowerCase() === "full stack web development";
   if (useFullNavbarArtwork) {
-    return /* @__PURE__ */ jsx("span", { className: "brand-logo tts-navbar-lockup flex items-center", style: { "--logo-h": `${desktop}px`, "--logo-h-sm": `${mobile2}px` }, children: /* @__PURE__ */ jsx("img", { src: "/tts-navbar-logo.webp", alt: `${brand.name} — ${brand.tagline}`, width: "760", height: "133", className: "brand-img tts-navbar-logo object-contain" }) });
+    return /* @__PURE__ */ jsx("span", { className: "brand-logo tts-navbar-lockup flex items-center", style: { "--logo-h": `${desktop}px`, "--logo-h-sm": `${mobile}px` }, children: /* @__PURE__ */ jsx("img", { src: "/tts-navbar-logo.webp", alt: `${brand.name} — ${brand.tagline}`, width: "760", height: "133", className: "brand-img tts-navbar-logo object-contain" }) });
   }
-  return /* @__PURE__ */ jsxs("span", { className: "brand-logo flex items-center gap-3", style: { "--logo-h": `${desktop}px`, "--logo-h-sm": `${mobile2}px` }, children: [
-    /* @__PURE__ */ jsx("img", { src: useNavbarArtwork ? "/tts-navbar-mark.webp" : selectedLogo?.url || "/tts-brand.svg", ...logoSrcSet(useNavbarArtwork ? null : selectedLogo, Math.max(desktop, mobile2)), alt: showName ? "" : brand.name, width: "100", height: "48", className: "brand-img tts-brand-img w-auto flex-none object-contain" }),
+  return /* @__PURE__ */ jsxs("span", { className: "brand-logo flex items-center gap-3", style: { "--logo-h": `${desktop}px`, "--logo-h-sm": `${mobile}px` }, children: [
+    /* @__PURE__ */ jsx("img", { src: useNavbarArtwork ? "/tts-navbar-mark.webp" : selectedLogo?.url || "/tts-brand.svg", ...logoSrcSet(useNavbarArtwork ? null : selectedLogo, Math.max(desktop, mobile)), alt: showName ? "" : brand.name, width: "100", height: "48", className: "brand-img tts-brand-img w-auto flex-none object-contain" }),
     showName ? /* @__PURE__ */ jsxs("span", { className: "leading-none", children: [
       /* @__PURE__ */ jsx("span", { className: "block font-[family-name:var(--font-heading)] text-[1.3rem] font-extrabold tracking-[-0.03em]", children: /* @__PURE__ */ jsx(Wordmark$1, { name: brand.name, light }) }),
       showTagline ? /* @__PURE__ */ jsx(
@@ -1143,7 +1143,7 @@ function Wordmark({ name }) {
 }
 function Footer() {
   const site = useSite();
-  const { navigation, layout, social: social2, contact, brand } = site;
+  const { navigation, layout, social, contact, brand } = site;
   const year = (/* @__PURE__ */ new Date()).getFullYear();
   const contactItems2 = [
     contact.email ? { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` } : null,
@@ -1151,7 +1151,7 @@ function Footer() {
     contact.whatsapp ? { icon: MessageCircle, label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true } : null,
     contact.location ? { icon: MapPin, label: "Location", value: contact.location } : null
   ].filter(Boolean);
-  const hire = social2.filter((s) => HIRE_PLATFORMS.includes(s.platform));
+  const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
   return /* @__PURE__ */ jsxs("footer", { className: "ft", children: [
     /* @__PURE__ */ jsxs("div", { className: "page-container ft-main", children: [
       /* @__PURE__ */ jsxs("div", { className: "ft-brand", children: [
@@ -1161,7 +1161,7 @@ function Footer() {
         ] }),
         layout.footerBlurb ? /* @__PURE__ */ jsx("p", { className: "ft-blurb", children: layout.footerBlurb }) : null,
         site.seo?.internationalCoverage === true && /* @__PURE__ */ jsx("p", { className: "ft-note", children: "Project enquiries welcome from the United States and Europe." }),
-        social2.length ? /* @__PURE__ */ jsx("ul", { className: "ft-social", "aria-label": "Social media", children: social2.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": `${s.label || SOCIAL_LABELS[s.platform] || s.platform} (opens in a new tab)`, children: /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }) }) }, s.id)) }) : null
+        social.length ? /* @__PURE__ */ jsx("ul", { className: "ft-social", "aria-label": "Social media", children: social.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": `${s.label || SOCIAL_LABELS[s.platform] || s.platform} (opens in a new tab)`, children: /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }) }) }, s.id)) }) : null
       ] }),
       /* @__PURE__ */ jsx(LinkColumn, { title: "Quick links", items: navigation.footer_quick, twoCol: true }),
       /* @__PURE__ */ jsx(LinkColumn, { title: "Services", items: navigation.footer_services }),
@@ -2533,10 +2533,10 @@ function ServiceMorphCarousel({ services: services2, withHelp = false, featured 
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(page + (dx < 0 ? 1 : -1));
   };
   return /* @__PURE__ */ jsxs("div", { className: "tsm-carousel", ref: rootRef, children: [
-    /* @__PURE__ */ jsx("div", { className: "tsm-viewport", onTouchStart, onTouchEnd, children: /* @__PURE__ */ jsx("div", { className: "tsm-track", style: { "--page": page }, children: pages.map((group, pi) => /* @__PURE__ */ jsx("ul", { role: "list", className: `tsm-grid tsm-page${pi === page ? " is-current" : ""}`, "aria-hidden": pi !== page, inert: pi !== page, "aria-label": `Services ${pi + 1} of ${pages.length}`, children: group.map((it) => /* @__PURE__ */ jsx(Fragment$1, { children: it.node }, it.key)) }, pi)) }) }),
+    /* @__PURE__ */ jsx("div", { className: "tsm-viewport", onTouchStart, onTouchEnd, children: /* @__PURE__ */ jsx("div", { className: "tsm-track", style: { "--page": page }, children: pages.map((group, pi2) => /* @__PURE__ */ jsx("ul", { role: "list", className: `tsm-grid tsm-page${pi2 === page ? " is-current" : ""}`, "aria-hidden": pi2 !== page, inert: pi2 !== page, "aria-label": `Services ${pi2 + 1} of ${pages.length}`, children: group.map((it) => /* @__PURE__ */ jsx(Fragment$1, { children: it.node }, it.key)) }, pi2)) }) }),
     pages.length > 1 && /* @__PURE__ */ jsxs("nav", { className: "tsm-pager", "aria-label": "More services", onKeyDown: onKey, children: [
       /* @__PURE__ */ jsx("button", { type: "button", className: "tsm-pager-arrow", onClick: () => go(page - 1), disabled: page === 0, "aria-label": "Previous services", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18, "aria-hidden": "true" }) }),
-      pages.map((_, pi) => /* @__PURE__ */ jsx("button", { type: "button", className: `tsm-pager-num${pi === page ? " is-current" : ""}`, onClick: () => go(pi), "aria-current": pi === page ? "true" : void 0, "aria-label": `Page ${pi + 1}: services ${pi * perPage + 1}–${Math.min(items.length, (pi + 1) * perPage)}`, children: pi + 1 }, pi)),
+      pages.map((_, pi2) => /* @__PURE__ */ jsx("button", { type: "button", className: `tsm-pager-num${pi2 === page ? " is-current" : ""}`, onClick: () => go(pi2), "aria-current": pi2 === page ? "true" : void 0, "aria-label": `Page ${pi2 + 1}: services ${pi2 * perPage + 1}–${Math.min(items.length, (pi2 + 1) * perPage)}`, children: pi2 + 1 }, pi2)),
       /* @__PURE__ */ jsx("button", { type: "button", className: "tsm-pager-arrow", onClick: () => go(page + 1), disabled: page === pages.length - 1, "aria-label": "Next services", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" }) })
     ] })
   ] });
@@ -2943,7 +2943,7 @@ function PortfolioHeroList() {
   if (!projects.length) return null;
   const counts = /* @__PURE__ */ new Map();
   (site.projects || []).forEach((p) => (p.tags || []).forEach((t2) => counts.set(t2, (counts.get(t2) || 0) + 1)));
-  const stack2 = [...counts.entries()].sort((a2, b) => b[1] - a2[1] || a2[0].localeCompare(b[0])).slice(0, 6).map(([t2]) => t2);
+  const stack = [...counts.entries()].sort((a2, b) => b[1] - a2[1] || a2[0].localeCompare(b[0])).slice(0, 6).map(([t2]) => t2);
   const anim = (d) => reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE$2, delay: d } };
   return /* @__PURE__ */ jsxs("div", { className: "pwl", children: [
     /* @__PURE__ */ jsx("p", { className: "pwl-title", children: "Recent projects" }),
@@ -2959,9 +2959,9 @@ function PortfolioHeroList() {
       ] }) : null,
       /* @__PURE__ */ jsx(ArrowRight, { size: 16, className: "pwl-arrow", "aria-hidden": "true" })
     ] }) }, p.id)) }),
-    stack2.length ? /* @__PURE__ */ jsxs(m.p, { className: "pwl-stack", ...anim(0.9), children: [
+    stack.length ? /* @__PURE__ */ jsxs(m.p, { className: "pwl-stack", ...anim(0.9), children: [
       /* @__PURE__ */ jsx("span", { children: "Built with" }),
-      stack2.map((t2) => /* @__PURE__ */ jsx("em", { children: t2 }, t2))
+      stack.map((t2) => /* @__PURE__ */ jsx("em", { children: t2 }, t2))
     ] }) : null
   ] });
 }
@@ -4105,13 +4105,12 @@ function ConsultationForm({ preview = false, submitLabel = "Book My Free Consult
   ] });
 }
 const EASE$1 = [0.22, 1, 0.36, 1];
+const MONTHS$1 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dateLabel$1 = (iso) => {
-  if (!iso) return "";
-  try {
-    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Karachi" });
-  } catch {
-    return "";
-  }
+  const t2 = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(t2)) return "";
+  const d = new Date(t2 + 5 * 3600 * 1e3);
+  return `${d.getUTCDate()} ${MONTHS$1[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
 const TONES = ["#1565c0", "#0d2946", "#0f766e", "#7c3aed", "#b45309"];
 function ArticleCover({ article, index = 0, size = "md" }) {
@@ -4331,13 +4330,12 @@ function LeadChoices({ id, data }) {
     ] }, i)) })
   ] });
 }
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dateLabel = (iso) => {
-  if (!iso) return "";
-  try {
-    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Karachi" });
-  } catch {
-    return "";
-  }
+  const t2 = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(t2)) return "";
+  const d = new Date(t2 + 5 * 3600 * 1e3);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
 function ArticleList({ id, data }) {
   const { articles = [] } = useSite();
@@ -4629,30 +4627,30 @@ function ChallengeCards({ items, perPage = 0 }) {
     }
   };
   return /* @__PURE__ */ jsxs("div", { ref, className: "tsm-carousel tch-carousel", children: [
-    /* @__PURE__ */ jsx("div", { className: "tsm-viewport", children: /* @__PURE__ */ jsx("div", { className: "tsm-track", style: { "--page": page }, children: pages.map((group, pi) => /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsx("div", { className: "tsm-viewport", children: /* @__PURE__ */ jsx("div", { className: "tsm-track", style: { "--page": page }, children: pages.map((group, pi2) => /* @__PURE__ */ jsx(
       "ul",
       {
-        className: `tcc-grid tch-grid tsm-page tcc-${anim}${pi === page ? " is-current" : ""}`,
-        "aria-hidden": pi !== page,
-        inert: pi !== page,
-        "aria-label": `Challenges ${pi + 1} of ${pages.length}`,
-        children: group.map((item, j) => /* @__PURE__ */ jsx(ChallengeCard, { item, i: pi * size + j }, item.title + item.url))
+        className: `tcc-grid tch-grid tsm-page tcc-${anim}${pi2 === page ? " is-current" : ""}`,
+        "aria-hidden": pi2 !== page,
+        inert: pi2 !== page,
+        "aria-label": `Challenges ${pi2 + 1} of ${pages.length}`,
+        children: group.map((item, j) => /* @__PURE__ */ jsx(ChallengeCard, { item, i: pi2 * size + j }, item.title + item.url))
       },
-      pi
+      pi2
     )) }) }),
     /* @__PURE__ */ jsxs("nav", { className: "tsm-pager", "aria-label": "More business challenges", onKeyDown: onKey, children: [
       /* @__PURE__ */ jsx("button", { type: "button", className: "tsm-pager-arrow", onClick: () => go(page - 1), disabled: page === 0, "aria-label": "Previous challenges", children: /* @__PURE__ */ jsx(ArrowLeft, { size: 18, "aria-hidden": "true" }) }),
-      pages.map((_, pi) => /* @__PURE__ */ jsx(
+      pages.map((_, pi2) => /* @__PURE__ */ jsx(
         "button",
         {
           type: "button",
-          className: `tsm-pager-num${pi === page ? " is-current" : ""}`,
-          onClick: () => go(pi),
-          "aria-current": pi === page ? "true" : void 0,
-          "aria-label": `Page ${pi + 1}: challenges ${pi * size + 1}–${Math.min(items.length, (pi + 1) * size)}`,
-          children: pi + 1
+          className: `tsm-pager-num${pi2 === page ? " is-current" : ""}`,
+          onClick: () => go(pi2),
+          "aria-current": pi2 === page ? "true" : void 0,
+          "aria-label": `Page ${pi2 + 1}: challenges ${pi2 * size + 1}–${Math.min(items.length, (pi2 + 1) * size)}`,
+          children: pi2 + 1
         },
-        pi
+        pi2
       )),
       /* @__PURE__ */ jsx("button", { type: "button", className: "tsm-pager-arrow", onClick: () => go(page + 1), disabled: page === pages.length - 1, "aria-label": "Next challenges", children: /* @__PURE__ */ jsx(ArrowRight, { size: 18, "aria-hidden": "true" }) })
     ] })
@@ -4669,10 +4667,10 @@ function contactItems(contact) {
   return items;
 }
 function ContactChannels({ id, data }) {
-  const { contact, social: social2 } = useSite();
+  const { contact, social } = useSite();
   const reduce = useReducedMotion();
   const items = contactItems(contact);
-  const hire = social2.filter((s) => HIRE_PLATFORMS.includes(s.platform));
+  const hire = social.filter((s) => HIRE_PLATFORMS.includes(s.platform));
   if (!items.length && !hire.length) return null;
   return /* @__PURE__ */ jsxs("section", { id, className: `page-container ctc${items.length ? "" : " is-slim"}`, children: [
     /* @__PURE__ */ jsxs(m.div, { className: `ctc-head${items.length ? "" : " sr-only"}`, ...reveal(reduce), children: [
@@ -4886,9 +4884,9 @@ function LinkGrid({ id, data }) {
     ] })
   ] });
   const isIndustry = /industr/i.test(`${id} ${data.heading || ""}`);
-  const software = isIndustry ? [] : items.map((item) => softwareGallery(item.title));
-  const isSoftware = software.filter(Boolean).length * 2 >= items.length && items.length > 1;
-  const galleries = items.map((item, i) => isIndustry ? industryGallery(item.title) : isSoftware ? software[i] : null);
+  const software2 = isIndustry ? [] : items.map((item) => softwareGallery(item.title));
+  const isSoftware = software2.filter(Boolean).length * 2 >= items.length && items.length > 1;
+  const galleries = items.map((item, i) => isIndustry ? industryGallery(item.title) : isSoftware ? software2[i] : null);
   return /* @__PURE__ */ jsxs(Band, { id, tone: data.tone, className: "tts-preview-band tts-link-section", children: [
     /* @__PURE__ */ jsx(SectionIntro, { eyebrow: data.eyebrow, heading: data.heading, intro: data.intro }),
     /* @__PURE__ */ jsx("ul", { className: `tts-link-grid ${"tts-link-visual"}${galleries.some(Boolean) ? " has-galleries" : ""}`, children: items.map((item, i) => galleries[i] ? /* @__PURE__ */ jsx(ImageCard, { to: item.url, title: item.title, text: item.text, gallery: galleries[i] }, `${item.url}-${item.title}`) : item.image?.media ? /* @__PURE__ */ jsx(ImageCard, { to: item.url, media: item.image.media, alt: item.image.alt || "", title: item.title, text: item.text, icon: item.icon }, `${item.url}-${item.title}`) : /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(SmartLink, { to: item.url, className: `tts-preview-tile tts-inner-tile tts-tile-${i % 4}`, children: [
@@ -5486,8 +5484,8 @@ function CaseStudy({ data, projects }) {
   };
   return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-case", ref: box, children: [
     /* @__PURE__ */ jsx(Head, { eyebrow: data?.eyebrow || "Our work", title: "Case Study", dark: true }),
-    /* @__PURE__ */ jsx("div", { className: "mh-case-track", ref: track, onScroll, "aria-live": "off", children: list.map((p, pi) => /* @__PURE__ */ jsxs("article", { className: "mh-case-card", children: [
-      p.slides?.length > 1 ? /* @__PURE__ */ jsx(CaseSlides, { project: p, active: pi === at }) : /* @__PURE__ */ jsx("div", { className: "mh-case-media", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "92vw", imgClassName: "mh-case-img" }) : /* @__PURE__ */ jsx("span", { className: "mh-case-initial", children: p.name.slice(0, 1) }) }),
+    /* @__PURE__ */ jsx("div", { className: "mh-case-track", ref: track, onScroll, "aria-live": "off", children: list.map((p, pi2) => /* @__PURE__ */ jsxs("article", { className: "mh-case-card", children: [
+      p.slides?.length > 1 ? /* @__PURE__ */ jsx(CaseSlides, { project: p, active: pi2 === at }) : /* @__PURE__ */ jsx("div", { className: "mh-case-media", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "92vw", imgClassName: "mh-case-img" }) : /* @__PURE__ */ jsx("span", { className: "mh-case-initial", children: p.name.slice(0, 1) }) }),
       /* @__PURE__ */ jsxs("div", { className: "mh-case-body", children: [
         /* @__PURE__ */ jsx("h3", { children: p.name }),
         p.category ? /* @__PURE__ */ jsx("p", { className: "mh-case-cat", children: p.category }) : null,
@@ -5580,7 +5578,7 @@ function ReadyCta({ data }) {
   ] });
 }
 function ContactBlock() {
-  const { brand, contact, social: social2, layout } = useSite();
+  const { brand, contact, social, layout } = useSite();
   const items = [
     contact.email ? { icon: Mail, value: contact.email, href: `mailto:${contact.email}` } : null,
     contact.phone ? { icon: Phone, value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` } : null,
@@ -5597,7 +5595,7 @@ function ContactBlock() {
       /* @__PURE__ */ jsx("span", { className: "mh-contact-ic", children: /* @__PURE__ */ jsx(it.icon, { size: 18, "aria-hidden": "true" }) }),
       it.href ? /* @__PURE__ */ jsx("a", { href: it.href, ...it.external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: it.value }) : /* @__PURE__ */ jsx("span", { children: it.value })
     ] }, it.value)) }) : /* @__PURE__ */ jsx("p", { className: "mh-contact-note", children: layout.footerBlurb || "Tell us about your project and we’ll reply with a tailored proposal." }),
-    social2.length ? /* @__PURE__ */ jsx("ul", { className: "mh-contact-social", children: social2.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": `${s.label || SOCIAL_LABELS[s.platform] || s.platform} (opens in a new tab)`, children: /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }) }) }, s.id)) }) : null
+    social.length ? /* @__PURE__ */ jsx("ul", { className: "mh-contact-social", children: social.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": `${s.label || SOCIAL_LABELS[s.platform] || s.platform} (opens in a new tab)`, children: /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }) }) }, s.id)) }) : null
   ] });
 }
 function MobileHome({ sections = [] }) {
@@ -5695,43 +5693,21 @@ function RecentProjects({ id, data = {}, projects = [] }) {
     }) })
   ] }) });
 }
-const cycles = [5.8, 6.6, 6.2, 7.1], starts = [0.04, 1.92, 3.25, 5.25];
-const angle = (i, t2) => t2 * 2 * Math.PI / cycles[i] + starts[i];
-const modelScale = 0.847 * 1.1;
-const zoom = (focus) => 1 + 0.085 * focus;
-const lift = (rise, focus) => 0.154 * rise + 0.073 * focus;
-const maxYaw = 14 * Math.PI / 180;
-const maxPitch = 10 * Math.PI / 180;
-function damp(state, angleKey, speedKey, target, seconds) {
-  const omega = 23;
-  const offset = state[angleKey] - target;
-  const carry = state[speedKey] + omega * offset;
-  const falloff = Math.exp(-omega * seconds);
-  const delta = (offset + carry * seconds) * falloff;
-  state[speedKey] = (state[speedKey] - omega * carry * seconds) * falloff;
-  if (Math.abs(delta) < 12e-5 && Math.abs(state[speedKey]) < 3e-3) {
-    state[angleKey] = target;
-    state[speedKey] = 0;
-    return false;
-  }
-  state[angleKey] = target + delta;
-  return true;
-}
 const flightEnd = 1.48;
 const connectedAt = 2.16;
 const openingEnd = 2.72;
 const modelY = [0.225, 0.232, 0.723, 0.721];
 const stagger = [0, 0.045, 0.075, 0.028];
-const unit = (n) => Math.max(0, Math.min(1, n));
+const unit$1 = (n) => Math.max(0, Math.min(1, n));
 const smooth = (a2, b, t2) => {
-  const s = unit((t2 - a2) / (b - a2));
+  const s = unit$1((t2 - a2) / (b - a2));
   return s * s * (3 - 2 * s);
 };
 const pulse = (a2, peak, b, t2) => smooth(a2, peak, t2) * (1 - smooth(peak, b, t2));
 function flight(t2, i) {
   const sign = i % 2 ? 1 : -1;
   const up = i < 2 ? -1 : 1;
-  const s = unit((t2 - 0.31 - stagger[i]) / (flightEnd - 0.31 - stagger[i]));
+  const s = unit$1((t2 - 0.31 - stagger[i]) / (flightEnd - 0.31 - stagger[i]));
   const distance = 1 - (1 - s) ** 3 * (1 + 3 * s);
   const remaining = 1 - distance;
   const arc = 4 * distance * remaining;
@@ -5787,12 +5763,13 @@ function bindOpening(el) {
   return (pose) => {
     if (el.dataset.sequence !== pose.stage) el.dataset.sequence = pose.stage;
     hub.style.transform = "scale(" + pose.hubScale + ")";
+    hub.style.setProperty("--tt-seam", Math.min(1, 0.12 + pose.charge + pose.glow * 0.34));
     halo.style.opacity = pose.charge;
     ring.style.opacity = pose.ringOpacity;
     ring.style.transform = "translate(-50%, -50%) scale(" + (0.61 + 0.92 * pose.ring) + ")";
-    const p = pose.trace;
     beams.forEach(
       ({ path, length, tracks, joint, head, bright, stream }, i) => {
+        const p = pose.trace;
         tracks.setAttribute("stroke-dashoffset", -100 * (1 - p));
         tracks.style.opacity = p > 0 ? 1 : 0;
         const point = i < 2 ? 0.38 : 0.5;
@@ -5813,17 +5790,629 @@ function bindOpening(el) {
     );
   };
 }
-const stack = "/assets/layer-0-BwWwqwZ5.webp";
-const web = "/assets/layer-1-DJL5ha1j.webp";
-const social = "/assets/layer-2-RwD5E6s1.webp";
-const search = "/assets/layer-3-Do-_PcxC.webp";
-const chip = "/assets/layer-4-DnzJKNcO.webp";
-const rack = "/assets/detail-0-BCcX1Jyu.webp";
-const mobile = "/assets/detail-1-CJPmOPss.webp";
-const networks = "/assets/detail-2-C863oRmP.webp";
-const growth = "/assets/detail-3-Bghhz_cv.webp";
-const renders = [stack, web, social, search];
-const details = [rack, mobile, networks, growth];
+const starts$1 = [0.76, 0.72, 0.88, 0.51];
+const ends = [1.94, 2.04, 1.89, 2.12];
+const resetTime = 0.18;
+function createPartClocks() {
+  const clocks = starts$1.map(() => ({ time: 0, reset: 0 }));
+  const ages = starts$1.map(() => null);
+  let previous = -1;
+  return (dt, active, enabled, intro, tapped = false) => {
+    const ready = enabled && intro >= openingEnd;
+    const enter = ready && (tapped || active !== previous);
+    previous = active;
+    for (let i = 0; i < clocks.length; i++) {
+      const part = clocks[i];
+      if (!ready) ages[i] = null;
+      else if (enter && active === i && (tapped || ages[i] === null)) ages[i] = 0;
+      part.time = intro;
+      part.reset = 0;
+      if (ages[i] === null) continue;
+      const age = ages[i];
+      ages[i] += dt;
+      if (age < resetTime) {
+        const u = age / resetTime;
+        part.reset = u * u * (3 - 2 * u);
+      } else {
+        const t2 = starts$1[i] + age - resetTime;
+        if (t2 < ends[i]) part.time = t2;
+        else ages[i] = null;
+      }
+    }
+    return clocks;
+  };
+}
+const clamp = (n) => Math.max(-1, Math.min(1, n));
+function tapDirection(index, x, y, bounds2) {
+  const localX = (x - bounds2.left) / bounds2.width;
+  const localY = (y - bounds2.top) / bounds2.height;
+  const towardCenter = index % 2 ? -1 : 1;
+  const component = (value, fallback) => {
+    const sign = Math.abs(value) < 0.16 ? fallback : Math.sign(value);
+    return sign * (0.58 + 0.42 * Math.abs(clamp(value)));
+  };
+  return {
+    index,
+    tx: component((localX - 0.5) / 0.43, towardCenter),
+    ty: component((localY - 0.445) / 0.37, index < 2 ? 1 : -1)
+  };
+}
+function tapStrength(seconds) {
+  const u = Math.max(0, Math.min(1, (seconds - 0.26) / 0.74));
+  return 1 - 0.52 * u * u * (3 - 2 * u);
+}
+function createServiceTaps(onChange) {
+  let selection = null;
+  let press = null;
+  function clear() {
+    press = null;
+    if (selection) {
+      selection = null;
+      onChange(null);
+    }
+  }
+  function begin(index, pointerType, point) {
+    if (pointerType !== "touch") {
+      clear();
+      return;
+    }
+    press = { index, x: point.clientX, y: point.clientY, canceled: false };
+  }
+  function cancel() {
+    if (press) press.canceled = true;
+  }
+  function activate(index, event) {
+    const native = event.nativeEvent ?? event;
+    const start = press?.index === index ? press : null;
+    press = null;
+    const touch = native.pointerType === "touch" || event.detail !== 0 && (start || native.sourceCapabilities?.firesTouchEvents);
+    if (!touch || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      clear();
+      return;
+    }
+    if (start?.canceled) {
+      event.preventDefault();
+      return;
+    }
+    if (selection?.index === index) {
+      clear();
+      return;
+    }
+    event.preventDefault();
+    const bounds2 = event.currentTarget.getBoundingClientRect();
+    selection = tapDirection(index, start?.x ?? event.clientX, start?.y ?? event.clientY, bounds2);
+    onChange(selection);
+  }
+  return { begin, cancel, activate, clear };
+}
+const keyOutline = [
+  "M286 149 L307 129 Q310 125 318 125 L545 126 Q554 126 549 133 L505 186 Q503 190 495 191 L448 191 L386 294 Q383 300 374 300 H291 Q281 300 286 293 L351 206 H260 Q252 206 257 201 L272 186 Q275 182 280 182 H369 L389 175 L363 175 L393 147 H294 Q286 147 286 149 Z",
+  "M205 173 L224 156 Q227 153 235 153 L389 153 L363 175 Q361 178 351 178 H211 Q202 178 205 173 Z",
+  "M166 202 L184 185 Q186 182 194 182 H264 L247 204 Q245 207 237 207 H171 Q163 207 166 202 Z",
+  "M188 230 L205 214 Q207 211 214 211 H336 L319 232 Q317 236 310 236 H193 Q183 236 188 230 Z"
+].join(" ");
+const seam = "M41 275 Q45 287 59 296 L297 446 C329 466 377 468 411 448 L658 297 Q674 288 679 275";
+const restHeight = 19;
+const pressDuration = 0.84;
+function pressHeight(from, t2) {
+  const points = [[0, from], [0.187, 1], [0.479, 58], [0.695, 22], [0.86, 36], [1, 31]];
+  for (let i = 1; i < points.length; i++) {
+    const [b, end] = points[i], [a2, start] = points[i - 1];
+    if (t2 <= b) {
+      const u = Math.max(0, (t2 - a2) / (b - a2));
+      return start + (end - start) * u * u * (3 - 2 * u);
+    }
+  }
+  return 31;
+}
+const chip = "/assets/titanium-hub-D5sjIBDW.webp";
+function Wall({ height, layer, path, metal }) {
+  const y = useTransform(height, (v) => -v * layer / 16);
+  return /* @__PURE__ */ jsx(
+    motion.use,
+    {
+      href: path,
+      style: { y },
+      fill: metal,
+      stroke: metal,
+      strokeWidth: "1.5",
+      strokeLinejoin: "round"
+    }
+  );
+}
+function TitaniumHub({ reduced, paused, onToggle }) {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const key = id + "-key", metal = id + "-metal", clip = id + "-clip";
+  const playback = paused ? "Play service animations" : "Pause service animations";
+  const height = useMotionValue(restHeight);
+  const y = useTransform(height, (v) => -v);
+  const light = useTransform(height, [1, 19, 58], [1, 0.83, 0.99]);
+  const shadow = useTransform(height, [0, 58], [0.2, 0.86]);
+  const animation = useRef(null);
+  useEffect(() => {
+    if (reduced) height.set(restHeight);
+    return () => animation.current?.stop();
+  }, [height, reduced]);
+  function press() {
+    if (reduced) return;
+    animation.current?.stop();
+    const from = height.get();
+    animation.current = animate(0, 1, {
+      duration: pressDuration,
+      ease: "linear",
+      onUpdate: (t2) => height.set(pressHeight(from, t2))
+    });
+  }
+  function settle(to, down = false) {
+    if (reduced) return;
+    animation.current?.stop();
+    animation.current = animate(height, to, down ? { duration: 0.1 } : { type: "spring", stiffness: 350, damping: 19, mass: 0.63 });
+  }
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsxs("div", { className: "tt-hub", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsx("img", { alt: "", src: chip, width: "720", height: "565", draggable: "false" }),
+      /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 720 565", fill: "none", strokeLinecap: "round", strokeLinejoin: "round", children: [
+        /* @__PURE__ */ jsxs("defs", { children: [
+          /* @__PURE__ */ jsx("path", { d: keyOutline, id: key }),
+          /* @__PURE__ */ jsx("clipPath", { id: clip, children: /* @__PURE__ */ jsx("path", { d: keyOutline }) }),
+          /* @__PURE__ */ jsx("linearGradient", { id: metal, x1: "0", x2: "1", y1: "0", y2: ".04", children: ["#cfd9e5", "#334660", "#8e9aac", "#101d32", "#b4d0ee", "#253c66", "#07142a", "#52667d", "#e2eeff", "#384b68", "#8392a7"].map((color, i) => /* @__PURE__ */ jsx("stop", { offset: i / 10, stopColor: color }, i)) })
+        ] }),
+        /* @__PURE__ */ jsxs("g", { className: "tt-seam", children: [
+          /* @__PURE__ */ jsx("path", { d: seam, stroke: "#1164ff", strokeWidth: "18", opacity: ".26" }),
+          /* @__PURE__ */ jsx("path", { d: seam, stroke: "#109eff", strokeWidth: "8" }),
+          /* @__PURE__ */ jsx("path", { d: seam, stroke: "#d4ffff", strokeWidth: "4" })
+        ] }),
+        /* @__PURE__ */ jsxs(motion.g, { style: { opacity: light }, children: [
+          /* @__PURE__ */ jsx(
+            "path",
+            {
+              d: seam,
+              stroke: "#ed1539",
+              pathLength: "100",
+              strokeDasharray: "17 83",
+              strokeDashoffset: "-41.5",
+              strokeWidth: "24",
+              opacity: ".32"
+            }
+          ),
+          /* @__PURE__ */ jsx(
+            "path",
+            {
+              d: seam,
+              stroke: "#ea0e2e",
+              pathLength: "100",
+              strokeDasharray: "17 83",
+              strokeDashoffset: "-41.5",
+              strokeWidth: "12"
+            }
+          ),
+          /* @__PURE__ */ jsx(
+            "path",
+            {
+              d: seam,
+              stroke: "#ffd7d7",
+              pathLength: "100",
+              strokeDasharray: "16 84",
+              strokeDashoffset: "-42",
+              strokeWidth: "3"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsx("circle", { cx: "82", cy: "342", r: "7.3", fill: "#fe1138" }),
+        /* @__PURE__ */ jsx("circle", { cx: "81", cy: "341", r: "3.6", fill: "#ffd6e9" }),
+        /* @__PURE__ */ jsx(
+          motion.use,
+          {
+            href: "#" + key,
+            fill: "#000714",
+            stroke: "#010612",
+            strokeWidth: "15",
+            style: { opacity: shadow },
+            transform: "translate(0,7)"
+          }
+        ),
+        /* @__PURE__ */ jsx("use", { href: "#" + key, fill: "#050f1d", stroke: "#506177", strokeWidth: "7" }),
+        /* @__PURE__ */ jsx("use", { href: "#" + key, fill: "#070b15", stroke: "#020613", strokeWidth: "4" }),
+        Array.from({ length: 16 }, (_, i) => /* @__PURE__ */ jsx(Wall, { layer: i + 1, height, path: "#" + key, metal: "url(#" + metal + ")" }, i)),
+        /* @__PURE__ */ jsxs(motion.g, { style: { y }, children: [
+          /* @__PURE__ */ jsx("use", { href: "#" + key, fill: "#1c3251", stroke: "#d3e6ff", strokeWidth: "3.4" }),
+          /* @__PURE__ */ jsx("image", { href: chip, clipPath: "url(#" + clip + ")", width: "720", height: "565" })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx(
+      "button",
+      {
+        type: "button",
+        "aria-label": playback,
+        title: playback,
+        className: "tt-pause",
+        "data-paused": paused,
+        onPointerEnter: (e) => {
+          if (e.pointerType !== "touch") press();
+        },
+        onPointerDown: () => settle(1, true),
+        onPointerUp: (e) => settle(e.pointerType === "touch" ? restHeight : 31),
+        onPointerLeave: () => settle(restHeight),
+        onPointerCancel: () => settle(restHeight),
+        onFocus: (e) => {
+          if (e.target.matches(":focus-visible")) press();
+        },
+        onKeyDown: (e) => {
+          if (e.key === " " || e.key === "Enter") settle(1, true);
+        },
+        onKeyUp: () => settle(restHeight),
+        onBlur: () => settle(restHeight),
+        onClick: onToggle,
+        children: /* @__PURE__ */ jsx("span", { children: paused ? /* @__PURE__ */ jsx(Play, { size: 14, fill: "currentColor" }) : /* @__PURE__ */ jsx(Pause, { size: 14, fill: "currentColor" }) })
+      }
+    )
+  ] });
+}
+const cabinet = "/assets/cabinet-C_NKadQH.webp";
+const processor = "/assets/processor-DuL44xtO.webp";
+const symbol = "/assets/symbol-DbnmnBNx.webp";
+const bay0 = "/assets/bay0-Ff5RJty0.webp";
+const bay1 = "/assets/bay1-yHHndpn8.webp";
+const bay2 = "/assets/bay2-DrmmQSF8.webp";
+const browser = "/assets/browser-BMQS2HXL.webp";
+const phone = "/assets/phone-COX_qc9y.webp";
+const pointer = "/assets/pointer-B6v-J2_a.webp";
+const horn = "/assets/horn-ClkJGxXB.webp";
+const instagram = "/assets/instagram-C_Aw5SpJ.webp";
+const facebook = "/assets/facebook-DM9F9TZN.webp";
+const loupe = "/assets/loupe-CQUFj7eu.webp";
+const arrow = "/assets/arrow-EUbd8N-7.webp";
+const planet$1 = "/assets/planet-U9zff7bV.webp";
+const globe = "/assets/globe-ChX6w-ZB.webp";
+const assets = { globe, cabinet, processor, symbol, bay0, bay1, bay2, browser, phone, pointer, horn, instagram, facebook, loupe, arrow, planet: planet$1 };
+const bounds = { "cabinet": [82, 53, 467, 480], "processor": [206, 75, 246, 118], "symbol": [129, 265, 211, 165], "bay0": [406, 187, 131, 141], "bay1": [406, 257, 131, 141], "bay2": [406, 327, 131, 141], "browser": [618, 65, 551, 426], "phone": [1009, 169, 190, 361], "pointer": [664, 380, 140, 168], "horn": [44, 622, 468, 535], "instagram": [421, 641, 161, 160], "facebook": [449, 800, 139, 143], "loupe": [601, 844, 299, 325], "arrow": [846, 679, 350, 349] };
+const homes = [
+  [315, 293, 0.715],
+  [910, 306, 0.716],
+  [316, 890, 0.646],
+  [897, 899, 0.631]
+];
+const parts = [
+  ["cabinet", "processor", "bay0", "bay1", "bay2", "symbol"],
+  ["browser", "phone", "pointer"],
+  ["horn", "instagram", "facebook"],
+  ["planet", "arrow", "loupe"]
+];
+const frames = { ...bounds, planet: [690, 633, 472, 485] };
+let pending;
+function loadParts() {
+  if (!pending)
+    pending = Promise.all(
+      Object.entries(assets).map(async ([k, src]) => {
+        const image2 = new Image();
+        image2.src = src;
+        await image2.decode();
+        return [k, image2];
+      })
+    ).then(Object.fromEntries);
+  return pending;
+}
+const pi = Math.PI;
+const unit = (x) => Math.max(0, Math.min(1, x));
+const ease$1 = (a2, b, t2) => {
+  const v = unit((t2 - a2) / (b - a2));
+  return v * v * (3 - 2 * v);
+};
+const arrive = (a2, b, t2) => {
+  const v = unit((t2 - a2) / (b - a2));
+  return ease$1(0, 0.77, v) + 0.076 * Math.sin(pi * unit((v - 0.57) / 0.43)) ** 2;
+};
+const bell = (t2, a2, b, c2) => ease$1(a2, b, t2) * (1 - ease$1(b, c2, t2));
+function longitude(t2, time) {
+  const phase = (time + 3) % 16;
+  return 2 * pi * (ease$1(0.51, 2.12, t2) + ease$1(11.4, 16, phase)) + 0.067 * Math.sin(time * 0.52);
+}
+function movement(i, { time: t2, reset }, clock, focus) {
+  const group = {};
+  function set2(name, opts = {}) {
+    const [x, y, w, h] = frames[name];
+    group[name] = {
+      x: x + w / 2,
+      y: y + h / 2,
+      dx: 0,
+      dy: 0,
+      scale: 1,
+      angle: 0,
+      alpha: 1,
+      light: 0,
+      ...opts
+    };
+  }
+  if (i === 0) {
+    set2("cabinet");
+    const lift2 = 1 - arrive(0.79, 1.54, t2);
+    set2("processor", {
+      dy: -lift2 * 100,
+      dx: -lift2 * 12,
+      angle: -0.17 * lift2,
+      scale: 1 - 0.26 * lift2,
+      alpha: ease$1(0.76, 0.92, t2),
+      light: 0.32 * bell(t2, 1.19, 1.47, 1.81) + focus * 0.09
+    });
+    for (let j = 0; j < 3; j++) {
+      const at = 0.839 + 0.105 * j, u = 1 - arrive(at, at + 0.69, t2);
+      set2("bay" + j, {
+        dx: 82 * u,
+        dy: 21 * u,
+        alpha: ease$1(at, at + 0.16, t2),
+        light: bell(t2, at + 0.38, at + 0.57, at + 0.86) * 0.23
+      });
+    }
+    const light = ease$1(1.28, 1.666, t2);
+    set2("symbol", {
+      alpha: light,
+      scale: 0.8 + 0.2 * light,
+      light: 0.25 * bell(t2, 1.2, 1.51, 1.92)
+    });
+  }
+  if (i === 1) {
+    set2("browser", { light: 0.14 * bell(t2, 1.43, 1.55, 1.76) });
+    const u = 1 - arrive(0.77, 1.522, t2), v = 1 - arrive(1.012, 1.614, t2);
+    set2("phone", {
+      dx: -112 * u,
+      dy: 56 * u,
+      angle: -0.22 * u,
+      scale: 1 - 0.56 * u,
+      alpha: ease$1(0.72, 0.999, t2)
+    });
+    const press = bell(t2, 1.511, 1.625, 1.836);
+    set2("pointer", {
+      dx: 148 * v,
+      dy: 69 * v,
+      angle: 0.33 * v,
+      alpha: ease$1(1.025, 1.209, t2),
+      scale: (1 - 0.42 * v) * (1 - 0.16 * press)
+    });
+    const tap = ease$1(1.562, 2.032, t2);
+    group.pointer.ripple = tap;
+  }
+  if (i === 2) {
+    set2("horn", {
+      angle: -0.04 * bell(t2, 0.88, 1.1, 1.48),
+      light: bell(t2, 0.813, 1.04, 1.26) * 0.087
+    });
+    for (let n = 0; n < 2; n++) {
+      const name = n ? "facebook" : "instagram", start = 0.88 + n * 0.186;
+      const a2 = arrive(start, start + 0.808, t2), u = 1 - a2;
+      const [x, y] = n ? [518, 872] : [501, 721];
+      set2(name, {
+        dx: (346 - x) * u + 33 * Math.sin(a2 * pi),
+        dy: (842 - y) * u - 29 * Math.sin(a2 * pi),
+        scale: 1 - 0.955 * u,
+        angle: u * (n ? 0.74 : -0.74),
+        alpha: ease$1(start, start + 0.14, t2)
+      });
+    }
+  }
+  if (i === 3) {
+    set2("planet", { spin: longitude(t2, clock) });
+    const a2 = 1 - ease$1(0.868, 1.966, t2);
+    set2("arrow", {
+      x: 709,
+      y: 556,
+      angle: a2 * 0.987 - 0.021 * focus,
+      alpha: ease$1(0.923, 1.16, t2),
+      light: 0.26 * bell(t2, 1.65, 1.94, 2.32)
+    });
+    const v = 1 - arrive(0.68, 1.48, t2);
+    set2("loupe", {
+      dx: -111 * v,
+      dy: 63 * v,
+      scale: 1 - v * 0.56,
+      alpha: ease$1(0.64, 0.934, t2),
+      angle: -v * 0.61
+    });
+  }
+  if (reset > 0) {
+    for (const name of parts[i].slice(1)) {
+      const piece = group[name];
+      piece.alpha *= 1 - reset;
+      if (name !== "arrow") piece.scale *= 1 - 0.14 * reset;
+    }
+  }
+  return group;
+}
+function relief(name, x, y) {
+  if (["cabinet", "processor", "symbol"].includes(name) || name.startsWith("bay")) {
+    const z = 78 + (x - 229) * 0.399 + (y - 340) * 0.288;
+    const roof = y - 174 - 0.25 * (x - 121);
+    const flank = x - 374;
+    return (z + Math.min(0, roof * 2.07, -flank * 1.79)) * 0.68 + (name === "cabinet" ? 0 : 6);
+  }
+  switch (name) {
+    case "browser":
+      return (923 - x) * 0.232 - 35;
+    case "pointer":
+      return 90 + (713 - x) * 0.17;
+    case "phone":
+      return 46 + 0.123 * (x - 1106);
+    case "horn": {
+      const da = (x - 385) * 0.965 - (y - 831) * 0.265;
+      const db = (y - 831) * 0.965 + (x - 385) * 0.265;
+      const norm = Math.hypot(da / 116, db / 204);
+      const flank = -37 + (x - 284) * 0.34 + Math.min(
+        52,
+        Math.sqrt(Math.max(0, 96 ** 2 - (y - 867 + 0.355 * (x - 209)) ** 2)) * 0.535
+      );
+      const dish = 84 - 92 * Math.max(0, 1 - norm ** 1.7) - da * 0.318;
+      return flank + (dish - flank) * unit((1.14 - norm) / 0.28);
+    }
+    case "instagram":
+    case "facebook":
+      return 109 + 0.15 * (x - 515);
+    case "arrow":
+      return 163 - ((x - 994) ** 2 + (y - 890) ** 2) * 146e-5;
+    case "loupe":
+      return 187 - 0.132 * (x - 790) + 0.079 * (y - 940);
+    default:
+      return 0;
+  }
+}
+const sheet = (w, h) => {
+  const c2 = document.createElement("canvas");
+  c2.width = w;
+  c2.height = h;
+  return c2;
+};
+function planet(image2) {
+  const w = image2.width, h = image2.height, raw = sheet(w, h).getContext("2d");
+  raw.drawImage(image2, 0, 0);
+  const tex = raw.getImageData(0, 0, w, h).data;
+  const n = 392, view = sheet(n, n), c2 = view.getContext("2d"), pixels = c2.createImageData(n, n);
+  const u = new Float32Array(n * n), v = new Uint32Array(n * n);
+  const light = new Float32Array(n * n), edge = new Float32Array(n * n), intensity = new Float32Array(n * n);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const dx = 2 * (x + 0.5) / n - 1, dy = 1 - 2 * (y + 0.5) / n;
+      const r = dx * dx + dy * dy;
+      if (r >= 1) continue;
+      const z = Math.sqrt(1 - r), j = y * n + x;
+      u[j] = w * (13 / 36 + Math.atan2(dx, z) / (2 * pi)) + 2 * w;
+      v[j] = 4 * w * Math.min(h - 1, Math.floor(h * (0.5 - Math.asin(dy) / pi)));
+      light[j] = Math.max(0, -0.46 * dx + 0.53 * dy + 0.703 * z) ** 32 * 55;
+      edge[j] = 0.65 * 255 * (1 - z) ** 3;
+      intensity[j] = 0.93 + 0.07 * z;
+      pixels.data[j * 4 + 3] = 255 * unit((1 - r) * n * 0.25);
+    }
+  let last = -1;
+  return (spin) => {
+    const offset = spin / (2 * pi) % 1 * w;
+    if (Math.abs(last - offset) < 0.1) return view;
+    last = offset;
+    const out = pixels.data;
+    for (let j = 0; j < n * n; j++) {
+      const k = j * 4;
+      if (out[k + 3] === 0) continue;
+      const a2 = u[j] - offset, q = a2 | 0, t2 = a2 - q, idx = v[j] + q % w * 4, idx2 = idx + 4;
+      for (let ch = 0; ch < 3; ch++) {
+        out[k + ch] = ((1 - t2) * tex[idx + ch] + t2 * (tex[idx2 + ch] || 0)) * intensity[j] + light[j] + edge[j] * (0.26 + ch * 0.3);
+      }
+    }
+    c2.putImageData(pixels, 0, 0);
+    return view;
+  };
+}
+function software(layers, images) {
+  let spinning = null;
+  const earth = (spin) => {
+    const turn = (spin / (2 * pi) % 1 + 1) % 1;
+    if (!spinning && Math.min(turn, 1 - turn) < 5e-4) return images.globe;
+    if (!spinning) spinning = planet(images.planet);
+    return spinning(spin);
+  };
+  const surfaces = Array.from(
+    layers.querySelectorAll(".tt-partcanvas"),
+    (canvas) => canvas.getContext("2d")
+  );
+  const last = [];
+  return (i, partClock, clock, focus, tilt) => {
+    const ctx = surfaces[i], [cx, cy, scale] = homes[i];
+    const pose = movement(i, partClock, clock, focus);
+    const now = [
+      partClock.time,
+      partClock.reset,
+      focus,
+      tilt.yaw,
+      tilt.pitch,
+      i === 3 ? pose.planet.spin : 0
+    ];
+    if (last[i] && now.every((v, k) => Math.abs(v - last[i][k]) < 2e-4))
+      return;
+    last[i] = now;
+    const length = ctx.canvas.width;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, length, length);
+    ctx.imageSmoothingQuality = "high";
+    const ratio = length * scale / 480;
+    const pivotY = [0.46875, 0.48333, 0.50625, 0.50208][i];
+    ctx.setTransform(
+      ratio,
+      0,
+      0,
+      ratio,
+      length * 0.5 - cx * ratio,
+      length * pivotY - cy * ratio
+    );
+    let globe2;
+    for (const name of parts[i]) {
+      const state = pose[name];
+      if (state.alpha <= 1e-3) continue;
+      const [x, y, w, h] = frames[name];
+      const z = relief(name, x + w / 2, y + h / 2) * 0.53;
+      ctx.save();
+      ctx.globalAlpha = state.alpha;
+      if (name === "arrow") {
+        ctx.beginPath();
+        ctx.rect(860, 500, 520, 650);
+        ctx.clip();
+      }
+      ctx.translate(
+        state.x + state.dx + tilt.yaw * z,
+        state.y + state.dy + tilt.pitch * z
+      );
+      ctx.rotate(state.angle);
+      ctx.scale(state.scale, state.scale);
+      ctx.translate(-state.x, -state.y);
+      if (name === "planet") {
+        globe2 = earth(state.spin - tilt.yaw * 0.65);
+        ctx.drawImage(globe2, x, y, w, h);
+      } else {
+        ctx.drawImage(images[name], x, y, w, h);
+        if (state.light > 5e-3) {
+          ctx.globalCompositeOperation = "screen";
+          ctx.globalAlpha = state.light;
+          ctx.drawImage(images[name], x, y, w, h);
+        }
+        if (name === "loupe") {
+          const amount = unit(Math.abs(Math.sin(pose.planet.spin * 0.5)) * 5);
+          if (amount > 0.01) {
+            ctx.beginPath();
+            ctx.ellipse(783, 958, 88, 83, -0.7, 0, 2 * pi);
+            ctx.clip();
+            ctx.globalAlpha = amount * 0.83;
+            ctx.drawImage(globe2, 633, 503, 658, 675);
+          }
+        }
+        if (name === "browser") {
+          const a2 = pose.pointer.ripple;
+          ctx.strokeStyle = "rgba(150,225,255," + Math.sin(a2 * pi) + ")";
+          ctx.beginPath();
+          ctx.lineWidth = 5;
+          ctx.arc(688, 390, 9 + 60 * a2, 0, 2 * pi);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+  };
+}
+const cycles = [5.8, 6.6, 6.2, 7.1], starts = [0.04, 1.92, 3.25, 5.25];
+const angle = (i, t2) => t2 * 2 * Math.PI / cycles[i] + starts[i];
+const zoom = (focus) => 1 + 0.085 * focus;
+const lift = (rise) => 0.154 * rise;
+const maxYaw = 14 * Math.PI / 180;
+const maxPitch = 10 * Math.PI / 180;
+function damp(state, angleKey, speedKey, target, seconds) {
+  const omega = 23;
+  const offset = state[angleKey] - target;
+  const carry = state[speedKey] + omega * offset;
+  const falloff = Math.exp(-omega * seconds);
+  const delta = (offset + carry * seconds) * falloff;
+  state[speedKey] = (state[speedKey] - omega * carry * seconds) * falloff;
+  if (Math.abs(delta) < 12e-5 && Math.abs(state[speedKey]) < 3e-3) {
+    state[angleKey] = target;
+    state[speedKey] = 0;
+    return false;
+  }
+  state[angleKey] = target + delta;
+  return true;
+}
 function AnimatedBeam({ index, active }) {
   const top = index < 2;
   const path = top ? "M 362 257 L 463 383 Q 475 398 475 414 V 446 Q 475 456 486 462 L 561 505" : "M 332 779 L 438 747 Q 452 739 452 724 V 644 Q 452 628 466 620 L 556 568";
@@ -5982,7 +6571,7 @@ function AnimatedBeam({ index, active }) {
               className: "tt-return",
               pathLength: "100",
               d: edge,
-              stroke: "#1673ff",
+              stroke: active ? "#e3203a" : "#1673ff",
               strokeWidth: "3.8",
               strokeDasharray: "14 86",
               strokeDashoffset: "50"
@@ -5993,14 +6582,14 @@ function AnimatedBeam({ index, active }) {
     }
   );
 }
-function useStudio(region, logo2, active, playing, reduced) {
-  const config = useRef({ active, playing, reduced }), wake = useRef(null);
+function useStudio(region, active, playing, reduced, preview) {
+  const config = useRef({ active, playing, reduced, preview }), wake = useRef(null);
   useEffect(() => {
-    config.current = { active, playing, reduced };
+    config.current = { active, playing, reduced, preview };
     wake.current?.();
-  }, [active, playing, reduced]);
+  }, [active, playing, reduced, preview]);
   useEffect(() => {
-    const el = region.current, canvas = el.querySelector("canvas");
+    const el = region.current, canvas = el.querySelector(".tt-webgl");
     const layers = el.querySelector(".tt-layers");
     const sprites = layers.querySelectorAll(".tt-sprite");
     const tiltPlanes = layers.querySelectorAll(".tt-gimbal");
@@ -6016,12 +6605,22 @@ function useStudio(region, logo2, active, playing, reduced) {
     const lights = el.querySelectorAll(".tt-light"), returns = el.querySelectorAll(".tt-return");
     const shade = el.querySelectorAll(".tt-ground");
     const setOpening = bindOpening(el);
+    const tickParts = createPartClocks();
+    let art, drawSoftware;
+    let selected = null, tapAge = 0;
     let elapsed = 0, opening = true, skip = false;
     const revealForKeyboard = () => {
       skip = true;
-      request();
+      engage();
     };
     el.addEventListener("focusin", revealForKeyboard);
+    let engaged = false;
+    const engage = () => {
+      engaged = true;
+      request();
+    };
+    el.addEventListener("pointerenter", engage);
+    el.addEventListener("pointerdown", engage);
     const levels = [0, 0, 0, 0], phase = [0.09, 0.035, 0.045, 0.115];
     let disposed = false, visible = true, frame = 0, previous = 0, time = 0, engine = null, live = false;
     function request() {
@@ -6046,6 +6645,7 @@ function useStudio(region, logo2, active, playing, reduced) {
     };
     function fallback() {
       layers.style.visibility = "visible";
+      if (art && !drawSoftware) drawSoftware = software(layers, art);
       canvas.style.visibility = "hidden";
       live = false;
       const old = engine;
@@ -6053,7 +6653,7 @@ function useStudio(region, logo2, active, playing, reduced) {
       old?.dispose();
       request();
     }
-    function enableGL(brand2, setup) {
+    function enableGL(setup) {
       if (disposed) return;
       const gl = canvas.getContext("webgl2", {
         alpha: true,
@@ -6067,27 +6667,41 @@ function useStudio(region, logo2, active, playing, reduced) {
         gl.getParameter(info.UNMASKED_RENDERER_WEBGL)
       ))
         return;
-      engine = setup(canvas, brand2);
+      engine = setup(canvas, art);
       resize();
     }
     function draw(now) {
       frame = 0;
-      if (!visible || document.hidden || disposed) return;
+      if (!art || !visible || document.hidden || disposed) return;
       const ms = now - previous;
-      if (engine && ms < (opening || config.current.active >= 0 || levels.some((a2) => a2 > 1e-3) ? 14 : 30)) {
+      if (engine ? ms < (opening || config.current.active >= 0 || levels.some((a2) => a2 > 1e-3) ? 14 : 30) : ms < 32) {
         request();
         return;
       }
       previous = now;
       const dt = Math.max(0, Math.min(0.08, ms * 1e-3));
-      const { playing: playing2, active: active2, reduced: reduced2 } = config.current;
+      const { playing: wanted, active: active2, reduced: reduced2, preview: preview2 } = config.current;
+      const playing2 = wanted && (!!engine || engaged);
+      const tapped = preview2 !== null && preview2 !== selected;
+      if (selected !== preview2) {
+        selected = preview2;
+        tapAge = 0;
+      }
+      if (preview2 && playing2) tapAge += dt;
       let pose = null;
       if (opening) {
-        elapsed = skip || reduced2 || !playing2 ? openingEnd : Math.min(openingEnd, elapsed + dt);
+        elapsed = skip || preview2 || reduced2 || !playing2 ? openingEnd : Math.min(openingEnd, elapsed + dt);
         pose = sampleOpening(elapsed);
-        setOpening(pose);
         opening = elapsed < openingEnd;
+        setOpening(pose);
       }
+      const clocks = tickParts(
+        dt,
+        active2,
+        !opening && playing2 && !reduced2,
+        elapsed,
+        tapped
+      );
       const idle = pose?.idle ?? 1;
       const enabled = elapsed >= connectedAt;
       const ease2 = 1 - Math.exp(-dt * 10.6);
@@ -6100,8 +6714,10 @@ function useStudio(region, logo2, active, playing, reduced) {
         if (reduced2 || Math.abs(goal - levels[i]) < 1e-3) levels[i] = goal;
         else moving = true;
         const orientation = tilt[i];
-        const toPitch = goal && !reduced2 ? orientation.ty * maxPitch : 0;
-        const toYaw = goal && !reduced2 ? orientation.tx * maxYaw : 0;
+        const touch = preview2?.index === i && playing2 ? preview2 : null;
+        const strength = touch ? tapStrength(tapAge) : 1;
+        const toPitch = goal && !reduced2 ? (touch ?? orientation).ty * maxPitch * strength : 0;
+        const toYaw = goal && !reduced2 ? (touch ?? orientation).tx * maxYaw * strength : 0;
         if (reduced2) {
           orientation.pitch = orientation.yaw = orientation.vPitch = orientation.vYaw = 0;
         } else {
@@ -6116,8 +6732,9 @@ function useStudio(region, logo2, active, playing, reduced) {
         returns[i].setAttribute("stroke-dashoffset", -phase[i] * 100 - 39);
         shade[i].style.transform = "translateX(calc(-50% + " + orientation.yaw * 8 + "%)) scale(" + (1 + 0.055 * rise + 0.061 * hover) + ")";
         shade[i].style.opacity = (travel?.shadow ?? 1) * (0.62 - rise * 0.14 - hover * 0.109);
-        if (!live) {
-          const offset = -100 * lift(rise, hover) * 0.894427 / (13.7 * 0.48);
+        if (!live && drawSoftware) {
+          drawSoftware(i, clocks[i], time, hover, orientation);
+          const offset = -100 * lift(rise) * 0.894427 / (13.7 * 0.48);
           const yaw = orientation.yaw + (travel?.yaw ?? 0);
           const pitch = orientation.pitch + (travel?.pitch ?? 0);
           const x = 100 * (travel?.x ?? 0) / 0.4;
@@ -6129,7 +6746,7 @@ function useStudio(region, logo2, active, playing, reduced) {
       }
       if (engine) {
         try {
-          engine.render(levels, time, tilt, -1, -1, pose);
+          engine.render(levels, time, tilt, pose, clocks);
           if (!live) {
             canvas.style.visibility = "visible";
             layers.style.visibility = "hidden";
@@ -6141,18 +6758,18 @@ function useStudio(region, logo2, active, playing, reduced) {
       }
       if (moving) request();
     }
-    const clamp = (f) => Math.min(1, Math.max(-1, f));
+    const clamp2 = (f) => Math.min(1, Math.max(-1, f));
     const inputs = targets.map((target, i) => {
       const state = tilt[i];
       const update = (event) => {
         if (event.pointerType === "touch" || config.current.reduced) return;
-        const bounds = target.getBoundingClientRect();
+        const bounds2 = target.getBoundingClientRect();
         const cy = [0.225, 0.232, 0.243, 0.241][i];
-        state.tx = clamp(
-          ((event.clientX - bounds.left) / bounds.width - 0.5) / 0.426
+        state.tx = clamp2(
+          ((event.clientX - bounds2.left) / bounds2.width - 0.5) / 0.426
         );
-        state.ty = clamp(
-          ((event.clientY - bounds.top) / bounds.height - (cy - 0.02) / 0.48) / 0.363
+        state.ty = clamp2(
+          ((event.clientY - bounds2.top) / bounds2.height - (cy - 0.02) / 0.48) / 0.363
         );
         request();
       };
@@ -6189,14 +6806,35 @@ function useStudio(region, logo2, active, playing, reduced) {
     io.observe(el);
     document.addEventListener("visibilitychange", sync);
     canvas.addEventListener("webglcontextlost", fallback);
-    const brand = new Image();
-    brand.src = logo2;
-    Promise.all([brand.decode(), import("./assets/Studio-66o7sxY-.js"), import("./assets/Displays-C3BjRzxO.js")]).then(
-      ([, studio, displays]) => displays.prepareDisplays().then(() => enableGL(brand, studio.setup))
-    ).catch(() => {
-      if (!disposed) fallback();
+    const hardware = (() => {
+      try {
+        const gl = canvas.getContext("webgl2");
+        const info = gl?.getExtension("WEBGL_debug_renderer_info");
+        return !!gl && !(info && /swiftshader|llvmpipe|software rasterizer/i.test(
+          gl.getParameter(info.UNMASKED_RENDERER_WEBGL)
+        ));
+      } catch {
+        return false;
+      }
+    })();
+    loadParts().then(
+      (images) => hardware ? import("./assets/Studio-C4YakdaO.js").then(
+        ({ setup }) => [images, setup],
+        () => [images, null]
+      ) : [images, null]
+    ).then(([images, setup]) => {
+      if (disposed) return;
+      art = images;
+      try {
+        if (setup) enableGL(setup);
+      } catch {
+        fallback();
+      }
+      if (!engine && !drawSoftware) drawSoftware = software(layers, art);
+      previous = performance.now() - 17;
+      request();
+    }).catch(() => {
     });
-    request();
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
@@ -6205,21 +6843,44 @@ function useStudio(region, logo2, active, playing, reduced) {
       ro.disconnect();
       document.removeEventListener("visibilitychange", sync);
       el.removeEventListener("focusin", revealForKeyboard);
+      el.removeEventListener("pointerenter", engage);
+      el.removeEventListener("pointerdown", engage);
       inputs.forEach((disconnect) => disconnect());
       canvas.removeEventListener("webglcontextlost", fallback);
       engine?.dispose();
     };
-  }, [logo2, region]);
+  }, [region]);
 }
-function Showcase({ services: services2, url: url2, reduced, logo: logo2 }) {
+function Showcase({ services: services2, url: url2, reduced }) {
   const [hover, setHover] = useState(-1);
   const [focus, setFocus] = useState(-1);
   const [paused, setPaused] = useState(reduced);
   const stage = useRef(null);
   useEffect(() => setPaused(reduced), [reduced]);
-  const active = hover === -1 ? focus : hover;
-  useStudio(stage, logo2, active, !paused, reduced && paused);
-  const playback = paused ? "Play service animations" : "Pause service animations";
+  const [preview, setPreview] = useState(null);
+  const taps = useMemo(() => createServiceTaps(setPreview), []);
+  useEffect(() => {
+    const outside = (e) => {
+      const link = e.target.closest?.(".tt-service");
+      if (!link || !stage.current?.contains(link)) taps.clear();
+    };
+    const keyboard = (e) => {
+      if (e.key === "Escape" || e.key === "Tab") taps.clear();
+    };
+    const down = window.PointerEvent ? "pointerdown" : "touchstart";
+    document.addEventListener(down, outside, true);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", keyboard);
+    window.addEventListener("pagehide", taps.clear);
+    return () => {
+      document.removeEventListener(down, outside, true);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", keyboard);
+      window.removeEventListener("pagehide", taps.clear);
+    };
+  }, [taps]);
+  const active = preview?.index ?? (hover === -1 ? focus : hover);
+  useStudio(stage, active, !paused, reduced && paused, preview);
   return /* @__PURE__ */ jsxs(
     "nav",
     {
@@ -6227,6 +6888,7 @@ function Showcase({ services: services2, url: url2, reduced, logo: logo2 }) {
       "aria-label": "Explore our services",
       ref: stage,
       "data-sequence": "charge",
+      "data-preview": preview ? "true" : void 0,
       children: [
         /* @__PURE__ */ jsx("div", { className: "tt-charge", "aria-hidden": "true" }),
         /* @__PURE__ */ jsx("div", { className: "tt-ring", "aria-hidden": "true" }),
@@ -6243,41 +6905,24 @@ function Showcase({ services: services2, url: url2, reduced, logo: logo2 }) {
           s.link
         )),
         /* @__PURE__ */ jsx("svg", { className: "tt-render", viewBox: "0 0 1200 1000", "aria-hidden": "true", children: services2.map((s, i) => /* @__PURE__ */ jsx(AnimatedBeam, { index: i, active: i === active }, s.link)) }),
-        /* @__PURE__ */ jsxs("div", { className: "tt-render tt-layers", "aria-hidden": "true", children: [
-          renders.map((src, i) => /* @__PURE__ */ jsx(
-            "div",
-            {
-              className: "tt-sprite",
-              style: {
-                top: i < 2 ? 0 : "48%",
-                left: i % 2 ? "57.91667%" : "2.08333%",
-                "--pivot-y": ["46.875%", "48.333%", "50.625%", "50.208%"][i]
-              },
-              children: /* @__PURE__ */ jsxs("div", { className: "tt-gimbal", children: [
-                /* @__PURE__ */ jsx("img", { src, alt: "", width: "768", height: "768", decoding: "async", fetchPriority: "low" }),
-                /* @__PURE__ */ jsx(
-                  "img",
-                  {
-                    className: "tt-depth",
-                    src: details[i],
-                    alt: "",
-                    width: "768",
-                    height: "768",
-                    decoding: "async",
-                    fetchPriority: "low"
-                  }
-                )
-              ] })
+        /* @__PURE__ */ jsx("div", { className: "tt-render tt-layers", "aria-hidden": "true", children: services2.map((service, i) => /* @__PURE__ */ jsx(
+          "div",
+          {
+            className: "tt-sprite",
+            style: {
+              top: i < 2 ? 0 : "48%",
+              left: i % 2 ? "57.91667%" : "2.08333%",
+              "--pivot-y": ["46.875%", "48.333%", "50.625%", "50.208%"][i]
             },
-            services2[i].link
-          )),
-          /* @__PURE__ */ jsx("img", { className: "tt-hub", alt: "", src: chip, width: "672", height: "528", decoding: "async", fetchPriority: "low" })
-        ] }),
+            children: /* @__PURE__ */ jsx("div", { className: "tt-gimbal", children: /* @__PURE__ */ jsx("canvas", { className: "tt-partcanvas", width: "704", height: "704" }) })
+          },
+          service.link
+        )) }),
         /* @__PURE__ */ jsx(
           "canvas",
           {
             "aria-hidden": "true",
-            className: "tt-render",
+            className: "tt-render tt-webgl",
             style: { visibility: "hidden" }
           }
         ),
@@ -6287,22 +6932,37 @@ function Showcase({ services: services2, url: url2, reduced, logo: logo2 }) {
             className: "tt-service",
             href: url2(s.link),
             "data-active": i === active,
+            "data-selected": preview?.index === i || void 0,
             style: {
               "--x": i % 2 ? "77.8%" : "22.2%",
               "--y": i < 2 ? "2%" : "50%"
             },
             onPointerEnter: (e) => {
-              if (e.pointerType !== "touch") setHover(i);
+              if (e.pointerType === "touch") return;
+              taps.clear();
+              setHover(i);
             },
-            onPointerLeave: () => setHover(-1),
+            onPointerLeave: (e) => {
+              if (e.pointerType !== "touch") setHover(-1);
+            },
             onPointerDown: (e) => {
-              if (e.pointerType === "touch") setHover(i);
+              if (!e.isPrimary) return taps.cancel();
+              taps.begin(i, e.pointerType, e);
+              if (e.pointerType === "touch") {
+                setHover(-1);
+                setFocus(-1);
+              }
             },
-            onPointerUp: (e) => {
-              if (e.pointerType === "touch") setHover(-1);
+            onTouchStart: (e) => {
+              if (e.touches.length > 1) taps.cancel();
+              else if (!window.PointerEvent) taps.begin(i, "touch", e.touches[0]);
             },
-            onPointerCancel: () => setHover(-1),
-            onFocus: () => setFocus(i),
+            onPointerCancel: taps.cancel,
+            onTouchCancel: taps.cancel,
+            onClick: (e) => taps.activate(i, e),
+            onFocus: (e) => {
+              if (e.currentTarget.matches(":focus-visible")) setFocus(i);
+            },
             onBlur: () => setFocus(-1),
             children: /* @__PURE__ */ jsxs("span", { children: [
               s.name,
@@ -6311,24 +6971,16 @@ function Showcase({ services: services2, url: url2, reduced, logo: logo2 }) {
           },
           s.link
         )),
-        /* @__PURE__ */ jsx(
-          motion.button,
-          {
-            type: "button",
-            "aria-label": playback,
-            title: playback,
-            className: "tt-pause",
-            "data-paused": paused,
-            whileTap: reduced ? void 0 : { scale: 0.97 },
-            onClick: () => setPaused((p) => !p),
-            children: /* @__PURE__ */ jsx("span", { children: paused ? /* @__PURE__ */ jsx(Play, { size: 14, fill: "currentColor" }) : /* @__PURE__ */ jsx(Pause, { size: 14, fill: "currentColor" }) })
-          }
-        )
+        /* @__PURE__ */ jsx("div", { className: "tt-tap-hint", role: "status", "aria-live": "polite", "aria-atomic": "true", children: preview && /* @__PURE__ */ jsxs(Fragment, { children: [
+          "Tap again to open ",
+          services2[preview.index].name,
+          /* @__PURE__ */ jsx(ArrowUpRight, { "aria-hidden": "true", size: 15, strokeWidth: 2.2 })
+        ] }) }),
+        /* @__PURE__ */ jsx(TitaniumHub, { reduced, paused, onToggle: () => setPaused((p) => !p) })
       ]
     }
   );
 }
-const logo = "/assets/toptech-BqjGanxf.webp";
 const services = [
   { name: "Full-stack development", link: "/services/web-application-development" },
   { name: "Custom web solutions", link: "/custom-solutions" },
@@ -6393,7 +7045,7 @@ function TopTechHero({ id, data = {} }) {
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsx(Showcase, { services, url, reduced, logo })
+    /* @__PURE__ */ jsx(Showcase, { services, url, reduced })
   ] }) }) }) });
 }
 const MARKS = { languages: Code2, frontend: LayoutTemplate, backend: Server, delivery: Rocket };
@@ -6567,14 +7219,14 @@ function WorkflowPanel({ chapter }) {
           y: n.offsetTop + (side === "bottom" ? n.offsetHeight : side === "top" ? 0 : n.offsetHeight / 2)
         };
       };
-      const parts = diagram.edges.map(({ from, to, out = "right", in: input = "left" }) => {
+      const parts2 = diagram.edges.map(({ from, to, out = "right", in: input = "left" }) => {
         if (!nodes[from] || !nodes[to]) return "";
         const a2 = point(from, out), b = point(to, input);
         return out === "bottom" ? `M${a2.x} ${a2.y} C${a2.x} ${(a2.y + b.y) / 2},${b.x} ${(a2.y + b.y) / 2},${b.x} ${b.y}` : `M${a2.x} ${a2.y} C${(a2.x + b.x) / 2} ${a2.y},${(a2.x + b.x) / 2} ${b.y},${b.x} ${b.y}`;
       });
-      const d = parts.filter(Boolean).join(" ");
+      const d = parts2.filter(Boolean).join(" ");
       wires.current?.querySelectorAll("path[data-wire]").forEach((path) => path.setAttribute("d", d));
-      wires.current?.querySelectorAll("path[data-edge]").forEach((path) => path.setAttribute("d", parts[Number(path.dataset.edge)] || "M0 0"));
+      wires.current?.querySelectorAll("path[data-edge]").forEach((path) => path.setAttribute("d", parts2[Number(path.dataset.edge)] || "M0 0"));
     };
     const observer = new ResizeObserver(update);
     observer.observe(root);
@@ -7738,10 +8390,14 @@ function render(url2, initialData) {
 }
 export {
   DEFAULT_QUOTE_OPTIONS as D,
-  modelScale as a,
+  movement as a,
   angle as b,
+  frames as f,
+  homes as h,
   lift as l,
   modelY as m,
+  parts as p,
+  relief as r,
   render,
   zoom as z
 };

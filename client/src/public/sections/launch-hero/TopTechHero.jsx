@@ -7,7 +7,6 @@ import { motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SmartLink } from '../../ui/SmartLink.jsx';
 import Showcase from './Showcase.jsx';
-import logo from './assets/toptech.webp';
 import './hero.css';
 
 // Order matches the models in Studio.js and the images in Showcase.jsx.
@@ -75,7 +74,7 @@ export function TopTechHero({ id, data = {} }) {
                 </SmartLink>
               </motion.div>
             </div>
-            <Showcase services={services} url={url} reduced={reduced} logo={logo} />
+            <Showcase services={services} url={url} reduced={reduced} />
           </div>
         </section>
       </div>
