@@ -913,6 +913,46 @@ const UPGRADES = [
       await updateSetting(conn, 'theme', (theme) => (!theme?.bodyFont || theme.bodyFont === 'inter' ? { ...theme, bodyFont: 'schibsted' } : theme));
     },
   },
+  {
+    // Team credentials (education and experience) and a fuller Who Are We statement. The three
+    // approach cards in the page header give way to the team's credentials (only if unedited).
+    name: '2026-12-team-credentials-v1',
+    async run(conn) {
+      const creds = [
+        ['Sikandar%', 'BSCS', '10+ years'],
+        ['%Jamshaid%', 'M.Phil, MBA (IT), M(IT)', '15+ years'],
+      ];
+      for (const [name, education, experience] of creds) {
+        await query("UPDATE team_members SET education = ? WHERE name LIKE ? AND (education IS NULL OR education = '')", [education, name], conn);
+        await query("UPDATE team_members SET experience = ? WHERE name LIKE ? AND (experience IS NULL OR experience = '')", [experience, name], conn);
+      }
+      const OLD_END = 'That combination is how we develop fully customized solutions built around each client\u2019s business requirements.';
+      const MORE =
+        '\n\nFrom the first conversation to launch, you work directly with the people who build your project. We start by understanding how your business runs, what is slowing it down and what your customers need, then plan a website, web app or automation around those answers.' +
+        '\n\nBetween us we bring more than 25 years of combined experience across software development, business and information technology. We keep communication clear, share progress as the work moves forward, and can support you after launch with updates and improvements as your business grows.';
+      await updatePage(
+        conn,
+        'who-we-are',
+        (sections) =>
+          sections.map((s) => {
+            if (s.type !== 'mission') return s;
+            const d = { ...s.data };
+            if (typeof d.statement === 'string' && d.statement.trim().endsWith(OLD_END)) d.statement = d.statement.trim() + MORE;
+            if ((d.points || []).length === 3 && d.points[0]?.title === 'Traditional programming') d.points = [];
+            return { ...s, data: d };
+          }),
+        'Who Are We: fuller statement, team credentials',
+      );
+    },
+  },
+  {
+    // A reassuring, prominent message under "Get a Free Quote" (only if none is set).
+    name: '2026-12-contact-reassurance-v1',
+    async run(conn) {
+      const NOTE = 'No need to worry. Whether your website is outdated, slow, or not bringing in customers and sales, tell us what\u2019s going on. We\u2019ll look at the problem with you and recommend the right way to fix it.';
+      await updatePage(conn, 'contact', (sections) => sections.map((s) => (s.type === 'page_header' && !s.data?.note ? { ...s, data: { ...s.data, note: NOTE } } : s)), 'Contact: reassurance message');
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

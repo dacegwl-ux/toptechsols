@@ -73,7 +73,7 @@ function MorphShell({ to, tone, className = '', children }) {
 // Service with its own photo set: square photos on top that play on hover, text below.
 function ServicePhotoCard({ service, images }) {
   return (
-    <li className="tsm-item">
+    <li className="tsm-item tgc-li">
       <SmartLink to={`/services/${service.slug}`} className="tgc">
         <span className="tgc-media"><CardGallery images={images} alt={service.imageAlt || `${service.title} by TopTechSolutions`} host=".tgc" /></span>
         <span className="tgc-body">

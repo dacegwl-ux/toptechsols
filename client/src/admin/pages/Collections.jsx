@@ -117,6 +117,8 @@ export function TeamPage() {
         fields={[
           { key: 'name', label: 'Name', type: 'text', max: 150, required: true },
           { key: 'role', label: 'Role / job title', type: 'text', max: 150 },
+          { key: 'education', label: 'Education', type: 'text', max: 300, help: 'Degrees, e.g. BSCS or M.Phil, MBA (IT).' },
+          { key: 'experience', label: 'Experience', type: 'text', max: 150, help: 'e.g. 10+ years' },
           { key: 'bio', label: 'Profile', type: 'textarea', max: 1200, help: 'A short professional profile: background and what this person brings to projects.' },
           { key: 'expertise', label: 'Expertise', type: 'textarea', max: 1200, help: 'One skill or technology per line, e.g. React, Node.js, UI/UX design.' },
           { key: 'responsibilities', label: 'Responsibilities', type: 'textarea', max: 1200, help: 'One responsibility per line, e.g. Client communication and project planning.' },

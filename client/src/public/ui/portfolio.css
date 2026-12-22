@@ -159,3 +159,14 @@
 .pwl-stack span{ margin-right:.25rem; color:#5b6f86; font-size:.78rem; font-weight:700; }
 .pwl-stack em{ padding:.22rem .6rem; border:1px solid #dfe8f3; border-radius:999px; background:#f4f8fc; color:#33475f; font-size:.74rem; font-style:normal; font-weight:700; }
 @media (max-width: 29.99rem) { .pwl-list{ grid-template-columns:minmax(0,1fr); } }
+
+/* v118: still images (no hover zoom, no moving header fan); the featured project shows its
+   screenshot at full width with the description and details underneath. */
+.pw-card:hover .pw-stage-img, .pw-spot:hover .pw-stage-img{ transform:none; }
+.pw-stage .pw-stage-img{ transition:none; }
+.pw-spot{ grid-template-columns:minmax(0,1fr); }
+.pw-spot .pw-stage{ min-height:0; aspect-ratio:auto; border-right:0; border-bottom:1px solid var(--pw-line); }
+.pw-spot .pw-stage .pw-stage-img{ height:auto; padding:clamp(1rem,3vw,2.5rem) clamp(1rem,3vw,2.5rem) 0; object-fit:contain; object-position:top; }
+.pw-spot-body{ justify-content:flex-start; }
+.pw-spot-text{ max-width:54rem; }
+.pwh-shot{ transition:none !important; }

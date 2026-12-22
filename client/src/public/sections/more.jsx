@@ -343,6 +343,7 @@ export function PageHeader({ id, data, headingTag: H = 'h1', crumbs }) {
           {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
           <H className="hero-title">{data.heading}</H>
           <span className="tts-brand-rule" aria-hidden="true"/>
+          {data.note ? <p className="tts-hero-note"><Icon name="handshake" size={22}/><span>{data.note}</span></p> : null}
           {data.intro ? <p className="tts-inner-intro">{data.intro}</p> : null}
           {reading && <p className="tts-article-meta">{design.article?.readingMinutes ? <><Icon name="clock" size={17}/> {design.article.readingMinutes} min read</> : null}{design.publishedAt && <time dateTime={design.publishedAt}>Published {new Intl.DateTimeFormat("en-GB",{dateStyle:"long",timeZone:"Asia/Karachi"}).format(new Date(design.publishedAt))}</time>}</p>}
           {design.slug === 'solutions' ? null : <HeroActions kind={design.kind}/>}

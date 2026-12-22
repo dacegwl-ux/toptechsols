@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, useMotionValue, useTransform, motion, animate, MotionConfig } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Award, ArrowUpRight, Mail, Phone, MessageCircle, MapPin, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, ScanBarcode, Ship, Store, CircleCheck, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, ChevronLeft, Pause, Server, LayoutTemplate, Code2, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Award, ArrowUpRight, Mail, Phone, MessageCircle, MapPin, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, ScanBarcode, Ship, Store, CircleCheck, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, GraduationCap, BriefcaseBusiness, ChevronLeft, Pause, Server, LayoutTemplate, Code2, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const loadMotionFeatures = () => import("./assets/motionFeatures-DKSU6QXY.js").then((mod) => mod.default);
 const SiteContext = createContext(null);
 function useCardImage(key) {
@@ -770,7 +770,7 @@ const heading3 = [text("eyebrow", "Eyebrow (small label)", 60), text("heading", 
     fields: [
       text("eyebrow", "Eyebrow (small label)", 60),
       text("heading", "Heading", 120),
-      area("statement", "Mission statement", 1200),
+      area("statement", "Mission statement", 2e3),
       iconItems("points", "Supporting points", "Point", 6),
       toggle("badges", "Show the Fiverr and Upwork Top Rated badges")
     ]
@@ -820,6 +820,9 @@ const heading3 = [text("eyebrow", "Eyebrow (small label)", 60), text("heading", 
       },
       tone
     ]
+  },
+  page_header: {
+    fields: [...heading3, area("note", "Highlighted message (optional)", 400), image("image", "Header image (optional)", "Leave empty to use the themed illustration.")]
   },
   rich_text: {
     fields: [text("heading", "Heading (optional)", 120), rich("html", "Content")]
@@ -2458,7 +2461,7 @@ function MorphShell({ to, tone: tone2, className = "", children }) {
   return /* @__PURE__ */ jsx("li", { ref, className: "tsm-item", children: /* @__PURE__ */ jsx(SmartLink, { to, className: `tsm-card tsm-${tone2}${tone2 === "navy" ? " is-open" : ""}${active ? " is-active" : ""} ${className}`, children }) });
 }
 function ServicePhotoCard({ service, images }) {
-  return /* @__PURE__ */ jsx("li", { className: "tsm-item", children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${service.slug}`, className: "tgc", children: [
+  return /* @__PURE__ */ jsx("li", { className: "tsm-item tgc-li", children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${service.slug}`, className: "tgc", children: [
     /* @__PURE__ */ jsx("span", { className: "tgc-media", children: /* @__PURE__ */ jsx(CardGallery, { images, alt: service.imageAlt || `${service.title} by TopTechSolutions`, host: ".tgc" }) }),
     /* @__PURE__ */ jsxs("span", { className: "tgc-body", children: [
       /* @__PURE__ */ jsx("h3", { className: "tgc-title", children: service.title }),
@@ -2943,7 +2946,6 @@ function PortfolioShowcase({ id, projects, data = {} }) {
 }
 function PortfolioHeroVisual() {
   const site = useSite();
-  const reduce = useReducedMotion();
   const projects = site.projects || [];
   const covers = projects.filter((p) => p.cover).slice(0, 3);
   const poses = [
@@ -2958,7 +2960,7 @@ function PortfolioHeroVisual() {
       {
         className: "pwh-shot",
         style: { zIndex: pose.z },
-        initial: reduce ? false : { opacity: 0, y: 40, x: "0%", rotate: 0 },
+        initial: false,
         animate: { opacity: 1, y: 0, x: pose.x, rotate: pose.r },
         transition: { duration: 0.9, ease: EASE$2, delay: pose.d },
         children: [
@@ -3310,22 +3312,32 @@ const QUICK_ICONS = { store: Store, ship: Ship, scan: ScanBarcode, phone: Smartp
 function whatsappHref(number, service) {
   const digits = String(number || "").replace(/\D/g, "");
   if (!digits) return null;
-  const text2 = service ? `Hello TopTechSolutions, I'm interested in: ${service}. Can we discuss it?` : "Hello TopTechSolutions, I would like to discuss a project.";
+  const text2 = service ? `Hello TopTechSolutions, I'm interested in ${service}. Could we discuss my requirements?` : "Hello TopTechSolutions, I would like to discuss a project.";
   return `https://wa.me/${digits}?text=${encodeURIComponent(text2)}`;
 }
-function ServicePicker({ id, step, label = "What do you need?", hint = "Pick a service, then chat with us on WhatsApp or leave your details below.", choices, value, onChange, error }) {
+function ServicePicker({ id, step, label = "What do you need?", hint = "Tap a service to chat with us on WhatsApp instantly, or leave your details below.", choices, value, onChange, error }) {
   const { contact = {} } = useSite();
   const quickTitles = QUICK_SERVICES.map((q) => q.title);
   const more = [...choices.filter((c2) => !quickTitles.includes(c2.title)), { title: "Other", icon: "messages" }];
   const current = value[0] || "";
   const [open, setOpen] = useState(() => !!current && !quickTitles.includes(current));
-  const pick = (title) => onChange(current === title ? [] : [title]);
+  const pick = (title) => {
+    if (current === title) return onChange([]);
+    onChange([title]);
+    const href = whatsappHref(contact.whatsapp, title === "Other" ? "" : title);
+    if (href && typeof window !== "undefined" && !window.__TTS_NO_WA__) {
+      try {
+        window.open(href, "_blank", "noopener");
+      } catch {
+      }
+    }
+  };
   const wa = whatsappHref(contact.whatsapp, current);
   const quickPicked = quickTitles.includes(current);
   const waPanel = current && wa ? /* @__PURE__ */ jsxs("div", { className: "svq-wa", role: "status", children: [
     /* @__PURE__ */ jsxs("p", { children: [
       /* @__PURE__ */ jsx("strong", { children: current }),
-      " — chat with us on WhatsApp now. No form needed."
+      " — WhatsApp opens with your message. Didn’t open? Use the button."
     ] }),
     /* @__PURE__ */ jsxs("a", { href: wa, target: "_blank", rel: "noopener noreferrer", className: "svq-wa-btn", children: [
       /* @__PURE__ */ jsx(SocialLogo, { platform: "whatsapp", size: 22 }),
@@ -5025,6 +5037,10 @@ function PageHeader({ id, data, headingTag: H = "h1", crumbs }) {
         eyebrow ? /* @__PURE__ */ jsx("p", { className: "eyebrow", children: eyebrow }) : null,
         /* @__PURE__ */ jsx(H, { className: "hero-title", children: data.heading }),
         /* @__PURE__ */ jsx("span", { className: "tts-brand-rule", "aria-hidden": "true" }),
+        data.note ? /* @__PURE__ */ jsxs("p", { className: "tts-hero-note", children: [
+          /* @__PURE__ */ jsx(Icon, { name: "handshake", size: 22 }),
+          /* @__PURE__ */ jsx("span", { children: data.note })
+        ] }) : null,
         data.intro ? /* @__PURE__ */ jsx("p", { className: "tts-inner-intro", children: data.intro }) : null,
         reading && /* @__PURE__ */ jsxs("p", { className: "tts-article-meta", children: [
           design.article?.readingMinutes ? /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -5152,6 +5168,8 @@ function ServicesDetail({ id, data }) {
 function Mission({ id, data = {}, headingTag = "h2", crumbs = null }) {
   const Title = headingTag;
   const points = (data.points || []).filter((p) => p.title || p.text);
+  const { team = [] } = useSite();
+  const creds = team.filter((m2) => m2.education || m2.experience);
   return /* @__PURE__ */ jsxs("section", { id, className: "wwa-mission", children: [
     crumbs ? /* @__PURE__ */ jsx("div", { className: "page-container wwa-crumbs", children: /* @__PURE__ */ jsx(Breadcrumbs, { items: crumbs }) }) : null,
     /* @__PURE__ */ jsxs("div", { className: "page-container wwa-mission-inner", children: [
@@ -5161,7 +5179,29 @@ function Mission({ id, data = {}, headingTag = "h2", crumbs = null }) {
         data.statement ? data.statement.split(/\n\s*\n/).map((para, i) => /* @__PURE__ */ jsx("p", { className: "wwa-statement", children: para }, i)) : null,
         data.badges !== false ? /* @__PURE__ */ jsx(TopRatedBadges, { className: "wwa-badges" }) : null
       ] }),
-      points.length ? /* @__PURE__ */ jsx("ul", { className: "wwa-points", children: points.map((p) => /* @__PURE__ */ jsxs("li", { children: [
+      creds.length ? /* @__PURE__ */ jsx("ul", { className: "wwa-creds", "aria-label": "Our team", children: creds.map((m2) => /* @__PURE__ */ jsxs("li", { className: "wwa-cred", children: [
+        /* @__PURE__ */ jsx("span", { className: "wwa-cred-av", "aria-hidden": "true", children: m2.photo ? /* @__PURE__ */ jsx(Picture, { media: m2.photo, alt: "", sizes: "64px", imgClassName: "wwa-cred-img" }) : initials(m2.name) }),
+        /* @__PURE__ */ jsxs("span", { className: "wwa-cred-body", children: [
+          /* @__PURE__ */ jsx("strong", { children: m2.name }),
+          m2.role ? /* @__PURE__ */ jsx("small", { children: m2.role }) : null,
+          /* @__PURE__ */ jsxs("span", { className: "wwa-cred-facts", children: [
+            m2.education ? /* @__PURE__ */ jsxs("span", { children: [
+              /* @__PURE__ */ jsx(GraduationCap, { size: 16, "aria-hidden": "true" }),
+              /* @__PURE__ */ jsxs("span", { children: [
+                /* @__PURE__ */ jsx("em", { children: "Education" }),
+                m2.education
+              ] })
+            ] }) : null,
+            m2.experience ? /* @__PURE__ */ jsxs("span", { children: [
+              /* @__PURE__ */ jsx(BriefcaseBusiness, { size: 16, "aria-hidden": "true" }),
+              /* @__PURE__ */ jsxs("span", { children: [
+                /* @__PURE__ */ jsx("em", { children: "Experience" }),
+                m2.experience
+              ] })
+            ] }) : null
+          ] })
+        ] })
+      ] }, m2.id)) }) : points.length ? /* @__PURE__ */ jsx("ul", { className: "wwa-points", children: points.map((p) => /* @__PURE__ */ jsxs("li", { children: [
         /* @__PURE__ */ jsx("span", { className: "wwa-point-ic", "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon, { name: p.icon || "code", size: 22 }) }),
         /* @__PURE__ */ jsxs("span", { children: [
           p.title ? /* @__PURE__ */ jsx("strong", { children: p.title }) : null,
@@ -5186,6 +5226,22 @@ function TeamProfiles({ id, data = {} }) {
       /* @__PURE__ */ jsxs("div", { className: "wwa-profile-body", children: [
         /* @__PURE__ */ jsx("h3", { children: m2.name }),
         m2.role ? /* @__PURE__ */ jsx("p", { className: "wwa-role", children: m2.role }) : null,
+        m2.education || m2.experience ? /* @__PURE__ */ jsxs("dl", { className: "wwa-pcreds", children: [
+          m2.education ? /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsxs("dt", { children: [
+              /* @__PURE__ */ jsx(GraduationCap, { size: 16, "aria-hidden": "true" }),
+              "Education"
+            ] }),
+            /* @__PURE__ */ jsx("dd", { children: m2.education })
+          ] }) : null,
+          m2.experience ? /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsxs("dt", { children: [
+              /* @__PURE__ */ jsx(BriefcaseBusiness, { size: 16, "aria-hidden": "true" }),
+              "Experience"
+            ] }),
+            /* @__PURE__ */ jsx("dd", { children: m2.experience })
+          ] }) : null
+        ] }) : null,
         m2.bio ? /* @__PURE__ */ jsx("p", { className: "wwa-bio", children: m2.bio }) : null,
         m2.expertise?.length ? /* @__PURE__ */ jsxs("div", { className: "wwa-block", children: [
           /* @__PURE__ */ jsx("h4", { children: "Expertise" }),

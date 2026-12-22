@@ -251,11 +251,11 @@ export const SECTION_TYPES = {
   },
   mission: {
     label: 'Mission statement',
-    description: 'Mission statement with supporting points and the Fiverr / Upwork Top Rated badges.',
+    description: 'Mission statement, the team’s education and experience (from Team), and the Fiverr / Upwork Top Rated badges. Supporting points show only when no team member has credentials.',
     fields: [
       text('eyebrow', 'Eyebrow (small label)', 60),
       text('heading', 'Heading', 120),
-      area('statement', 'Mission statement', 1200),
+      area('statement', 'Mission statement', 2000),
       iconItems('points', 'Supporting points', 'Point', 6),
       toggle('badges', 'Show the Fiverr and Upwork Top Rated badges'),
     ],
@@ -324,7 +324,7 @@ export const SECTION_TYPES = {
   page_header: {
     label: 'Page header',
     description: 'Title and optional image for supporting pages. Renders the page H1.',
-    fields: [...heading3,image('image','Header image (optional)','Leave empty to use the themed illustration.')],
+    fields: [...heading3,area('note','Highlighted message (optional)',400),image('image','Header image (optional)','Leave empty to use the themed illustration.')],
   },
   rich_text: {
     label: 'Rich text',

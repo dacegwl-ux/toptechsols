@@ -59,7 +59,7 @@ const QUICK_ICONS = { store: Store, ship: Ship, scan: ScanBarcode, phone: Smartp
 export function whatsappHref(number, service) {
   const digits = String(number || '').replace(/\D/g, '');
   if (!digits) return null;
-  const text = service ? `Hello TopTechSolutions, I'm interested in: ${service}. Can we discuss it?` : 'Hello TopTechSolutions, I would like to discuss a project.';
+  const text = service ? `Hello TopTechSolutions, I'm interested in ${service}. Could we discuss my requirements?` : 'Hello TopTechSolutions, I would like to discuss a project.';
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 
@@ -68,18 +68,27 @@ export function whatsappHref(number, service) {
   "See more services". Picking one immediately offers a WhatsApp chat about it, so the
   visitor does not have to fill in a form at all. One service at a time.
 */
-export function ServicePicker({ id, step, label = 'What do you need?', hint = 'Pick a service, then chat with us on WhatsApp or leave your details below.', choices, value, onChange, error }) {
+export function ServicePicker({ id, step, label = 'What do you need?', hint = 'Tap a service to chat with us on WhatsApp instantly, or leave your details below.', choices, value, onChange, error }) {
   const { contact = {} } = useSite();
   const quickTitles = QUICK_SERVICES.map((q) => q.title);
   const more = [...choices.filter((c) => !quickTitles.includes(c.title)), { title: 'Other', icon: 'messages' }];
   const current = value[0] || '';
   const [open, setOpen] = useState(() => !!current && !quickTitles.includes(current));
-  const pick = (title) => onChange(current === title ? [] : [title]);
+  // Picking a service opens WhatsApp straight away with a short message about it; the choice also
+  // stays selected for the form, and the panel below is a fallback if the new tab was blocked.
+  const pick = (title) => {
+    if (current === title) return onChange([]);
+    onChange([title]);
+    const href = whatsappHref(contact.whatsapp, title === 'Other' ? '' : title);
+    if (href && typeof window !== 'undefined' && !window.__TTS_NO_WA__) {
+      try { window.open(href, '_blank', 'noopener'); } catch { /* blocked: the panel link remains */ }
+    }
+  };
   const wa = whatsappHref(contact.whatsapp, current);
   const quickPicked = quickTitles.includes(current);
   const waPanel = current && wa ? (
     <div className="svq-wa" role="status">
-      <p><strong>{current}</strong> — chat with us on WhatsApp now. No form needed.</p>
+      <p><strong>{current}</strong> — WhatsApp opens with your message. Didn’t open? Use the button.</p>
       <a href={wa} target="_blank" rel="noopener noreferrer" className="svq-wa-btn">
         <SocialLogo platform="whatsapp" size={22} />
         Chat on WhatsApp

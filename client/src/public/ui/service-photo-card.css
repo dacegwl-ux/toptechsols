@@ -36,3 +36,18 @@
 .tgc-media .spc-fallback{ display:grid; place-items:center; aspect-ratio:1/1; background:#eaf2fc; color:#1565c0; }
 .spg-tabs .pw-chip small{ background:#eaf0f7 !important; color:#52657c !important; }
 .spg-tabs .pw-chip.is-on small{ background:rgb(255 255 255/18%) !important; color:#fff !important; }
+
+/* v118: colourful call-to-action at the foot of every photo card ("See how we help", price). */
+.tgc-li{ --ca:#2563eb; --cb:#06b6d4; }
+.tgc-li:nth-child(4n+2){ --ca:#7c3aed; --cb:#ec4899; }
+.tgc-li:nth-child(4n+3){ --ca:#ea580c; --cb:#f59e0b; }
+.tgc-li:nth-child(4n+4){ --ca:#16a34a; --cb:#65a30d; }
+.tgc-li .tgc-foot{ justify-content:space-between; padding:.7rem .75rem .7rem 1rem; border:0; border-radius:999px; background:linear-gradient(135deg, color-mix(in srgb,var(--ca) 10%,#fff), color-mix(in srgb,var(--cb) 12%,#fff)); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ca) 22%,transparent); transition:background .3s ease, box-shadow .3s ease; }
+.tgc-li .tgc-price{ color:color-mix(in srgb,var(--ca) 82%,#0b1a33); font-size:.92rem; font-weight:700; letter-spacing:-.01em; }
+.tgc-li .tgc-foot svg{ box-sizing:content-box; width:16px; height:16px; padding:.45rem; border-radius:50%; background:linear-gradient(135deg,var(--ca),var(--cb)); color:#fff; box-shadow:0 8px 16px -8px var(--ca); }
+.tgc-li .tgc:is(:hover,:focus-visible) .tgc-foot{ background:linear-gradient(135deg,var(--ca),var(--cb)); box-shadow:0 12px 24px -14px var(--ca); }
+.tgc-li .tgc:is(:hover,:focus-visible) .tgc-price{ color:#fff; }
+.tgc-li .tgc:is(:hover,:focus-visible) .tgc-foot svg{ background:#fff; color:var(--ca); }
+.tgc-li .tgc-body{ gap:0; }
+.tgc-li .tgc-sum{ margin-bottom:1.1rem; }
+@media (prefers-reduced-motion: reduce){ .tgc-li .tgc-foot{ transition:none; } }

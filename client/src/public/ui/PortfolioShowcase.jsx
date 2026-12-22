@@ -203,7 +203,6 @@ export function PortfolioShowcase({ id, projects, data = {} }) {
 // Page-header visual for /portfolio: the project covers fanned out on a navy board, with counts from the data.
 export function PortfolioHeroVisual() {
   const site = useSite();
-  const reduce = useReducedMotion();
   const projects = site.projects || [];
   const covers = projects.filter((p) => p.cover).slice(0, 3);
   const poses = [
@@ -222,7 +221,7 @@ export function PortfolioHeroVisual() {
                 key={p.id}
                 className="pwh-shot"
                 style={{ zIndex: pose.z }}
-                initial={reduce ? false : { opacity: 0, y: 40, x: '0%', rotate: 0 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0, x: pose.x, rotate: pose.r }}
                 transition={{ duration: 0.9, ease: EASE, delay: pose.d }}
               >
