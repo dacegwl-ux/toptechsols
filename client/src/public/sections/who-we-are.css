@@ -44,7 +44,6 @@
 .wwa-points li:nth-child(4n+2){ --pa:#7c3aed; --pb:#ec4899; }
 .wwa-points li:nth-child(4n+3){ --pa:#ea580c; --pb:#f59e0b; }
 .wwa-points li:nth-child(4n+4){ --pa:#16a34a; --pb:#84cc16; }
-.wwa-points li::before{ content:''; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(180deg,var(--pa),var(--pb)); }
 .wwa-points li:hover{ transform:translateY(-2px); border-color:color-mix(in srgb, var(--pb) 55%, transparent); background:rgb(255 255 255/9%); }
 .wwa-point-ic{ background:linear-gradient(135deg,var(--pa),var(--pb)); color:#fff; box-shadow:0 12px 24px -12px var(--pb); }
 @media (prefers-reduced-motion: reduce){ .wwa-points li{ transition:none; } .wwa-points li:hover{ transform:none; } }

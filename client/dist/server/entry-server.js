@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, useMotionValue, useTransform, motion, animate, MotionConfig } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Award, ArrowUpRight, Mail, Phone, MessageCircle, MapPin, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, ScanBarcode, Ship, Store, CircleCheck, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, ChevronLeft, Pause, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Award, ArrowUpRight, Mail, Phone, MessageCircle, MapPin, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, ScanBarcode, Ship, Store, CircleCheck, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, ChevronLeft, Pause, Server, LayoutTemplate, Code2, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const loadMotionFeatures = () => import("./assets/motionFeatures-DKSU6QXY.js").then((mod) => mod.default);
 const SiteContext = createContext(null);
 function useCardImage(key) {
@@ -3313,7 +3313,7 @@ function whatsappHref(number, service) {
   const text2 = service ? `Hello TopTechSolutions, I'm interested in: ${service}. Can we discuss it?` : "Hello TopTechSolutions, I would like to discuss a project.";
   return `https://wa.me/${digits}?text=${encodeURIComponent(text2)}`;
 }
-function ServicePicker({ id, label = "What do you need?", hint = "Pick a service, then chat with us on WhatsApp or leave your details below.", choices, value, onChange, error }) {
+function ServicePicker({ id, step, label = "What do you need?", hint = "Pick a service, then chat with us on WhatsApp or leave your details below.", choices, value, onChange, error }) {
   const { contact = {} } = useSite();
   const quickTitles = QUICK_SERVICES.map((q) => q.title);
   const more = [...choices.filter((c2) => !quickTitles.includes(c2.title)), { title: "Other", icon: "messages" }];
@@ -3335,6 +3335,7 @@ function ServicePicker({ id, label = "What do you need?", hint = "Pick a service
   ] }) : null;
   return /* @__PURE__ */ jsxs("fieldset", { id, tabIndex: -1, className: "svq", "aria-describedby": error ? `${id}-error` : void 0, "data-invalid": error ? "true" : void 0, children: [
     /* @__PURE__ */ jsxs("legend", { children: [
+      step ? /* @__PURE__ */ jsx("b", { className: "q-step", "aria-hidden": "true", children: step }) : null,
       /* @__PURE__ */ jsx("span", { children: label }),
       /* @__PURE__ */ jsx("small", { children: hint })
     ] }),
@@ -3497,6 +3498,7 @@ function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
       ServicePicker,
       {
         id: id("services"),
+        step: "1",
         choices,
         value: values.services,
         onChange: (list) => {
@@ -3506,7 +3508,13 @@ function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
         error: errors.services
       }
     ) }),
-    /* @__PURE__ */ jsx("p", { className: "svq-or sm:col-span-2", children: /* @__PURE__ */ jsx("span", { children: "Prefer to leave your details? We’ll get back to you." }) }),
+    /* @__PURE__ */ jsxs("p", { className: "q-part sm:col-span-2", children: [
+      /* @__PURE__ */ jsx("b", { className: "q-step", "aria-hidden": "true", children: "2" }),
+      /* @__PURE__ */ jsxs("span", { children: [
+        "Your details",
+        /* @__PURE__ */ jsx("small", { children: "Prefer a call back? Leave your name and number and we’ll get back to you." })
+      ] })
+    ] }),
     /* @__PURE__ */ jsx(FieldBox, { id: id("fullName"), icon: User, label: "Your Name", required: true, error: errors.fullName, children: /* @__PURE__ */ jsx(
       "input",
       {
@@ -4735,6 +4743,7 @@ function ContactChannels({ id, data }) {
   const { contact } = useSite();
   const reduce = useReducedMotion();
   const items = contactItems(contact);
+  if (!items.length) return null;
   return /* @__PURE__ */ jsxs("section", { id, className: `page-container ctc${items.length ? "" : " is-slim"}`, children: [
     /* @__PURE__ */ jsxs(m.div, { className: `ctc-head${items.length ? "" : " sr-only"}`, ...reveal(reduce), children: [
       /* @__PURE__ */ jsx("h2", { children: data.heading || "Contact details" }),
@@ -4751,23 +4760,39 @@ function ContactChannels({ id, data }) {
         ] }) : null
       ] });
       return /* @__PURE__ */ jsx(m.li, { ...reveal(reduce, i * 0.06), children: it.href ? /* @__PURE__ */ jsx("a", { href: it.href, className: "ctc-card", ...it.external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: inner }) : /* @__PURE__ */ jsx("div", { className: "ctc-card", children: inner }) }, it.key);
-    }) }) : null,
-    /* @__PURE__ */ jsx(m.div, { className: "ctc-social", ...reveal(reduce, 0.1), children: /* @__PURE__ */ jsxs("div", { className: "ctc-hire", children: [
-      /* @__PURE__ */ jsx("p", { children: "We are Top Rated on Fiverr and Upwork. Prefer a freelance platform? Work with us there." }),
-      /* @__PURE__ */ jsx(TopRatedBadges, {})
-    ] }) })
+    }) }) : null
   ] });
 }
 function QuoteSection({ id, data, preview }) {
   const design = usePageDesign();
   const reduce = useReducedMotion();
+  const { contact = {} } = useSite();
   const onContact = design?.kind === "contact";
-  return /* @__PURE__ */ jsx("section", { id, className: `page-container tts-content-section cq${onContact ? " is-contact" : ""}`, children: /* @__PURE__ */ jsxs(m.div, { className: "cq-card", ...reveal(reduce), children: [
-    onContact ? null : /* @__PURE__ */ jsxs("div", { className: "cq-head", children: [
-      /* @__PURE__ */ jsx("h2", { children: data.heading || "Get a free quote" }),
-      /* @__PURE__ */ jsx("p", { children: data.intro || "Tell us what you need, and we’ll get back to you with a tailored proposal." })
+  const wa = whatsappHref(contact.whatsapp);
+  const steps = [
+    ["Pick a service", "Choose what you need from the list."],
+    ["Chat or leave your details", "Message us on WhatsApp right away, or leave your name and number."],
+    ["Get a tailored proposal", "We reply with a plan and quote for your project."]
+  ];
+  return /* @__PURE__ */ jsx("section", { id, className: `page-container tts-content-section cq${onContact ? " is-contact" : ""}`, children: /* @__PURE__ */ jsxs(m.div, { className: "cq-card cq-split", ...reveal(reduce), children: [
+    /* @__PURE__ */ jsxs("aside", { className: "cq-aside", children: [
+      /* @__PURE__ */ jsx("p", { className: "cq-eyebrow", children: onContact ? "How it works" : "Start a project" }),
+      /* @__PURE__ */ jsx("h2", { children: onContact ? "Start your project in minutes" : data.heading || "Get a free quote" }),
+      /* @__PURE__ */ jsx("p", { className: "cq-lead", children: onContact ? "No long forms. Tell us what you need and we’ll take it from there." : data.intro || "Tell us what you need, and we’ll get back to you with a tailored proposal." }),
+      /* @__PURE__ */ jsx("ol", { className: "cq-steps", children: steps.map(([title, text2], i) => /* @__PURE__ */ jsxs("li", { children: [
+        /* @__PURE__ */ jsx("span", { className: "cq-num", "aria-hidden": "true", children: i + 1 }),
+        /* @__PURE__ */ jsxs("span", { children: [
+          /* @__PURE__ */ jsx("strong", { children: title }),
+          /* @__PURE__ */ jsx("span", { children: text2 })
+        ] })
+      ] }, title)) }),
+      wa ? /* @__PURE__ */ jsxs("a", { href: wa, target: "_blank", rel: "noopener noreferrer", className: "cq-wa", children: [
+        /* @__PURE__ */ jsx(SocialLogo, { platform: "whatsapp", size: 20 }),
+        "Chat on WhatsApp",
+        /* @__PURE__ */ jsx("span", { className: "sr-only", children: " (opens WhatsApp in a new tab)" })
+      ] }) : null
     ] }),
-    /* @__PURE__ */ jsx(QuoteForm, { submitLabel: data.submitLabel || "Get My Free Quote", preview })
+    /* @__PURE__ */ jsx("div", { className: "cq-main", children: /* @__PURE__ */ jsx(QuoteForm, { submitLabel: data.submitLabel || "Get My Free Quote", preview }) })
   ] }) });
 }
 function Quote({ id, data, preview }) {
@@ -7318,64 +7343,28 @@ function AccentHeading({ heading, phrase }) {
     /* @__PURE__ */ jsx("span", { className: "tts-home-accent", children: heading.slice(index) })
   ] });
 }
-const highlightIcons = [Target, Layers, TrendingUp];
-const CYCLE_MS = 5200;
-function HighlightTabs({ items, active, onPick, running }) {
-  return /* @__PURE__ */ jsx("ul", { className: "tab3-list", children: items.map((item, i) => {
-    const Icon2 = highlightIcons[i % highlightIcons.length];
-    const open = i === active;
-    return /* @__PURE__ */ jsxs("li", { className: open ? "is-open" : "", style: { "--i": i }, children: [
-      /* @__PURE__ */ jsxs("button", { type: "button", className: "tab3-trigger", "aria-expanded": open, onClick: () => onPick(i), onMouseEnter: () => onPick(i), children: [
-        /* @__PURE__ */ jsx("span", { className: "tab3-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon2, { size: 19, strokeWidth: 2 }) }),
-        /* @__PURE__ */ jsx("span", { className: "tab3-title", children: item.title }),
-        /* @__PURE__ */ jsx("span", { className: "tab3-num", "aria-hidden": "true", children: String(i + 1).padStart(2, "0") })
-      ] }),
-      /* @__PURE__ */ jsx("div", { className: "tab3-body", children: /* @__PURE__ */ jsx("div", { children: item.text && /* @__PURE__ */ jsx("p", { children: item.text }) }) }),
-      open && running && /* @__PURE__ */ jsx("span", { className: "tab3-bar", "aria-hidden": "true", style: { "--ms": `${CYCLE_MS}ms` } }, `bar-${active}`)
-    ] }, i);
-  }) });
-}
 function CompanyHighlights({ id, data }) {
-  const leadRef = useRef(null);
-  const view = useInView(leadRef);
-  const highlights = (data.highlights || []).filter((item) => item?.title);
   const hasPhoto = Boolean(data.image?.media);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const running = view === "play" && !paused && highlights.length > 1;
-  useEffect(() => {
-    if (!running) return void 0;
-    const t2 = setTimeout(() => setActive((a2) => (a2 + 1) % highlights.length), CYCLE_MS);
-    return () => clearTimeout(t2);
-  }, [running, active, highlights.length]);
-  const current = highlights[active] || highlights[0];
-  const CurrentIcon = highlightIcons[active % highlightIcons.length];
   return /* @__PURE__ */ jsx("section", { id, className: "tts-preview-band tts-about-refresh", children: /* @__PURE__ */ jsxs("div", { className: "page-container", children: [
-    /* @__PURE__ */ jsxs("div", { className: `tts-company-lead tab-lead tab3${hasPhoto ? " has-photo" : ""} is-${view}`, ref: leadRef, children: [
-      /* @__PURE__ */ jsxs("div", { className: "tts-company-copy", children: [
+    /* @__PURE__ */ jsxs("div", { className: `abx${hasPhoto ? " has-photo" : ""}`, children: [
+      /* @__PURE__ */ jsxs("div", { className: "abx-copy", children: [
         data.eyebrow && /* @__PURE__ */ jsx("p", { className: "eyebrow tts-about-label", children: data.eyebrow }),
         /* @__PURE__ */ jsx("h2", { className: "section-title", children: /* @__PURE__ */ jsx(AccentHeading, { heading: data.heading || "Technology built around your business", phrase: "your business" }) }),
         data.body && /* @__PURE__ */ jsx("p", { className: "tts-about-body", children: data.body }),
-        highlights.length > 0 && /* @__PURE__ */ jsx("div", { className: "tab3-tabs", onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false), children: /* @__PURE__ */ jsx(HighlightTabs, { items: highlights, active, onPick: setActive, running }) }),
         data.cta?.label && data.cta?.url && /* @__PURE__ */ jsxs(SmartLink, { className: "btn btn-primary", to: data.cta.url, children: [
           data.cta.label,
           /* @__PURE__ */ jsx(ArrowRight, { size: 18 })
         ] })
       ] }),
-      hasPhoto && /* @__PURE__ */ jsxs("div", { className: "tts-about-visual tab3-visual", children: [
-        /* @__PURE__ */ jsx("div", { className: "tab3-photo", children: /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", sizes: "(min-width: 51rem) 50vw, 92vw", imgClassName: "tts-company-lead-photo" }) }),
-        /* @__PURE__ */ jsx("span", { className: "tab3-corner", "aria-hidden": "true" }),
-        current && /* @__PURE__ */ jsxs("div", { className: "tab3-caption", "aria-hidden": "true", children: [
-          /* @__PURE__ */ jsx("span", { className: "tab3-caption-icon", children: /* @__PURE__ */ jsx(CurrentIcon, { size: 18 }) }),
+      hasPhoto && /* @__PURE__ */ jsxs("figure", { className: "abx-visual", children: [
+        /* @__PURE__ */ jsx(Picture, { media: data.image.media, alt: data.image.alt || "", sizes: "(min-width: 64rem) 46vw, 92vw", imgClassName: "abx-photo" }),
+        /* @__PURE__ */ jsxs("figcaption", { className: "abx-card", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx("span", { className: "abx-card-icon", children: /* @__PURE__ */ jsx(Layers, { size: 18 }) }),
           /* @__PURE__ */ jsxs("span", { children: [
-            /* @__PURE__ */ jsxs("small", { children: [
-              String(active + 1).padStart(2, "0"),
-              " / ",
-              String(highlights.length).padStart(2, "0")
-            ] }),
-            /* @__PURE__ */ jsx("b", { children: current.title })
+            /* @__PURE__ */ jsx("b", { children: "Websites, web apps & automation" }),
+            /* @__PURE__ */ jsx("small", { children: "Planned around your business, easy to extend" })
           ] })
-        ] }, active)
+        ] })
       ] })
     ] }),
     data.points?.length > 0 && /* @__PURE__ */ jsx(CompanyCards, { points: data.points })
@@ -8422,7 +8411,7 @@ const DEFAULT_THEME = {
   ice: "#EAF2FC",
   red: "#C62828",
   headingFont: "schibsted",
-  bodyFont: "inter"
+  bodyFont: "schibsted"
 };
 const FONT_OPTIONS = {
   schibsted: '"Schibsted Grotesk Variable", "Schibsted Grotesk", "Inter Variable", ui-sans-serif, system-ui, sans-serif',

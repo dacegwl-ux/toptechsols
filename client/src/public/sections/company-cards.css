@@ -666,3 +666,23 @@
 .tch-carousel .tsm-page.is-current > li:nth-child(3){ transition-delay: .12s; }
 .tch-carousel .tsm-page.is-current > li:nth-child(4){ transition-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { .tch-carousel .tsm-page > li{ transition: none; transform: none !important; } }
+
+/* v115: about lead without the highlight tabs. The photo matches the height of the text column. */
+.abx{ display:grid; gap:clamp(1.75rem,4vw,4rem); align-items:stretch; }
+@media (min-width: 64rem){ .abx.has-photo{ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); } }
+.abx-copy{ display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+.abx-copy .tts-about-body{ max-width:40rem; }
+.abx-copy .btn{ margin-top:.4rem; }
+.abx-visual{ position:relative; margin:0; min-height:18rem; padding:.55rem; border:1px solid #dce6f2; border-radius:1.9rem; background:linear-gradient(145deg,#ffffff,#eef4fb); box-shadow:0 40px 70px -50px rgb(13 41 70/60%), 0 2px 6px -2px rgb(13 41 70/8%); }
+.abx-visual picture, .abx-visual > img{ display:block; height:100%; }
+.abx-photo{ display:block; width:100%; height:100%; min-height:17rem; object-fit:cover; border-radius:1.45rem; }
+@media (min-width: 64rem){
+  .abx-visual{ position:relative; min-height:0; }
+  .abx-visual picture{ position:absolute; inset:.55rem; height:auto; }
+  .abx-visual picture img, .abx-visual .abx-photo{ position:absolute; inset:0; height:100%; min-height:0; }
+}
+.abx-card{ position:absolute; left:1.4rem; right:auto; bottom:1.4rem; z-index:1; display:flex; gap:.75rem; align-items:center; max-width:calc(100% - 2.8rem); padding:.75rem 1rem .75rem .75rem; border:1px solid rgb(255 255 255/55%); border-radius:1rem; background:rgb(255 255 255/82%); backdrop-filter:blur(12px) saturate(140%); -webkit-backdrop-filter:blur(12px) saturate(140%); box-shadow:0 18px 36px -22px rgb(13 41 70/55%); color:#0d2946; }
+.abx-card-icon{ display:grid; place-items:center; flex:none; width:2.4rem; height:2.4rem; border-radius:.75rem; background:linear-gradient(135deg,#2563eb,#06b6d4); color:#fff; }
+.abx-card b{ display:block; font-size:.95rem; font-weight:800; line-height:1.25; }
+.abx-card small{ display:block; margin-top:.1rem; color:#52657c; font-size:.8rem; }
+@media (max-width: 30rem){ .abx-card{ left:1rem; bottom:1rem; max-width:calc(100% - 2rem); } .abx-card small{ display:none; } }

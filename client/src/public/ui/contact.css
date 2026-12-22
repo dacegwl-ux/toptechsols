@@ -166,3 +166,46 @@ a.ctc-card:hover, a.ctc-card:focus-visible{ border-color:#bccde2; box-shadow:ins
 .svq-quick .svq-tile.is-on .svq-tile-ic{ background:linear-gradient(135deg,var(--svq-a),var(--svq-b)); color:#fff; }
 .svq-quick .svq-tile:has(input:focus-visible){ outline-color:var(--svq-a); }
 @media (prefers-reduced-motion: reduce){ .svq-quick .svq-tile:hover .svq-tile-ic{ transform:none; } }
+
+/* v115: quote section redesign: navy "how it works" panel beside the form, numbered parts. */
+.cq-card.cq-split{ display:grid; max-width:76rem; padding:0; overflow:hidden; border:1px solid #d6e1ee; border-radius:1.75rem; background:#fff; box-shadow:0 40px 80px -60px rgb(13 41 70/55%); }
+@media (min-width: 64rem){ .cq-card.cq-split{ grid-template-columns:minmax(0,21rem) minmax(0,1fr); } }
+.cq-aside{ position:relative; display:flex; flex-direction:column; gap:1rem; padding:clamp(1.6rem,3vw,2.4rem); overflow:hidden; color:#fff; background:radial-gradient(120% 70% at 0% 0%, rgb(37 99 235/45%), transparent 60%), radial-gradient(90% 60% at 100% 100%, rgb(229 72 77/28%), transparent 65%), linear-gradient(160deg,#0d2946,#12365f); }
+.cq-aside::after{ content:''; position:absolute; inset:auto -4rem -4rem auto; width:12rem; height:12rem; border:1px solid rgb(255 255 255/10%); border-radius:50%; box-shadow:0 0 0 2.5rem rgb(255 255 255/3%); pointer-events:none; }
+.cq-eyebrow{ margin:0; color:#8fc0ff; font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.cq-aside h2{ margin:0; color:#fff; font-size:clamp(1.5rem,2.3vw,1.9rem); font-weight:850; letter-spacing:-.02em; line-height:1.15; }
+.cq-lead{ margin:0; color:#c4d5ea; line-height:1.6; }
+.cq-steps{ position:relative; display:grid; gap:1.1rem; margin:.4rem 0 0; padding:0; list-style:none; }
+.cq-steps li{ position:relative; display:flex; gap:.9rem; align-items:flex-start; }
+.cq-steps li:not(:last-child)::before{ content:''; position:absolute; left:1.05rem; top:2.4rem; bottom:-1rem; width:2px; background:linear-gradient(180deg,rgb(143 192 255/60%),rgb(143 192 255/0%)); }
+.cq-num{ display:grid; place-items:center; flex:none; width:2.1rem; height:2.1rem; border-radius:50%; background:linear-gradient(135deg,#2563eb,#06b6d4); color:#fff; font-weight:850; font-size:.92rem; box-shadow:0 10px 22px -12px #06b6d4; }
+.cq-steps li:nth-child(2) .cq-num{ background:linear-gradient(135deg,#7c3aed,#ec4899); box-shadow:0 10px 22px -12px #ec4899; }
+.cq-steps li:nth-child(3) .cq-num{ background:linear-gradient(135deg,#ea580c,#f59e0b); box-shadow:0 10px 22px -12px #f59e0b; }
+.cq-steps strong{ display:block; color:#fff; font-size:.98rem; font-weight:800; }
+.cq-steps li > span > span{ display:block; margin-top:.15rem; color:#b3c6dd; font-size:.88rem; line-height:1.5; }
+.cq-wa{ position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; gap:.55rem; margin-top:auto; min-height:3.1rem; padding:.6rem 1.3rem; border-radius:999px; background:#25d366; color:#fff; font-weight:850; text-decoration:none; box-shadow:0 16px 30px -16px rgb(37 211 102/90%); transition:background-color .2s ease, transform .2s ease; }
+.cq-wa:hover{ background:#1ebe5b; transform:translateY(-1px); }
+.cq-wa:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
+.cq-main{ min-width:0; padding:clamp(1.4rem,3vw,2.4rem); }
+
+/* Numbered parts inside the form. */
+.q-step{ display:inline-grid; place-items:center; flex:none; width:1.9rem; height:1.9rem; border-radius:.6rem; background:#0d2946; color:#fff; font-size:.88rem; font-weight:850; }
+.svq legend{ display:grid; grid-template-columns:auto 1fr; column-gap:.75rem; align-items:center; }
+.svq legend > span{ grid-column:2; }
+.svq legend small{ grid-column:2; }
+.svq legend .q-step{ grid-row:1 / span 2; }
+.q-part{ display:flex; gap:.75rem; align-items:center; margin:1.2rem 0 .2rem; padding-top:1.4rem; border-top:1px dashed #d6e1ee; color:#0d2946; font-size:1.2rem; font-weight:850; }
+.q-part > span{ display:flex; flex-direction:column; gap:.2rem; }
+.q-part small{ color:#5b6f86; font-size:.88rem; font-weight:500; }
+
+/* Calmer, more polished fields inside the quote card. */
+.cq-split .field-box{ border-color:#dbe5f0; border-radius:1rem; background:#f8fbfe; transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.cq-split .field-box:hover{ border-color:#b9cde3; }
+.cq-split .field-box:focus-within{ border-color:#1565c0; background:#fff; box-shadow:0 0 0 4px rgb(21 101 192/14%); }
+.cq-split .field-box input, .cq-split .field-box textarea{ background:transparent; }
+.cq-split form > button[type="submit"], .cq-split form button[type="submit"]{ min-height:3.4rem; }
+@media (max-width: 40rem){
+  .cq-card.cq-split{ border:1px solid #d6e1ee; border-radius:1.4rem; background:#fff; }
+  .cq-main{ padding:1.25rem 1rem 1.5rem; }
+  .cq-aside{ padding:1.5rem 1.25rem; }
+}

@@ -906,6 +906,13 @@ const UPGRADES = [
       await upgradeLongArticles(conn, updatePage);
     },
   },
+  {
+    // One typeface for the whole site: body text moves from Inter to Schibsted Grotesk (still changeable in Settings).
+    name: '2026-12-body-font-schibsted-v1',
+    async run(conn) {
+      await updateSetting(conn, 'theme', (theme) => (!theme?.bodyFont || theme.bodyFont === 'inter' ? { ...theme, bodyFont: 'schibsted' } : theme));
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

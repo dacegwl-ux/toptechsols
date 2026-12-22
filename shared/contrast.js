@@ -34,7 +34,7 @@ export const DEFAULT_THEME = {
   ice: '#EAF2FC',
   red: '#C62828',
   headingFont: 'schibsted',
-  bodyFont: 'inter',
+  bodyFont: 'schibsted',
 };
 
 export const FONT_OPTIONS = {

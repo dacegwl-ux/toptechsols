@@ -68,7 +68,7 @@ export function whatsappHref(number, service) {
   "See more services". Picking one immediately offers a WhatsApp chat about it, so the
   visitor does not have to fill in a form at all. One service at a time.
 */
-export function ServicePicker({ id, label = 'What do you need?', hint = 'Pick a service, then chat with us on WhatsApp or leave your details below.', choices, value, onChange, error }) {
+export function ServicePicker({ id, step, label = 'What do you need?', hint = 'Pick a service, then chat with us on WhatsApp or leave your details below.', choices, value, onChange, error }) {
   const { contact = {} } = useSite();
   const quickTitles = QUICK_SERVICES.map((q) => q.title);
   const more = [...choices.filter((c) => !quickTitles.includes(c.title)), { title: 'Other', icon: 'messages' }];
@@ -89,7 +89,7 @@ export function ServicePicker({ id, label = 'What do you need?', hint = 'Pick a 
   ) : null;
   return (
     <fieldset id={id} tabIndex={-1} className="svq" aria-describedby={error ? `${id}-error` : undefined} data-invalid={error ? 'true' : undefined}>
-      <legend><span>{label}</span><small>{hint}</small></legend>
+      <legend>{step ? <b className="q-step" aria-hidden="true">{step}</b> : null}<span>{label}</span><small>{hint}</small></legend>
       <div className="svq-quick">
         {QUICK_SERVICES.map((q, i) => {
           const Ic = QUICK_ICONS[q.icon] || Store;
@@ -280,6 +280,7 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
       <div className="sm:col-span-2">
         <ServicePicker
           id={id('services')}
+          step="1"
           choices={choices}
           value={values.services}
           onChange={(list) => {
@@ -289,7 +290,7 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           error={errors.services}
         />
       </div>
-      <p className="svq-or sm:col-span-2"><span>Prefer to leave your details? We’ll get back to you.</span></p>
+      <p className="q-part sm:col-span-2"><b className="q-step" aria-hidden="true">2</b><span>Your details<small>Prefer a call back? Leave your name and number and we’ll get back to you.</small></span></p>
       <FieldBox id={id('fullName')} icon={User} label="Your Name" required error={errors.fullName}>
         <input
           id={id('fullName')}
