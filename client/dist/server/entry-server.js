@@ -3515,65 +3515,67 @@ function QuoteForm({ submitLabel = "Get My Free Quote", preview = false }) {
         /* @__PURE__ */ jsx("small", { children: "Prefer a call back? Leave your name and number and we’ll get back to you." })
       ] })
     ] }),
-    /* @__PURE__ */ jsx(FieldBox, { id: id("fullName"), icon: User, label: "Your Name", required: true, error: errors.fullName, children: /* @__PURE__ */ jsx(
-      "input",
-      {
-        id: id("fullName"),
-        name: "fullName",
-        type: "text",
-        autoComplete: "name",
-        required: true,
-        maxLength: 150,
-        placeholder: "e.g. Muhammad Ali",
-        value: values.fullName,
-        onChange: set2("fullName"),
-        ...describe2("fullName")
-      }
-    ) }),
-    /* @__PURE__ */ jsx(FieldBox, { id: id("phone"), icon: Phone, label: "Phone / WhatsApp", error: errors.phone, children: /* @__PURE__ */ jsx(
-      "input",
-      {
-        id: id("phone"),
-        name: "phone",
-        type: "tel",
-        autoComplete: "tel",
-        inputMode: "tel",
-        maxLength: 30,
-        placeholder: "e.g. +92 300 1234567",
-        value: values.phone,
-        onChange: set2("phone"),
-        ...describe2("phone")
-      }
-    ) }),
-    /* @__PURE__ */ jsx(FieldBox, { id: id("email"), icon: Mail, label: "Email", error: errors.email, className: "sm:col-span-2", children: /* @__PURE__ */ jsx(
-      "input",
-      {
-        id: id("email"),
-        name: "email",
-        type: "email",
-        autoComplete: "email",
-        inputMode: "email",
-        maxLength: 255,
-        placeholder: "e.g. ali@email.com",
-        value: values.email,
-        onChange: set2("email"),
-        ...describe2("email")
-      }
-    ) }),
-    /* @__PURE__ */ jsx(FieldBox, { id: id("projectDetails"), icon: MessageSquareMore, label: "Message", optional: true, error: errors.projectDetails, className: "sm:col-span-2", children: /* @__PURE__ */ jsx(
-      "textarea",
-      {
-        id: id("projectDetails"),
-        name: "projectDetails",
-        rows: 3,
-        maxLength: 5e3,
-        placeholder: "A line or two about what you need (optional)",
-        value: values.projectDetails,
-        onChange: set2("projectDetails"),
-        className: "resize-y",
-        ...describe2("projectDetails")
-      }
-    ) }),
+    /* @__PURE__ */ jsxs("div", { className: "q-details sm:col-span-2", children: [
+      /* @__PURE__ */ jsx(FieldBox, { id: id("fullName"), icon: User, label: "Your Name", required: true, error: errors.fullName, className: "q-f q-f-name", children: /* @__PURE__ */ jsx(
+        "input",
+        {
+          id: id("fullName"),
+          name: "fullName",
+          type: "text",
+          autoComplete: "name",
+          required: true,
+          maxLength: 150,
+          placeholder: "e.g. Muhammad Ali",
+          value: values.fullName,
+          onChange: set2("fullName"),
+          ...describe2("fullName")
+        }
+      ) }),
+      /* @__PURE__ */ jsx(FieldBox, { id: id("phone"), icon: Phone, label: "Phone / WhatsApp", error: errors.phone, className: "q-f q-f-phone", children: /* @__PURE__ */ jsx(
+        "input",
+        {
+          id: id("phone"),
+          name: "phone",
+          type: "tel",
+          autoComplete: "tel",
+          inputMode: "tel",
+          maxLength: 30,
+          placeholder: "e.g. +92 300 1234567",
+          value: values.phone,
+          onChange: set2("phone"),
+          ...describe2("phone")
+        }
+      ) }),
+      /* @__PURE__ */ jsx(FieldBox, { id: id("email"), icon: Mail, label: "Email", error: errors.email, className: "q-f q-f-email sm:col-span-2", children: /* @__PURE__ */ jsx(
+        "input",
+        {
+          id: id("email"),
+          name: "email",
+          type: "email",
+          autoComplete: "email",
+          inputMode: "email",
+          maxLength: 255,
+          placeholder: "e.g. ali@email.com",
+          value: values.email,
+          onChange: set2("email"),
+          ...describe2("email")
+        }
+      ) }),
+      /* @__PURE__ */ jsx(FieldBox, { id: id("projectDetails"), icon: MessageSquareMore, label: "Message", optional: true, error: errors.projectDetails, className: "q-f q-f-msg sm:col-span-2", children: /* @__PURE__ */ jsx(
+        "textarea",
+        {
+          id: id("projectDetails"),
+          name: "projectDetails",
+          rows: 3,
+          maxLength: 5e3,
+          placeholder: "A line or two about what you need",
+          value: values.projectDetails,
+          onChange: set2("projectDetails"),
+          className: "resize-y",
+          ...describe2("projectDetails")
+        }
+      ) })
+    ] }),
     /* @__PURE__ */ jsxs("div", { className: "absolute -left-[9999px] h-px w-px overflow-hidden", "aria-hidden": "true", children: [
       /* @__PURE__ */ jsx("label", { htmlFor: id("website"), children: "Leave this field empty" }),
       /* @__PURE__ */ jsx("input", { id: id("website"), name: "website", type: "text", tabIndex: -1, autoComplete: "off", value: values.website, onChange: set2("website") })

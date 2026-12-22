@@ -47,3 +47,5 @@
 .wwa-points li:hover{ transform:translateY(-2px); border-color:color-mix(in srgb, var(--pb) 55%, transparent); background:rgb(255 255 255/9%); }
 .wwa-point-ic{ background:linear-gradient(135deg,var(--pa),var(--pb)); color:#fff; box-shadow:0 12px 24px -12px var(--pb); }
 @media (prefers-reduced-motion: reduce){ .wwa-points li{ transition:none; } .wwa-points li:hover{ transform:none; } }
+/* v117: icons centred vertically against the title and text. */
+.wwa-points li{ align-items:center; }

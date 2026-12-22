@@ -291,7 +291,8 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
         />
       </div>
       <p className="q-part sm:col-span-2"><b className="q-step" aria-hidden="true">2</b><span>Your details<small>Prefer a call back? Leave your name and number and we’ll get back to you.</small></span></p>
-      <FieldBox id={id('fullName')} icon={User} label="Your Name" required error={errors.fullName}>
+      <div className="q-details sm:col-span-2">
+      <FieldBox id={id('fullName')} icon={User} label="Your Name" required error={errors.fullName} className="q-f q-f-name">
         <input
           id={id('fullName')}
           name="fullName"
@@ -305,7 +306,7 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           {...describe('fullName')}
         />
       </FieldBox>
-      <FieldBox id={id('phone')} icon={Phone} label="Phone / WhatsApp" error={errors.phone}>
+      <FieldBox id={id('phone')} icon={Phone} label="Phone / WhatsApp" error={errors.phone} className="q-f q-f-phone">
         <input
           id={id('phone')}
           name="phone"
@@ -319,7 +320,7 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           {...describe('phone')}
         />
       </FieldBox>
-      <FieldBox id={id('email')} icon={Mail} label="Email" error={errors.email} className="sm:col-span-2">
+      <FieldBox id={id('email')} icon={Mail} label="Email" error={errors.email} className="q-f q-f-email sm:col-span-2">
         <input
           id={id('email')}
           name="email"
@@ -333,19 +334,20 @@ export function QuoteForm({ submitLabel = 'Get My Free Quote', preview = false }
           {...describe('email')}
         />
       </FieldBox>
-      <FieldBox id={id('projectDetails')} icon={MessageSquareMore} label="Message" optional error={errors.projectDetails} className="sm:col-span-2">
+      <FieldBox id={id('projectDetails')} icon={MessageSquareMore} label="Message" optional error={errors.projectDetails} className="q-f q-f-msg sm:col-span-2">
         <textarea
           id={id('projectDetails')}
           name="projectDetails"
           rows={3}
           maxLength={5000}
-          placeholder="A line or two about what you need (optional)"
+          placeholder="A line or two about what you need"
           value={values.projectDetails}
           onChange={set('projectDetails')}
           className="resize-y"
           {...describe('projectDetails')}
         />
       </FieldBox>
+      </div>
 
       {/* Honeypot: hidden from people and assistive technology; bots that fill it are flagged as spam. */}
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
