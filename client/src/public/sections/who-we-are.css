@@ -38,3 +38,13 @@
 .wwa-duties li{ display:flex; gap:.5rem; align-items:flex-start; color:#3f5068; line-height:1.5; }
 .wwa-duties svg{ flex:none; margin-top:.2rem; color:#1565c0; }
 .wwa-photo.is-empty{ aspect-ratio:auto; height:13rem; }
+
+/* v114: colourful mission point icons (cycle of four colours, matching the service tiles). */
+.wwa-points li{ --pa:#2563eb; --pb:#06b6d4; position:relative; overflow:hidden; transition:transform .25s ease, border-color .25s ease, background-color .25s ease; }
+.wwa-points li:nth-child(4n+2){ --pa:#7c3aed; --pb:#ec4899; }
+.wwa-points li:nth-child(4n+3){ --pa:#ea580c; --pb:#f59e0b; }
+.wwa-points li:nth-child(4n+4){ --pa:#16a34a; --pb:#84cc16; }
+.wwa-points li::before{ content:''; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(180deg,var(--pa),var(--pb)); }
+.wwa-points li:hover{ transform:translateY(-2px); border-color:color-mix(in srgb, var(--pb) 55%, transparent); background:rgb(255 255 255/9%); }
+.wwa-point-ic{ background:linear-gradient(135deg,var(--pa),var(--pb)); color:#fff; box-shadow:0 12px 24px -12px var(--pb); }
+@media (prefers-reduced-motion: reduce){ .wwa-points li{ transition:none; } .wwa-points li:hover{ transform:none; } }
