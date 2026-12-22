@@ -52,7 +52,7 @@ export function Footer() {
   const contactItems = [
     contact.email ? { icon: Mail, label: 'Email', value: contact.email, href: `mailto:${contact.email}` } : null,
     contact.phone ? { icon: Phone, label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, '')}` } : null,
-    contact.whatsapp ? { icon: MessageCircle, label: 'WhatsApp', value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`, external: true } : null,
+    contact.whatsapp ? { icon: MessageCircle, label: 'WhatsApp', value: 'Chat on WhatsApp', href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`, external: true } : null,
     contact.location ? { icon: MapPin, label: 'Location', value: contact.location } : null,
   ].filter(Boolean);
 

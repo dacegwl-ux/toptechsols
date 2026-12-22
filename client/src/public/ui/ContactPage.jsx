@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
 import { useSite } from '../site.jsx';
 import { usePageDesign } from './PageDesign.jsx';
@@ -19,7 +19,7 @@ const reveal = (reduce, d = 0) => (reduce ? {} : { initial: { opacity: 0, y: 22 
 function contactItems(contact) {
   const items = [];
   if (contact.email) items.push({ key: 'email', icon: Mail, label: 'Email', value: contact.email, href: `mailto:${contact.email}`, action: 'Send an email' });
-  if (contact.whatsapp) items.push({ key: 'wa', icon: MessageCircle, label: 'WhatsApp', value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`, external: true, action: 'Start a chat' });
+  // WhatsApp is reached through the floating WhatsApp button and the service picker, not shown here.
   if (contact.phone) items.push({ key: 'phone', icon: Phone, label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, '')}`, action: 'Call us' });
   if (contact.location) items.push({ key: 'loc', icon: MapPin, label: 'Location', value: contact.location });
   return items;

@@ -1194,7 +1194,7 @@ function Footer() {
   const contactItems2 = [
     contact.email ? { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` } : null,
     contact.phone ? { icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` } : null,
-    contact.whatsapp ? { icon: MessageCircle, label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true } : null,
+    contact.whatsapp ? { icon: MessageCircle, label: "WhatsApp", value: "Chat on WhatsApp", href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true } : null,
     contact.location ? { icon: MapPin, label: "Location", value: contact.location } : null
   ].filter(Boolean);
   return /* @__PURE__ */ jsxs("footer", { className: "ft", children: [
@@ -4727,7 +4727,6 @@ const reveal = (reduce, d = 0) => reduce ? {} : { initial: { opacity: 0, y: 22 }
 function contactItems(contact) {
   const items = [];
   if (contact.email) items.push({ key: "email", icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, action: "Send an email" });
-  if (contact.whatsapp) items.push({ key: "wa", icon: MessageCircle, label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true, action: "Start a chat" });
   if (contact.phone) items.push({ key: "phone", icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}`, action: "Call us" });
   if (contact.location) items.push({ key: "loc", icon: MapPin, label: "Location", value: contact.location });
   return items;
