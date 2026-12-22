@@ -30,6 +30,8 @@ async function main() {
     if (!existingManaged && !(await queryOne("SELECT id FROM pages WHERE slug='home'"))) await seed({ log: (message) => logger.info('seed', { message }) });
     const { runUpgrades } = await import('./src/cli/upgrades.js');
     await runUpgrades({ log: (message) => logger.info('upgrade', { message }) });
+    const { placeArticleCovers } = await import('./src/cli/article-covers.js');
+    await placeArticleCovers({ log: (message) => logger.info('upgrade', { message }) });
     await ensureInitialAdmin();
     (await import('./src/lib/cache.js')).cache.invalidate();
     logger.info('startup_complete');
