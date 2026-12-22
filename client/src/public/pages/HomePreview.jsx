@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { MobileHome } from '../ui/MobileHome.jsx';
+import { MobileExperts, MobileSection, hasMobileVersion } from '../ui/MobileHome.jsx';
 import { CardThumbnail } from '../ui/CardThumbnail.jsx';
 import { cardSlotKey } from '../../../../shared/slotKeys.js';
 import { RecentProjects } from '../sections/RecentProjects.jsx';
@@ -44,7 +44,8 @@ export function HomePreview({page,preview=false}) {
  const site=useSite();
  const sections=(page.sections||[]).filter(s=>s.visible!==false);
  const hasHero=sections.some(s=>s.type==='hero');
- // Phones: the hero stays, then a compact mobile layout (MobileHome) replaces the other sections.
+ // Phones and desktops share one section order. A section with a phone version (MobileHome.jsx)
+ // shows that below 48rem and its desktop block above; the others use one block for both.
  const render=(s)=>{
   const {id,type,data}=s;
   if(type==='hero') return <TopTechHero key={id} id={id} data={data}/>;
@@ -63,7 +64,8 @@ export function HomePreview({page,preview=false}) {
  return <>{!hasHero && <h1 className="page-container section-title py-8">{page.title}</h1>}{sections.map(s=>{
   const block=render(s);
   if(!block) return null;
-  if(s.type==='hero') return <Fragment key={s.id}>{block}<MobileHome sections={sections}/></Fragment>;
-  return hasHero ? <div key={s.id} className="tts-desk-only">{block}</div> : block;
+  if(s.type==='hero') return <Fragment key={s.id}>{block}<div className="mh"><MobileExperts/></div></Fragment>;
+  if(!hasHero || !hasMobileVersion(s)) return <Fragment key={s.id}>{block}</Fragment>;
+  return <Fragment key={s.id}><div className="tts-desk-only">{block}</div><MobileSection section={s}/></Fragment>;
  })}</>;
 }

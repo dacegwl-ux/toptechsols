@@ -3,7 +3,7 @@ import { createContext, useContext, Children, isValidElement, useState, useRef, 
 import { renderToString } from "react-dom/server";
 import { Link, useLocation, useNavigate, StaticRouter } from "react-router";
 import { useReducedMotion, AnimatePresence, m, LazyMotion, useMotionValue, useTransform, motion, animate, MotionConfig } from "motion/react";
-import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, CalendarCheck, Pause, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
+import { Globe, MonitorCheck, CodeXml, Wrench, ArrowRight, ChevronDown, X, Menu, Mail, Phone, MessageCircle, MapPin, ArrowUpRight, ArrowUp, FileText, Lock, Workflow, Check, CalendarDays, User, Search, Smartphone, RefreshCw, BadgeDollarSign, CircleHelp, Clock, ShieldCheck, Zap, MessageSquareMore, MessagesSquare, Star, Handshake, Rocket, PenTool, Headset, ShoppingCart, Layers, Target, Cloud, Database, Users, Package, BarChart3, ArrowLeft, LayoutGrid, ChevronsLeftRight, Image as Image$1, Laptop, ExternalLink, Play, TriangleAlert, CircleCheck, Wallet, LoaderCircle, Send, CalendarClock, CircleX, CircleAlert, BookOpen, FileInput, ClipboardList, Bell, Minus, Plus, ChevronRight, ChevronLeft, Pause, Server, LayoutTemplate, Code2, TrendingUp, PanelsTopLeft, GitBranch, MessageSquare, Settings, Plug, FlaskConical, LifeBuoy, UserRound } from "lucide-react";
 const loadMotionFeatures = () => import("./assets/motionFeatures-DKSU6QXY.js").then((mod) => mod.default);
 const SiteContext = createContext(null);
 function useCardImage(key) {
@@ -3175,7 +3175,7 @@ function Differentiators({ id, data }) {
     ] }, i)) })
   ] });
 }
-function Process({ id, data }) {
+function Process$1({ id, data }) {
   const steps = (data.steps ?? []).filter((s) => s.title);
   if (!steps.length) return null;
   return /* @__PURE__ */ jsxs("section", { id, className: "page-container tts-content-section", children: [
@@ -3215,7 +3215,7 @@ function Tools({ id, data }) {
     ] }, t2.id)) })
   ] }) });
 }
-function About({ id, data }) {
+function About$1({ id, data }) {
   const media = data.image?.media;
   const points = (data.points ?? []).filter((p) => p.text);
   return /* @__PURE__ */ jsx("section", { id, className: "page-container tts-content-section", children: /* @__PURE__ */ jsxs("div", { className: "tts-company-story", children: [
@@ -5078,9 +5078,9 @@ const COMPONENTS = {
   services_detail: ServicesDetail,
   projects: Projects,
   differentiators: Differentiators,
-  process: Process,
+  process: Process$1,
   tools: Tools,
-  about: About,
+  about: About$1,
   team: Team,
   link_grid: LinkGrid,
   packages: Packages,
@@ -5334,69 +5334,174 @@ function SolutionView({ solution }) {
     /* @__PURE__ */ jsx(CtaBanner, { id: "cta", data: QUOTE_CTA })
   ] });
 }
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+function useSwipe(ref, { onMove, onEnd }) {
+  const handlers = useRef({ onMove, onEnd });
+  useEffect(() => {
+    handlers.current = { onMove, onEnd };
+  });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return void 0;
+    let start = null;
+    let dragging = false;
+    const down = (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      dragging = false;
+    };
+    const move = (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (!dragging) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) {
+          if (Math.abs(dy) > 12) start = null;
+          return;
+        }
+        dragging = true;
+        el.setPointerCapture?.(e.pointerId);
+      }
+      handlers.current.onMove?.(dx, el.clientWidth || 1);
+    };
+    const up = (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x;
+      if (dragging) handlers.current.onEnd?.(dx, el.clientWidth || 1);
+      start = null;
+      dragging = false;
+    };
+    const click = (e) => {
+      if (el.dataset.dragged === "1") {
+        e.preventDefault();
+        e.stopPropagation();
+        el.dataset.dragged = "";
+      }
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    el.addEventListener("click", click, true);
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      el.removeEventListener("click", click, true);
+    };
+  }, [ref]);
+}
+function Pager({ count, at, go, label = "Page", dark = false }) {
+  if (count < 2) return null;
+  return /* @__PURE__ */ jsxs("nav", { className: `mh-pager${dark ? " is-dark" : ""}`, "aria-label": `${label} pages`, children: [
+    /* @__PURE__ */ jsx("button", { type: "button", className: "mh-pager-arrow", "aria-label": "Previous page", disabled: at === 0, onClick: () => go(at - 1), children: /* @__PURE__ */ jsx(ChevronLeft, { size: 18, "aria-hidden": "true" }) }),
+    Array.from({ length: count }, (_, i) => /* @__PURE__ */ jsx("button", { type: "button", className: `mh-pager-num${i === at ? " is-current" : ""}`, "aria-label": `${label} page ${i + 1}`, "aria-current": i === at ? "true" : void 0, onClick: () => go(i), children: i + 1 }, i)),
+    /* @__PURE__ */ jsx("button", { type: "button", className: "mh-pager-arrow", "aria-label": "Next page", disabled: at === count - 1, onClick: () => go(at + 1), children: /* @__PURE__ */ jsx(ChevronRight, { size: 18, "aria-hidden": "true" }) })
+  ] });
+}
+function Paged({ children, perPage = 3, label, dark = false, className = "", at: controlled, onChange, pager = true, fit = false }) {
+  const items = Children.toArray(children);
+  const pages = [];
+  for (let i = 0; i < items.length; i += perPage) pages.push(items.slice(i, i + perPage));
+  const [own, setOwn] = useState(0);
+  const at = Math.min(controlled ?? own, Math.max(0, pages.length - 1));
+  const go = (i) => {
+    const next = Math.max(0, Math.min(pages.length - 1, i));
+    if (onChange) onChange(next);
+    else setOwn(next);
+  };
+  const viewport = useRef(null);
+  const track = useRef(null);
+  const [height, setHeight] = useState(null);
+  useEffect(() => {
+    if (!fit) return;
+    const page = track.current?.children[at];
+    if (page) setHeight(page.offsetHeight);
+  }, [fit, at]);
+  useSwipe(viewport, {
+    onMove: (dx) => {
+      const el = track.current;
+      if (!el) return;
+      viewport.current.dataset.dragged = "1";
+      const edge = at === 0 && dx > 0 || at === pages.length - 1 && dx < 0 ? 0.3 : 1;
+      el.style.transition = "none";
+      el.style.transform = `translate3d(calc(${-at * 100}% + ${dx * edge}px),0,0)`;
+    },
+    onEnd: (dx, w) => {
+      const target = Math.abs(dx) > w * 0.18 ? Math.max(0, Math.min(pages.length - 1, at + (dx < 0 ? 1 : -1))) : at;
+      const el = track.current;
+      if (el) {
+        el.style.transition = "";
+        el.style.transform = `translate3d(${-target * 100}%,0,0)`;
+      }
+      if (target !== at) go(target);
+      setTimeout(() => {
+        if (viewport.current) viewport.current.dataset.dragged = "";
+      }, 0);
+    }
+  });
+  return /* @__PURE__ */ jsxs("div", { className: `mh-paged ${className}`, children: [
+    /* @__PURE__ */ jsx("div", { className: "mh-paged-viewport", ref: viewport, children: /* @__PURE__ */ jsx("div", { className: `mh-paged-track${fit ? " is-fit" : ""}`, ref: track, style: { transform: `translate3d(${-at * 100}%,0,0)`, height: fit && height ? height : void 0 }, children: pages.map((page, pi2) => /* @__PURE__ */ jsx("ul", { className: `mh-paged-page${pi2 === at ? " is-current" : ""}`, style: { "--per": perPage }, "aria-hidden": pi2 === at ? void 0 : "true", inert: pi2 !== at || void 0, children: page.map((child, ci) => /* @__PURE__ */ jsx("li", { style: { "--i": ci }, children: child }, ci)) }, pi2)) }) }),
+    pager ? /* @__PURE__ */ jsx(Pager, { count: pages.length, at, go, label, dark }) : null
+  ] });
+}
+function PageFlip({ children, at, onChange, label, dark = false }) {
+  const cards = Children.toArray(children);
+  const count = cards.length;
+  const box = useRef(null);
+  const [drag, setDrag] = useState(0);
+  const go = (i) => onChange(Math.max(0, Math.min(count - 1, i)));
+  useSwipe(box, {
+    onMove: (dx, w) => {
+      box.current.dataset.dragged = "1";
+      let p = Math.max(-1, Math.min(1, dx / (w * 0.85)));
+      if (p < 0 && at === count - 1 || p > 0 && at === 0) p *= 0.15;
+      setDrag(p);
+    },
+    onEnd: (dx, w) => {
+      setDrag(0);
+      if (Math.abs(dx) > w * 0.2) go(at + (dx < 0 ? 1 : -1));
+      setTimeout(() => {
+        if (box.current) box.current.dataset.dragged = "";
+      }, 0);
+    }
+  });
+  const still = reducedMotion();
+  return /* @__PURE__ */ jsxs("div", { className: "mh-flip-wrap", children: [
+    /* @__PURE__ */ jsx("div", { className: `mh-flip${drag ? " is-dragging" : ""}`, ref: box, children: cards.map((card, i) => {
+      let turned = i < at ? 1 : 0;
+      if (drag < 0 && i === at) turned = -drag;
+      if (drag > 0 && i === at - 1) turned = 1 - drag;
+      const depth = i - at;
+      const style = still ? void 0 : {
+        "--turn": turned,
+        "--depth": Math.max(0, Math.min(depth, 3)),
+        zIndex: i < at ? 40 + i : 30 - i
+      };
+      const hidden = i !== at;
+      return /* @__PURE__ */ jsxs("div", { className: `mh-flip-page${turned > 0 ? " is-turning" : ""}${i < at ? " is-turned" : ""}${hidden ? " is-back" : ""}`, style, "aria-hidden": hidden ? "true" : void 0, inert: hidden || void 0, children: [
+        card,
+        /* @__PURE__ */ jsx("span", { className: "mh-flip-shade", "aria-hidden": "true" })
+      ] }, i);
+    }) }),
+    /* @__PURE__ */ jsx(Pager, { count, at, go, label, dark })
+  ] });
+}
 const TOOL_GROUPS = [
   ["Frontend", ["react", "nextjs", "javascript", "typescript", "html5", "css", "tailwindcss", "reactrouter", "threejs", "vite"]],
   ["Backend", ["nodejs", "express", "python", "prisma"]],
   ["Databases", ["mariadb", "mysql", "mongodb", "postgresql"]],
   ["Tools & hosting", ["github", "git", "hostinger", "searchconsole", "docker", "aws"]]
 ];
-function Head({ eyebrow, title, dark = false, center = false }) {
-  return /* @__PURE__ */ jsxs("div", { className: `mh-head${dark ? " is-dark" : ""}${center ? " is-center" : ""}`, children: [
-    eyebrow ? /* @__PURE__ */ jsxs("p", { className: "mh-eyebrow", children: [
-      /* @__PURE__ */ jsx("i", { "aria-hidden": "true" }),
-      eyebrow
-    ] }) : null,
-    /* @__PURE__ */ jsx("h2", { className: "mh-title", children: title })
+function Head({ title, intro, dark = false }) {
+  return /* @__PURE__ */ jsxs("div", { className: `mh-head${dark ? " is-dark" : ""}`, children: [
+    /* @__PURE__ */ jsx("h2", { className: "mh-title", children: title }),
+    intro ? /* @__PURE__ */ jsx("p", { className: "mh-intro-text", children: intro }) : null
   ] });
 }
 function ToolMark({ tool, size = 28 }) {
   return tool.logo ? /* @__PURE__ */ jsx("img", { src: tool.logo.thumbUrl, alt: "", width: size, height: size, loading: "lazy", decoding: "async" }) : /* @__PURE__ */ jsx(ToolLogo, { logoKey: tool.logoKey, size });
-}
-function Experts({ tools }) {
-  if (!tools.length) return null;
-  const row = [...tools, ...tools];
-  return /* @__PURE__ */ jsxs("section", { className: "mh-experts", "aria-label": "Technologies we work with", children: [
-    /* @__PURE__ */ jsx("p", { className: "mh-experts-label", children: /* @__PURE__ */ jsx("span", { children: "Experts in" }) }),
-    /* @__PURE__ */ jsx("div", { className: "mh-marquee", children: /* @__PURE__ */ jsx("ul", { children: row.map((t2, i) => /* @__PURE__ */ jsxs("li", { "aria-hidden": i >= tools.length ? "true" : void 0, children: [
-      /* @__PURE__ */ jsx(ToolMark, { tool: t2, size: 22 }),
-      /* @__PURE__ */ jsx("span", { children: t2.label })
-    ] }, `${t2.id}-${i}`)) }) })
-  ] });
-}
-function Intro({ about, hero }) {
-  const heading = about?.heading || hero?.eyebrow;
-  const body = about?.body;
-  if (!heading && !body) return null;
-  return /* @__PURE__ */ jsxs("section", { className: "mh-intro", children: [
-    /* @__PURE__ */ jsx("h2", { children: heading }),
-    body ? /* @__PURE__ */ jsx("p", { children: body }) : null,
-    about?.points?.length ? /* @__PURE__ */ jsxs("div", { className: "mh-mission", children: [
-      /* @__PURE__ */ jsx("p", { className: "mh-mission-label", children: "What we focus on" }),
-      /* @__PURE__ */ jsx("p", { children: about.points.map((pt) => pt.label || pt.title).filter(Boolean).join(" · ") })
-    ] }) : null,
-    about?.points?.some((pt) => sectionGallery(pt.title)) ? /* @__PURE__ */ jsx("ul", { className: "mh-focus", children: about.points.filter((pt) => sectionGallery(pt.title)).map((pt) => /* @__PURE__ */ jsxs("li", { className: "mh-focus-card", children: [
-      /* @__PURE__ */ jsx(CardGallery, { images: sectionGallery(pt.title), alt: pt.title, host: ".mh-focus-card" }),
-      /* @__PURE__ */ jsx("h3", { children: pt.title })
-    ] }, pt.title)) }) : null
-  ] });
-}
-function Solutions({ data, services: services2 }) {
-  const top = services2.filter((s) => !s.parentServiceId);
-  if (!top.length) return null;
-  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-solutions", children: [
-    /* @__PURE__ */ jsx(Head, { eyebrow: data?.eyebrow || "What we do", title: data?.heading || "Our Services" }),
-    /* @__PURE__ */ jsx("ul", { className: "mh-cards", children: top.map((s) => {
-      const photos = serviceGallery(s.slug);
-      return /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(SmartLink, { to: `/services/${s.slug}`, className: "mh-card", children: [
-        photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: s.title, host: ".mh-card" }) : /* @__PURE__ */ jsx("span", { className: "mh-card-ic", children: /* @__PURE__ */ jsx(Icon, { name: s.icon, size: 28 }) }),
-        /* @__PURE__ */ jsx("span", { className: "mh-card-title", children: s.title })
-      ] }) }, s.id);
-    }) }),
-    /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/services", className: "mh-btn is-outline", children: [
-      "View all services ",
-      /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
-    ] }) })
-  ] });
 }
 function useAutoplay(ref, count, delay, onTick) {
   const [stopped, setStopped] = useState(false);
@@ -5432,24 +5537,69 @@ function useAutoplay(ref, count, delay, onTick) {
     };
   }, [ref, count, delay, stopped]);
 }
+function MiniCard({ to, photos, icon: icon2, title, host = ".mh-mini", badge }) {
+  const inner = /* @__PURE__ */ jsxs(Fragment, { children: [
+    photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: title, host }) : /* @__PURE__ */ jsx("span", { className: "mh-mini-ic", children: /* @__PURE__ */ jsx(Icon, { name: icon2, size: 24 }) }),
+    badge ? /* @__PURE__ */ jsx("span", { className: "mh-mini-badge", children: badge }) : null,
+    /* @__PURE__ */ jsx("span", { className: "mh-mini-title", children: title })
+  ] });
+  return to ? /* @__PURE__ */ jsx(SmartLink, { to, className: "mh-mini", children: inner }) : /* @__PURE__ */ jsx("div", { className: "mh-mini", children: inner });
+}
+function MobileExperts() {
+  const { tools = [] } = useSite();
+  if (!tools.length) return null;
+  const row = [...tools, ...tools];
+  return /* @__PURE__ */ jsxs("section", { className: "mh-experts", "aria-label": "Technologies we work with", children: [
+    /* @__PURE__ */ jsx("p", { className: "mh-experts-label", children: /* @__PURE__ */ jsx("span", { children: "Experts in" }) }),
+    /* @__PURE__ */ jsx("div", { className: "mh-marquee", children: /* @__PURE__ */ jsx("ul", { children: row.map((t2, i) => /* @__PURE__ */ jsxs("li", { "aria-hidden": i >= tools.length ? "true" : void 0, children: [
+      /* @__PURE__ */ jsx(ToolMark, { tool: t2, size: 22 }),
+      /* @__PURE__ */ jsx("span", { children: t2.label })
+    ] }, `${t2.id}-${i}`)) }) })
+  ] });
+}
 function Challenges({ data }) {
   const site = useSite();
   const items = (data?.items || []).filter((it) => it.title && isPublicLink(site, it.url));
   if (!items.length) return null;
   return /* @__PURE__ */ jsxs("section", { className: "mh-sec", children: [
-    /* @__PURE__ */ jsx(Head, { eyebrow: data.eyebrow, title: data.heading || "What’s holding your business back?" }),
-    /* @__PURE__ */ jsx("ul", { className: "mh-cards", children: items.map((it) => {
-      const photos = challengeGallery(challengeSymbol(it));
-      return /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(SmartLink, { to: it.url, className: "mh-card", children: [
-        photos ? /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: it.title, host: ".mh-card" }) : /* @__PURE__ */ jsx("span", { className: "mh-card-ic", children: /* @__PURE__ */ jsx(Icon, { name: it.icon, size: 28 }) }),
-        /* @__PURE__ */ jsx("span", { className: "mh-card-title", children: it.title })
-      ] }) }, it.title + it.url);
-    }) }),
-    data.cta?.label && data.cta?.url ? /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "mh-btn is-outline", children: [
-      data.cta.label,
-      " ",
+    /* @__PURE__ */ jsx(Head, { title: data.heading || "What’s holding your business back?", intro: data.intro }),
+    /* @__PURE__ */ jsx(Paged, { label: "Business challenges", children: items.map((it) => /* @__PURE__ */ jsx(MiniCard, { to: it.url, photos: challengeGallery(challengeSymbol(it)), icon: it.icon, title: it.title }, it.title + it.url)) })
+  ] });
+}
+function Solutions({ data }) {
+  const site = useSite();
+  const top = (site.services || []).filter((s) => !s.parentServiceId && isPublicLink(site, `/services/${s.slug}`));
+  if (!top.length) return null;
+  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-solutions", children: [
+    /* @__PURE__ */ jsx(Head, { title: data?.heading || "Our Services", intro: data?.intro }),
+    /* @__PURE__ */ jsx(Paged, { label: "Services", children: top.map((s) => /* @__PURE__ */ jsx(MiniCard, { to: `/services/${s.slug}`, photos: serviceGallery(s.slug), icon: s.icon, title: s.title }, s.id)) }),
+    /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/services", className: "mh-btn is-outline", children: [
+      "View all services ",
       /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
-    ] }) }) : null
+    ] }) })
+  ] });
+}
+function Industries({ data }) {
+  const site = useSite();
+  const items = (data?.items || []).filter((it) => it.title && (!it.url || isPublicLink(site, it.url)));
+  if (!items.length) return null;
+  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-industries", children: [
+    /* @__PURE__ */ jsx(Head, { title: data.heading || "Industries We Serve", intro: data.intro }),
+    /* @__PURE__ */ jsx("ul", { className: "mh-wall", children: items.map((it) => {
+      const photos = industryGallery(it.title);
+      const own = !photos && it.image?.media ? /* @__PURE__ */ jsx("span", { className: "mh-wall-photo", children: /* @__PURE__ */ jsx(Picture, { media: it.image.media, alt: it.image.alt || "", sizes: "45vw", imgClassName: "mh-wall-img" }) }) : null;
+      const inner = photos ? /* @__PURE__ */ jsxs(Fragment, { children: [
+        /* @__PURE__ */ jsx("span", { className: "mh-wall-photo", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: it.title, host: ".mh-wall-tile" }) }),
+        /* @__PURE__ */ jsx("strong", { children: it.title })
+      ] }) : own ? /* @__PURE__ */ jsxs(Fragment, { children: [
+        own,
+        /* @__PURE__ */ jsx("strong", { children: it.title })
+      ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
+        /* @__PURE__ */ jsx("span", { className: "mh-wall-ic", children: /* @__PURE__ */ jsx(Icon, { name: it.icon, size: 22 }) }),
+        /* @__PURE__ */ jsx("strong", { children: it.title })
+      ] });
+      return /* @__PURE__ */ jsx("li", { children: it.url ? /* @__PURE__ */ jsx(SmartLink, { to: it.url, className: "mh-wall-tile", children: inner }) : /* @__PURE__ */ jsx("span", { className: "mh-wall-tile", children: inner }) }, it.title);
+    }) })
   ] });
 }
 function CaseSlides({ project, active }) {
@@ -5467,24 +5617,17 @@ function CaseSlides({ project, active }) {
   }, [active, slides.length]);
   return /* @__PURE__ */ jsx("div", { className: "mh-case-media mh-case-slides", children: slides.map((s, i) => i <= seen + 1 ? /* @__PURE__ */ jsx(Picture, { media: s.media, alt: i === idx ? s.alt || `${project.name} website screenshot ${i + 1}` : "", sizes: "92vw", className: i === idx ? "is-on" : void 0 }, i) : null) });
 }
-function CaseStudy({ data, projects }) {
+function CaseStudy({ data }) {
+  const site = useSite();
+  const projects = site.projects || [];
   const list = [...projects.filter((p) => p.featured && p.cover), ...projects.filter((p) => !(p.featured && p.cover))];
-  const track = useRef(null);
   const box = useRef(null);
   const [at, setAt] = useState(0);
-  const go = (i) => {
-    const el = track.current;
-    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
-  };
-  useAutoplay(box, list.length, 5500, () => go((at + 1) % list.length));
+  useAutoplay(box, list.length, 6e3, () => setAt((i) => (i + 1) % list.length));
   if (!list.length) return null;
-  const onScroll = () => {
-    const el = track.current;
-    if (el) setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
-  };
   return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-case", ref: box, children: [
-    /* @__PURE__ */ jsx(Head, { eyebrow: data?.eyebrow || "Our work", title: "Case Study", dark: true }),
-    /* @__PURE__ */ jsx("div", { className: "mh-case-track", ref: track, onScroll, "aria-live": "off", children: list.map((p, pi2) => /* @__PURE__ */ jsxs("article", { className: "mh-case-card", children: [
+    /* @__PURE__ */ jsx(Head, { title: data?.heading || "Our Recent Projects", intro: data?.intro, dark: true }),
+    /* @__PURE__ */ jsx(PageFlip, { at, onChange: setAt, label: "Projects", dark: true, children: list.map((p, pi2) => /* @__PURE__ */ jsxs("article", { className: "mh-case-card", children: [
       p.slides?.length > 1 ? /* @__PURE__ */ jsx(CaseSlides, { project: p, active: pi2 === at }) : /* @__PURE__ */ jsx("div", { className: "mh-case-media", children: p.cover ? /* @__PURE__ */ jsx(Picture, { media: p.cover, alt: p.coverAlt || `Preview of the ${p.name} website`, sizes: "92vw", imgClassName: "mh-case-img" }) : /* @__PURE__ */ jsx("span", { className: "mh-case-initial", children: p.name.slice(0, 1) }) }),
       /* @__PURE__ */ jsxs("div", { className: "mh-case-body", children: [
         /* @__PURE__ */ jsx("h3", { children: p.name }),
@@ -5504,38 +5647,16 @@ function CaseStudy({ data, projects }) {
         ] })
       ] })
     ] }, p.id)) }),
-    list.length > 1 ? /* @__PURE__ */ jsx("div", { className: "mh-dots", role: "group", "aria-label": "Choose a project", children: list.map((p, i) => /* @__PURE__ */ jsx("button", { type: "button", className: i === at ? "is-on" : "", "aria-label": `Show ${p.name}`, "aria-pressed": i === at, onClick: () => go(i) }, p.id)) }) : null,
-    /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/portfolio", className: "mh-btn is-light-outline", children: [
-      "View all work ",
+    isPublicLink(site, "/portfolio") ? /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: data?.cta?.url || "/portfolio", className: "mh-btn is-light-outline", children: [
+      data?.cta?.label || "View all work",
+      " ",
       /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
-    ] }) })
+    ] }) }) : null
   ] });
 }
-function Industries({ data }) {
+function Expertise({ data }) {
   const site = useSite();
-  const items = (data?.items || []).filter((it) => it.title && (!it.url || isPublicLink(site, it.url)));
-  if (!items.length) return null;
-  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-industries", children: [
-    /* @__PURE__ */ jsx(Head, { eyebrow: data.eyebrow || "Industries", title: data.heading || "Industries We Serve" }),
-    /* @__PURE__ */ jsx("ul", { className: "mh-wall", children: items.map((it) => {
-      const photos = industryGallery(it.title);
-      const own = !photos && it.image?.media ? /* @__PURE__ */ jsx("span", { className: "mh-wall-photo", children: /* @__PURE__ */ jsx(Picture, { media: it.image.media, alt: it.image.alt || "", sizes: "45vw", imgClassName: "mh-wall-img" }) }) : null;
-      const inner = photos ? /* @__PURE__ */ jsxs(Fragment, { children: [
-        /* @__PURE__ */ jsx("span", { className: "mh-wall-photo", children: /* @__PURE__ */ jsx(CardGallery, { images: photos, alt: it.title, host: ".mh-wall-tile" }) }),
-        /* @__PURE__ */ jsx("strong", { children: it.title })
-      ] }) : own ? /* @__PURE__ */ jsxs(Fragment, { children: [
-        own,
-        /* @__PURE__ */ jsx("strong", { children: it.title })
-      ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
-        /* @__PURE__ */ jsx("span", { className: "mh-wall-ic", children: /* @__PURE__ */ jsx(Icon, { name: it.icon, size: 22 }) }),
-        /* @__PURE__ */ jsx("strong", { children: it.title })
-      ] });
-      return /* @__PURE__ */ jsx("li", { children: it.url ? /* @__PURE__ */ jsx(SmartLink, { to: it.url, className: "mh-wall-tile", children: inner }) : /* @__PURE__ */ jsx("span", { className: "mh-wall-tile", children: inner }) }, it.title);
-    }) })
-  ] });
-}
-function Expertise({ tools }) {
-  const site = useSite();
+  const tools = site.tools || [];
   const groups2 = TOOL_GROUPS.map(([label, keys]) => [label, tools.filter((t2) => keys.includes(t2.logoKey))]).filter(([, list]) => list.length);
   const known = new Set(TOOL_GROUPS.flatMap(([, keys]) => keys));
   const rest = tools.filter((t2) => !known.has(t2.logoKey));
@@ -5548,73 +5669,88 @@ function Expertise({ tools }) {
     const btn = strip.current?.children[i];
     if (btn) strip.current.scrollTo({ left: btn.offsetLeft - strip.current.offsetLeft - 16, behavior: "smooth" });
   };
-  useAutoplay(box, groups2.length, 3500, () => show((tab + 1) % groups2.length));
+  useAutoplay(box, groups2.length, 3800, () => show((tab + 1) % groups2.length));
   if (!groups2.length) return null;
-  const [, current] = groups2[Math.min(tab, groups2.length - 1)];
   return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-expertise", ref: box, children: [
-    /* @__PURE__ */ jsx(Head, { eyebrow: "Why us", title: "Our Expertise", dark: true }),
+    /* @__PURE__ */ jsx(Head, { title: data?.heading || "Our Technology Stack", intro: data?.intro, dark: true }),
     /* @__PURE__ */ jsx("div", { className: "mh-tabs", role: "tablist", "aria-label": "Technology groups", ref: strip, children: groups2.map(([label], i) => /* @__PURE__ */ jsx("button", { type: "button", role: "tab", "aria-selected": i === tab, className: i === tab ? "is-on" : "", onClick: () => show(i), children: label }, label)) }),
-    /* @__PURE__ */ jsx("div", { role: "tabpanel", children: /* @__PURE__ */ jsx("ul", { className: "mh-logos", children: current.map((t2) => /* @__PURE__ */ jsxs("li", { children: [
+    /* @__PURE__ */ jsx(Paged, { perPage: 1, at: tab, onChange: show, pager: false, fit: true, label: "Technology groups", className: "mh-groups", children: groups2.map(([label, list]) => /* @__PURE__ */ jsx("ul", { className: "mh-logos", "aria-label": label, children: list.map((t2) => /* @__PURE__ */ jsxs("li", { children: [
       /* @__PURE__ */ jsx(ToolMark, { tool: t2, size: 30 }),
       /* @__PURE__ */ jsx("span", { children: t2.label })
-    ] }, t2.id)) }, tab) }),
+    ] }, t2.id)) }, label)) }),
+    /* @__PURE__ */ jsxs("p", { className: "mh-swipe-hint", "aria-hidden": "true", children: [
+      "Swipe for ",
+      groups2[(tab + 1) % groups2.length][0],
+      " →"
+    ] }),
     isPublicLink(site, "/technology") ? /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/technology", className: "mh-btn is-light", children: [
       "View our expertise ",
       /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
     ] }) }) : null
   ] });
 }
-function ReadyCta({ data }) {
-  const site = useSite();
-  const consult = isPublicLink(site, "/free-consultation");
-  return /* @__PURE__ */ jsxs("section", { className: "mh-ready", children: [
-    /* @__PURE__ */ jsx("h2", { children: "Ready to get started?" }),
-    /* @__PURE__ */ jsx("p", { className: "mh-ready-lead", children: data?.heading || "Have a project or an idea?" }),
-    /* @__PURE__ */ jsx("p", { children: data?.text || "Tell us about your idea and explore the right technical approach." }),
-    /* @__PURE__ */ jsxs(SmartLink, { to: consult ? "/free-consultation" : data?.cta?.url || "/contact", className: "mh-btn is-primary", children: [
-      /* @__PURE__ */ jsx(CalendarCheck, { size: 17, "aria-hidden": "true" }),
-      consult ? "Request a meeting" : data?.cta?.label || "Get in touch"
-    ] })
+function Process({ data }) {
+  const steps = (data?.steps || []).filter((s) => s.title);
+  if (!steps.length) return null;
+  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-process", children: [
+    /* @__PURE__ */ jsx(Head, { title: data.heading || "Our Development Process", intro: data.intro || "How we take your project from the first conversation to launch and support, step by step." }),
+    /* @__PURE__ */ jsx(Paged, { label: "Process steps", children: steps.map((s, i) => /* @__PURE__ */ jsxs("div", { className: "mh-mini mh-step", children: [
+      s.image?.media ? /* @__PURE__ */ jsx(Picture, { media: s.image.media, alt: "", sizes: "32vw", imgClassName: "mh-step-img" }) : /* @__PURE__ */ jsx("span", { className: "mh-mini-ic", children: /* @__PURE__ */ jsx(Icon, { name: s.icon, size: 24 }) }),
+      /* @__PURE__ */ jsx("span", { className: "mh-mini-badge", children: String(i + 1).padStart(2, "0") }),
+      /* @__PURE__ */ jsx("span", { className: "mh-mini-title", children: s.title }),
+      s.text ? /* @__PURE__ */ jsx("span", { className: "mh-step-text", children: s.text }) : null
+    ] }, s.title)) })
   ] });
 }
-function ContactBlock() {
-  const { brand, contact, social, layout } = useSite();
-  const items = [
-    contact.email ? { icon: Mail, value: contact.email, href: `mailto:${contact.email}` } : null,
-    contact.phone ? { icon: Phone, value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` } : null,
-    contact.whatsapp ? { icon: MessageCircle, value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true } : null,
-    contact.location ? { icon: MapPin, value: contact.location } : null
-  ].filter(Boolean);
-  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-contact", children: [
-    /* @__PURE__ */ jsx(Head, { eyebrow: "Get in touch", title: "Contact Us" }),
-    /* @__PURE__ */ jsxs("p", { className: "mh-contact-name", children: [
-      brand.name,
-      brand.tagline ? /* @__PURE__ */ jsx("span", { children: brand.tagline }) : null
-    ] }),
-    items.length ? /* @__PURE__ */ jsx("ul", { className: "mh-contact-list", children: items.map((it) => /* @__PURE__ */ jsxs("li", { children: [
-      /* @__PURE__ */ jsx("span", { className: "mh-contact-ic", children: /* @__PURE__ */ jsx(it.icon, { size: 18, "aria-hidden": "true" }) }),
-      it.href ? /* @__PURE__ */ jsx("a", { href: it.href, ...it.external ? { target: "_blank", rel: "noopener noreferrer" } : {}, children: it.value }) : /* @__PURE__ */ jsx("span", { children: it.value })
-    ] }, it.value)) }) : /* @__PURE__ */ jsx("p", { className: "mh-contact-note", children: layout.footerBlurb || "Tell us about your project and we’ll reply with a tailored proposal." }),
-    social.length ? /* @__PURE__ */ jsx("ul", { className: "mh-contact-social", children: social.map((s) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": `${s.label || SOCIAL_LABELS[s.platform] || s.platform} (opens in a new tab)`, children: /* @__PURE__ */ jsx(SocialLogo, { platform: s.platform, size: 18 }) }) }, s.id)) }) : null
+function About({ data }) {
+  if (!data?.heading && !data?.body) return null;
+  const cards = (data.points || []).filter((pt) => sectionGallery(pt.title));
+  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-about", children: [
+    /* @__PURE__ */ jsx(Head, { title: data.heading, intro: data.body }),
+    cards.length ? /* @__PURE__ */ jsx(Paged, { label: "What we focus on", children: cards.map((pt) => /* @__PURE__ */ jsx(MiniCard, { photos: sectionGallery(pt.title), title: pt.title }, pt.title)) }) : null
   ] });
 }
-function MobileHome({ sections = [] }) {
+function Articles({ data }) {
   const site = useSite();
-  const byType = (type, id) => sections.find((s) => s.type === type && true && s.visible !== false)?.data;
-  const industries = sections.find((s) => s.type === "link_grid" && s.visible !== false && /industr/i.test(`${s.id} ${s.data?.heading || ""}`))?.data;
-  const services2 = (site.services || []).filter((s) => isPublicLink(site, `/services/${s.slug}`));
-  const tools = site.tools || [];
-  return /* @__PURE__ */ jsxs("div", { className: "mh", "data-mobile-home": "", children: [
-    /* @__PURE__ */ jsx(Experts, { tools }),
-    /* @__PURE__ */ jsx(Intro, { about: byType("about"), hero: byType("hero") }),
-    /* @__PURE__ */ jsx(Solutions, { data: byType("solution_grid"), services: services2 }),
-    /* @__PURE__ */ jsx(Challenges, { data: sections.find((s) => s.id === "business-challenges" && s.visible !== false)?.data }),
-    /* @__PURE__ */ jsx(CaseStudy, { data: byType("projects"), projects: site.projects || [] }),
-    /* @__PURE__ */ jsx(Industries, { data: industries }),
-    /* @__PURE__ */ jsx(Expertise, { tools }),
-    /* @__PURE__ */ jsx(ReadyCta, { data: byType("cta_banner") }),
-    /* @__PURE__ */ jsx(ContactBlock, {})
+  const articles = site.articles || [];
+  if (!articles.length) return null;
+  return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-articles", children: [
+    /* @__PURE__ */ jsx(Head, { title: data?.heading || "Latest Guides & Articles", intro: data?.intro }),
+    /* @__PURE__ */ jsx(Paged, { label: "Articles", children: articles.map((a2, i) => /* @__PURE__ */ jsxs(SmartLink, { to: `/${a2.slug}`, className: "mh-mini mh-article", children: [
+      /* @__PURE__ */ jsx("span", { className: "mh-article-cover", children: /* @__PURE__ */ jsx(ArticleCover, { article: a2, index: i, size: "sm" }) }),
+      /* @__PURE__ */ jsx("span", { className: "mh-mini-title", children: a2.title }),
+      /* @__PURE__ */ jsxs("span", { className: "mh-article-meta", children: [
+        /* @__PURE__ */ jsx(Clock, { size: 11, "aria-hidden": "true" }),
+        a2.readingMinutes,
+        " min"
+      ] })
+    ] }, a2.slug)) }),
+    data?.cta?.label && isPublicLink(site, data.cta.url) ? /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: data.cta.url, className: "mh-btn is-outline", children: [
+      data.cta.label,
+      " ",
+      /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
+    ] }) }) : null
   ] });
+}
+const isIndustries = (s) => s.type === "link_grid" && /industr/i.test(`${s.id} ${s.data?.heading || ""}`);
+const isChallenges = (s) => s.type === "link_grid" && (s.id === "business-challenges" || /holding|challenge/i.test(s.data?.heading || ""));
+function hasMobileVersion(section) {
+  const { type } = section;
+  if (type === "link_grid") return isIndustries(section) || isChallenges(section);
+  return ["solution_grid", "services", "services_detail", "projects", "tools", "process", "process_roadmap", "about", "article_list", "capabilities"].includes(type);
+}
+function MobileSection({ section }) {
+  const { type, data } = section;
+  let block = null;
+  if (isChallenges(section)) block = /* @__PURE__ */ jsx(Challenges, { data });
+  else if (isIndustries(section)) block = /* @__PURE__ */ jsx(Industries, { data });
+  else if (type === "solution_grid" || type === "services" || type === "services_detail") block = /* @__PURE__ */ jsx(Solutions, { data });
+  else if (type === "projects") block = /* @__PURE__ */ jsx(CaseStudy, { data });
+  else if (type === "tools") block = /* @__PURE__ */ jsx(Expertise, { data });
+  else if (type === "process" || type === "process_roadmap") block = /* @__PURE__ */ jsx(Process, { data });
+  else if (type === "about") block = /* @__PURE__ */ jsx(About, { data });
+  else if (type === "article_list") block = /* @__PURE__ */ jsx(Articles, { data });
+  return block ? /* @__PURE__ */ jsx("div", { className: "mh", children: block }) : null;
 }
 const SLIDE_MS = 3800;
 function ProjectSlides({ project, playing, offset }) {
@@ -8087,9 +8223,13 @@ function HomePreview({ page, preview = false }) {
       if (!block) return null;
       if (s.type === "hero") return /* @__PURE__ */ jsxs(Fragment$1, { children: [
         block,
-        /* @__PURE__ */ jsx(MobileHome, { sections })
+        /* @__PURE__ */ jsx("div", { className: "mh", children: /* @__PURE__ */ jsx(MobileExperts, {}) })
       ] }, s.id);
-      return hasHero ? /* @__PURE__ */ jsx("div", { className: "tts-desk-only", children: block }, s.id) : block;
+      if (!hasHero || !hasMobileVersion(s)) return /* @__PURE__ */ jsx(Fragment$1, { children: block }, s.id);
+      return /* @__PURE__ */ jsxs(Fragment$1, { children: [
+        /* @__PURE__ */ jsx("div", { className: "tts-desk-only", children: block }),
+        /* @__PURE__ */ jsx(MobileSection, { section: s })
+      ] }, s.id);
     })
   ] });
 }
