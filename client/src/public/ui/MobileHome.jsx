@@ -131,7 +131,7 @@ function Solutions({ data }) {
       <Paged label="Services">
         {top.map((s) => <MiniCard key={s.id} to={`/services/${s.slug}`} photos={serviceGallery(s.slug)} icon={s.icon} title={s.title} />)}
       </Paged>
-      <p className="mh-more"><SmartLink to="/services" className="mh-btn is-outline">View all services <ArrowRight size={16} aria-hidden="true" /></SmartLink></p>
+      <p className="mh-more"><SmartLink to="/solutions" className="mh-btn is-outline">View all services <ArrowRight size={16} aria-hidden="true" /></SmartLink></p>
     </section>
   );
 }

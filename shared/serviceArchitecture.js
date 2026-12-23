@@ -91,7 +91,7 @@ export const STARTER_RELATED = {
 
 export function serviceBreadcrumbs(service, site) {
   const parent = (site?.services || []).find(s=>s.id===service.parentServiceId && s.id!==service.id);
-  return [{name:'Services',path:'/services'}, ...(parent ? [{name:parent.title,path:servicePath(parent.slug)}] : []), {name:service.title,path:servicePath(service.slug)}];
+  return [{name:'Services',path:'/solutions'}, ...(parent ? [{name:parent.title,path:servicePath(parent.slug)}] : []), {name:service.title,path:servicePath(service.slug)}];
 }
 
 // A preflight is deliberately read-only. Allow replacement of the precise old

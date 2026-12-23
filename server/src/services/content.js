@@ -108,7 +108,9 @@ async function buildSite() {
   const publicRedirects = Object.fromEntries([...redirects.keys()].map(path=>[path,finalRedirect(path,redirects)?.to ?? null]));
   const publicPaths = [...liveSlugs].filter(slug=>!pagePath(slug).startsWith('/solutions/') && isFinal(pagePath(slug))).map(pagePath);
   const liveProjects = liveSlugs.has('portfolio') && isFinal('/portfolio') ? projects.filter(p=>isFinal(`/portfolio/${p.slug}`)) : [];
-  const liveServices = liveSlugs.has('services') && isFinal('/services') ? services.filter(s=>isFinal(`/services/${s.slug}`)) : [];
+  // Service pages live under /services/… while either listing page (Services or Solutions) is live.
+  const servicesListed = (liveSlugs.has('services') && isFinal('/services')) || (liveSlugs.has('solutions') && isFinal('/solutions'));
+  const liveServices = servicesListed ? services.filter(s=>isFinal(`/services/${s.slug}`)) : [];
   publicPaths.push(...liveProjects.map(p => `/portfolio/${p.slug}`), ...liveServices.map(s => `/services/${s.slug}`));
   const navigation = { header: [], footer_quick: [], footer_services: [], footer_legal: [] };
   for (const item of nav) {
@@ -305,7 +307,8 @@ export async function resolveRouteData(pathname, site = null) {
     const project = !redirects.has('/portfolio') && await getPublishedPage('portfolio') ? await getPublishedProject(route.slug) : null;
     if (project) return { kind: 'project', project: normalizePublicHtml(project,site || await getSite()) };
   } else if (route.kind === 'service') {
-    const service = !redirects.has('/services') && await getPublishedPage('services') ? await getPublishedService(route.slug) : null;
+    const listed = (!redirects.has('/services') && await getPublishedPage('services')) || (!redirects.has('/solutions') && await getPublishedPage('solutions'));
+    const service = listed ? await getPublishedService(route.slug) : null;
     if (service) return { kind: 'service', service: normalizePublicHtml(service,site || await getSite()) };
   }
   return { kind: 'notfound' };
@@ -325,7 +328,7 @@ export function listSitemapEntries() {
     return [
       ...pages.filter(p => !pagePath(p.slug).startsWith('/solutions/') && canonicalMatches(p.canonical_url, pagePath(p.slug), settings.seo.baseUrl)).map((p) => ({ path: pagePath(p.slug), lastmod: pageLastmod(p) })),
       ...projects.filter(()=>parents.some(p=>p.slug==='portfolio') && !redirects.has('/portfolio')).map((p) => ({ path: `/portfolio/${p.slug}`, lastmod: iso(p.updated_at) })),
-      ...services.filter(()=>parents.some(p=>p.slug==='services') && !redirects.has('/services')).map((s) => ({ path: `/services/${s.slug}`, lastmod: iso(s.updated_at) })),
+      ...services.filter(()=>(parents.some(p=>p.slug==='services') && !redirects.has('/services')) || (parents.some(p=>p.slug==='solutions') && !redirects.has('/solutions'))).map((s) => ({ path: `/services/${s.slug}`, lastmod: iso(s.updated_at) })),
     ].filter(entry=>!redirects.has(entry.path) && !Object.hasOwn(SERVICE_ALIASES,entry.path));
   });
 }

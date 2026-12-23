@@ -26,7 +26,7 @@ export function SolutionGrid({ id, data = {}, embedded = false }) {
         {data.intro && <p className="text-slate mt-2">{data.intro}</p>}
         {grid}
         <p className="mt-8 text-center">
-          <SmartLink className="btn btn-outline" to="/services">
+          <SmartLink className="btn btn-outline" to="/solutions">
             View All Services <ArrowRight size={16} />
           </SmartLink>
         </p>

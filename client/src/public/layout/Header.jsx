@@ -58,14 +58,14 @@ export function Brand({ light = false, footer = false }) {
 // Solutions = what the visitor wants to achieve; Services = what we deliver. Each goal links to
 // the matching service page when it exists, otherwise to a fixed page.
 const GOALS = [
-  ['Get more customers online', /digital marketing/i, '/services'],
+  ['Get more customers online', /digital marketing/i, '/solutions'],
   ['Rank higher on Google', /seo/i, '/free-website-audit'],
   ['Fix a slow or outdated website', null, '/free-website-audit'],
-  ['Sell products online', /e-?commerce/i, '/services'],
+  ['Sell products online', /e-?commerce/i, '/solutions'],
   ['Automate repetitive work', /automation/i, '/custom-solutions'],
   ['Build software around my business', null, '/custom-solutions'],
-  ['Launch a mobile app', /mobile app/i, '/services'],
-  ['Move my business to the cloud', /cloud/i, '/services'],
+  ['Launch a mobile app', /mobile app/i, '/solutions'],
+  ['Move my business to the cloud', /cloud/i, '/solutions'],
 ];
 function goalMenu(services) {
   const seen = new Set();
@@ -88,7 +88,7 @@ export function Header() {
   const HIDDEN_IN_HEADER = new Set(['company', 'services', 'expertise']);
   const links = distinctHeaderLabels((site.navigation.header || []).filter(item => isPublicLink(site,item.url) && !HIDDEN_IN_HEADER.has(String(item.label || '').trim().toLowerCase())));
   const { headerCtaLabel, headerCtaUrl } = site.layout;
-  const menus = { '/solutions': [...goalMenu(site.services || []), ['View all services', '/services']], '/services': [['All published services','/services'],...(site.services || []).filter(s=>!(site.services || []).some(p=>p.id===s.parentServiceId)).flatMap(s=>[[s.title,`/services/${s.slug}`],...(site.services || []).filter(child=>child.parentServiceId===s.id).map(child=>[`↳ ${child.title}`,`/services/${child.slug}`])]),['Customized business systems','/custom-solutions']], '/about': [['About us','/about'],['Development process','/process'],['Technology stack','/technology']], '/blog': [['Articles','/blog'],['Website guides','/guides']] }; 
+  const menus = { '/solutions': [...goalMenu(site.services || []), ['View all services', '/solutions']], '/services': [['All published services','/services'],...(site.services || []).filter(s=>!(site.services || []).some(p=>p.id===s.parentServiceId)).flatMap(s=>[[s.title,`/services/${s.slug}`],...(site.services || []).filter(child=>child.parentServiceId===s.id).map(child=>[`↳ ${child.title}`,`/services/${child.slug}`])]),['Customized business systems','/custom-solutions']], '/about': [['About us','/about'],['Development process','/process'],['Technology stack','/technology']], '/blog': [['Articles','/blog'],['Website guides','/guides']] }; 
 
   useEffect(() => {
     setOpen(false);

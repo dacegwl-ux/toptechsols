@@ -953,6 +953,24 @@ const UPGRADES = [
       await updatePage(conn, 'contact', (sections) => sections.map((s) => (s.type === 'page_header' && !s.data?.note ? { ...s, data: { ...s.data, note: NOTE } } : s)), 'Contact: reassurance message');
     },
   },
+  {
+    // One page for all services: /solutions. The old /services listing redirects there (301),
+    // menu items and in-page links follow; individual /services/<slug> pages are unchanged.
+    name: '2026-12-merge-services-into-solutions-v1',
+    async run(conn) {
+      if (!(await queryOne("SELECT id FROM redirects WHERE from_path = '/services'", [], conn))) {
+        await query("INSERT INTO redirects (from_path, to_url, status_code, active) VALUES ('/services', '/solutions', 301, 1)", [], conn);
+      }
+      for (const { location } of await query("SELECT DISTINCT location FROM navigation_items WHERE url = '/services'", [], conn)) {
+        const hasSolutions = await queryOne("SELECT id FROM navigation_items WHERE location = ? AND url = '/solutions'", [location], conn);
+        if (hasSolutions) await query("DELETE FROM navigation_items WHERE location = ? AND url = '/services'", [location], conn);
+        else await query("UPDATE navigation_items SET url = '/solutions' WHERE location = ? AND url = '/services'", [location], conn);
+      }
+      for (const { slug } of await query('SELECT slug FROM pages', [], conn)) {
+        await updatePage(conn, slug, (sections) => JSON.parse(JSON.stringify(sections).replaceAll('"/services"', '"/solutions"')), 'Links: /services → /solutions');
+      }
+    },
+  },
 ];
 
 export async function runUpgrades({ log = console.log } = {}) {

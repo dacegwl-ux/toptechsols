@@ -92,7 +92,7 @@ export function pageForPublicView(page, pathname) {
     ['AI-powered assistants','Explore practical business automation.','sparkles','/services/ai-automation'],
   ])];
   else if (slug==='challenges') content=[grid([
-    ['My website is not generating customers','Improve the customer journey and website structure.','monitor-code','/services'],
+    ['My website is not generating customers','Improve the customer journey and website structure.','monitor-code','/solutions'],
     ['My business is not ranking on Google','Find search and performance improvements.','search','/free-website-audit'],
     ['My website is slow and outdated','Identify technical and usability issues.','rocket','/free-website-audit'],
     ['My processes are inefficient','Explore connected business systems.','layers','/custom-solutions'],
@@ -108,7 +108,7 @@ export function pageForPublicView(page, pathname) {
 }
 
 // Legacy homepage anchors previously used by published CMS content and bookmarks.
-const HOME_ANCHORS = {quote:'/contact',services:'/services',portfolio:'/portfolio',about:'/about',process:'/process',tools:'/technology',packages:'/packages',industries:'/industries',blog:'/blog',audit:'/free-website-audit',consultation:'/free-consultation'};
+const HOME_ANCHORS = {quote:'/contact',services:'/solutions',portfolio:'/portfolio',about:'/about',process:'/process',tools:'/technology',packages:'/packages',industries:'/industries',blog:'/blog',audit:'/free-website-audit',consultation:'/free-consultation'};
 export function legacyHomeDestination(url) {
   const match = /^\/#([a-z-]+)$/.exec(String(url || ''));
   return match && Object.hasOwn(HOME_ANCHORS,match[1]) ? HOME_ANCHORS[match[1]] : url;

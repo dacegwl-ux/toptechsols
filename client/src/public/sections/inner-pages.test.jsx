@@ -21,7 +21,7 @@ describe('branded inner-page templates',()=>{
     const {container}=renderWithSite(<ServiceView service={site.services[0]}/>);
     expect(container.querySelector('.tts-page-service')).toBeInTheDocument();
     expect(screen.getByText('Details')).toBeInTheDocument();
-    expect(screen.getByRole('link',{name:/All services/})).toHaveAttribute('href','/services');
+    expect(screen.getByRole('link',{name:/All services/})).toHaveAttribute('href','/solutions');
   });
   it.each(SOLUTIONS)('renders $title with its actual scope items',solution=>{
     const {container}=renderWithSite(<SolutionView solution={solution}/>);
