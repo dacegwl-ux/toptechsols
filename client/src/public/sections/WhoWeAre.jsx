@@ -10,35 +10,20 @@ import './who-we-are.css';
 export function Mission({ id, data = {}, headingTag = 'h2', crumbs = null }) {
   const Title = headingTag;
   const points = (data.points || []).filter((p) => p.title || p.text);
-  const { team = [] } = useSite();
-  const creds = team.filter((m) => m.education || m.experience);
+  const paras = (data.statement || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
   return (
     <section id={id} className="wwa-mission">
+      <span className="wwa-glow" aria-hidden="true" />
       {crumbs ? <div className="page-container wwa-crumbs"><Breadcrumbs items={crumbs} /></div> : null}
-      <div className="page-container wwa-mission-inner">
+      <div className={`page-container wwa-mission-inner${points.length ? '' : ' is-text'}`}>
         <div className="wwa-mission-copy">
           {data.eyebrow ? <p className="wwa-eyebrow">{data.eyebrow}</p> : null}
           {data.heading ? <Title className="wwa-mission-title">{data.heading}</Title> : null}
-          {data.statement ? data.statement.split(/\n\s*\n/).map((para, i) => <p key={i} className="wwa-statement">{para}</p>) : null}
+          {paras.length ? <p className="wwa-lead">{paras[0]}</p> : null}
+          {paras.length > 1 ? <div className="wwa-cols">{paras.slice(1).map((para, i) => <p key={i} className="wwa-statement">{para}</p>)}</div> : null}
           {data.badges !== false ? <TopRatedBadges className="wwa-badges" /> : null}
         </div>
-        {creds.length ? (
-          <ul className="wwa-creds" aria-label="Our team">
-            {creds.map((m) => (
-              <li key={m.id} className="wwa-cred">
-                <span className="wwa-cred-av" aria-hidden="true">{m.photo ? <Picture media={m.photo} alt="" sizes="64px" imgClassName="wwa-cred-img" /> : initials(m.name)}</span>
-                <span className="wwa-cred-body">
-                  <strong>{m.name}</strong>
-                  {m.role ? <small>{m.role}</small> : null}
-                  <span className="wwa-cred-facts">
-                    {m.education ? <span><GraduationCap size={16} aria-hidden="true" /><span><em>Education</em>{m.education}</span></span> : null}
-                    {m.experience ? <span><BriefcaseBusiness size={16} aria-hidden="true" /><span><em>Experience</em>{m.experience}</span></span> : null}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : points.length ? (
+        {points.length ? (
           <ul className="wwa-points">
             {points.map((p) => (
               <li key={p.title || p.text}>

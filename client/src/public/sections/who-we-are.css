@@ -72,3 +72,29 @@
 .wwa-pcreds dt{ display:flex; align-items:center; gap:.4rem; color:#52657c; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
 .wwa-pcreds dt svg{ color:#1565c0; }
 .wwa-pcreds dd{ margin:.25rem 0 0; color:#0d2946; font-weight:700; }
+
+/* v120: text-only, light hero. Layered soft gradient with colour glows and a faint grid that
+   fades into the white page below, so there is no hard edge between sections. */
+.wwa-mission{ position:relative; isolation:isolate; overflow:hidden; padding:1.4rem 0 clamp(3rem,6vw,5rem); background:linear-gradient(180deg,#eef4ff 0%,#f6f9ff 55%,#fff 100%); color:#0b1a33; }
+.wwa-mission::before{ content:''; position:absolute; inset:0; z-index:-1; background-image:linear-gradient(rgb(18 85 214/6%) 1px,transparent 1px),linear-gradient(90deg,rgb(18 85 214/6%) 1px,transparent 1px); background-size:44px 44px; mask-image:radial-gradient(90% 75% at 50% 0%,#000 25%,transparent 80%); }
+.wwa-glow{ position:absolute; inset:-20% -10% auto; z-index:-1; height:115%; pointer-events:none;
+  background:radial-gradient(38% 45% at 12% 18%,rgb(37 99 235/16%),transparent 70%),
+             radial-gradient(32% 40% at 88% 10%,rgb(124 58 237/13%),transparent 70%),
+             radial-gradient(30% 38% at 78% 78%,rgb(6 182 212/12%),transparent 70%),
+             radial-gradient(26% 32% at 30% 92%,rgb(245 158 11/9%),transparent 70%); }
+.wwa-crumbs nav, .wwa-crumbs a, .wwa-crumbs span{ color:#52657c !important; }
+.wwa-mission .wwa-eyebrow{ display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .8rem; border:1px solid #cfe0fb; border-radius:999px; background:rgb(255 255 255/70%); color:#1255d6; font-size:.72rem; }
+.wwa-mission .wwa-eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background:linear-gradient(135deg,#2563eb,#7c3aed); }
+.wwa-mission-inner.is-text{ display:block; max-width:72rem; }
+.tts-public .wwa-mission-title{ margin:.9rem 0 0; color:#0b1a33; font-size:clamp(2.6rem,6vw,4.8rem); line-height:1; letter-spacing:-.05em; }
+.wwa-lead{ max-width:52rem; margin:1.3rem 0 0; font-size:clamp(1.3rem,2.2vw,1.85rem); font-weight:600; line-height:1.35; letter-spacing:-.025em; background:linear-gradient(90deg,#0b1a33 0%,#1255d6 60%,#7c3aed 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.wwa-cols{ display:grid; gap:1.1rem 3rem; margin-top:1.8rem; padding-top:1.6rem; border-top:1px solid #dbe5f2; }
+@media (min-width: 56rem){ .wwa-cols{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.wwa-mission .wwa-statement{ max-width:none; margin:0; color:#3b4f66; font-size:1rem; line-height:1.75; }
+.wwa-mission .wwa-badges{ margin-top:2rem; }
+.wwa-mission .wwa-badges :is(a,span,div)[class]{ box-shadow:0 10px 24px -18px rgb(11 26 51/50%); }
+.wwa-team{ padding-top:2rem; }
+@media (forced-colors: active){ .wwa-lead{ color:CanvasText; background:none; } }
+.wwa-mission-inner.is-text{ max-width:none; }
+.wwa-mission-inner.is-text > .wwa-mission-copy{ max-width:76rem; }
+.wwa-glow{ inset:-20% -10% 0; height:auto; mask-image:linear-gradient(180deg,#000 55%,transparent 100%); }

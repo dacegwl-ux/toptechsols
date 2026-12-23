@@ -5435,40 +5435,19 @@ function ArticleList({ id, data }) {
 function Mission({ id, data = {}, headingTag = "h2", crumbs = null }) {
   const Title = headingTag;
   const points = (data.points || []).filter((p) => p.title || p.text);
-  const { team = [] } = useSite();
-  const creds = team.filter((m2) => m2.education || m2.experience);
+  const paras = (data.statement || "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
   return /* @__PURE__ */ jsxs("section", { id, className: "wwa-mission", children: [
+    /* @__PURE__ */ jsx("span", { className: "wwa-glow", "aria-hidden": "true" }),
     crumbs ? /* @__PURE__ */ jsx("div", { className: "page-container wwa-crumbs", children: /* @__PURE__ */ jsx(Breadcrumbs, { items: crumbs }) }) : null,
-    /* @__PURE__ */ jsxs("div", { className: "page-container wwa-mission-inner", children: [
+    /* @__PURE__ */ jsxs("div", { className: `page-container wwa-mission-inner${points.length ? "" : " is-text"}`, children: [
       /* @__PURE__ */ jsxs("div", { className: "wwa-mission-copy", children: [
         data.eyebrow ? /* @__PURE__ */ jsx("p", { className: "wwa-eyebrow", children: data.eyebrow }) : null,
         data.heading ? /* @__PURE__ */ jsx(Title, { className: "wwa-mission-title", children: data.heading }) : null,
-        data.statement ? data.statement.split(/\n\s*\n/).map((para, i) => /* @__PURE__ */ jsx("p", { className: "wwa-statement", children: para }, i)) : null,
+        paras.length ? /* @__PURE__ */ jsx("p", { className: "wwa-lead", children: paras[0] }) : null,
+        paras.length > 1 ? /* @__PURE__ */ jsx("div", { className: "wwa-cols", children: paras.slice(1).map((para, i) => /* @__PURE__ */ jsx("p", { className: "wwa-statement", children: para }, i)) }) : null,
         data.badges !== false ? /* @__PURE__ */ jsx(TopRatedBadges, { className: "wwa-badges" }) : null
       ] }),
-      creds.length ? /* @__PURE__ */ jsx("ul", { className: "wwa-creds", "aria-label": "Our team", children: creds.map((m2) => /* @__PURE__ */ jsxs("li", { className: "wwa-cred", children: [
-        /* @__PURE__ */ jsx("span", { className: "wwa-cred-av", "aria-hidden": "true", children: m2.photo ? /* @__PURE__ */ jsx(Picture, { media: m2.photo, alt: "", sizes: "64px", imgClassName: "wwa-cred-img" }) : initials(m2.name) }),
-        /* @__PURE__ */ jsxs("span", { className: "wwa-cred-body", children: [
-          /* @__PURE__ */ jsx("strong", { children: m2.name }),
-          m2.role ? /* @__PURE__ */ jsx("small", { children: m2.role }) : null,
-          /* @__PURE__ */ jsxs("span", { className: "wwa-cred-facts", children: [
-            m2.education ? /* @__PURE__ */ jsxs("span", { children: [
-              /* @__PURE__ */ jsx(GraduationCap, { size: 16, "aria-hidden": "true" }),
-              /* @__PURE__ */ jsxs("span", { children: [
-                /* @__PURE__ */ jsx("em", { children: "Education" }),
-                m2.education
-              ] })
-            ] }) : null,
-            m2.experience ? /* @__PURE__ */ jsxs("span", { children: [
-              /* @__PURE__ */ jsx(BriefcaseBusiness, { size: 16, "aria-hidden": "true" }),
-              /* @__PURE__ */ jsxs("span", { children: [
-                /* @__PURE__ */ jsx("em", { children: "Experience" }),
-                m2.experience
-              ] })
-            ] }) : null
-          ] })
-        ] })
-      ] }, m2.id)) }) : points.length ? /* @__PURE__ */ jsx("ul", { className: "wwa-points", children: points.map((p) => /* @__PURE__ */ jsxs("li", { children: [
+      points.length ? /* @__PURE__ */ jsx("ul", { className: "wwa-points", children: points.map((p) => /* @__PURE__ */ jsxs("li", { children: [
         /* @__PURE__ */ jsx("span", { className: "wwa-point-ic", "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon, { name: p.icon || "code", size: 22 }) }),
         /* @__PURE__ */ jsxs("span", { children: [
           p.title ? /* @__PURE__ */ jsx("strong", { children: p.title }) : null,
