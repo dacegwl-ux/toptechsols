@@ -5440,13 +5440,15 @@ function Mission({ id, data = {}, headingTag = "h2", crumbs = null }) {
     /* @__PURE__ */ jsx("span", { className: "wwa-glow", "aria-hidden": "true" }),
     crumbs ? /* @__PURE__ */ jsx("div", { className: "page-container wwa-crumbs", children: /* @__PURE__ */ jsx(Breadcrumbs, { items: crumbs }) }) : null,
     /* @__PURE__ */ jsxs("div", { className: `page-container wwa-mission-inner${points.length ? "" : " is-text"}`, children: [
-      /* @__PURE__ */ jsxs("div", { className: "wwa-mission-copy", children: [
-        data.eyebrow ? /* @__PURE__ */ jsx("p", { className: "wwa-eyebrow", children: data.eyebrow }) : null,
-        data.heading ? /* @__PURE__ */ jsx(Title, { className: "wwa-mission-title", children: data.heading }) : null,
-        paras.length ? /* @__PURE__ */ jsx("p", { className: "wwa-lead", children: paras[0] }) : null,
-        paras.length > 1 ? /* @__PURE__ */ jsx("div", { className: "wwa-cols", children: paras.slice(1).map((para, i) => /* @__PURE__ */ jsx("p", { className: "wwa-statement", children: para }, i)) }) : null,
-        data.badges !== false ? /* @__PURE__ */ jsx(TopRatedBadges, { className: "wwa-badges" }) : null
-      ] }),
+      /* @__PURE__ */ jsx("div", { className: "wwa-mission-copy", children: /* @__PURE__ */ jsxs("div", { className: "wwa-split", children: [
+        /* @__PURE__ */ jsxs("div", { className: "wwa-split-lead", children: [
+          data.eyebrow ? /* @__PURE__ */ jsx("p", { className: "wwa-eyebrow", children: data.eyebrow }) : null,
+          data.heading ? /* @__PURE__ */ jsx(Title, { className: "wwa-mission-title", children: data.heading }) : null,
+          paras.length ? /* @__PURE__ */ jsx("p", { className: "wwa-lead", children: paras[0] }) : null,
+          data.badges !== false ? /* @__PURE__ */ jsx(TopRatedBadges, { className: "wwa-badges" }) : null
+        ] }),
+        paras.length > 1 ? /* @__PURE__ */ jsx("div", { className: "wwa-prose", children: paras.slice(1).map((para, i) => /* @__PURE__ */ jsx("p", { className: "wwa-statement", children: para }, i)) }) : null
+      ] }) }),
       points.length ? /* @__PURE__ */ jsx("ul", { className: "wwa-points", children: points.map((p) => /* @__PURE__ */ jsxs("li", { children: [
         /* @__PURE__ */ jsx("span", { className: "wwa-point-ic", "aria-hidden": "true", children: /* @__PURE__ */ jsx(Icon, { name: p.icon || "code", size: 22 }) }),
         /* @__PURE__ */ jsxs("span", { children: [

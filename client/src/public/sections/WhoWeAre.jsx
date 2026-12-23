@@ -17,11 +17,15 @@ export function Mission({ id, data = {}, headingTag = 'h2', crumbs = null }) {
       {crumbs ? <div className="page-container wwa-crumbs"><Breadcrumbs items={crumbs} /></div> : null}
       <div className={`page-container wwa-mission-inner${points.length ? '' : ' is-text'}`}>
         <div className="wwa-mission-copy">
-          {data.eyebrow ? <p className="wwa-eyebrow">{data.eyebrow}</p> : null}
-          {data.heading ? <Title className="wwa-mission-title">{data.heading}</Title> : null}
-          {paras.length ? <p className="wwa-lead">{paras[0]}</p> : null}
-          {paras.length > 1 ? <div className="wwa-cols">{paras.slice(1).map((para, i) => <p key={i} className="wwa-statement">{para}</p>)}</div> : null}
-          {data.badges !== false ? <TopRatedBadges className="wwa-badges" /> : null}
+          <div className="wwa-split">
+            <div className="wwa-split-lead">
+              {data.eyebrow ? <p className="wwa-eyebrow">{data.eyebrow}</p> : null}
+              {data.heading ? <Title className="wwa-mission-title">{data.heading}</Title> : null}
+              {paras.length ? <p className="wwa-lead">{paras[0]}</p> : null}
+              {data.badges !== false ? <TopRatedBadges className="wwa-badges" /> : null}
+            </div>
+            {paras.length > 1 ? <div className="wwa-prose">{paras.slice(1).map((para, i) => <p key={i} className="wwa-statement">{para}</p>)}</div> : null}
+          </div>
         </div>
         {points.length ? (
           <ul className="wwa-points">
