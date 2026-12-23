@@ -198,7 +198,7 @@ function publicDestination(url2, redirects = {}, baseUrl) {
 }
 function serviceBreadcrumbs(service, site) {
   const parent = (site?.services || []).find((s) => s.id === service.parentServiceId && s.id !== service.id);
-  return [{ name: "Services", path: "/services" }, ...parent ? [{ name: parent.title, path: servicePath(parent.slug) }] : [], { name: service.title, path: servicePath(service.slug) }];
+  return [{ name: "Services", path: "/solutions" }, ...parent ? [{ name: parent.title, path: servicePath(parent.slug) }] : [], { name: service.title, path: servicePath(service.slug) }];
 }
 const ARCHITECTURE_STAGES = [
   ["Frontend", "User interface", "monitor-code", "React · Next.js · TypeScript · Tailwind CSS"],
@@ -260,7 +260,7 @@ function apiPathForRoute(route) {
 function pagePath(slug) {
   return slug === "home" ? "/" : slug.startsWith("solution-") && findSolution(slug.slice(9)) ? `/solutions/${slug.slice(9)}` : `/${slug}`;
 }
-const HOME_ANCHORS = { quote: "/contact", services: "/services", portfolio: "/portfolio", about: "/about", process: "/process", tools: "/technology", packages: "/packages", industries: "/industries", blog: "/blog", audit: "/free-website-audit", consultation: "/free-consultation" };
+const HOME_ANCHORS = { quote: "/contact", services: "/solutions", portfolio: "/portfolio", about: "/about", process: "/process", tools: "/technology", packages: "/packages", industries: "/industries", blog: "/blog", audit: "/free-website-audit", consultation: "/free-consultation" };
 function legacyHomeDestination(url2) {
   const match = /^\/#([a-z-]+)$/.exec(String(url2 || ""));
   return match && Object.hasOwn(HOME_ANCHORS, match[1]) ? HOME_ANCHORS[match[1]] : url2;
@@ -937,14 +937,14 @@ function Brand({ light = false, footer = false }) {
   return /* @__PURE__ */ jsx(BrandMark, { brand, light, footer });
 }
 const GOALS = [
-  ["Get more customers online", /digital marketing/i, "/services"],
+  ["Get more customers online", /digital marketing/i, "/solutions"],
   ["Rank higher on Google", /seo/i, "/free-website-audit"],
   ["Fix a slow or outdated website", null, "/free-website-audit"],
-  ["Sell products online", /e-?commerce/i, "/services"],
+  ["Sell products online", /e-?commerce/i, "/solutions"],
   ["Automate repetitive work", /automation/i, "/custom-solutions"],
   ["Build software around my business", null, "/custom-solutions"],
-  ["Launch a mobile app", /mobile app/i, "/services"],
-  ["Move my business to the cloud", /cloud/i, "/services"]
+  ["Launch a mobile app", /mobile app/i, "/solutions"],
+  ["Move my business to the cloud", /cloud/i, "/solutions"]
 ];
 function goalMenu(services2) {
   const seen = /* @__PURE__ */ new Set();
@@ -964,7 +964,7 @@ function Header() {
   const HIDDEN_IN_HEADER = /* @__PURE__ */ new Set(["company", "services", "expertise"]);
   const links = distinctHeaderLabels((site.navigation.header || []).filter((item) => isPublicLink(site, item.url) && !HIDDEN_IN_HEADER.has(String(item.label || "").trim().toLowerCase())));
   const { headerCtaLabel, headerCtaUrl } = site.layout;
-  const menus = { "/solutions": [...goalMenu(site.services || []), ["View all services", "/services"]], "/services": [["All published services", "/services"], ...(site.services || []).filter((s) => !(site.services || []).some((p) => p.id === s.parentServiceId)).flatMap((s) => [[s.title, `/services/${s.slug}`], ...(site.services || []).filter((child) => child.parentServiceId === s.id).map((child) => [`↳ ${child.title}`, `/services/${child.slug}`])]), ["Customized business systems", "/custom-solutions"]], "/about": [["About us", "/about"], ["Development process", "/process"], ["Technology stack", "/technology"]], "/blog": [["Articles", "/blog"], ["Website guides", "/guides"]] };
+  const menus = { "/solutions": [...goalMenu(site.services || []), ["View all services", "/solutions"]], "/services": [["All published services", "/services"], ...(site.services || []).filter((s) => !(site.services || []).some((p) => p.id === s.parentServiceId)).flatMap((s) => [[s.title, `/services/${s.slug}`], ...(site.services || []).filter((child) => child.parentServiceId === s.id).map((child) => [`↳ ${child.title}`, `/services/${child.slug}`])]), ["Customized business systems", "/custom-solutions"]], "/about": [["About us", "/about"], ["Development process", "/process"], ["Technology stack", "/technology"]], "/blog": [["Articles", "/blog"], ["Website guides", "/guides"]] };
   useEffect(() => {
     setOpen(false);
     setDesktopMenu(null);
@@ -2668,7 +2668,7 @@ function SolutionGrid({ id, data = {}, embedded = false }) {
     /* @__PURE__ */ jsx("h2", { className: "section-title", children: data.heading || "Explore all solutions" }),
     data.intro && /* @__PURE__ */ jsx("p", { className: "text-slate mt-2", children: data.intro }),
     grid,
-    /* @__PURE__ */ jsx("p", { className: "mt-8 text-center", children: /* @__PURE__ */ jsxs(SmartLink, { className: "btn btn-outline", to: "/services", children: [
+    /* @__PURE__ */ jsx("p", { className: "mt-8 text-center", children: /* @__PURE__ */ jsxs(SmartLink, { className: "btn btn-outline", to: "/solutions", children: [
       "View All Services ",
       /* @__PURE__ */ jsx(ArrowRight, { size: 16 })
     ] }) })
@@ -5658,7 +5658,7 @@ function ServiceView({ service }) {
               "Discuss your project ",
               /* @__PURE__ */ jsx(ArrowRight, { size: 17 })
             ] }),
-            /* @__PURE__ */ jsx(SmartLink, { to: "/services", className: "btn btn-outline", children: "All services" })
+            /* @__PURE__ */ jsx(SmartLink, { to: "/solutions", className: "btn btn-outline", children: "All services" })
           ] })
         ] }),
         /* @__PURE__ */ jsx("div", { className: `tts-inner-hero-visual tts-service-tone-${visual?.tone ?? 1}`, children: service.image ? /* @__PURE__ */ jsx(Picture, { media: service.image, alt: service.imageAlt || service.image.alt || "", priority: true, sizes: "(min-width: 64rem) 38vw, 90vw", imgClassName: "tts-article-hero-image" }) : /* @__PURE__ */ jsx(ProductArt, { art: visual?.art || "web", priority: true }) })
@@ -6010,7 +6010,7 @@ function Solutions({ data }) {
   return /* @__PURE__ */ jsxs("section", { className: "mh-sec mh-solutions", children: [
     /* @__PURE__ */ jsx(Head, { title: data?.heading || "Our Services", intro: data?.intro }),
     /* @__PURE__ */ jsx(Paged, { label: "Services", children: top.map((s) => /* @__PURE__ */ jsx(MiniCard, { to: `/services/${s.slug}`, photos: serviceGallery(s.slug), icon: s.icon, title: s.title }, s.id)) }),
-    /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/services", className: "mh-btn is-outline", children: [
+    /* @__PURE__ */ jsx("p", { className: "mh-more", children: /* @__PURE__ */ jsxs(SmartLink, { to: "/solutions", className: "mh-btn is-outline", children: [
       "View all services ",
       /* @__PURE__ */ jsx(ArrowRight, { size: 16, "aria-hidden": "true" })
     ] }) })
